@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>تصميم أ — السكينة (Sakina Minimal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F2EA;
+      --surface: #FFFFFF;
+      --surface-soft: #EFE9DD;
+      --primary: #0F4C3A;
+      --primary-soft: #E5F1EC;
+      --gold: #B08328;
+      --gold-soft: #F7EFE0;
+      --text: #1B2420;
+      --muted: #66726C;
+      --border: rgba(15, 76, 58, 0.11);
+      --shadow: 0 12px 32px rgba(15, 36, 28, 0.07);
+    }
+
+    body.dark {
+      --bg: #0B1210;
+      --surface: #131E1B;
+      --surface-soft: #1A2824;
+      --primary: #2EB886;
+      --primary-soft: rgba(46, 184, 134, 0.14);
+      --gold: #E4C067;
+      --gold-soft: rgba(228, 192, 103, 0.13);
+      --text: #F2F6F4;
+      --muted: #93A59E;
+      --border: rgba(228, 192, 103, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', system-ui, sans-serif;
+      overflow: hidden;
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    .app {
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* 1. Ultra-clean Top Bar (Only 2 main controls) */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 10px;
+      gap: 10px;
+    }
+
+    .section-picker-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      transition: transform 140ms ease, border-color 160ms ease;
+    }
+    .section-picker-btn:active { transform: scale(0.97); }
+    .section-picker-btn .count {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* 2. Main Viewport Area (Zero page scroll!) */
+    .viewport {
+      flex: 1;
+      min-height: 0;
+      padding: 4px 18px 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen { display: none; flex: 1; min-height: 0; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* Calm Sanctuary Dua Card */
+    .dua-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .badge-soft {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .card-corner-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quiet-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .quiet-btn.on {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .dua-center {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow-y: auto;
+      padding: 8px 0;
+      gap: 14px;
+    }
+
+    .dua-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .dua-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      line-height: 2.05;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .dua-translation {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 12px 16px;
+      border-radius: 16px;
+      max-width: 100%;
+      display: none;
+    }
+    .dua-translation.show { display: block; }
+    .dua-translation.ltr { direction: ltr; }
+
+    .dua-hint {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    /* Progress dots */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 0 4px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 110px;
+      height: 4px;
+      background: var(--surface-soft);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 220ms ease;
+    }
+
+    /* 3. Simple 3-Button Thumb Controls */
+    .thumb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 8px 18px 12px;
+    }
+
+    .nav-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      transition: transform 120ms ease;
+    }
+    .nav-circle:active { transform: scale(0.93); }
+
+    .play-fab {
+      height: 58px;
+      padding: 0 28px;
+      border-radius: 99px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(15, 76, 58, 0.28);
+      transition: transform 140ms ease, filter 150ms ease;
+    }
+    .play-fab:active { transform: scale(0.96); }
+    .play-fab.playing { background: #B8423B; box-shadow: 0 10px 24px rgba(184, 66, 59, 0.28); }
+
+    /* Umrah Step View (Inline Dua, Zero Navigation Away) */
+    .step-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .step-pills::-webkit-scrollbar { display: none; }
+    .step-pill {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .ruling-box {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* Counter Screen */
+    .counter-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .mode-switch {
+      display: flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 99px;
+      gap: 4px;
+    }
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-switch button.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .big-lap-btn {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 6px solid var(--primary-soft);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 100ms ease;
+    }
+    .big-lap-btn:active { transform: scale(0.95); }
+    .big-lap-num { font-size: 56px; font-weight: 800; color: var(--primary); line-height: 1; }
+    .big-lap-sub { font-size: 14px; color: var(--muted); font-weight: 700; }
+
+    /* Prayer Screen */
+    .prayer-hero {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .prayer-list {
+      background: var(--surface);
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+    .prayer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .prayer-row.next { background: var(--primary-soft); color: var(--primary); }
+
+    /* 4. Clean 4-Tab Bottom Navigation */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--primary); }
+    .tab-btn svg { width: 22px; height: 22px; }
+
+    /* Bottom Sheet for Categories (Keeps main screen clutter-free!) */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: flex-end;
+      z-index: 30;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      background: var(--surface);
+      border-radius: 26px 26px 0 0;
+      padding: 16px 18px 24px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.16);
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      margin: 0 auto 14px;
+    }
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .cat-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .cat-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Bar: Just Section Picker + Night Toggle -->
+    <header class="topbar">
+      <button class="section-picker-btn" onclick="openSheet()" aria-label="اختر القسم">
+        <span id="currentSectionName">مناسك العمرة</span>
+        <span class="count" id="currentSectionCount">12</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="cycleLang()" title="الترجمة" aria-label="تغيير لغة الترجمة">
+          <span id="langBadge" style="font-size:12px;font-weight:800;">EN</span>
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Single-Viewport Content -->
+    <main class="viewport">
+      <!-- SCREEN 1: DUAS READER -->
+      <section id="screen-duas" class="screen active">
+        <article class="dua-card">
+          <div class="card-meta">
+            <span class="badge-soft" id="duaBadge">الميقات</span>
+            <div class="card-corner-tools">
+              <button class="quiet-btn" id="favBtn" onclick="toggleFav()">★ حفظ</button>
+            </div>
+          </div>
+
+          <div class="dua-center">
+            <div class="dua-title" id="duaTitle">١. نِيَّةُ الإِحْرَامِ عِنْدَ المِيقَاتِ</div>
+            <div class="dua-arabic" id="duaArabic">«لَبَّيْكَ اللَّهُمَّ عُمْرَةً، فَإِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي»</div>
+            <div class="dua-translation ltr" id="duaTrans">Here I am, O Allah, for Umrah; and if anything prevents me, then my place of exiting Ihram is wherever You have detained me.</div>
+          </div>
+
+          <div class="dua-hint" id="duaHint">تجرّد لله من الدنيا وزينتها واستحضر نية إجابة نداء الله تعالى.</div>
+        </article>
+
+        <div class="progress-row">
+          <span id="cardCounter">1 من 4</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
+        </div>
+
+        <div class="thumb-controls">
+          <button class="nav-circle" onclick="prevDua()" aria-label="الدعاء السابق">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="play-fab" id="playBtn" onclick="togglePlay()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span id="playLabel">استماع</span>
+          </button>
+          <button class="nav-circle" onclick="nextDua()" aria-label="الدعاء التالي">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: UMRAH GUIDE (WITH INLINE DUAS — NO NAVIGATION AWAY) -->
+      <section id="screen-guide" class="screen">
+        <div class="step-pills" id="stepPills"></div>
+        <article class="dua-card">
+          <div class="card-meta">
+            <span class="badge-soft" id="stepBadge">الخطوة 1 من 5</span>
+            <button class="quiet-btn on" id="stepDoneBtn" onclick="toggleStepDone()">✓ إتمام</button>
+          </div>
+          <div class="ruling-box" id="stepRuling"></div>
+          <div class="dua-center" style="padding-top:0;">
+            <div class="dua-title" id="stepDuaTitle"></div>
+            <div class="dua-arabic" style="font-size:25px;" id="stepDuaArabic"></div>
+          </div>
+          <div style="display:flex; justify-content:center; padding-top:10px;">
+            <button class="play-fab" style="height:46px; font-size:14.5px; padding:0 22px;" onclick="togglePlay()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>استماع لدعاء الخطوة</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- SCREEN 3: TAWAF / SA'I COUNTER -->
+      <section id="screen-counter" class="screen">
+        <div class="counter-wrap">
+          <div class="mode-switch">
+            <button class="active" id="modeTawaf" onclick="setCounterMode('tawaf')">الطواف</button>
+            <button id="modeSai" onclick="setCounterMode('sai')">السعي</button>
+            <button id="modeJamarat" onclick="setCounterMode('jamarat')">الجمرات</button>
+          </div>
+          <button class="big-lap-btn" onclick="incLap()">
+            <span class="big-lap-num" id="lapNum">0</span>
+            <span class="big-lap-sub" id="lapSub">من 7 أشواط · اضغط هنا</span>
+          </button>
+          <div style="display:flex; gap:10px;">
+            <button class="quiet-btn" onclick="decLap()">تراجع (-1)</button>
+            <button class="quiet-btn" onclick="resetLap()">تصفير</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: PRAYER & QIBLA -->
+      <section id="screen-prayer" class="screen">
+        <div class="prayer-hero">
+          <div>
+            <div style="font-size:12px; opacity:0.85;">مكة المكرمة · حساب محلي</div>
+            <div style="font-family:'Amiri',serif; font-size:30px; font-weight:700; line-height:1.2;">المغرب</div>
+            <div style="font-size:13px; opacity:0.9;">متبقي 00:42:15</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,0.45);display:grid;place-items:center;font-weight:800;font-size:14px;">القبلة<br>136°</div>
+          </div>
+        </div>
+        <div class="prayer-list">
+          <div class="prayer-row"><span>الفجر</span><span>5:18 ص</span></div>
+          <div class="prayer-row"><span>الشروق</span><span>6:38 ص</span></div>
+          <div class="prayer-row"><span>الظهر</span><span>12:08 م</span></div>
+          <div class="prayer-row"><span>العصر</span><span>3:22 م</span></div>
+          <div class="prayer-row next"><span>المغرب (القادمة)</span><span>5:38 م</span></div>
+          <div class="prayer-row"><span>العشاء</span><span>7:08 م</span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4-Tab Clean Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="tab-btn active" onclick="switchTab('duas', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>الأدعية</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('guide', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>العمرة</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('counter', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>العدّاد</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('prayer', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>القبلة</span>
+      </button>
+    </nav>
+
+    <!-- Clean Category Bottom Sheet -->
+    <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">اختر قسم الأدعية (201 دعاء)</div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sections = [
+      { name: 'مناسك العمرة', count: 12 },
+      { name: 'أذكار اليوم', count: 21 },
+      { name: 'القرآن الكريم', count: 73 },
+      { name: 'جوامع السنة', count: 29 },
+      { name: 'الأهل والذرية', count: 16 },
+      { name: 'الأقارب والأرحام', count: 11 },
+      { name: 'الأصدقاء والأحبة', count: 12 },
+      { name: 'الأمة والموتى', count: 27 }
+    ];
+
+    const sampleDuas = [
+      {
+        badge: 'الميقات',
+        title: '١. نِيَّةُ الإِحْرَامِ عِنْدَ المِيقَاتِ',
+        arabic: '«لَبَّيْكَ اللَّهُمَّ عُمْرَةً، فَإِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي»',
+        en: 'Here I am, O Allah, for Umrah; and if anything prevents me, then my place of exiting Ihram is wherever You have detained me.',
+        ur: 'حاضر ہوں اے اللہ عمرہ کے لیے، اور اگر مجھے کوئی رکاوٹ روک لے تو میرا احرام کھولنے کی جگہ وہی ہے۔',
+        id: 'Aku memenuhi panggilan-Mu ya Allah untuk berumrah.',
+        hint: 'تجرّد لله من الدنيا وزينتها واستحضر نية إجابة نداء الله تعالى.'
+      },
+      {
+        badge: 'في الطريق للحرم',
+        title: '٢. التَّلْبِيَةُ (شِعَارُ التَّوْحِيدِ)',
+        arabic: '«لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ»',
+        en: 'Here I am, O Allah, here I am. You have no partner. Truly all praise, grace, and sovereignty belong to You.',
+        ur: 'حاضر ہوں اے اللہ حاضر ہوں! تیرا کوئی شریک نہیں، تمام تعریفیں اور نعمتیں تیرے ہی لیے ہیں۔',
+        id: 'Aku memenuhi panggilan-Mu ya Allah, tiada sekutu bagi-Mu. Segala puji dan nikmat milik-Mu.',
+        hint: 'يرفع بها الرجل صوته وتخفض المرأة حتى رؤية البيت وبدء الطواف.'
+      },
+      {
+        badge: 'بين الركنين',
+        title: '٦. الدُّعَاءُ بَيْنَ الرُّكْنِ الْيَمَانِي وَالْحَجَرِ الْأَسْوَدِ',
+        arabic: '﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾',
+        en: 'Our Lord, give us in this world that which is good and in the Hereafter that which is good and protect us from the punishment of the Fire.',
+        ur: 'اے ہمارے رب! ہمیں دنیا میں بھی بھلائی عطا فرما اور آخرت میں بھی بھلائی، اور ہمیں آگ کے عذاب سے بچا۔',
+        id: 'Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.',
+        hint: 'كان النبي ﷺ يداوم على هذه الآية الجامعة في ختام كل شوط.'
+      },
+      {
+        badge: 'زمزم',
+        title: '٨. دُعَاءُ شُرْبِ مَاءِ زَمْزَمَ',
+        arabic: '«اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً وَاسِعاً، وَشِفَاءً مِنْ كُلِّ دَاءٍ»',
+        en: 'O Allah, I ask You for beneficial knowledge, abundant provision, and healing from every illness.',
+        ur: 'اے اللہ! میں تجھ سے نفع بخش علم، کشادہ رزق اور ہر بیماری سے شفا کا سوال کرتا ہوں۔',
+        id: 'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang luas, dan kesembuhan dari segala penyakit.',
+        hint: 'استقبل القبلة وسمّ الله وتضلّع من ماء زمزم؛ فماء زمزم لما شُرب له.'
+      }
+    ];
+
+    const umrahSteps = [
+      { label: '١. الإحرام', ruling: 'اغتسل والبس الإحرام واستحضر النية عند محاذاة الميقات واجتنب محظورات الإحرام.', title: 'نية الإحرام بالعمرة', dua: '«لَبَّيْكَ اللَّهُمَّ عُمْرَةً»' },
+      { label: '٢. التلبية', ruling: 'أكثر من التلبية في الطريق إلى المسجد الحرام حتى تشرع في الطواف.', title: 'التلبية المشروعة', dua: '«لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ»' },
+      { label: '٣. الطواف', ruling: 'ابدأ من الحجر الأسود 7 أشواط، واختم كل شوط بين الركن اليماني والحجر الأسود.', title: 'دعاء الركن اليماني', dua: '﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾' },
+      { label: '٤. زمزم', ruling: 'بعد ركعتي خلف المقام اشرب من ماء زمزم مستقبلاً القبلة وادعُ بما شئت.', title: 'دعاء شرب زمزم', dua: '«اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً وَاسِعاً، وَشِفَاءً مِنْ كُلِّ دَاءٍ»' },
+      { label: '٥. السعي والحلق', ruling: 'اسعَ 7 أشواط بين الصفا والمروة ثم احلق أو قصّر لتتم عمرتك بفضل الله.', title: 'الذكر على الصفا والمروة', dua: '«لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ»' }
+    ];
+
+    let duaIdx = 0, langMode = 0, playing = false, fav = false, stepIdx = 0, lap = 0, counterMode = 'tawaf';
+    const langs = ['OFF', 'EN', 'اردو', 'ID'];
+
+    function renderDua() {
+      const d = sampleDuas[duaIdx];
+      document.getElementById('duaBadge').textContent = d.badge;
+      document.getElementById('duaTitle').textContent = d.title;
+      document.getElementById('duaArabic').textContent = d.arabic;
+      document.getElementById('duaHint').textContent = d.hint;
+      document.getElementById('cardCounter').textContent = `${duaIdx + 1} من ${sampleDuas.length}`;
+      document.getElementById('progressFill').style.width = `${((duaIdx + 1) / sampleDuas.length) * 100}%`;
+
+      const transEl = document.getElementById('duaTrans');
+      const code = langs[langMode];
+      document.getElementById('langBadge').textContent = code === 'OFF' ? 'ع' : code;
+      if (code === 'OFF') {
+        transEl.classList.remove('show');
+      } else {
+        transEl.classList.add('show');
+        transEl.classList.toggle('ltr', code !== 'اردو');
+        transEl.textContent = code === 'EN' ? d.en : (code === 'اردو' ? d.ur : d.id);
+      }
+    }
+
+    function nextDua() { duaIdx = (duaIdx + 1) % sampleDuas.length; renderDua(); }
+    function prevDua() { duaIdx = (duaIdx - 1 + sampleDuas.length) % sampleDuas.length; renderDua(); }
+    function cycleLang() { langMode = (langMode + 1) % langs.length; renderDua(); }
+    function toggleTheme() { document.body.classList.toggle('dark'); }
+    function toggleFav() {
+      fav = !fav;
+      const b = document.getElementById('favBtn');
+      b.classList.toggle('on', fav);
+      b.textContent = fav ? '★ محفوظ' : '★ حفظ';
+    }
+    function togglePlay() {
+      playing = !playing;
+      const btn = document.getElementById('playBtn');
+      btn.classList.toggle('playing', playing);
+      document.getElementById('playLabel').textContent = playing ? 'إيقاف' : 'استماع';
+    }
+
+    function renderSteps() {
+      const wrap = document.getElementById('stepPills');
+      wrap.innerHTML = umrahSteps.map((s, i) =>
+        `<button class="step-pill ${i === stepIdx ? 'active' : ''}" onclick="stepIdx=${i};renderSteps()">${s.label}</button>`
+      ).join('');
+      const s = umrahSteps[stepIdx];
+      document.getElementById('stepBadge').textContent = `الخطوة ${stepIdx + 1} من ${umrahSteps.length}`;
+      document.getElementById('stepRuling').textContent = s.ruling;
+      document.getElementById('stepDuaTitle').textContent = s.title;
+      document.getElementById('stepDuaArabic').textContent = s.dua;
+    }
+    function toggleStepDone() {
+      const b = document.getElementById('stepDoneBtn');
+      b.textContent = b.textContent.includes('تمّت') ? '✓ إتمام' : '✓ تمّت الخطوة';
+    }
+
+    function setCounterMode(m) {
+      counterMode = m;
+      lap = 0;
+      ['modeTawaf','modeSai','modeJamarat'].forEach(id => document.getElementById(id).classList.remove('active'));
+      document.getElementById(m === 'tawaf' ? 'modeTawaf' : m === 'sai' ? 'modeSai' : 'modeJamarat').classList.add('active');
+      renderLap();
+    }
+    function incLap() { if (lap < 7) { lap++; renderLap(); } }
+    function decLap() { if (lap > 0) { lap--; renderLap(); } }
+    function resetLap() { lap = 0; renderLap(); }
+    function renderLap() {
+      document.getElementById('lapNum').textContent = lap;
+      const unit = counterMode === 'jamarat' ? 'حصيات' : 'أشواط';
+      document.getElementById('lapSub').textContent = lap >= 7 ? 'تقبّل الله طاعتك ✓' : `من 7 ${unit} · اضغط هنا`;
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openSheet() {
+      const grid = document.getElementById('catGrid');
+      const cur = document.getElementById('currentSectionName').textContent;
+      grid.innerHTML = sections.map(s =>
+        `<button class="cat-item ${s.name === cur ? 'active' : ''}" onclick="pickSection('${s.name}', ${s.count})"><span>${s.name}</span><span>${s.count}</span></button>`
+      ).join('');
+      document.getElementById('sheetBackdrop').classList.add('open');
+    }
+    function closeSheet() { document.getElementById('sheetBackdrop').classList.remove('open'); }
+    function pickSection(name, count) {
+      document.getElementById('currentSectionName').textContent = name;
+      document.getElementById('currentSectionCount').textContent = count;
+      closeSheet();
+    }
+
+    renderDua();
+    renderSteps();
+  </script>
+</body>
+</html>

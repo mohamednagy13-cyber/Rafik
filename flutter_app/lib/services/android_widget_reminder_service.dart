@@ -1,0 +1,316 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+class WidgetHandoff {
+  final bool wasPlaying;
+  final bool isMorning;
+  final String mode; // 'morning', 'afterPrayer', or 'evening'
+  final int index;
+  final int currentRep;
+
+  const WidgetHandoff({
+    required this.wasPlaying,
+    required this.isMorning,
+    this.mode = 'morning',
+    required this.index,
+    required this.currentRep,
+  });
+
+  static WidgetHandoff? fromMap(dynamic raw) {
+    if (raw is! Map) return null;
+    final isMorning = raw['isMorning'] != false;
+    final rawMode = raw['mode']?.toString();
+    final mode = (rawMode == 'morning' ||
+            rawMode == 'afterPrayer' ||
+            rawMode == 'evening')
+        ? rawMode!
+        : (isMorning ? 'morning' : 'evening');
+    return WidgetHandoff(
+      wasPlaying: raw['wasPlaying'] == true,
+      isMorning: mode == 'morning',
+      mode: mode,
+      index: (raw['index'] as num?)?.toInt() ?? 0,
+      currentRep: ((raw['currentRep'] as num?)?.toInt() ?? 1).clamp(1, 1000),
+    );
+  }
+}
+
+/// Bridges Flutter to native Android Widgets, offline Reminders, Azan playback,
+/// Khatma daily notifications, and native share sheets.
+/// Gracefully no-ops on Web, iOS, and test environments.
+class AndroidWidgetReminderService {
+  static const MethodChannel _channel =
+      MethodChannel('com.umrahduas/native_android');
+
+  static bool get isSupported =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  static void Function(WidgetHandoff handoff)? _onHandoff;
+  static void Function(String tab)? _onOpenTab;
+
+  static void _attachHandler() {
+    if (!isSupported) return;
+    if (_onHandoff == null && _onOpenTab == null) {
+      _channel.setMethodCallHandler(null);
+      return;
+    }
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'onWidgetHandoff') {
+        final handoff = WidgetHandoff.fromMap(call.arguments);
+        if (handoff != null) _onHandoff?.call(handoff);
+      } else if (call.method == 'onOpenTab') {
+        final tab = call.arguments?.toString();
+        if (tab != null && tab.isNotEmpty) _onOpenTab?.call(tab);
+      }
+    });
+  }
+
+  static void setWidgetHandoffListener(
+    void Function(WidgetHandoff handoff)? onHandoff,
+  ) {
+    _onHandoff = onHandoff;
+    _attachHandler();
+  }
+
+  static void setOpenTabListener(void Function(String tab)? onOpenTab) {
+    _onOpenTab = onOpenTab;
+    _attachHandler();
+  }
+
+  static Future<WidgetHandoff?> consumePendingWidgetHandoff() async {
+    if (!isSupported) return null;
+    try {
+      final raw = await _channel.invokeMethod<dynamic>(
+        'consumePendingWidgetHandoff',
+      );
+      return WidgetHandoff.fromMap(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<String?> consumePendingOpenTab() async {
+    if (!isSupported) return null;
+    try {
+      return await _channel.invokeMethod<String>('consumePendingOpenTab');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<bool> stopWidgetAutoplay() async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('stopWidgetAutoplay');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Widgets and notifications follow the app's language, not the phone's.
+  static Future<bool> setLanguage(String code) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('setLanguage', {'code': code});
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens the dialler (tel:) or a web page (https:). False elsewhere than
+  /// Android or if nothing can handle it, so callers can copy instead.
+  static Future<bool> openLink(Uri uri) async {
+    if (!isSupported) return false;
+    try {
+      return await _channel.invokeMethod<bool>(
+            'openLink',
+            {'uri': uri.toString()},
+          ) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens the native Android share chooser with [text]. Returns false on Web/iOS/test.
+  static Future<bool> shareText({
+    required String text,
+    String subject = '',
+  }) async {
+    if (!isSupported) return false;
+    try {
+      return await _channel.invokeMethod<bool>('shareText', {
+            'text': text,
+            'subject': subject,
+          }) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> setWidgetFontSize(double fontSize) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>(
+        'setWidgetFontSize',
+        {'fontSize': fontSize},
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> updateHomeWidget({
+    String badge = '',
+    String title = '',
+    String dua = '',
+  }) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('updateHomeWidget', {
+        'badge': badge,
+        'title': title,
+        'dua': dua,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> updatePrayerWidget({
+    required double lat,
+    required double lng,
+    required double utcOffset,
+    required bool useDeviceTz,
+    required String cityLabel,
+    required String methodKey,
+    required String madhabKey,
+  }) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('updatePrayerWidget', {
+        'lat': lat,
+        'lng': lng,
+        'utcOffset': utcOffset,
+        'useDeviceTz': useDeviceTz,
+        'cityLabel': cityLabel,
+        'methodKey': methodKey,
+        'madhabKey': madhabKey,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> scheduleReminders({
+    required bool morningEnabled,
+    required int morningHour,
+    required int morningMinute,
+    required bool eveningEnabled,
+    required int eveningHour,
+    required int eveningMinute,
+    required bool fridayEnabled,
+  }) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('scheduleReminders', {
+        'morningEnabled': morningEnabled,
+        'morningHour': morningHour,
+        'morningMinute': morningMinute,
+        'eveningEnabled': eveningEnabled,
+        'eveningHour': eveningHour,
+        'eveningMinute': eveningMinute,
+        'fridayEnabled': fridayEnabled,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> scheduleAzanReminders({
+    required bool enabled,
+    required List<bool> prayers,
+    required int preMinutes,
+    required String muadhinId,
+  }) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('scheduleAzanReminders', {
+        'enabled': enabled,
+        'prayers': prayers,
+        'preMinutes': preMinutes,
+        'muadhinId': muadhinId,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> testAzan(String muadhinId) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('testAzan', {'muadhinId': muadhinId});
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> stopAzan() async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('stopAzan');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> scheduleKhatmaReminder({
+    required bool active,
+    required bool enabled,
+    required int hour,
+    required int minute,
+    required int dayNumber,
+    required int totalDays,
+    required String targetPlace,
+    required String remainingJuzText,
+    required bool todayDone,
+  }) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('scheduleKhatmaReminder', {
+        'active': active,
+        'enabled': enabled,
+        'hour': hour,
+        'minute': minute,
+        'dayNumber': dayNumber,
+        'totalDays': totalDays,
+        'targetPlace': targetPlace,
+        'remainingJuzText': remainingJuzText,
+        'todayDone': todayDone,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> sendTestNotification() async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('sendTestNotification');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+}

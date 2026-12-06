@@ -1,0 +1,1371 @@
+{
+  "titles": {
+    "سُورَةُ الفَاتِحَةِ": [
+      "Surah Al-Fatihah",
+      "سورۃ الفاتحہ",
+      "Surah Al-Fatihah"
+    ],
+    "سُورَةُ البَقَرَةِ": [
+      "Surah Al-Baqarah",
+      "سورۃ البقرہ",
+      "Surah Al-Baqarah"
+    ],
+    "سُورَةُ آلِ عِمْرَانَ": [
+      "Surah Ali 'Imran",
+      "سورۃ آل عمران",
+      "Surah Ali 'Imran"
+    ],
+    "سُورَةُ المَائِدَةِ": [
+      "Surah Al-Ma'idah",
+      "سورۃ المائدہ",
+      "Surah Al-Ma'idah"
+    ],
+    "سُورَةُ النِّسَاءِ": [
+      "Surah An-Nisa'",
+      "سورۃ النساء",
+      "Surah An-Nisa'"
+    ],
+    "سُورَةُ الأَعْرَافِ": [
+      "Surah Al-A'raf",
+      "سورۃ الاعراف",
+      "Surah Al-A'raf"
+    ],
+    "سُورَةُ التَّوْبَةِ": [
+      "Surah At-Tawbah",
+      "سورۃ التوبہ",
+      "Surah At-Tawbah"
+    ],
+    "سُورَةُ يُونُسَ": [
+      "Surah Yunus",
+      "سورۃ یونس",
+      "Surah Yunus"
+    ],
+    "سُورَةُ هُودٍ": [
+      "Surah Hud",
+      "سورۃ ہود",
+      "Surah Hud"
+    ],
+    "سُورَةُ يُوسُفَ": [
+      "Surah Yusuf",
+      "سورۃ یوسف",
+      "Surah Yusuf"
+    ],
+    "سُورَةُ إِبْرَاهِيمَ": [
+      "Surah Ibrahim",
+      "سورۃ ابراہیم",
+      "Surah Ibrahim"
+    ],
+    "سُورَةُ الإِسْرَاءِ": [
+      "Surah Al-Isra'",
+      "سورۃ الاسراء",
+      "Surah Al-Isra'"
+    ],
+    "سُورَةُ الكَهْفِ": [
+      "Surah Al-Kahf",
+      "سورۃ الکہف",
+      "Surah Al-Kahf"
+    ],
+    "سُورَةُ مَرْيَمَ": [
+      "Surah Maryam",
+      "سورۃ مریم",
+      "Surah Maryam"
+    ],
+    "سُورَةُ طَهَ": [
+      "Surah Ta-Ha",
+      "سورۃ طٰہٰ",
+      "Surah Ta-Ha"
+    ],
+    "سُورَةُ الأَنْبِيَاءِ": [
+      "Surah Al-Anbiya'",
+      "سورۃ الانبیاء",
+      "Surah Al-Anbiya'"
+    ],
+    "سُورَةُ المُؤْمِنُونَ": [
+      "Surah Al-Mu'minun",
+      "سورۃ المؤمنون",
+      "Surah Al-Mu'minun"
+    ],
+    "سُورَةُ الفُرْقَانِ": [
+      "Surah Al-Furqan",
+      "سورۃ الفرقان",
+      "Surah Al-Furqan"
+    ],
+    "سُورَةُ الشُّعَرَاءِ": [
+      "Surah Ash-Shu'ara'",
+      "سورۃ الشعراء",
+      "Surah Ash-Shu'ara'"
+    ],
+    "سُورَةُ النَّمْلِ": [
+      "Surah An-Naml",
+      "سورۃ النمل",
+      "Surah An-Naml"
+    ],
+    "سُورَةُ القَصَصِ": [
+      "Surah Al-Qasas",
+      "سورۃ القصص",
+      "Surah Al-Qasas"
+    ],
+    "سُورَةُ العَنْكَبُوتِ": [
+      "Surah Al-'Ankabut",
+      "سورۃ العنکبوت",
+      "Surah Al-'Ankabut"
+    ],
+    "سُورَةُ الصَّافَّاتِ": [
+      "Surah As-Saffat",
+      "سورۃ الصافات",
+      "Surah As-Saffat"
+    ],
+    "سُورَةُ غَافِرٍ": [
+      "Surah Ghafir",
+      "سورۃ غافر",
+      "Surah Ghafir"
+    ],
+    "سُورَةُ الدُّخَانِ": [
+      "Surah Ad-Dukhan",
+      "سورۃ الدخان",
+      "Surah Ad-Dukhan"
+    ],
+    "سُورَةُ الأَحْقَافِ": [
+      "Surah Al-Ahqaf",
+      "سورۃ الاحقاف",
+      "Surah Al-Ahqaf"
+    ],
+    "سُورَةُ القَمَرِ": [
+      "Surah Al-Qamar",
+      "سورۃ القمر",
+      "Surah Al-Qamar"
+    ],
+    "سُورَةُ الحَشْرِ": [
+      "Surah Al-Hashr",
+      "سورۃ الحشر",
+      "Surah Al-Hashr"
+    ],
+    "سُورَةُ المُمْتَحَنَةِ": [
+      "Surah Al-Mumtahanah",
+      "سورۃ الممتحنہ",
+      "Surah Al-Mumtahanah"
+    ],
+    "سُورَةُ التَّحْرِيمِ": [
+      "Surah At-Tahrim",
+      "سورۃ التحریم",
+      "Surah At-Tahrim"
+    ],
+    "سُورَةُ نُوحٍ": [
+      "Surah Nuh",
+      "سورۃ نوح",
+      "Surah Nuh"
+    ],
+    "سُورَةُ الفَلَقِ": [
+      "Surah Al-Falaq",
+      "سورۃ الفلق",
+      "Surah Al-Falaq"
+    ],
+    "سُورَةُ النَّاسِ": [
+      "Surah An-Nas",
+      "سورۃ الناس",
+      "Surah An-Nas"
+    ],
+    "نِيَّةُ الإِحْرَامِ عِنْدَ المِيقَاتِ": [
+      "Intention of Ihram at the Miqat",
+      "میقات پر احرام کی نیت",
+      "Niat Ihram di Miqat"
+    ],
+    "التَّلْبِيَةُ (شِعَارُ التَّوْحِيدِ)": [
+      "The Talbiyah (Declaration of Tawhid)",
+      "تلبیہ (شعارِ توحید)",
+      "Talbiyah (Syiar Tauhid)"
+    ],
+    "دُخُولُ المَسْجِدِ الحَرَامِ": [
+      "Entering al-Masjid al-Haram",
+      "مسجد الحرام میں داخلہ",
+      "Masuk Masjidil Haram"
+    ],
+    "عِنْدَ رُؤْيَةِ الكَعْبَةِ المُشَرَّفَةِ": [
+      "On Seeing the Kaaba",
+      "کعبہ پر نظر پڑتے وقت",
+      "Saat Melihat Ka'bah"
+    ],
+    "بَدْءُ الطَّوَافِ (عِنْدَ الحَجَرِ الأَسْوَدِ)": [
+      "Starting Tawaf (at the Black Stone)",
+      "طواف کا آغاز (حجرِ اسود کے پاس)",
+      "Memulai Tawaf (di Hajar Aswad)"
+    ],
+    "بَيْنَ الرُّكْنِ اليَمَانِي وَالحَجَرِ الأَسْوَدِ": [
+      "Between the Yemeni Corner and the Black Stone",
+      "رکنِ یمانی اور حجرِ اسود کے درمیان",
+      "Antara Rukun Yamani dan Hajar Aswad"
+    ],
+    "رَكْعَتَا الطَّوَافِ خَلْفَ مَقَامِ إِبْرَاهِيمَ": [
+      "The Two Rak'ahs Behind Maqam Ibrahim",
+      "مقامِ ابراہیم کے پیچھے دو رکعت",
+      "Salat Dua Rakaat di Belakang Maqam Ibrahim"
+    ],
+    "عِنْدَ الشُّرْبِ مِنْ مَاءِ زَمْزَمَ": [
+      "When Drinking Zamzam",
+      "زمزم پیتے وقت",
+      "Saat Minum Zamzam"
+    ],
+    "التَّوَجُّهُ لِلصَّفَا (لِبَدْءِ السَّعْيِ)": [
+      "Heading to Safa (to Begin Sa'i)",
+      "صفا کی طرف (سعی کے آغاز کے لیے)",
+      "Menuju Safa (Memulai Sa'i)"
+    ],
+    "الذِّكْرُ عَلَى الصَّفَا وَالمَرْوَةِ": [
+      "Remembrance on Safa and Marwah",
+      "صفا و مروہ پر ذکر",
+      "Zikir di Safa dan Marwah"
+    ],
+    "بَيْنَ المِيلَيْنِ الأَخْضَرَيْنِ فِي المَسْعَى": [
+      "Between the Two Green Markers",
+      "سبز نشانوں کے درمیان",
+      "Antara Dua Tanda Hijau"
+    ],
+    "التَّحَلُّلُ مِنْ الإِحْرَامِ": [
+      "Leaving the State of Ihram",
+      "احرام کھولنا",
+      "Tahallul dari Ihram"
+    ],
+    "أَجْمَعُ دُعَاءٍ لِلْدُّنْيَا وَالآخِرَةِ": [
+      "The Most Comprehensive Dua for Both Worlds",
+      "دنیا و آخرت کی جامع ترین دعا",
+      "Doa Terlengkap untuk Dunia dan Akhirat"
+    ],
+    "صَلَاحُ الدِّينِ وَالدُّنْيَا وَالمَعَادِ": [
+      "Goodness of Faith, Worldly Life and the Return",
+      "دین، دنیا اور آخرت کی درستی",
+      "Kebaikan Agama, Dunia, dan Akhirat"
+    ],
+    "سُؤَالُ الهُدَى وَالتُّقَى وَالعَفَافِ": [
+      "Asking for Guidance, Piety and Chastity",
+      "ہدایت، تقویٰ اور پاکدامنی کا سوال",
+      "Memohon Petunjuk, Takwa, dan Kesucian Diri"
+    ],
+    "الِاسْتِعَاذَةُ مِنْ آفَاتِ النَّفْسِ وَالمَعَاشِ": [
+      "Refuge from the Ills of Self and Livelihood",
+      "نفس اور معاش کی آفتوں سے پناہ",
+      "Berlindung dari Penyakit Jiwa dan Penghidupan"
+    ],
+    "الدُّعَاءُ التَّامُّ الجَامِعُ لِعَائِشَةَ": [
+      "The Complete, All-Gathering Dua Taught to 'A'ishah",
+      "حضرت عائشہ کو سکھائی گئی جامع دعا",
+      "Doa Lengkap yang Diajarkan kepada 'Aisyah"
+    ],
+    "التَّحَصُّنُ مِنْ شَدَائِدِ القَدَرِ": [
+      "Protection from the Hardships of Decree",
+      "تقدیر کی سختیوں سے حفاظت",
+      "Perlindungan dari Beratnya Takdir"
+    ],
+    "الِاسْتِغْفَارُ الجَامِعُ فِي السُّجُودِ": [
+      "Comprehensive Forgiveness in Prostration",
+      "سجدے میں جامع استغفار",
+      "Istigfar Menyeluruh dalam Sujud"
+    ],
+    "حِرَاسَةُ القَلْبِ مِنَ الزَّيْغِ": [
+      "Guarding the Heart from Deviation",
+      "دل کو کجی سے بچانا",
+      "Menjaga Hati dari Penyimpangan"
+    ],
+    "تَصْرِيفُ القَلْبِ نَحْوَ الطَّاعَةِ": [
+      "Turning the Heart toward Obedience",
+      "دل کو اطاعت کی طرف پھیرنا",
+      "Mengarahkan Hati kepada Ketaatan"
+    ],
+    "سُؤَالُ دَوَامِ النِّعْمَةِ وَالعَافِيَةِ": [
+      "Asking for Lasting Blessing and Wellbeing",
+      "نعمت اور عافیت کے دوام کا سوال",
+      "Memohon Langgengnya Nikmat dan Afiat"
+    ],
+    "دُعَاءُ أَبِي بَكْرٍ الصِّدِّيقِ فِي الصَّلَاةِ": [
+      "Abu Bakr's Supplication in Prayer",
+      "نماز میں ابوبکر صدیق کی دعا",
+      "Doa Abu Bakar dalam Salat"
+    ],
+    "دُعَاءُ التَّفْوِيضِ وَلَذَّةِ النَّظَرِ لِوَجْهِ اللهِ": [
+      "Entrusting Affairs and the Joy of Seeing Allah",
+      "سپردگی اور دیدارِ الٰہی کی لذت",
+      "Berserah Diri dan Nikmat Memandang Wajah Allah"
+    ],
+    "الكَلِمَاتُ الخَمْسُ الجَامِعَةُ": [
+      "The Five All-Gathering Requests",
+      "پانچ جامع کلمات",
+      "Lima Permohonan Menyeluruh"
+    ],
+    "طَلَبُ العَوْنِ وَالنَّصْرِ وَالإِنَابَةِ": [
+      "Seeking Help, Victory and Return to Allah",
+      "مدد، نصرت اور رجوع کی طلب",
+      "Memohon Pertolongan, Kemenangan, dan Tobat"
+    ],
+    "الِاسْتِعَاذَةُ مِنْ مَوَانِعِ الِانْتِفَاعِ": [
+      "Refuge from What Prevents Benefit",
+      "نفع سے محروم کرنے والی چیزوں سے پناہ",
+      "Berlindung dari Penghalang Manfaat"
+    ],
+    "تَزْكِيَةُ النَّفْسِ وَتَقْوَاهَا": [
+      "Purifying the Soul and Granting It Piety",
+      "نفس کا تزکیہ اور تقویٰ",
+      "Menyucikan Jiwa dan Ketakwaannya"
+    ],
+    "حِفْظُ الدِّينِ وَعَافِيَةُ القُوَى": [
+      "Preserving Faith and Healthy Faculties",
+      "دین کی حفاظت اور قوتوں کی عافیت",
+      "Menjaga Agama dan Kesehatan Tubuh"
+    ],
+    "دُعَاءُ لَيْلَةِ القَدْرِ وَالعَفْوِ التَّامِّ": [
+      "Dua of Laylat al-Qadr and Complete Pardon",
+      "شبِ قدر کی دعا اور مکمل معافی",
+      "Doa Lailatul Qadar dan Ampunan Sempurna"
+    ],
+    "سُؤَالُ العَفْوِ وَالعَافِيَةِ الشَّامِلَةِ": [
+      "Asking for Complete Pardon and Wellbeing",
+      "مکمل عفو و عافیت کا سوال",
+      "Memohon Maaf dan Afiat yang Menyeluruh"
+    ],
+    "الوِقَايَةُ مِنْ شَرِّ النَّفْسِ وَطَلَبُ الرُّشْدِ": [
+      "Protection from the Evil of the Self",
+      "نفس کے شر سے بچاؤ اور رہنمائی",
+      "Perlindungan dari Keburukan Diri"
+    ],
+    "طَلَبُ الهُدَى وَالسَّدَادِ": [
+      "Seeking Guidance and Right Direction",
+      "ہدایت اور درستی کی طلب",
+      "Memohon Petunjuk dan Kelurusan"
+    ],
+    "ذِرْوَةُ التَّوْحِيدِ وَالثَّنَاءِ عَلَى اللهِ": [
+      "The Summit of Tawhid and Praise of Allah",
+      "توحید اور ثنائے الٰہی کی بلندی",
+      "Puncak Tauhid dan Pujian kepada Allah"
+    ],
+    "سَيِّدُ الِاسْتِغْفَارِ وَالِاعْتِرَافِ بِالتَّقْصِيرِ": [
+      "The Master Supplication for Forgiveness",
+      "سید الاستغفار اور اعترافِ قصور",
+      "Sayyidul Istigfar dan Pengakuan Kekurangan"
+    ],
+    "دُعَاءُ المَغْفِرَةِ الشَّامِلِ لِلْخَطَايَا كُلِّهَا": [
+      "Forgiveness Covering Every Sin",
+      "تمام خطاؤں کی جامع دعائے مغفرت",
+      "Doa Ampunan untuk Seluruh Kesalahan"
+    ],
+    "دُعَاءُ تَفْرِيجِ الهَمِّ وَجَعْلِ القُرْآنِ رَبِيعَ القَلْبِ": [
+      "Relief from Worry: the Quran as Spring of the Heart",
+      "غم دور کرنے اور قرآن کو دل کی بہار بنانے کی دعا",
+      "Penghilang Gundah: Al-Quran Penyejuk Hati"
+    ],
+    "سُؤَالُ الإِيمَانِ الثَّابِتِ وَمُرَافَقَةِ النَّبِيِّ ﷺ": [
+      "Firm Faith and the Company of the Prophet ﷺ",
+      "ثابت ایمان اور رفاقتِ نبی ﷺ کا سوال",
+      "Iman yang Kokoh dan Kebersamaan dengan Nabi ﷺ"
+    ],
+    "الِاسْتِعَاذَةُ مِنْ شَرِّ مَا عُمِلَ وَمَا لَمْ يُعْمَلْ": [
+      "Refuge from the Evil of What Was and Was Not Done",
+      "کیے اور نہ کیے ہوئے کے شر سے پناہ",
+      "Berlindung dari Keburukan yang Sudah dan Belum Diperbuat"
+    ],
+    "الِاسْتِعَاذَةُ مِنَ الفَقْرِ وَالقِلَّةِ وَالذِّلَّةِ": [
+      "Refuge from Poverty, Scarcity and Humiliation",
+      "فقر، تنگی اور ذلت سے پناہ",
+      "Berlindung dari Kefakiran, Kekurangan, dan Kehinaan"
+    ],
+    "دُعَاءُ الِاسْتِفْتَاحِ لِلهِدَايَةِ لِلْحَقِّ": [
+      "Opening Supplication Asking Guidance to the Truth",
+      "حق کی ہدایت کے لیے دعائے استفتاح",
+      "Doa Iftitah Memohon Petunjuk kepada Kebenaran"
+    ],
+    "آيَةُ الكُرْسِيِّ (حِرْزٌ مِنَ الشَّيْطَانِ)": [
+      "Ayat al-Kursi (Protection from Satan)",
+      "آیۃ الکرسی (شیطان سے حفاظت)",
+      "Ayat Kursi (Perlindungan dari Setan)"
+    ],
+    "المُعَوِّذَاتُ: سُورَةُ الإِخْلَاصِ": [
+      "The Protecting Surahs: Al-Ikhlas",
+      "معوذات: سورۃ الاخلاص",
+      "Al-Mu'awwidzat: Surah Al-Ikhlas"
+    ],
+    "المُعَوِّذَاتُ: سُورَةُ الفَلَقِ": [
+      "The Protecting Surahs: Al-Falaq",
+      "معوذات: سورۃ الفلق",
+      "Al-Mu'awwidzat: Surah Al-Falaq"
+    ],
+    "المُعَوِّذَاتُ: سُورَةُ النَّاسِ": [
+      "The Protecting Surahs: An-Nas",
+      "معوذات: سورۃ الناس",
+      "Al-Mu'awwidzat: Surah An-Nas"
+    ],
+    "سَيِّدُ الِاسْتِغْفَارِ": [
+      "The Master Supplication for Forgiveness",
+      "سید الاستغفار",
+      "Sayyidul Istigfar"
+    ],
+    "ذِكْرُ الإِصْبَاحِ وَالإِمْسَاءِ (المُلْكُ للهِ)": [
+      "Morning and Evening Remembrance (Dominion is Allah's)",
+      "صبح و شام کا ذکر (بادشاہی اللہ کی ہے)",
+      "Zikir Pagi dan Petang (Kerajaan Milik Allah)"
+    ],
+    "ذِكْرُ الإِصْبَاحِ (أَصْبَحْنَا وَأَصْبَحَ المُلْكُ لِلَّهِ)": [
+      "Morning Remembrance (We have reached the morning)",
+      "صبح کا ذکر (أصبحنا وأصبح الملك لله)",
+      "Zikir Pagi (Ashbahna wa Ashbahal Mulku)"
+    ],
+    "ذِكْرُ الإِمْسَاءِ (أَمْسَيْنَا وَأَمْسَى المُلْكُ لِلَّهِ)": [
+      "Evening Remembrance (We have reached the evening)",
+      "شام کا ذکر (أمسينا وأمسى الملك لله)",
+      "Zikir Petang (Amsaina wa Amsal Mulku)"
+    ],
+    "الإِقْرَارُ بِالفِطْرَةِ وَالإِسْلَامِ": [
+      "Affirming the Fitrah and Islam",
+      "فطرت اور اسلام کا اقرار",
+      "Ikrar Fitrah dan Islam"
+    ],
+    "الإِقْرَارُ بِالنُّشُورِ صَبَاحاً (اللَّهُمَّ بِكَ أَصْبَحْنَا)": [
+      "Affirming the Resurrection, Morning",
+      "صبح: دوبارہ اٹھائے جانے کا اقرار",
+      "Ikrar Kebangkitan di Pagi Hari"
+    ],
+    "الإِقْرَارُ بِالمَصِيرِ مَسَاءً (اللَّهُمَّ بِكَ أَمْسَيْنَا)": [
+      "Affirming the Final Return, Evening",
+      "شام: لوٹ کر جانے کا اقرار",
+      "Ikrar Tempat Kembali di Petang Hari"
+    ],
+    "التَّحْصِينُ بِاسْمِ اللهِ الَّذِي لَا يَضُرُّ": [
+      "Protection in the Name of Allah",
+      "اللہ کے نام سے حفاظت",
+      "Perlindungan dengan Nama Allah"
+    ],
+    "التَّحْصِينُ بِاسْمِ اللهِ صَبَاحاً (×3)": [
+      "Protection in the Name of Allah, Morning (×3)",
+      "اللہ کے نام سے حفاظت، صبح (×3)",
+      "Perlindungan dengan Nama Allah, Pagi (×3)"
+    ],
+    "التَّحْصِينُ بِاسْمِ اللهِ مَسَاءً (×3)": [
+      "Protection in the Name of Allah, Evening (×3)",
+      "اللہ کے نام سے حفاظت، شام (×3)",
+      "Perlindungan dengan Nama Allah, Petang (×3)"
+    ],
+    "الرِّضَا بِاللهِ وَالإِسْلَامِ وَالنَّبِيِّ ﷺ": [
+      "Contentment with Allah, Islam and the Prophet ﷺ",
+      "اللہ، اسلام اور نبی ﷺ پر راضی ہونا",
+      "Ridha kepada Allah, Islam, dan Nabi ﷺ"
+    ],
+    "الرِّضَا بِاللهِ وَالإِسْلَامِ وَالنَّبِيِّ ﷺ صَبَاحاً (×3)": [
+      "Contentment with Allah, Islam and the Prophet ﷺ, Morning (×3)",
+      "اللہ، اسلام اور نبی ﷺ پر رضا، صبح (×3)",
+      "Ridha kepada Allah, Islam, dan Nabi ﷺ, Pagi (×3)"
+    ],
+    "الرِّضَا بِاللهِ وَالإِسْلَامِ وَالنَّبِيِّ ﷺ مَسَاءً (×3)": [
+      "Contentment with Allah, Islam and the Prophet ﷺ, Evening (×3)",
+      "اللہ، اسلام اور نبی ﷺ پر رضا، شام (×3)",
+      "Ridha kepada Allah, Islam, dan Nabi ﷺ, Petang (×3)"
+    ],
+    "سُؤَالُ العَافِيَةِ فِي الدِّينِ وَالدُّنْيَا وَالأَهْلِ": [
+      "Wellbeing in Faith, Worldly Life and Family",
+      "دین، دنیا اور اہل میں عافیت کا سوال",
+      "Memohon Afiat Agama, Dunia, dan Keluarga"
+    ],
+    "عَافِيَةُ البَدَنِ وَالسَّمْعِ وَالبَصَرِ (×3)": [
+      "Health of Body, Hearing and Sight (×3)",
+      "بدن، سماعت اور بصارت کی عافیت (×3)",
+      "Kesehatan Badan, Pendengaran, dan Penglihatan (×3)"
+    ],
+    "حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ (×7)": [
+      "Allah is Sufficient for Me (×7)",
+      "حسبی اللہ لا الہ الا ھو (×7)",
+      "Cukuplah Allah bagiku (×7)"
+    ],
+    "دُعَاءُ عَالِمِ الغَيْبِ وَالشَّهَادَةِ": [
+      "O Knower of the Unseen and the Seen",
+      "عالم الغیب والشہادۃ والی دعا",
+      "Doa Wahai Yang Mengetahui yang Gaib dan Nyata"
+    ],
+    "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ": [
+      "O Ever-Living, O Sustainer, by Your Mercy I Seek Help",
+      "یا حی یا قیوم برحمتک استغیث",
+      "Ya Hayyu Ya Qayyum, dengan Rahmat-Mu Aku Memohon"
+    ],
+    "كَلِمَةُ الإِخْلَاصِ وَفِطْرَةِ الإِسْلَامِ": [
+      "The Word of Sincerity and the Fitrah of Islam",
+      "کلمۂ اخلاص اور فطرتِ اسلام",
+      "Kalimat Ikhlas dan Fitrah Islam"
+    ],
+    "كَلِمَةُ الإِخْلَاصِ صَبَاحاً (أَصْبَحْنَا عَلَى فِطْرَةِ الإِسْلَامِ)": [
+      "The Word of Sincerity, Morning",
+      "کلمۂ اخلاص، صبح",
+      "Kalimat Ikhlas, Pagi"
+    ],
+    "كَلِمَةُ الإِخْلَاصِ مَسَاءً (أَمْسَيْنَا عَلَى فِطْرَةِ الإِسْلَامِ)": [
+      "The Word of Sincerity, Evening",
+      "کلمۂ اخلاص، شام",
+      "Kalimat Ikhlas, Petang"
+    ],
+    "سُبْحَانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ (صَبَاحاً ×3)": [
+      "Glory and Praise to Allah by the Number of His Creation (Morning ×3)",
+      "سبحان اللہ وبحمدہ عدد خلقہ (صبح ×3)",
+      "Subhanallah wa Bihamdih Sebanyak Makhluk-Nya (Pagi ×3)"
+    ],
+    "دُعَاءُ طَلَبِ العِلْمِ وَالرِّزْقِ وَالعَمَلِ المُتَقَبَّلِ (صَبَاحاً)": [
+      "Asking for Knowledge, Provision and Accepted Deeds (Morning)",
+      "علم، رزق اور مقبول عمل کی دعا (صبح)",
+      "Memohon Ilmu, Rezeki, dan Amal yang Diterima (Pagi)"
+    ],
+    "سُبْحَانَ اللهِ وَبِحَمْدِهِ (مِائَةَ مَرَّةٍ ×100)": [
+      "Glory and Praise to Allah (×100)",
+      "سبحان اللہ وبحمدہ (سو مرتبہ)",
+      "Subhanallah wa Bihamdih (×100)"
+    ],
+    "التَّهْلِيلُ المُضَاعَفُ (لَا إِلَهَ إِلَّا اللهُ ×10)": [
+      "The Multiplied Tahlil (×10)",
+      "تہلیل (لا الہ الا اللہ ×10)",
+      "Tahlil Berlipat (×10)"
+    ],
+    "الِاسْتِعَاذَةُ مِنْ شَرِّ مَا خَلَقَ (مَسَاءً ×3)": [
+      "Refuge from the Evil of What He Created (Evening ×3)",
+      "مخلوق کے شر سے پناہ (شام ×3)",
+      "Berlindung dari Kejahatan Makhluk (Petang ×3)"
+    ],
+    "الصَّلَاةُ وَالسَّلَامُ عَلَى النَّبِيِّ ﷺ (×10)": [
+      "Blessings and Peace upon the Prophet ﷺ (×10)",
+      "نبی ﷺ پر درود و سلام (×10)",
+      "Selawat dan Salam kepada Nabi ﷺ (×10)"
+    ],
+    "هِبَةُ الأَزْوَاجِ وَالذُّرِّيَّةِ قُرَّةَ أَعْيُنٍ": [
+      "Spouses and Children Who Comfort the Eyes",
+      "آنکھوں کی ٹھنڈک بیوی بچے",
+      "Pasangan dan Keturunan Penyejuk Mata"
+    ],
+    "إِقَامَةُ الصَّلَاةِ فِي النَّفْسِ وَالذُّرِّيَّةِ": [
+      "Establishing Prayer in Myself and My Offspring",
+      "اپنے اور اولاد میں نماز کا قیام",
+      "Menegakkan Salat bagi Diri dan Keturunan"
+    ],
+    "طَلَبُ الذُّرِّيَّةِ الطَّيِّبَةِ المُبَارَكَةِ": [
+      "Asking for Good and Blessed Offspring",
+      "پاکیزہ اور بابرکت اولاد کی طلب",
+      "Memohon Keturunan yang Baik dan Berkah"
+    ],
+    "إِسْلَامُ الوَجْهِ للهِ وَصَلَاحُ النَّسْلِ": [
+      "Submission to Allah and Righteous Descendants",
+      "اللہ کی فرمانبرداری اور صالح نسل",
+      "Berserah kepada Allah dan Keturunan Saleh"
+    ],
+    "شُكْرُ النِّعْمَةِ وَإِصْلَاحُ الذُّرِّيَّةِ": [
+      "Gratitude for Blessings and Reforming Offspring",
+      "نعمت کا شکر اور اولاد کی اصلاح",
+      "Mensyukuri Nikmat dan Kebaikan Keturunan"
+    ],
+    "أَثَرُ ابْنِ مَسْعُودٍ فِي البَرَكَةِ الزَّوْجِيَّةِ": [
+      "Ibn Mas'ud's Report on Blessing in Marriage",
+      "ازدواجی برکت پر ابن مسعود کا اثر",
+      "Atsar Ibnu Mas'ud tentang Keberkahan Rumah Tangga"
+    ],
+    "سُؤَالُ خَيْرِ الزَّوْجَةِ وَالِاسْتِعَاذَةُ مِنْ شَرِّهَا": [
+      "Asking for a Spouse's Good and Refuge from Their Harm",
+      "زوجہ کی بھلائی کا سوال اور شر سے پناہ",
+      "Memohon Kebaikan Istri dan Berlindung dari Keburukannya"
+    ],
+    "تَأْلِيفُ القُلُوبِ وَإِصْلَاحُ ذَاتِ البَيْنِ": [
+      "Joining Hearts and Mending Relations",
+      "دلوں کا جوڑ اور آپس کی اصلاح",
+      "Menyatukan Hati dan Memperbaiki Hubungan"
+    ],
+    "دَوَامُ المَوَدَّةِ وَالرَّحْمَةِ وَعِمَارَةُ البَيْتِ": [
+      "Lasting Affection, Mercy and a Thriving Home",
+      "محبت و رحمت کا دوام اور گھر کی آبادی",
+      "Langgengnya Kasih Sayang dan Rumah Tangga"
+    ],
+    "الصُّحْبَةُ عَلَى الطَّاعَةِ وَالجَمْعُ فِي الفِرْدَوْسِ": [
+      "Companionship in Obedience and Reunion in Paradise",
+      "اطاعت میں رفاقت اور فردوس میں اجتماع",
+      "Bersama dalam Ketaatan dan Berkumpul di Firdaus"
+    ],
+    "العُوذَةُ النَّبَوِيَّةُ لِتَحْصِينِ الأَبْنَاءِ": [
+      "The Prophetic Protection for Children",
+      "بچوں کی حفاظت کا نبوی تعوذ",
+      "Perlindungan Nabawi untuk Anak"
+    ],
+    "البَرَكَةُ فِي الأَوْلَادِ وَبِرُّهُمْ وَهِدَايَتُهُمْ": [
+      "Blessing, Kindness and Guidance for Children",
+      "اولاد میں برکت، فرمانبرداری اور ہدایت",
+      "Keberkahan, Bakti, dan Petunjuk bagi Anak"
+    ],
+    "تَحْبِيبُ الإِيمَانِ وَتَكْرِيهُ الفُسُوقِ لِلأَبْنَاءِ": [
+      "Making Faith Beloved and Sin Hateful to Children",
+      "اولاد کو ایمان محبوب اور گناہ ناپسند ہو",
+      "Cinta Iman dan Benci Maksiat bagi Anak"
+    ],
+    "فُتُوحُ العَارِفِينَ وَالتَّوْفِيقُ فِي العِلْمِ وَالدِّرَاسَةِ": [
+      "Insight and Success in Knowledge and Study",
+      "علم و مطالعہ میں کشادگی اور توفیق",
+      "Dibukakan Pemahaman dalam Ilmu dan Belajar"
+    ],
+    "الحِفْظُ مِنَ الأَشْرَارِ وَرِفْقَةُ الصَّالِحِينَ": [
+      "Safety from the Wicked and Good Companions",
+      "برے لوگوں سے حفاظت اور نیک صحبت",
+      "Terjaga dari Orang Jahat dan Teman Saleh"
+    ],
+    "حِفْظُ القُرْآنِ وَالبَرَكَةُ فِي الأَرْزَاقِ وَالأَعْمَارِ": [
+      "Memorising the Quran and Blessing in Provision and Life",
+      "حفظِ قرآن اور رزق و عمر میں برکت",
+      "Menghafal Al-Quran, Berkah Rezeki dan Umur"
+    ],
+    "جَمْعُ الشَّمْلِ وَإِذَابَةُ الشَّحْنَاءِ العَائِلِيَّةِ": [
+      "Reuniting the Family and Ending Grudges",
+      "خاندان کو جوڑنا اور رنجشیں مٹانا",
+      "Menyatukan Keluarga dan Menghapus Permusuhan"
+    ],
+    "الوَصْلُ عِنْدَ القَطِيعَةِ وَالعَفْوُ وَالإِحْسَانُ": [
+      "Keeping Ties when Cut, Pardon and Kindness",
+      "قطع تعلقی پر صلہ، عفو اور احسان",
+      "Menyambung yang Terputus, Memaafkan, dan Berbuat Baik"
+    ],
+    "البَرَكَةُ وَالشِّفَاءُ وَالرَّحْمَةُ لِسَائِرِ الأَقَارِبِ": [
+      "Blessing, Healing and Mercy for All Relatives",
+      "تمام رشتہ داروں کے لیے برکت، شفا اور رحمت",
+      "Berkah, Kesembuhan, dan Rahmat bagi Semua Kerabat"
+    ],
+    "الحِفْظُ وَالصِّحَّةُ وَسَعَةُ الرِّزْقِ لِلأَعْمَامِ وَالعَمَّاتِ": [
+      "Protection, Health and Provision for Paternal Uncles and Aunts",
+      "چچا اور پھوپھیوں کے لیے حفاظت، صحت اور رزق",
+      "Perlindungan, Kesehatan, dan Rezeki bagi Paman dan Bibi dari Ayah"
+    ],
+    "حُسْنُ الخِتَامِ وَالعِزُّ فِي الشَّيْخُوخَةِ لِلأَعْمَامِ وَالعَمَّاتِ": [
+      "A Good End and Dignity in Old Age for Paternal Uncles and Aunts",
+      "چچا اور پھوپھیوں کے لیے حسنِ خاتمہ",
+      "Husnul Khatimah bagi Paman dan Bibi dari Ayah"
+    ],
+    "التَّوْفِيقُ وَالسَّدَادُ لِأَبْنَاءِ الأَعْمَامِ وَالعَمَّاتِ": [
+      "Success and Guidance for Paternal Cousins",
+      "چچا زاد اور پھوپھی زاد کے لیے توفیق",
+      "Taufik bagi Sepupu dari Pihak Ayah"
+    ],
+    "تَأْلِيفُ القُلُوبِ بَيْنَ أَبْنَاءِ العُمُومَةِ": [
+      "Joining the Hearts of Paternal Cousins",
+      "عم زادوں کے دلوں کا جوڑ",
+      "Menyatukan Hati Para Sepupu"
+    ],
+    "السَّكِينَةُ وَتَفْرِيجُ الكُرُوبِ لِلأَخْوَالِ وَالخَالَاتِ": [
+      "Tranquility and Relief for Maternal Uncles and Aunts",
+      "ماموں اور خالاؤں کے لیے سکون اور آسانی",
+      "Ketenangan dan Kelapangan bagi Paman dan Bibi dari Ibu"
+    ],
+    "لِبَاسُ العَافِيَةِ وَرَفْعُ الدَّرَجَاتِ لِلأَخْوَالِ وَالخَالَاتِ": [
+      "Wellbeing and Higher Ranks for Maternal Uncles and Aunts",
+      "ماموں اور خالاؤں کے لیے عافیت اور بلند درجات",
+      "Afiat dan Derajat Tinggi bagi Paman dan Bibi dari Ibu"
+    ],
+    "الهِدَايَةُ وَالِاسْتِقَامَةُ لِأَبْنَاءِ الأَخْوَالِ وَالخَالَاتِ": [
+      "Guidance and Steadfastness for Maternal Cousins",
+      "ماموں زاد اور خالہ زاد کی ہدایت",
+      "Hidayah dan Istikamah bagi Sepupu dari Pihak Ibu"
+    ],
+    "حِبَالُ المَوَدَّةِ وَالتَّعَاوُنُ عَلَى البِرِّ وَالتَّقْوَى": [
+      "Bonds of Affection and Cooperation in Good",
+      "محبت کے رشتے اور نیکی میں تعاون",
+      "Tali Kasih dan Tolong-menolong dalam Kebajikan"
+    ],
+    "التَّوْفِيقُ لِلهُدَى وَتَيْسِيرُ الصِّعَابِ": [
+      "Success in Guidance and Ease in Difficulty",
+      "ہدایت کی توفیق اور مشکلات میں آسانی",
+      "Taufik Hidayah dan Kemudahan"
+    ],
+    "سَدَادُ الخُطَى وَالحِكْمَةُ وَالنَّجَاحُ": [
+      "Sound Steps, Wisdom and Success",
+      "درست قدم، حکمت اور کامیابی",
+      "Langkah yang Lurus, Hikmah, dan Keberhasilan"
+    ],
+    "اتِّبَاعُ الحَقِّ وَاجْتِنَابُ البَاطِلِ": [
+      "Following the Truth and Avoiding Falsehood",
+      "حق کی پیروی اور باطل سے اجتناب",
+      "Mengikuti Kebenaran dan Menjauhi Kebatilan"
+    ],
+    "أَبْوَابُ الرِّزْقِ الحَلَالِ وَالبَرَكَةُ فِي الأَوْقَاتِ": [
+      "Doors of Lawful Provision and Blessed Time",
+      "حلال رزق کے دروازے اور وقت میں برکت",
+      "Pintu Rezeki Halal dan Berkah Waktu"
+    ],
+    "تَفْرِيجُ الهَمِّ وَتَنْفِيسُ الكُرُبَاتِ": [
+      "Relieving Worry and Distress",
+      "غم اور پریشانی کا ازالہ",
+      "Menghilangkan Gundah dan Kesusahan"
+    ],
+    "إِعَاذَةُ الأَهْلِ وَالأَصْدِقَاءِ مِنَ العَجْزِ وَالدَّيْنِ": [
+      "Refuge for Family and Friends from Weakness and Debt",
+      "اہل و احباب کے لیے عاجزی اور قرض سے پناہ",
+      "Perlindungan Keluarga dan Sahabat dari Kelemahan dan Utang"
+    ],
+    "الطُّمَأْنِينَةُ وَالبِشْرُ وَالسَّلَامَةُ مِنَ النَّوَائِبِ": [
+      "Peace of Mind, Cheerfulness and Safety from Calamity",
+      "اطمینان، خوشی اور مصیبتوں سے سلامتی",
+      "Ketenteraman, Kegembiraan, dan Selamat dari Musibah"
+    ],
+    "الخُرُوجُ مِنَ الضِّيقِ إِلَى أَوْسَعِ الطَّرِيقِ": [
+      "From Hardship to the Widest Way Out",
+      "تنگی سے کشادگی کی طرف",
+      "Keluar dari Kesempitan menuju Kelapangan"
+    ],
+    "الِاسْتِغْفَارُ وَالسِّتْرُ وَحُسْنُ الخَاتِمَةِ لِلأَصْدِقَاءِ": [
+      "Forgiveness, Concealment and a Good End for Friends",
+      "دوستوں کے لیے مغفرت، پردہ پوشی اور حسنِ خاتمہ",
+      "Ampunan, Ditutupi Aib, dan Akhir Baik bagi Sahabat"
+    ],
+    "دُعَاءُ الشِّفَاءِ النَّبَوِيُّ لِمَرْضَى الأَهْلِ وَالأَصْحَابِ": [
+      "The Prophetic Healing Dua for Sick Family and Friends",
+      "بیمار اہل و احباب کے لیے نبوی دعائے شفا",
+      "Doa Kesembuhan Nabawi bagi Keluarga dan Sahabat yang Sakit"
+    ],
+    "التَّمْتِيعُ بِالسَّمْعِ وَالبَصَرِ وَالقُوَّةِ وَالعَافِيَةِ": [
+      "Lasting Hearing, Sight, Strength and Health",
+      "سماعت، بصارت، قوت اور عافیت سے بہرہ مندی",
+      "Nikmat Pendengaran, Penglihatan, Kekuatan, dan Kesehatan"
+    ],
+    "الثَّبَاتُ عَلَى الدِّينِ وَالجَمْعُ عَلَى مَنَابِرَ مِنْ نُورٍ": [
+      "Firmness in Faith and Gathering upon Pulpits of Light",
+      "دین پر ثابت قدمی اور نور کے منبروں پر اجتماع",
+      "Teguh dalam Agama dan Berkumpul di Mimbar Cahaya"
+    ],
+    "الِاسْتِغْفَارُ لِلسَّابِقِينَ بِالإِيمَانِ وَسَلَامَةُ الصَّدْرِ": [
+      "Forgiveness for Those Who Preceded Us in Faith",
+      "ایمان میں سبقت کرنے والوں کے لیے استغفار",
+      "Ampunan bagi Pendahulu dalam Iman"
+    ],
+    "دَعْوَةُ نُوحٍ عَلَيْهِ السَّلَامُ لِلْمُؤْمِنِينَ وَالمُؤْمِنَاتِ": [
+      "The Prophet Nuh's Dua for the Believers",
+      "مومنین و مومنات کے لیے حضرت نوح کی دعا",
+      "Doa Nabi Nuh untuk Kaum Mukmin"
+    ],
+    "دَعْوَةُ إِبْرَاهِيمَ عَلَيْهِ السَّلَامُ يَوْمَ يَقُومُ الحِسَابُ": [
+      "The Prophet Ibrahim's Dua for the Day of Reckoning",
+      "یومِ حساب کے لیے حضرت ابراہیم کی دعا",
+      "Doa Nabi Ibrahim untuk Hari Perhitungan"
+    ],
+    "دُعَاءُ العَفْوِ وَالرَّحْمَةِ وَالنَّصْرِ لِلْأُمَّةِ": [
+      "Pardon, Mercy and Victory for the Ummah",
+      "امت کے لیے معافی، رحمت اور نصرت",
+      "Maaf, Rahmat, dan Pertolongan bagi Umat"
+    ],
+    "الِاسْتِغْفَارُ لِلْمُسْلِمِينَ وَالمُسْلِمَاتِ أَحْيَاءً وَأَمْوَاتاً": [
+      "Forgiveness for Muslims, Living and Dead",
+      "زندہ و مردہ مسلمانوں کے لیے استغفار",
+      "Ampunan bagi Muslim yang Hidup dan Wafat"
+    ],
+    "الرَّحْمَةُ وَالنُّورُ لِجَمِيعِ مَوْتَى المُسْلِمِينَ": [
+      "Mercy and Light for All Muslims Who Have Died",
+      "تمام مرحوم مسلمانوں کے لیے رحمت اور نور",
+      "Rahmat dan Cahaya bagi Semua Muslim yang Wafat"
+    ],
+    "السَّكِينَةُ عَلَى أَهْلِ القُبُورِ وَقَضَاءُ الدَّيْنِ عَنِ الأَحْيَاءِ": [
+      "Tranquility for Those in Graves and Relief of Debts",
+      "اہلِ قبور پر سکینت اور زندوں کے قرض کی ادائیگی",
+      "Ketenangan Ahli Kubur dan Terbayarnya Utang"
+    ],
+    "حَقْنُ الدِّمَاءِ وَحِفْظُ الأَعْرَاضِ وَالأَمْوَالِ": [
+      "Sparing Lives and Protecting Honour and Property",
+      "جانوں، عزتوں اور مال کی حفاظت",
+      "Terjaganya Darah, Kehormatan, dan Harta"
+    ],
+    "نُصْرَةُ المُسْتَضْعَفِينَ وَفَكُّ الأَسْرَى وَمُدَاوَاةُ الجَرْحَى": [
+      "Victory for the Oppressed, Freedom for Captives, Healing for the Wounded",
+      "مظلوموں کی نصرت، قیدیوں کی رہائی اور زخمیوں کا علاج",
+      "Menolong yang Tertindas, Membebaskan Tawanan, Mengobati yang Terluka"
+    ],
+    "رَفْعُ الغَلَاءِ وَالوَبَاءِ وَالمِحَنِ عَنْ بِلَادِ المُسْلِمِينَ": [
+      "Lifting High Prices, Epidemics and Trials",
+      "مہنگائی، وبا اور آزمائشوں کا خاتمہ",
+      "Diangkatnya Kenaikan Harga, Wabah, dan Ujian"
+    ],
+    "تَوْحِيدُ الكَلِمَةِ وَصَلَاحُ الوُلَاةِ وَالبِطَانَةِ الصَّالِحَةِ": [
+      "Unity, Righteous Leaders and Good Advisers",
+      "اتحاد، صالح حکمران اور اچھے مشیر",
+      "Persatuan, Pemimpin Saleh, dan Penasihat yang Baik"
+    ],
+    "دُعَاءُ صَلَاةِ الجَنَازَةِ المَجْمَعُ عَلَيْهِ": [
+      "The Agreed-upon Funeral Prayer Supplication",
+      "نمازِ جنازہ کی متفقہ دعا",
+      "Doa Salat Jenazah yang Disepakati"
+    ],
+    "دُعَاءُ الجَنَازَةِ الشَّامِلُ لِلْحَيِّ وَالمَيِّتِ": [
+      "The Funeral Supplication for the Living and the Dead",
+      "زندہ و مردہ کے لیے جامع دعائے جنازہ",
+      "Doa Jenazah untuk yang Hidup dan Wafat"
+    ],
+    "دُعَاءُ الذِّمَّةِ وَالجِوَارِ لِلْمَيِّتِ": [
+      "Entrusting the Deceased to Allah's Protection",
+      "میت کو اللہ کے ذمہ و امان میں دینا",
+      "Menyerahkan Jenazah dalam Jaminan Allah"
+    ],
+    "دُعَاءُ الشَّفَاعَةِ لِلْمَيِّتِ فِي صَلَاةِ الجَنَازَةِ": [
+      "Interceding for the Deceased in the Funeral Prayer",
+      "نمازِ جنازہ میں میت کی سفارش",
+      "Memintakan Syafaat bagi Jenazah dalam Salat"
+    ],
+    "دُعَاءُ الِافْتِقَارِ إِلَى رَحْمَةِ اللهِ وَالتَّجَاوُزِ": [
+      "Need for Allah's Mercy and Forbearance",
+      "اللہ کی رحمت اور درگزر کی محتاجی",
+      "Membutuhkan Rahmat dan Pemaafan Allah"
+    ],
+    "دُعَاءُ الفَرَطِ وَالشَّفِيعِ المُجَابِ لِلصَّغِيرِ": [
+      "A Forerunner and Accepted Intercessor: for a Child",
+      "بچے کے لیے: پیش رو اور مقبول سفارشی",
+      "Untuk Anak: Pendahulu dan Pemberi Syafaat"
+    ],
+    "دُعَاءُ كَفَالَةِ إِبْرَاهِيمَ عَلَيْهِ السَّلَامُ لِلطِّفْلِ": [
+      "The Child in the Care of the Prophet Ibrahim",
+      "بچہ حضرت ابراہیم کی کفالت میں",
+      "Anak dalam Asuhan Nabi Ibrahim"
+    ],
+    "إِينَاسُ الوَحْشَةِ وَإِنْزَالُ النُّورِ فِي القَبْرِ": [
+      "Comfort in Loneliness and Light in the Grave",
+      "قبر میں انسیت اور نور",
+      "Teman dalam Kesunyian dan Cahaya di Kubur"
+    ],
+    "جَعْلُ القَبْرِ رَوْضَةً مِنْ رِيَاضِ الجَنَّةِ": [
+      "Making the Grave a Garden of Paradise",
+      "قبر کو جنت کا باغ بنانا",
+      "Menjadikan Kubur Taman Surga"
+    ],
+    "التَّثْبِيتُ عِنْدَ السُّؤَالِ وَتَلْقِينُ الحُجَّةِ": [
+      "Firmness at the Questioning",
+      "سوال کے وقت ثابت قدمی",
+      "Keteguhan Saat Ditanya"
+    ],
+    "تَيْمِينُ الكِتَابِ وَتَيْسِيرُ الحِسَابِ وَالثَّبَاتُ عَلَى الصِّرَاطِ": [
+      "The Record in the Right Hand, an Easy Reckoning and a Firm Crossing",
+      "دائیں ہاتھ میں نامۂ اعمال، آسان حساب اور پل صراط پر ثبات",
+      "Kitab di Tangan Kanan, Hisab Mudah, Teguh di Sirat"
+    ],
+    "نُزُولُ العَبْدِ بِرَبِّهِ فَقِيراً إِلَى رَحْمَتِهِ": [
+      "A Servant Come to His Lord in Need of Mercy",
+      "رب کی رحمت کا محتاج بندہ",
+      "Hamba yang Menghadap Membutuhkan Rahmat"
+    ],
+    "النَّقْلُ مِنْ ضِيقِ اللُّحُودِ إِلَى جَنَّاتِ الخُلُودِ": [
+      "From the Narrow Grave to the Gardens of Eternity",
+      "تنگ لحد سے دائمی باغات کی طرف",
+      "Dari Sempitnya Lahad menuju Surga Abadi"
+    ],
+    "شَفَاعَةُ القُرْآنِ وَالصِّيَامِ وَالنَّبِيِّ ﷺ لِلْمَيِّتِ": [
+      "Intercession of the Quran, Fasting and the Prophet ﷺ",
+      "قرآن، روزہ اور نبی ﷺ کی شفاعت",
+      "Syafaat Al-Quran, Puasa, dan Nabi ﷺ"
+    ],
+    "الرَّحْمَةُ تَحْتَ الأَرْضِ وَالسِّتْرُ يَوْمَ العَرْضِ": [
+      "Mercy beneath the Earth and Cover on the Day of Presentation",
+      "قبر میں رحمت اور پیشی کے دن پردہ پوشی",
+      "Rahmat di Bawah Tanah dan Ditutupi Aib di Hari Penghadapan"
+    ],
+    "النُّورُ مِنْ كُلِّ جَانِبٍ وَالبَعْثُ مَعَ الصِّدِّيقِينَ وَالشُّهَدَاءِ": [
+      "Light on Every Side and Rising with the Truthful and Martyrs",
+      "ہر طرف نور اور صدیقین و شہداء کے ساتھ اٹھنا",
+      "Cahaya dari Segala Arah, Dibangkitkan bersama Shiddiqin dan Syuhada"
+    ],
+    "الِاسْتِغْفَارُ وَالسَّلَامُ بَعْدَ الصَّلَاةِ": [
+      "Seeking Forgiveness & Peace After Prayer",
+      "نماز کے بعد استغفار اور سلامتی کی دعا",
+      "Istighfar & Salam Setelah Salat"
+    ],
+    "التَّهْلِيلُ وَالتَّفْوِيضُ بَعْدَ الصَّلَاةِ": [
+      "Tahlil & Reliance on Allah After Prayer",
+      "نماز کے بعد تہلیل اور تفویض",
+      "Tahlil & Tawakal Setelah Salat"
+    ],
+    "ذِكْرُ ابْنِ الزُّبَيْرِ بَعْدَ الصَّلَاةِ": [
+      "Remembrance of Ibn al-Zubayr After Prayer",
+      "نماز کے بعد ابنِ زبیر کا ذکر",
+      "Zikir Ibn Az-Zubair Setelah Salat"
+    ],
+    "آيَةُ الكُرْسِيِّ بَعْدَ الصَّلَاةِ": [
+      "Ayat al-Kursi After Prayer",
+      "نماز کے بعد آیۃ الکرسی",
+      "Ayat Kursi Setelah Salat"
+    ],
+    "التَّسْبِيحُ بَعْدَ الصَّلَاةِ": [
+      "Tasbih (SubhanAllah ×33)",
+      "نماز کے بعد تسبیح (سبحان اللہ ×33)",
+      "Tasbih Setelah Salat (Subhanallah ×33)"
+    ],
+    "التَّحْمِيدُ بَعْدَ الصَّلَاةِ": [
+      "Tahmid (Alhamdulillah ×33)",
+      "نماز کے بعد تحمید (الحمد للہ ×33)",
+      "Tahmid Setelah Salat (Alhamdulillah ×33)"
+    ],
+    "التَّكْبِيرُ بَعْدَ الصَّلَاةِ": [
+      "Takbir (Allahu Akbar ×33)",
+      "نماز کے بعد تکبیر (اللہ اکبر ×33)",
+      "Takbir Setelah Salat (Allahu Akbar ×33)"
+    ],
+    "إِتْمَامُ الْمِائَةِ بَعْدَ التَّسْبِيحِ": [
+      "Completing 100 After Tasbih",
+      "تسبیحات کے بعد سو پورا کرنا",
+      "Penyempurna 100 Setelah Tasbih"
+    ],
+    "سُورَةُ الإِخْلَاصِ وَالمُعَوِّذَتَانِ": [
+      "Surah Al-Ikhlas & Al-Mu'awwidhat",
+      "سورۃ الاخلاص اور معوذتین",
+      "Surah Al-Ikhlas & Al-Mu'awwidzat"
+    ],
+    "الدُّعَاءُ بِالإِعَانَةِ عَلَى الذِّكْرِ وَالشُّكْرِ": [
+      "Dua for Help in Remembrance & Gratitude",
+      "ذکر، شکر اور حسنِ عبادت کی دعا",
+      "Doa Memohon Pertolongan dalam Zikir & Syukur"
+    ]
+  },
+  "badgeParts": {
+    "الميقات": [
+      "Miqat",
+      "میقات",
+      "Miqat"
+    ],
+    "في الطريق للحرم": [
+      "On the way to the Haram",
+      "حرم کے راستے میں",
+      "Menuju Masjidil Haram"
+    ],
+    "أبواب الحرم": [
+      "Gates of the Haram",
+      "حرم کے دروازے",
+      "Pintu Masjidil Haram"
+    ],
+    "صحن المطاف": [
+      "Mataf courtyard",
+      "صحنِ مطاف",
+      "Pelataran Mataf"
+    ],
+    "مطلع كل شوط": [
+      "Start of each round",
+      "ہر چکر کا آغاز",
+      "Awal setiap putaran"
+    ],
+    "ختام كل شوط": [
+      "End of each round",
+      "ہر چکر کا اختتام",
+      "Akhir setiap putaran"
+    ],
+    "مقام إبراهيم": [
+      "Maqam Ibrahim",
+      "مقامِ ابراہیم",
+      "Maqam Ibrahim"
+    ],
+    "سقيا زمزم": [
+      "Drinking Zamzam",
+      "آبِ زمزم",
+      "Minum Zamzam"
+    ],
+    "مطلع المسعى": [
+      "Start of Sa'i",
+      "سعی کا آغاز",
+      "Awal tempat sa'i"
+    ],
+    "بين العلمين الأخضرين": [
+      "Between the green markers",
+      "سبز نشانوں کے درمیان",
+      "Antara tanda hijau"
+    ],
+    "التحلل وختام العمرة": [
+      "Completing Umrah",
+      "احرام کھولنا اور عمرے کی تکمیل",
+      "Tahallul, akhir umrah"
+    ],
+    "على الصفا والمروة": [
+      "On Safa and Marwah",
+      "صفا و مروہ پر",
+      "Di Safa dan Marwah"
+    ],
+    "ثلاث مرات (×#)": [
+      "Three times (×#)",
+      "تین مرتبہ (×#)",
+      "Tiga kali (×#)"
+    ],
+    "ثلاث مرات صباحا (×#)": [
+      "Three times, morning (×#)",
+      "صبح تین مرتبہ (×#)",
+      "Tiga kali, pagi (×#)"
+    ],
+    "ثلاث مرات مساء (×#)": [
+      "Three times, evening (×#)",
+      "شام تین مرتبہ (×#)",
+      "Tiga kali, petang (×#)"
+    ],
+    "مرة واحدة": [
+      "Once",
+      "ایک مرتبہ",
+      "Satu kali"
+    ],
+    "مرة واحدة صباحا": [
+      "Once, morning",
+      "صبح ایک مرتبہ",
+      "Satu kali, pagi"
+    ],
+    "سبع مرات (×#)": [
+      "Seven times (×#)",
+      "سات مرتبہ (×#)",
+      "Tujuh kali (×#)"
+    ],
+    "عشر مرات (×#)": [
+      "Ten times (×#)",
+      "دس مرتبہ (×#)",
+      "Sepuluh kali (×#)"
+    ],
+    "مائة مرة (×#)": [
+      "One hundred times (×#)",
+      "سو مرتبہ (×#)",
+      "Seratus kali (×#)"
+    ],
+    "الآية #": [
+      "Ayah #",
+      "آیت #",
+      "Ayat #"
+    ],
+    "الآية # - #": [
+      "Ayat # - #",
+      "آیات # - #",
+      "Ayat # - #"
+    ],
+    "الآيات # - #": [
+      "Ayat # - #",
+      "آیات # - #",
+      "Ayat # - #"
+    ],
+    "متفق عليه (البخاري ومسلم)": [
+      "Agreed upon (al-Bukhari and Muslim)",
+      "متفق علیہ (بخاری و مسلم)",
+      "Muttafaq 'alaih (Bukhari dan Muslim)"
+    ],
+    "متفق عليه": [
+      "Agreed upon",
+      "متفق علیہ",
+      "Muttafaq 'alaih"
+    ],
+    "صحيح مسلم": [
+      "Sahih Muslim",
+      "صحیح مسلم",
+      "Sahih Muslim"
+    ],
+    "صحيح مسلم (#)": [
+      "Sahih Muslim (#)",
+      "صحیح مسلم (#)",
+      "Sahih Muslim (#)"
+    ],
+    "صحيح البخاري": [
+      "Sahih al-Bukhari",
+      "صحیح بخاری",
+      "Sahih Bukhari"
+    ],
+    "صحيح البخاري (#)": [
+      "Sahih al-Bukhari (#)",
+      "صحیح بخاری (#)",
+      "Sahih Bukhari (#)"
+    ],
+    "صحيح ابن ماجه وأحمد": [
+      "Sahih: Ibn Majah and Ahmad",
+      "صحیح: ابن ماجہ و احمد",
+      "Sahih: Ibnu Majah dan Ahmad"
+    ],
+    "صحيح ابن ماجه": [
+      "Sahih Ibn Majah",
+      "صحیح ابن ماجہ",
+      "Sahih Ibnu Majah"
+    ],
+    "صحيح الترمذي (#)": [
+      "Sahih al-Tirmidhi (#)",
+      "صحیح ترمذی (#)",
+      "Sahih Tirmidzi (#)"
+    ],
+    "صحيح الترمذي وأبي داود": [
+      "Sahih: al-Tirmidhi and Abu Dawud",
+      "صحیح: ترمذی و ابو داود",
+      "Sahih: Tirmidzi dan Abu Dawud"
+    ],
+    "صحيح الترمذي والحاكم": [
+      "Sahih: al-Tirmidhi and al-Hakim",
+      "صحیح: ترمذی و حاکم",
+      "Sahih: Tirmidzi dan Hakim"
+    ],
+    "صحيح النسائي (#) وأحمد": [
+      "Sahih: al-Nasa'i (#) and Ahmad",
+      "صحیح: نسائی (#) و احمد",
+      "Sahih: Nasa'i (#) dan Ahmad"
+    ],
+    "صحيح أبي داود": [
+      "Sahih Abu Dawud",
+      "صحیح ابو داود",
+      "Sahih Abu Dawud"
+    ],
+    "صحيح أبي داود (#)": [
+      "Sahih Abu Dawud (#)",
+      "صحیح ابو داود (#)",
+      "Sahih Abu Dawud (#)"
+    ],
+    "صحيح أبي داود والترمذي": [
+      "Sahih: Abu Dawud and al-Tirmidhi",
+      "صحیح: ابو داود و ترمذی",
+      "Sahih: Abu Dawud dan Tirmidzi"
+    ],
+    "صحيح أبي داود والترمذي (#)": [
+      "Sahih: Abu Dawud and al-Tirmidhi (#)",
+      "صحیح: ابو داود و ترمذی (#)",
+      "Sahih: Abu Dawud dan Tirmidzi (#)"
+    ],
+    "صحيح أبي داود وأحمد": [
+      "Sahih: Abu Dawud and Ahmad",
+      "صحیح: ابو داود و احمد",
+      "Sahih: Abu Dawud dan Ahmad"
+    ],
+    "صحيح أبي داود والنسائي": [
+      "Sahih: Abu Dawud and al-Nasa'i",
+      "صحیح: ابو داود و نسائی",
+      "Sahih: Abu Dawud dan Nasa'i"
+    ],
+    "صحيح أحمد": [
+      "Sahih Ahmad",
+      "صحیح احمد",
+      "Sahih Ahmad"
+    ],
+    "صحيح أحمد (#)": [
+      "Sahih Ahmad (#)",
+      "صحیح احمد (#)",
+      "Sahih Ahmad (#)"
+    ],
+    "صحيح أحمد (#) وابن حبان": [
+      "Sahih: Ahmad (#) and Ibn Hibban",
+      "صحیح: احمد (#) و ابن حبان",
+      "Sahih: Ahmad (#) dan Ibnu Hibban"
+    ],
+    "صحيح ابن حبان والحاكم": [
+      "Sahih: Ibn Hibban and al-Hakim",
+      "صحیح: ابن حبان و حاکم",
+      "Sahih: Ibnu Hibban dan Hakim"
+    ],
+    "صحيح الجامع": [
+      "Sahih al-Jami'",
+      "صحیح الجامع",
+      "Sahih al-Jami'"
+    ],
+    "سنن أبي داود": [
+      "Sunan Abu Dawud",
+      "سنن ابو داود",
+      "Sunan Abu Dawud"
+    ],
+    "سنن أبي داود والترمذي": [
+      "Sunan Abu Dawud and al-Tirmidhi",
+      "سنن ابو داود و ترمذی",
+      "Sunan Abu Dawud dan Tirmidzi"
+    ],
+    "سنن أبي داود وابن ماجه": [
+      "Sunan Abu Dawud and Ibn Majah",
+      "سنن ابو داود و ابن ماجہ",
+      "Sunan Abu Dawud dan Ibnu Majah"
+    ],
+    "مستدرك الحاكم": [
+      "Mustadrak al-Hakim",
+      "مستدرک حاکم",
+      "Mustadrak al-Hakim"
+    ],
+    "مصنف عبد الرزاق": [
+      "Musannaf 'Abd al-Razzaq",
+      "مصنف عبدالرزاق",
+      "Mushannaf Abdurrazzaq"
+    ],
+    "السنن الكبرى للبيهقي": [
+      "Al-Sunan al-Kubra of al-Bayhaqi",
+      "سنن کبریٰ بیہقی",
+      "As-Sunan al-Kubra al-Baihaqi"
+    ],
+    "أثر صحيح": [
+      "Authentic report (athar)",
+      "صحیح اثر",
+      "Atsar sahih"
+    ],
+    "مأثور جامع": [
+      "Comprehensive transmitted dua",
+      "جامع ماثور دعا",
+      "Doa ma'tsur yang menyeluruh"
+    ],
+    "دعاء جامع": [
+      "Comprehensive dua",
+      "جامع دعا",
+      "Doa menyeluruh"
+    ],
+    "مقتبس قرآني": [
+      "Drawn from the Quran",
+      "قرآن سے ماخوذ",
+      "Disarikan dari Al-Quran"
+    ],
+    "العلم والفهم": [
+      "Knowledge and understanding",
+      "علم و فہم",
+      "Ilmu dan pemahaman"
+    ],
+    "الوقاية والصحبة": [
+      "Protection and companionship",
+      "حفاظت اور صحبت",
+      "Perlindungan dan pergaulan"
+    ],
+    "ختام أدعية الذرية": [
+      "Closing dua for offspring",
+      "اولاد کی دعاؤں کا اختتام",
+      "Penutup doa untuk keturunan"
+    ],
+    "أدعية الأسرة القرآنية": [
+      "Quranic family duas",
+      "قرآنی خاندانی دعائیں",
+      "Doa keluarga dari Al-Quran"
+    ],
+    "صلاح الزوجة والألفة": [
+      "Spouse and harmony",
+      "زوجہ کی اصلاح اور الفت",
+      "Istri salehah dan keharmonisan"
+    ],
+    "تحصين الأولاد": [
+      "Protecting children",
+      "اولاد کی حفاظت",
+      "Perlindungan anak"
+    ],
+    "صلة الأرحام عموما": [
+      "Family ties in general",
+      "صلہ رحمی (عمومی)",
+      "Silaturahmi secara umum"
+    ],
+    "قرابة الأب": [
+      "Father's side",
+      "ددھیال",
+      "Kerabat ayah"
+    ],
+    "قرابة الأم": [
+      "Mother's side",
+      "ننھیال",
+      "Kerabat ibu"
+    ],
+    "الأعمام والعمات": [
+      "Paternal uncles and aunts",
+      "چچا اور پھوپھیاں",
+      "Paman dan bibi dari ayah"
+    ],
+    "أبناء العمومة": [
+      "Paternal cousins",
+      "عم زاد",
+      "Sepupu dari ayah"
+    ],
+    "الأخوال والخالات": [
+      "Maternal uncles and aunts",
+      "ماموں اور خالائیں",
+      "Paman dan bibi dari ibu"
+    ],
+    "أبناء الأخوال والخالات": [
+      "Maternal cousins",
+      "ماموں زاد اور خالہ زاد",
+      "Sepupu dari ibu"
+    ],
+    "التوفيق وتيسير الأمور": [
+      "Success and ease",
+      "توفیق اور آسانی",
+      "Taufik dan kemudahan"
+    ],
+    "تفريج الكروب وانشراح الصدر": [
+      "Relief and an open heart",
+      "پریشانی سے نجات اور شرحِ صدر",
+      "Kelapangan hati"
+    ],
+    "الاستغفار والشفاء للأصحاب": [
+      "Forgiveness and healing for friends",
+      "دوستوں کے لیے مغفرت اور شفا",
+      "Ampunan dan kesembuhan sahabat"
+    ],
+    "أدعية عموم الأمة": [
+      "For the whole Ummah",
+      "تمام امت کی دعائیں",
+      "Doa untuk seluruh umat"
+    ],
+    "نصرة الأمة والمستضعفين": [
+      "Support for the Ummah and the oppressed",
+      "امت اور مظلوموں کی نصرت",
+      "Pertolongan bagi umat dan kaum tertindas"
+    ],
+    "أدعية صلاة الجنازة": [
+      "Funeral prayer",
+      "نمازِ جنازہ",
+      "Salat jenazah"
+    ],
+    "أدعية الصغير والسقط": [
+      "For a child or miscarriage",
+      "بچے اور ساقط حمل کے لیے",
+      "Untuk anak kecil dan keguguran"
+    ],
+    "أدعية القبر ومواقف الآخرة": [
+      "The grave and the Hereafter",
+      "قبر اور آخرت",
+      "Kubur dan Akhirat"
+    ],
+    "سورة البقرة (#)": [
+      "Surah Al-Baqarah (#)",
+      "سورۃ البقرہ (#)",
+      "Surah Al-Baqarah (#)"
+    ],
+    "البقرة (#)": [
+      "Al-Baqarah (#)",
+      "البقرہ (#)",
+      "Al-Baqarah (#)"
+    ],
+    "سورة الإخلاص (# - #)": [
+      "Surah Al-Ikhlas (# - #)",
+      "سورۃ الاخلاص (# - #)",
+      "Surah Al-Ikhlas (# - #)"
+    ],
+    "سورة الفلق (# - #)": [
+      "Surah Al-Falaq (# - #)",
+      "سورۃ الفلق (# - #)",
+      "Surah Al-Falaq (# - #)"
+    ],
+    "سورة الناس (# - #)": [
+      "Surah An-Nas (# - #)",
+      "سورۃ الناس (# - #)",
+      "Surah An-Nas (# - #)"
+    ],
+    "سورة التوبة (#)": [
+      "Surah At-Tawbah (#)",
+      "سورۃ التوبہ (#)",
+      "Surah At-Tawbah (#)"
+    ],
+    "الفرقان (#)": [
+      "Al-Furqan (#)",
+      "الفرقان (#)",
+      "Al-Furqan (#)"
+    ],
+    "إبراهيم (#)": [
+      "Ibrahim (#)",
+      "ابراہیم (#)",
+      "Ibrahim (#)"
+    ],
+    "آل عمران (#)": [
+      "Ali 'Imran (#)",
+      "آل عمران (#)",
+      "Ali 'Imran (#)"
+    ],
+    "الأحقاف (#)": [
+      "Al-Ahqaf (#)",
+      "الاحقاف (#)",
+      "Al-Ahqaf (#)"
+    ],
+    "الحشر (#)": [
+      "Al-Hashr (#)",
+      "الحشر (#)",
+      "Al-Hashr (#)"
+    ],
+    "نوح (#)": [
+      "Nuh (#)",
+      "نوح (#)",
+      "Nuh (#)"
+    ],
+    "بعد الصلاة": [
+      "After Prayer",
+      "نماز کے بعد",
+      "Setelah Salat"
+    ],
+    "ثلاثا وثلاثين (×#)": [
+      "33 times (×#)",
+      "33 مرتبہ (×#)",
+      "33 kali (×#)"
+    ],
+    "سنن أبي داود (#)": [
+      "Sunan Abi Dawud (#)",
+      "سنن ابی داؤد (#)",
+      "Sunan Abu Dawud (#)"
+    ]
+  }
+}

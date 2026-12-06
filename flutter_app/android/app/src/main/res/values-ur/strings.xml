@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رفیق</string>
+    <string name="prayer_widget_label">نماز کے اوقات اور ہجری تاریخ</string>
+    <string name="adhkar_widget_label">صبح و شام کے اذکار</string>
+    <string name="app_widget_description">وقت کے مطابق صبح و شام کے اذکار، ہوم اسکرین پر مسلسل آڈیو کے ساتھ</string>
+    <string name="prayer_widget_description">آج کے نماز کے اوقات، ہجری و عیسوی تاریخ اور اگلی نماز</string>
+    <string name="default_city">مکہ مکرمہ</string>
+    <string name="badge_morning">۞ صبح کے اذکار ☀️</string>
+    <string name="badge_evening">۞ شام کے اذکار 🌙</string>
+    <string name="widget_repeat_progress">تکرار %1$s / %2$s</string>
+    <string name="widget_repeat_total">تکرار ×%1$s</string>
+    <string name="widget_play_all">▶ سب سنیں</string>
+    <string name="widget_stop">⏹ روکیں (%1$s/%2$s)</string>
+    <string name="widget_previous">پچھلا</string>
+    <string name="widget_next">اگلا</string>
+    <string name="prayer_hijri_date">%1$s %2$s %3$s ھ</string>
+    <string name="prayer_next">اگلی: %1$s</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+    <string name="morning_title">صبح کے اذکار ☀️</string>
+    <string name="after_prayer_title">نماز کے بعد اذکار 🕌</string>
+    <string name="evening_title">شام کے اذکار 🌙</string>
+    <string name="widget_pill_morning">☀️ صبح</string>
+    <string name="widget_pill_after_prayer">🕌 بعد نماز</string>
+    <string name="widget_pill_evening">🌙 شام</string>
+    <string name="autoplay_channel_name">اذکار کی آڈیو</string>
+    <string name="autoplay_channel_description">ویجیٹ سے صبح و شام کے اذکار کی مسلسل آڈیو</string>
+    <string name="autoplay_repeat">" • تکرار %1$s/%2$s"</string>
+    <string name="autoplay_next">اگلا ›</string>
+    <string name="autoplay_stop">⏹ روکیں</string>
+    <string name="reminder_channel_name">اذکار اور دعا کی یاد دہانیاں</string>
+    <string name="reminder_channel_description">صبح و شام کے اذکار اور جمعہ کی آف لائن یاد دہانیاں</string>
+    <string name="reminder_morning_body">اپنے دن کا آغاز اللہ کے ذکر سے کریں — صبح کے اذکار ابھی کھولیں۔</string>
+    <string name="reminder_evening_body">شام کا وظیفہ اور دل کا سکون برقرار رکھیں — شام کے اذکار ابھی کھولیں۔</string>
+    <string name="reminder_friday_title">جمعہ مبارک — سورۃ الکہف اور نبی ﷺ پر درود</string>
+    <string name="reminder_friday_body">نبی ﷺ پر کثرت سے درود بھیجیں اور قبولیت کی گھڑی میں دعا کریں۔</string>
+    <string name="reminder_test_title">رفیق کی یاد دہانی ✓</string>
+    <string name="reminder_test_body">اطلاعات آف لائن کام کر رہی ہیں — اللہ آپ کی عبادت قبول فرمائے۔</string>
+    <string name="azan_channel_name">اذان اور نماز کے اوقات</string>
+    <string name="azan_channel_description">نماز کے وقت مکمل آف لائن اذان</string>
+    <string name="azan_notif_title">نمازِ %1$s کا وقت ہو گیا ہے</string>
+    <string name="azan_test_title">اذان کی آزمائشی آواز</string>
+    <string name="azan_notif_body">مؤذن: %1$s</string>
+    <string name="azan_stop_action">⏹ اذان روکیں</string>
+    <string name="muadhin_makkah">مسجد الحرام (شیخ علی ملا)</string>
+    <string name="muadhin_madinah">مسجد نبوی (شیخ عصام بخاری)</string>
+    <string name="muadhin_alafasy">شیخ مشاری العفاسی</string>
+    <string name="muadhin_abdulbasit">شیخ عبدالباسط عبدالصمد</string>
+    <string name="muadhin_rifat">شیخ محمد رفعت</string>
+    <string name="pre_prayer_channel_name">نماز سے پہلے کی یاد دہانی</string>
+    <string name="pre_prayer_channel_description">اگلی نماز کے وقت سے پہلے اطلاع</string>
+    <string name="pre_prayer_notif_title">نمازِ %1$s کا وقت قریب ہے</string>
+    <string name="pre_prayer_notif_body">نمازِ %2$s میں %1$d منٹ باقی ہیں — وضو کی تیاری کریں۔</string>
+    <string name="khatma_channel_name">روزانہ ختمِ قرآن یاد دہانی</string>
+    <string name="khatma_channel_description">آپ کے ختم پلان کے مطابق روزانہ تلاوت کا ہدف</string>
+    <string name="khatma_notif_title">ختمِ قرآن · دن %1$d از %2$d</string>
+    <string name="khatma_notif_body_full">آج کا ہدف: %1$s تک پڑھیں (باقی %2$s)۔</string>
+    <string name="khatma_notif_body_target">آج کا ہدف: %1$s تک پڑھیں۔</string>
+    <string name="khatma_notif_body_generic">اپنا روزانہ قرآن کا ورد جاری رکھیں — پڑھنے کے لیے ٹیپ کریں۔</string>
+    <string-array name="prayer_names">
+        <item>فجر</item>
+        <item>ظہر</item>
+        <item>عصر</item>
+        <item>مغرب</item>
+        <item>عشاء</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربیع الاول</item>
+        <item>ربیع الثانی</item>
+        <item>جمادی الاول</item>
+        <item>جمادی الثانی</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذوالقعدہ</item>
+        <item>ذوالحجہ</item>
+    </string-array>
+    <string-array name="gregorian_months">
+        <item>جنوری</item>
+        <item>فروری</item>
+        <item>مارچ</item>
+        <item>اپریل</item>
+        <item>مئی</item>
+        <item>جون</item>
+        <item>جولائی</item>
+        <item>اگست</item>
+        <item>ستمبر</item>
+        <item>اکتوبر</item>
+        <item>نومبر</item>
+        <item>دسمبر</item>
+    </string-array>
+</resources>

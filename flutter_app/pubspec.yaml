@@ -1,0 +1,59 @@
+name: umrah_duas
+description: "Comprehensive cross-platform Islamic companion for Umrah rites, Quranic Duas, Prophetic Sunnah, and Adhkar (Web, Android, iOS)."
+publish_to: 'none'
+version: 4.1.0+19
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: any
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.3.5
+  audioplayers: ^6.1.0
+  flutter_tts: ^4.2.2
+  http: ^1.2.2
+  path_provider: ^2.1.5
+  wakelock_plus: ^1.2.10
+  web: ^1.1.0
+  geolocator: ^14.0.0
+  sensors_plus: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/icon-512.png"
+  adaptive_icon_background: "#071012"
+  adaptive_icon_foreground: "assets/images/icon-maskable-512.png"
+  remove_alpha_ios: true
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/data/duas.json
+    - assets/data/card_labels.json
+    - assets/data/quran/
+    - assets/audio/azan/
+    - assets/images/logo.png
+    - assets/images/icon-512.png
+    - assets/images/umrah/
+  fonts:
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf

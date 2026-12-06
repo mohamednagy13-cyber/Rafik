@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>تصميم ب — نور الحرم (Haram Focus)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071317;
+      --card: #10232A;
+      --card-back: #0B1A20;
+      --gold: #E4C062;
+      --gold-soft: rgba(228, 192, 98, 0.14);
+      --emerald: #2DD4A0;
+      --text: #F6FAF9;
+      --muted: #93AEB5;
+      --border: rgba(228, 192, 98, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 50% 0%, #122E35 0%, var(--bg) 52%);
+      position: relative;
+    }
+
+    /* 1. Context Header: Prayer Pill + Clean Menu */
+    .header {
+      padding: 14px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .cat-trigger {
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 2. Stacked Swipeable Card Deck (Zero Clutter) */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      padding: 8px 18px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel { display: none; flex: 1; min-height: 0; flex-direction: column; }
+    .panel.active { display: flex; }
+
+    .deck-wrapper {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Subtle stacked card behind for swipe affordance */
+    .deck-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 10px 12px -8px 12px;
+      background: var(--card-back);
+      border: 1px solid rgba(228,192,98,0.12);
+      border-radius: 28px;
+      z-index: 0;
+    }
+
+    .focus-card {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      background: linear-gradient(180deg, #132A32 0%, var(--card) 100%);
+      border: 1.3px solid var(--border);
+      border-radius: 28px;
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .focus-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .focus-tag {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+    .focus-num {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .focus-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .focus-dua {
+      font-family: 'Amiri', serif;
+      font-size: 29px;
+      line-height: 2.05;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .focus-trans {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #C7DBDF;
+      background: rgba(0,0,0,0.22);
+      padding: 11px 14px;
+      border-radius: 14px;
+      display: none;
+    }
+    .focus-trans.show { display: block; }
+
+    /* Big One-Handed Action Row BUILT INSIDE THE CARD */
+    .card-actions {
+      display: grid;
+      grid-template-columns: 52px 1fr 52px;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .big-btn {
+      height: 52px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 110ms ease;
+    }
+    .big-btn:active { transform: scale(0.96); }
+    .big-btn.primary {
+      background: var(--gold);
+      color: #081215;
+      border-color: var(--gold);
+    }
+    .big-btn.playing {
+      background: #E05252;
+      color: #fff;
+      border-color: #E05252;
+    }
+
+    /* Quiet utility row below card */
+    .below-card {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 14px;
+    }
+    .micro-pill {
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .micro-pill.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border);
+    }
+
+    /* Rituals + Built-In Counter Panel */
+    .rite-card {
+      flex: 1;
+      background: var(--card);
+      border: 1.3px solid var(--border);
+      border-radius: 28px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .rite-counter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(45, 212, 160, 0.1);
+      border: 1px solid rgba(45, 212, 160, 0.35);
+      border-radius: 18px;
+      padding: 10px 14px;
+    }
+    .tap-lap-pill {
+      background: var(--emerald);
+      color: #052017;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Qibla + Prayer Panel */
+    .qibla-card {
+      flex: 1;
+      background: var(--card);
+      border: 1.3px solid var(--border);
+      border-radius: 28px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .compass-ring {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: radial-gradient(circle, #14323B 0%, #0B1B20 75%);
+    }
+    .compass-needle {
+      width: 4px;
+      height: 66px;
+      background: linear-gradient(to top, transparent, var(--gold));
+      border-radius: 99px;
+      transform: rotate(42deg);
+      transform-origin: bottom center;
+      position: absolute;
+      bottom: 50%;
+    }
+    .prayer-mini-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .p-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .p-box.next { border-color: var(--gold); background: var(--gold-soft); }
+    .p-name { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .p-time { font-size: 14px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+    /* 3. Ultra-Simple 3-Tab Bottom Bar */
+    .nav3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0 18px calc(12px + env(safe-area-inset-bottom));
+      background: #0F2026;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 6px;
+    }
+    .nav3 button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 6px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .nav3 button.active {
+      background: var(--gold);
+      color: #081215;
+    }
+
+    /* Overlay Drawer for 8 Categories */
+    .drawer-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.62);
+      display: none;
+      align-items: flex-end;
+      z-index: 40;
+    }
+    .drawer-bg.open { display: flex; }
+    .drawer {
+      width: 100%;
+      background: #0F2127;
+      border-top: 1px solid var(--border);
+      border-radius: 26px 26px 0 0;
+      padding: 18px;
+    }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .drawer-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .drawer-btn.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Simple Context Top Header -->
+    <header class="header">
+      <div class="context-pill">
+        <span class="dot-live"></span>
+        <span>المغرب 5:38 م · مكة</span>
+      </div>
+      <button class="cat-trigger" id="catTrigger" onclick="openDrawer()">مناسك العمرة ▾</button>
+    </header>
+
+    <!-- Single-Screen Stage -->
+    <main class="stage">
+      <!-- TAB 1: DUAS DECK -->
+      <section id="panel-duas" class="panel active">
+        <div class="deck-wrapper">
+          <div class="focus-card">
+            <div class="focus-top">
+              <span class="focus-tag" id="bTitle">١. نية الإحرام عند الميقات</span>
+              <span class="focus-num" id="bNum">1 / 4</span>
+            </div>
+
+            <div class="focus-body">
+              <div class="focus-dua" id="bDua">«لَبَّيْكَ اللَّهُمَّ عُمْرَةً، فَإِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي»</div>
+              <div class="focus-trans" id="bTrans" dir="ltr">Here I am, O Allah, for Umrah; and if anything prevents me, then my place of exiting Ihram is wherever You have detained me.</div>
+            </div>
+
+            <div class="card-actions">
+              <button class="big-btn" onclick="prevB()" aria-label="السابق">→</button>
+              <button class="big-btn primary" id="bPlay" onclick="toggleBPlay()">▶ استماع للدعاء</button>
+              <button class="big-btn" onclick="nextB()" aria-label="التالي">←</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="below-card">
+          <button class="micro-pill" id="bTransBtn" onclick="toggleBTrans()">الترجمة (EN / اردو / ID)</button>
+          <button class="micro-pill" id="bFavBtn" onclick="toggleBFav()">★ حفظ</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: UMRAH & HAJJ RITES + BUILT-IN COUNTER (ALL IN ONE PLACE) -->
+      <section id="panel-rites" class="panel">
+        <div class="rite-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="focus-tag" id="riteStepBadge">مناسك العمرة · خطوة 4 من 9</span>
+              <button class="micro-pill active" onclick="nextRite()">الخطوة التالية ←</button>
+            </div>
+            <div style="font-size:19px; font-weight:800; color:#fff; margin-bottom:6px;" id="riteTitle">الطواف بالكعبة (7 أشواط)</div>
+            <div style="font-size:13.5px; color:var(--muted); line-height:1.6;" id="riteDesc">ابدأ بمحاذة الحجر الأسود بـ «بسم الله والله أكبر»، واختم كل شوط بين الركن اليماني والحجر الأسود بهذا الدعاء:</div>
+          </div>
+
+          <div style="text-align:center; padding:8px 0;">
+            <div class="focus-dua" style="font-size:25px;" id="riteDua">﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾</div>
+          </div>
+
+          <!-- Integrated Counter right inside the Umrah step! -->
+          <div class="rite-counter-bar">
+            <div>
+              <div style="font-size:12px; color:var(--emerald); font-weight:700;">عدّاد الأشواط المدمج</div>
+              <div style="font-size:22px; font-weight:800;" id="bLapText">0 / 7</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="tap-lap-pill" onclick="incBLap()">+ شوط</button>
+              <button class="micro-pill" onclick="resetBLap()">↺</button>
+            </div>
+          </div>
+
+          <button class="big-btn primary" style="width:100%;" onclick="toggleBPlay()">▶ استماع لدعاء المنسك</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: QIBLA & PRAYER -->
+      <section id="panel-qibla" class="panel">
+        <div class="qibla-card">
+          <div style="text-align:center;">
+            <div style="font-size:12.5px; color:var(--emerald); font-weight:700;">حساب محلي بالكامل بدون إنترنت</div>
+            <div style="font-size:19px; font-weight:800; margin-top:2px;">مكة المكرمة · القبلة 136°</div>
+          </div>
+
+          <div class="compass-ring">
+            <div class="compass-needle"></div>
+            <div style="width:42px;height:42px;border-radius:50%;background:var(--gold);color:#081215;display:grid;place-items:center;font-weight:800;font-size:12px;z-index:2;">الكعبة</div>
+          </div>
+
+          <div class="prayer-mini-grid">
+            <div class="p-box"><div class="p-name">الفجر</div><div class="p-time">5:18 ص</div></div>
+            <div class="p-box"><div class="p-name">الظهر</div><div class="p-time">12:08 م</div></div>
+            <div class="p-box"><div class="p-name">العصر</div><div class="p-time">3:22 م</div></div>
+            <div class="p-box next"><div class="p-name">المغرب</div><div class="p-time">5:38 م</div></div>
+            <div class="p-box"><div class="p-name">العشاء</div><div class="p-time">7:08 م</div></div>
+            <div class="p-box"><div class="p-name">التهجد</div><div class="p-time">2:04 ص</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ultra-Simple Floating 3-Tab Bottom Bar -->
+    <nav class="nav3">
+      <button class="active" onclick="switchBTab('duas', this)">الأدعية</button>
+      <button onclick="switchBTab('rites', this)">المناسك والعدّاد</button>
+      <button onclick="switchBTab('qibla', this)">القبلة والصلاة</button>
+    </nav>
+
+    <!-- Clean 8-Category Drawer -->
+    <div class="drawer-bg" id="drawerBg" onclick="if(event.target===this) closeDrawer()">
+      <div class="drawer">
+        <div style="font-size:16px;font-weight:800;text-align:center;color:var(--gold);">أقسام الأدعية (8 أقسام · 201 دعاء)</div>
+        <div class="drawer-grid" id="drawerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cats = [
+      ['مناسك العمرة', 12], ['أذكار اليوم', 21], ['القرآن الكريم', 73], ['جوامع السنة', 29],
+      ['الأهل والذرية', 16], ['الأقارب', 11], ['الأصدقاء', 12], ['الأمة والموتى', 27]
+    ];
+    const duas = [
+      { t: '١. نية الإحرام عند الميقات', d: '«لَبَّيْكَ اللَّهُمَّ عُمْرَةً، فَإِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي»', e: 'Here I am, O Allah, for Umrah; and if anything prevents me, my place of exiting Ihram is wherever You detain me.' },
+      { t: '٢. التلبية (شعار التوحيد)', d: '«لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ»', e: 'Here I am, O Allah, here I am. You have no partner. All praise, grace, and sovereignty belong to You.' },
+      { t: '٦. بين الركن اليماني والحجر الأسود', d: '﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾', e: 'Our Lord, give us good in this world and good in the Hereafter, and protect us from the torment of the Fire.' },
+      { t: '٨. دعاء شرب ماء زمزم', d: '«اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً وَاسِعاً، وَشِفَاءً مِنْ كُلِّ دَاءٍ»', e: 'O Allah, I ask You for beneficial knowledge, abundant provision, and healing from every disease.' }
+    ];
+    const rites = [
+      { badge: 'مناسك العمرة · خطوة 4 من 9', title: 'الطواف بالكعبة (7 أشواط)', desc: 'ابدأ بمحاذة الحجر الأسود بـ «بسم الله والله أكبر»، واختم كل شوط بين الركنين بهذا الدعاء:', dua: '﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾' },
+      { badge: 'مناسك العمرة · خطوة 8 من 9', title: 'السعي بين الصفا والمروة (7 أشواط)', desc: 'من الصفا إلى المروة شوط والعودة شوط، ويُكثر من الذكر والدعاء فوق الصفا والمروة:', dua: '«لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ»' },
+      { badge: 'مناسك الحج · 9 ذو الحجة', title: 'الوقوف بعرفة حتى الغروب', desc: 'أعظم موطن لإجابة الدعاء؛ تفرّغ للذكر والدعاء مستقبلاً القبلة رافعاً يديك:', dua: '«خَيْرُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ: لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...»' }
+    ];
+
+    let idx = 0, rIdx = 0, bLap = 0, bPlaying = false, showT = false, bFav = false, activeCat = 'مناسك العمرة';
+
+    function renderB() {
+      const item = duas[idx];
+      document.getElementById('bTitle').textContent = item.t;
+      document.getElementById('bNum').textContent = `${idx + 1} / ${duas.length}`;
+      document.getElementById('bDua').textContent = item.d;
+      document.getElementById('bTrans').textContent = item.e;
+    }
+    function nextB() { idx = (idx + 1) % duas.length; renderB(); }
+    function prevB() { idx = (idx - 1 + duas.length) % duas.length; renderB(); }
+    function toggleBTrans() {
+      showT = !showT;
+      document.getElementById('bTrans').classList.toggle('show', showT);
+      document.getElementById('bTransBtn').classList.toggle('active', showT);
+    }
+    function toggleBFav() {
+      bFav = !bFav;
+      const el = document.getElementById('bFavBtn');
+      el.classList.toggle('active', bFav);
+      el.textContent = bFav ? '★ محفوظ' : '★ حفظ';
+    }
+    function toggleBPlay() {
+      bPlaying = !bPlaying;
+      const btn = document.getElementById('bPlay');
+      btn.classList.toggle('playing', bPlaying);
+      btn.textContent = bPlaying ? '⏹ إيقاف الصوت' : '▶ استماع للدعاء';
+    }
+    function nextRite() {
+      rIdx = (rIdx + 1) % rites.length;
+      const r = rites[rIdx];
+      document.getElementById('riteStepBadge').textContent = r.badge;
+      document.getElementById('riteTitle').textContent = r.title;
+      document.getElementById('riteDesc').textContent = r.desc;
+      document.getElementById('riteDua').textContent = r.dua;
+    }
+    function incBLap() { if (bLap < 7) { bLap++; document.getElementById('bLapText').textContent = `${bLap} / 7`; } }
+    function resetBLap() { bLap = 0; document.getElementById('bLapText').textContent = '0 / 7'; }
+
+    function switchBTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      document.querySelectorAll('.nav3 button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openDrawer() {
+      document.getElementById('drawerGrid').innerHTML = cats.map(([n, c]) =>
+        `<button class="drawer-btn ${n === activeCat ? 'active' : ''}" onclick="pickCat('${n}')"><span>${n}</span><span>${c}</span></button>`
+      ).join('');
+      document.getElementById('drawerBg').classList.add('open');
+    }
+    function closeDrawer() { document.getElementById('drawerBg').classList.remove('open'); }
+    function pickCat(n) {
+      activeCat = n;
+      document.getElementById('catTrigger').textContent = n + ' ▾';
+      closeDrawer();
+    }
+
+    renderB();
+  </script>
+</body>
+</html>

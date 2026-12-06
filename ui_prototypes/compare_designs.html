@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقارنة التصميمين المقترحين — جامع أدعية العمرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background: #0F1416;
+      color: #F3F6F6;
+      padding: 24px 16px 40px;
+    }
+    .header {
+      max-width: 980px;
+      margin: 0 auto 24px;
+      text-align: center;
+    }
+    .header h1 { font-size: 24px; color: #E4C062; margin-bottom: 6px; }
+    .header p { font-size: 14.5px; color: #A0B3B8; }
+    .grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 28px;
+      justify-items: center;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .meta {
+      text-align: center;
+    }
+    .meta h2 { font-size: 18px; color: #fff; margin-bottom: 4px; }
+    .meta p { font-size: 13px; color: #9DB0B5; line-height: 1.5; }
+    .phone {
+      width: 375px;
+      height: 720px;
+      border-radius: 36px;
+      border: 8px solid #243035;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      background: #000;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .open-link {
+      color: #E4C062;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid rgba(228, 192, 98, 0.35);
+    }
+    .open-link:hover { background: rgba(228, 192, 98, 0.12); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>اختر التصميم الأبسط والأقرب لتجربة المستخدم</h1>
+    <p>تصميمان تفاعليان بالكامل (يمكنك الضغط على الأزرار والتنقل بين التبويبات والأقسام داخل كل هاتف)</p>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <div class="meta">
+        <h2>تصميم (أ): السكينة — Sakina Minimal</h2>
+        <p>هدوء بصري عالٍ، خلفية عاجية دافئة (مع وضع ليلي بضغطة)، 3 أزرار تحكم فقط، وقائمة الأقسام في نافذة سفلية نظيفة.</p>
+      </div>
+      <div class="phone">
+        <iframe src="design_a_sakina_minimal.html" title="Design A - Sakina Minimal"></iframe>
+      </div>
+      <a class="open-link" href="design_a_sakina_minimal.html" target="_blank">فتح التصميم (أ) بملء الشاشة ↗</a>
+    </div>
+
+    <div class="col">
+      <div class="meta">
+        <h2>تصميم (ب): نور الحرم — Haram Focus</h2>
+        <p>مصمم للمشي بيد واحدة في الحرم: بطاقات كبيرة بأزرار مدمجة داخل البطاقة، 3 تبويبات فقط، ودمج العدّاد داخل خطوات العمرة.</p>
+      </div>
+      <div class="phone">
+        <iframe src="design_b_haram_focus.html" title="Design B - Haram Focus"></iframe>
+      </div>
+      <a class="open-link" href="design_b_haram_focus.html" target="_blank">فتح التصميم (ب) بملء الشاشة ↗</a>
+    </div>
+  </div>
+</body>
+</html>

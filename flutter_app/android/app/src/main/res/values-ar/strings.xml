@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رفيق</string>
+    <string name="prayer_widget_label">مواقيت الصلاة والتاريخ الهجري</string>
+    <string name="adhkar_widget_label">أذكار الصباح والمساء</string>
+    <string name="app_widget_description">أذكار الصباح والمساء تلقائياً حسب وقت اليوم مع تشغيل صوتي متواصل على شاشتك الرئيسية</string>
+    <string name="prayer_widget_description">مواقيت الصلاة اليوم مع التاريخ الهجري والميلادي وتمييز الصلاة القادمة</string>
+    <string name="default_city">مكة المكرمة</string>
+    <string name="badge_morning">۞ أذكار الصباح ☀️</string>
+    <string name="badge_evening">۞ أذكار المساء 🌙</string>
+    <string name="widget_repeat_progress">التكرار %1$s / %2$s</string>
+    <string name="widget_repeat_total">التكرار ×%1$s</string>
+    <string name="widget_play_all">▶ تشغيل الكل</string>
+    <string name="widget_stop">⏹ إيقاف (%1$s/%2$s)</string>
+    <string name="widget_previous">السابق</string>
+    <string name="widget_next">التالي</string>
+    <string name="prayer_hijri_date">%1$s %2$s %3$s هـ</string>
+    <string name="prayer_next">القادمة: %1$s</string>
+    <string name="time_am">ص</string>
+    <string name="time_pm">م</string>
+    <string name="morning_title">أذكار الصباح ☀️</string>
+    <string name="after_prayer_title">خاتمة الصلاة 🕌</string>
+    <string name="evening_title">أذكار المساء 🌙</string>
+    <string name="widget_pill_morning">☀️ الصباح</string>
+    <string name="widget_pill_after_prayer">🕌 بعد الصلاة</string>
+    <string name="widget_pill_evening">🌙 المساء</string>
+    <string name="autoplay_channel_name">تشغيل أذكار الصباح والمساء</string>
+    <string name="autoplay_channel_description">تشغيل متواصل لأذكار الصباح والمساء من الويدجت</string>
+    <string name="autoplay_repeat">" • التكرار %1$s/%2$s"</string>
+    <string name="autoplay_next">التالي ›</string>
+    <string name="autoplay_stop">⏹ إيقاف</string>
+    <string name="reminder_channel_name">تذكيرات الأذكار والدعاء</string>
+    <string name="reminder_channel_description">تذكيرات أذكار الصباح والمساء ويوم الجمعة بدون إنترنت</string>
+    <string name="reminder_morning_body">ابدأ يومك بذكر الله وتحصينه — افتح أذكار الصباح الآن.</string>
+    <string name="reminder_evening_body">حافظ على ورد المساء وطمأنينة القلب — افتح أذكار المساء الآن.</string>
+    <string name="reminder_friday_title">جمعة مباركة — سورة الكهف والصلاة على النبي ﷺ</string>
+    <string name="reminder_friday_body">أكثر من الصلاة على النبي ﷺ والدعاء في ساعة الإجابة.</string>
+    <string name="reminder_test_title">تذكير تطبيق رفيق ✓</string>
+    <string name="reminder_test_body">التنبيهات تعمل بنجاح بدون إنترنت — تقبّل الله طاعتكم.</string>
+    <string name="azan_channel_name">الأذان ومواقيت الصلاة</string>
+    <string name="azan_channel_description">تشغيل الأذان كاملاً أوفلاين عند دخول وقت الصلاة</string>
+    <string name="azan_notif_title">حان الآن موعد أذان %1$s</string>
+    <string name="azan_test_title">تجربة صوت الأذان</string>
+    <string name="azan_notif_body">المؤذن: %1$s</string>
+    <string name="azan_stop_action">⏹ إيقاف الأذان</string>
+    <string name="muadhin_makkah">الحرم المكي (الشيخ علي ملا)</string>
+    <string name="muadhin_madinah">الحرم المدني (الشيخ عصام بخاري)</string>
+    <string name="muadhin_alafasy">الشيخ مشاري العفاسي</string>
+    <string name="muadhin_abdulbasit">الشيخ عبد الباسط عبد الصمد</string>
+    <string name="muadhin_rifat">الشيخ محمد رفعت</string>
+    <string name="pre_prayer_channel_name">تنبيه قبل الصلاة</string>
+    <string name="pre_prayer_channel_description">تنبيه مسبق قبل دخول وقت الصلاة القادمة</string>
+    <string name="pre_prayer_notif_title">اقترب موعد صلاة %1$s</string>
+    <string name="pre_prayer_notif_body">يتبقى %1$d دقيقة على أذان %2$s — استعد للوضوء والصلاة.</string>
+    <string name="khatma_channel_name">تذكير الورد اليومي للختمة</string>
+    <string name="khatma_channel_description">تذكير يومي بوردك القرآني بناءً على تقدمك في الختمة</string>
+    <string name="khatma_notif_title">ختمة القرآن · اليوم %1$d من %2$d</string>
+    <string name="khatma_notif_body_full">ورد اليوم: القراءة حتى %1$s (المتبقي %2$s).</string>
+    <string name="khatma_notif_body_target">ورد اليوم: القراءة حتى %1$s.</string>
+    <string name="khatma_notif_body_generic">حافظ على وردك اليومي من القرآن الكريم — اضغط لمتابعة القراءة.</string>
+    <string-array name="prayer_names">
+        <item>الفجر</item>
+        <item>الظهر</item>
+        <item>العصر</item>
+        <item>المغرب</item>
+        <item>العشاء</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+    <string-array name="gregorian_months">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
+</resources>

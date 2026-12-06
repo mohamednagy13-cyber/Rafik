@@ -1,0 +1,419 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:umrah_duas/l10n/app_lang.dart';
+import 'package:umrah_duas/models/quran.dart';
+import 'package:umrah_duas/screens/quran_reader.dart';
+import 'package:umrah_duas/screens/quran_tab.dart';
+import 'package:umrah_duas/state/quran_progress.dart';
+
+import 'support/app_host.dart';
+
+String _read(String path) => File(path).readAsStringSync();
+
+final Quran quran = Quran.parse(
+  uthmani: _read('assets/data/quran/quran-uthmani.txt'),
+  simpleClean: _read('assets/data/quran/quran-simple-clean.txt'),
+  metaJson: _read('assets/data/quran/quran-meta.json'),
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('Quran text', () {
+    test('has 114 suras and 6,236 ayat, each where the metadata says', () {
+      expect(quran.suras, hasLength(114));
+      var start = 0;
+      for (final sura in quran.suras) {
+        expect(sura.start, start, reason: 'sura ${sura.number}');
+        start += sura.ayahCount;
+      }
+      expect(start, Quran.ayahTotal);
+      for (var i = 0; i < Quran.ayahTotal; i++) {
+        final ref = quran.ref(i);
+        expect(quran.index(ref.sura, ref.aya), i);
+      }
+      expect(quran.ref(0), const AyahRef(1, 1));
+      expect(quran.ref(Quran.ayahTotal - 1), const AyahRef(114, 6));
+      expect(quran.sura(2).ayahCount, 286);
+    });
+
+    test('is shipped unchanged, with the Tanzil notice', () {
+      final file = _read('assets/data/quran/quran-uthmani.txt');
+      var ayat = 0;
+      for (final line in const LineSplitter().convert(file)) {
+        if (line.isEmpty || line.startsWith('#')) continue;
+        final parts = line.split('|');
+        expect(
+          quran.text(int.parse(parts[0]), int.parse(parts[1])),
+          parts.sublist(2).join('|'),
+        );
+        ayat++;
+      }
+      expect(ayat, Quran.ayahTotal);
+      for (final notice in const [
+        'Tanzil Quran Text (Uthmani',
+        'Creative Commons Attribution 3.0',
+        'CHANGING IT IS NOT ALLOWED',
+        'a link is made to tanzil.net',
+      ]) {
+        expect(file, contains(notice));
+      }
+      expect(
+        _read('assets/data/quran/quran-simple-clean.txt'),
+        contains('Tanzil Quran Text (Simple Clean'),
+      );
+    });
+
+    test('juz and sajda places match the mushaf', () {
+      expect(quran.juzStart(1), 0);
+      expect(quran.ref(quran.juzStart(2)), const AyahRef(2, 142));
+      expect(quran.ref(quran.juzStart(30)), const AyahRef(78, 1));
+      for (var juz = 1; juz <= 30; juz++) {
+        expect(quran.juzOf(quran.juzStart(juz)), juz);
+        if (juz > 1) expect(quran.juzOf(quran.juzStart(juz) - 1), juz - 1);
+      }
+      expect(quran.juzOf(Quran.ayahTotal - 1), 30);
+
+      var sajdas = 0;
+      for (var i = 0; i < Quran.ayahTotal; i++) {
+        final ref = quran.ref(i);
+        if (quran.isSajda(ref.sura, ref.aya)) sajdas++;
+      }
+      expect(sajdas, 15);
+      expect(quran.isSajda(7, 206), isTrue);
+      expect(quran.isSajda(96, 19), isTrue);
+      expect(quran.isSajda(1, 1), isFalse);
+    });
+
+    test('progress in juz', () {
+      expect(quran.juzProgress(0), 0);
+      expect(quran.juzProgress(quran.juzStart(2)), 1);
+      expect(quran.juzProgress(quran.juzStart(16)), 15);
+      expect(quran.juzProgress(Quran.ayahTotal), 30);
+      expect(
+        quran.juzProgress((quran.juzStart(2) / 2).round()),
+        closeTo(0.5, 0.01),
+      );
+    });
+
+    test('the basmala heading is split off ayah 1 and nothing else changes',
+        () {
+      for (final sura in quran.suras) {
+        final n = sura.number;
+        final shown = quran.forDisplay(n, 1);
+        if (n == 1 || n == 9) {
+          expect(shown.basmala, isNull);
+          expect(shown.text, quran.text(n, 1));
+          continue;
+        }
+        expect(
+          Quran.normalize(shown.basmala!),
+          'بسم الله الرحمن الرحيم',
+          reason: 'sura $n',
+        );
+        expect(shown.text, isNotEmpty);
+        expect('${shown.basmala} ${shown.text}', quran.text(n, 1));
+      }
+      expect(quran.forDisplay(2, 2).basmala, isNull);
+    });
+
+    test('search ignores marks and the forms of alef', () {
+      expect(quran.search('قل هو الله احد'), contains(quran.index(112, 1)));
+      expect(quran.search('إنا أعطيناك'), contains(quran.index(108, 1)));
+      expect(quran.search('رب العالمين', limit: 3), hasLength(3));
+      expect(quran.search('ب'), isEmpty);
+    });
+
+    test('sura names match common spellings and Arabic digits', () {
+      bool matches(int sura, String typed) => Quran.latinKey(
+            quran.sura(sura).nameLatin,
+          ).contains(Quran.latinKey(typed));
+      expect(matches(1, 'Fatiha'), isTrue);
+      expect(matches(1, 'al-fatihah'), isTrue);
+      expect(matches(2, 'Baqarah'), isTrue);
+      expect(matches(3, 'Imran'), isTrue);
+      expect(matches(18, 'kahf'), isTrue);
+      expect(matches(36, 'Yasin'), isTrue);
+      expect(matches(55, 'Rahman'), isTrue);
+      expect(matches(71, 'Nuh'), isTrue);
+      expect(matches(114, 'Fatiha'), isFalse);
+      expect(Quran.westernDigits('١١٤'), '114');
+      expect(Quran.westernDigits('۳۶'), '36');
+    });
+
+    // The duas quote the Quran with their own marks; letters must match.
+    test('the Quran duas match the mushaf, apart from the known issue', () {
+      String letters(String text) => Quran.normalize(text)
+          .replaceAll(RegExp('[^ء-ي ]'), ' ')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      final duas =
+          jsonDecode(_read('assets/data/duas.json')) as Map<String, dynamic>;
+      final differ = <String>{};
+      var cards = 0;
+      duas.forEach((section, list) {
+        final items = list as List<dynamic>;
+        for (var i = 0; i < items.length; i++) {
+          final card = items[i] as Map<String, dynamic>;
+          final sura = card['surahNum'];
+          if (sura is! int || sura < 1) continue;
+          cards++;
+          final from = card['startAyah'] as int;
+          final end = card['endAyah'];
+          final mushaf = letters(
+            quran.plainRange(sura, from, end is int && end > 0 ? end : from),
+          );
+          final dua = card['dua'] as String;
+          final quoted = [
+            for (final m in RegExp('﴿(.*?)﴾', dotAll: true).allMatches(dua))
+              m[1]!,
+          ];
+          for (final segment in quoted.isEmpty ? [dua] : quoted) {
+            for (final piece in segment.split(RegExp(r'\.\.\.|…'))) {
+              final p = letters(piece);
+              if (p.isNotEmpty && !mushaf.contains(p)) {
+                differ.add('$section-${'${i + 1}'.padLeft(2, '0')}');
+              }
+            }
+          }
+        }
+      });
+      expect(
+        cards,
+        93,
+        reason: 'duas with a surahNum; update when duas are added or removed',
+      );
+      // quran-38 (Maryam 19:4-5) leaves out part of ayah 5 and has وَهَبْ
+      // where the mushaf has فَهَبْ. It waits for the religious reviewer;
+      // take it out of this list once the dua is corrected.
+      expect(differ, {'quran-38'});
+    });
+  });
+
+  group('khatma', () {
+    test('a 30-day plan is one juz a day', () {
+      final plan = Khatma(start: DateTime(2027, 2, 8), days: 30);
+      expect(plan.targetCount(quran, 0), 0);
+      expect(plan.targetCount(quran, 1), quran.juzStart(2));
+      expect(plan.targetCount(quran, 29), quran.juzStart(30));
+      expect(plan.targetCount(quran, 30), Quran.ayahTotal);
+    });
+
+    test('shorter plans move forward every day and end on the last', () {
+      for (final days in const [20, 15, 10, 7]) {
+        final plan = Khatma(start: DateTime(2027, 2, 8), days: days);
+        var last = 0;
+        for (var day = 1; day <= days; day++) {
+          final target = plan.targetCount(quran, day);
+          expect(target, greaterThan(last), reason: '$days days, day $day');
+          last = target;
+        }
+        expect(last, Quran.ayahTotal);
+        expect(
+          quran.juzProgress(plan.targetCount(quran, 1)),
+          closeTo(30 / days, 0.05),
+        );
+      }
+    });
+
+    test('days are counted from the start date', () {
+      final plan = Khatma(start: DateTime(2027, 3, 25, 22, 30), days: 30);
+      expect(plan.dayNumber(DateTime(2027, 3, 25, 23, 59)), 1);
+      expect(plan.dayNumber(DateTime(2027, 3, 26, 0, 5)), 2);
+      // Past the end of March, when many countries change the clock.
+      expect(plan.dayNumber(DateTime(2027, 4, 1, 12)), 8);
+    });
+
+    test('a saved plan loads back; a broken one is ignored', () {
+      final plan = Khatma(start: DateTime(2027, 2, 8), days: 15);
+      final back = Khatma.fromJson(jsonDecode(jsonEncode(plan.toJson())))!;
+      expect(back.start, plan.start);
+      expect(back.days, 15);
+      expect(Khatma.fromJson('x'), isNull);
+      expect(Khatma.fromJson({'start': 'soon', 'days': 15}), isNull);
+      expect(Khatma.fromJson({'start': '2027-02-08', 'days': 0}), isNull);
+    });
+
+    test('reading the last ayah finishes the khatma once', () async {
+      SharedPreferences.setMockInitialValues({});
+      final progress = QuranProgress();
+      await progress.load();
+      expect(progress.bookmark, isNull);
+      expect(progress.readCount, 0);
+
+      await progress.startKhatma(30, today: DateTime(2027, 2, 8));
+      expect(await progress.setBookmark(quran.index(2, 5)), isFalse);
+      expect(progress.readCount, quran.index(2, 5) + 1);
+      expect(await progress.setBookmark(Quran.ayahTotal - 1), isTrue);
+      expect(progress.completedKhatmas, 1);
+      expect(progress.khatma, isNull);
+      // With no plan running, the end of the Quran is only a bookmark.
+      expect(await progress.setBookmark(Quran.ayahTotal - 1), isFalse);
+      expect(progress.completedKhatmas, 1);
+
+      final again = QuranProgress();
+      await again.load();
+      expect(again.bookmark, Quran.ayahTotal - 1);
+      expect(again.completedKhatmas, 1);
+      expect(again.khatma, isNull);
+    });
+
+    test('a new plan starts from Al-Fatiha; stopping keeps the bookmark',
+        () async {
+      SharedPreferences.setMockInitialValues({'quran_bookmark_v1': 300});
+      final progress = QuranProgress();
+      await progress.load();
+      expect(progress.bookmark, 300);
+      await progress.startKhatma(10);
+      expect(progress.bookmark, isNull);
+      expect(progress.khatma?.days, 10);
+      await progress.setBookmark(42);
+      await progress.stopKhatma();
+      expect(progress.khatma, isNull);
+      expect(progress.bookmark, 42);
+    });
+  });
+
+  group('screens', () {
+    final l10n = AppLang.en.l10n;
+
+    // A layout overflow throws and fails the test.
+    for (final lang in AppLang.values) {
+      testWidgets('Quran tab and reader fit a narrow phone in ${lang.code}', (
+        tester,
+      ) async {
+        await tester.runAsync(Quran.load);
+        final c = await startController(tester, {'umrah_app_lang': lang.code});
+        final t = lang.l10n;
+        // The space left between the app's top bar and bottom navigation.
+        await showScreen(
+          tester,
+          c,
+          () => QuranTab(controller: c),
+          lang: lang,
+          size: const Size(320, 640.0 - 60 - 61),
+        );
+        expect(find.text(t.khatmaTitle), findsOneWidget);
+        // The list scrolls under the khatma card; the search box has a
+        // Scrollable of its own, further down the tree.
+        final list = find.byType(Scrollable).first;
+        Future<void> scrollTo(Finder target) async {
+          await tester.scrollUntilVisible(target, 150, scrollable: list);
+          await tester.pumpAndSettle();
+        }
+
+        await tester.tap(find.text(t.khatmaDays(7)));
+        await tester.pump();
+        await tester.tap(find.text(t.khatmaStart));
+        await tester.pumpAndSettle();
+        expect(c.quranProgress.khatma?.days, 7);
+        expect(find.text(t.khatmaDayOf(1, 7)), findsOneWidget);
+        expect(find.text(t.khatmaOnTrack), findsOneWidget);
+
+        await scrollTo(find.text(quran.sura(1).name(lang)));
+        await tester.ensureVisible(find.text(t.juzList, skipOffstage: false));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.juzList));
+        await tester.pumpAndSettle();
+        await scrollTo(find.text(t.juzN(2)));
+
+        // Back to the top for the search box.
+        await tester.drag(list, const Offset(0, 3000));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'الكوثر');
+        await tester.pumpAndSettle();
+        // The search box holds the same Arabic name, hence the ListTile.
+        await scrollTo(
+          find.widgetWithText(ListTile, quran.sura(108).name(lang)),
+        );
+        await scrollTo(find.text(t.ayahMatches(1)));
+
+        // The reader, down to the next-sura button and the source.
+        await tester.ensureVisible(
+          find.text(t.startReading, skipOffstage: false),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.startReading));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('ayah-1-1')), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text(t.quranSource),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(
+          find.text(t.nextSura(quran.sura(2).name(lang))),
+          findsOneWidget,
+        );
+
+        await tester.ensureVisible(find.byKey(const ValueKey('ayah-1-7')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('ayah-1-7')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.markStoppedHere));
+        await tester.pumpAndSettle();
+        expect(c.quranProgress.bookmark, quran.index(1, 7));
+        expect(find.text(t.bookmarkHere), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('"Continue reading" opens the ayah after the bookmark', (
+      tester,
+    ) async {
+      await tester.runAsync(Quran.load);
+      final c = await startController(tester, {
+        'quran_bookmark_v1': quran.index(18, 9),
+      });
+      await showScreen(tester, c, () => QuranTab(controller: c));
+      await tester.tap(find.text(l10n.continueReading));
+      await tester.pumpAndSettle();
+      expect(find.text('Al-Kahf'), findsOneWidget);
+      expect(find.byKey(const ValueKey('ayah-18-10')), findsOneWidget);
+    });
+
+    testWidgets('the reader opens at the chosen ayah, far into a sura', (
+      tester,
+    ) async {
+      final c = await startController(tester);
+      await showScreen(
+        tester,
+        c,
+        () => QuranReader(controller: c, quran: quran, sura: 2, startAya: 255),
+        inScaffold: false,
+      );
+      expect(find.byKey(const ValueKey('ayah-2-255')), findsOneWidget);
+      expect(find.byKey(const ValueKey('ayah-2-1')), findsNothing);
+    });
+
+    testWidgets('marking the last ayah completes the khatma', (tester) async {
+      final c = await startController(tester, {
+        'quran_khatma_v1': jsonEncode(
+          Khatma(start: DateTime.now(), days: 30).toJson(),
+        ),
+      });
+      expect(c.quranProgress.khatma, isNotNull);
+      await showScreen(
+        tester,
+        c,
+        () => QuranReader(controller: c, quran: quran, sura: 114, startAya: 6),
+        inScaffold: false,
+      );
+      await tester.tap(find.byKey(const ValueKey('ayah-114-6')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.markStoppedHere));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.khatmaDone), findsOneWidget);
+      expect(c.quranProgress.completedKhatmas, 1);
+
+      await tester.tap(find.text(l10n.khatmaNew));
+      await tester.pumpAndSettle();
+      expect(c.quranProgress.khatma?.days, 30);
+      expect(c.quranProgress.bookmark, isNull);
+    });
+  });
+}

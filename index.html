@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>جامع أدعية العمرة والقرآن والسنة النبوية</title>
+  
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#071012" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="أدعية العمرة" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <style>
+    :root, [data-theme="dark-gold"] {
+      --bg: #071012;
+      --card-bg: #0f1e20;
+      --card-inner: #15292c;
+      --tabs-bg: #0b1719;
+      --tab-inactive-bg: rgba(255, 255, 255, 0.02);
+      --gold: #d4af37;
+      --gold-light: #f5e298;
+      --text: #f3f6f6;
+      --dua-color: #ffffff;
+      --subtext: #9eb5b8;
+      --border: rgba(212, 175, 55, 0.35);
+      --btn-prev-bg: #172a2d;
+      --btn-prev-text: #e2ecec;
+      --btn-sec-bg: #133336;
+      --btn-sec-text: #d1e7e7;
+      --status-bg: rgba(212, 175, 55, 0.12);
+      --sound-btn-bg: #132b2e;
+      --stop-btn-bg: #1e2528;
+      --stop-btn-text: #cbd5e1;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light-white"] {
+      --bg: #f4f6f8;
+      --card-bg: #ffffff;
+      --card-inner: #f0f4f7;
+      --tabs-bg: #e2e8f0;
+      --tab-inactive-bg: #ffffff;
+      --gold: #b4860b;
+      --gold-light: #8a6300;
+      --text: #0f172a;
+      --dua-color: #0f172a;
+      --subtext: #475569;
+      --border: rgba(180, 134, 11, 0.4);
+      --btn-prev-bg: #e2e8f0;
+      --btn-prev-text: #1e293b;
+      --btn-sec-bg: #e6f4f1;
+      --btn-sec-text: #065f46;
+      --status-bg: rgba(180, 134, 11, 0.12);
+      --sound-btn-bg: #ffffff;
+      --stop-btn-bg: #f1f5f9;
+      --stop-btn-text: #334155;
+      --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="islamic-green"] {
+      --bg: #041d15;
+      --card-bg: #082d21;
+      --card-inner: #0d3d2d;
+      --tabs-bg: #052218;
+      --tab-inactive-bg: rgba(255, 255, 255, 0.04);
+      --gold: #d4af37;
+      --gold-light: #fde68a;
+      --text: #ecfdf5;
+      --dua-color: #ffffff;
+      --subtext: #a7f3d0;
+      --border: rgba(212, 175, 55, 0.45);
+      --btn-prev-bg: #0d3d2d;
+      --btn-prev-text: #d1fae5;
+      --btn-sec-bg: #0b4635;
+      --btn-sec-text: #a7f3d0;
+      --status-bg: rgba(16, 185, 129, 0.16);
+      --sound-btn-bg: #0b3b2c;
+      --stop-btn-bg: #0f382b;
+      --stop-btn-text: #d1fae5;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="warm-parchment"] {
+      --bg: #f5efe2;
+      --card-bg: #fbf8f1;
+      --card-inner: #efe6d5;
+      --tabs-bg: #e5dac3;
+      --tab-inactive-bg: #fbf8f1;
+      --gold: #9a6b16;
+      --gold-light: #784f08;
+      --text: #2c2214;
+      --dua-color: #1f170d;
+      --subtext: #5c4b35;
+      --border: rgba(154, 107, 22, 0.4);
+      --btn-prev-bg: #e5dac3;
+      --btn-prev-text: #2c2214;
+      --btn-sec-bg: #e8dec8;
+      --btn-sec-text: #5c4214;
+      --status-bg: rgba(154, 107, 22, 0.12);
+      --sound-btn-bg: #fbf8f1;
+      --stop-btn-bg: #ebe2cf;
+      --stop-btn-text: #3f311d;
+      --card-shadow: 0 8px 22px rgba(44, 34, 20, 0.09);
+    }
+
+    /* Top 2 Single Buttons Bar: Language Toggle + Theme Cycle */
+    .top-utility-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0 2px;
+    }
+    .utility-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 0.80rem;
+      font-weight: bold;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    .utility-btn:active { transform: scale(0.97); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 10px 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header { text-align: center; }
+    .header h1 {
+      margin: 2px 0 4px;
+      color: var(--gold);
+      font-size: 1.18rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .reciter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 3px 10px;
+      border-radius: 16px;
+      font-size: 0.76rem;
+      margin-bottom: 2px;
+    }
+
+    /* Action Buttons */
+    .btn-bar-top {
+      display: flex;
+      gap: 6px;
+    }
+    .download-all-btn {
+      background: linear-gradient(135deg, #0e332a, #164e3f);
+      color: #a7f3d0;
+      border: 1.5px solid #10b981;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      width: 100%;
+    }
+    .download-all-btn:active { transform: scale(0.97); }
+    .download-progress {
+      width: 100%;
+      height: 5px;
+      background: #15292c;
+      border-radius: 3px;
+      overflow: hidden;
+      display: none;
+    }
+    .download-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #10b981;
+      transition: width 0.2s ease;
+    }
+
+    /* Sound Control Bar */
+    .sound-control-panel {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sound-toggle {
+      flex: 1.8;
+      background: var(--sound-btn-bg);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold-light);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    .btn-stop-audio {
+      flex: 1;
+      background: var(--stop-btn-bg);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      color: var(--stop-btn-text);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      touch-action: manipulation;
+    }
+
+    /* 4 Tabs Grid Container (2x2 for effortless mobile touch) */
+    .tabs-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--tabs-bg);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .tab-btn {
+      padding: 9px 6px;
+      font-size: 0.80rem;
+      font-weight: bold;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      color: var(--subtext);
+      background: var(--tab-inactive-bg);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+    }
+    .sub-filter-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      background: var(--tabs-bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .sub-pill {
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: bold;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--subtext);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-pill.active {
+      background: var(--gold);
+      color: #071012;
+      border-color: var(--gold);
+    }
+    .tasbih-counter-btn {
+      display: none;
+      margin: 8px auto 0;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid #10b981;
+      color: #a7f3d0;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .tasbih-counter-btn:active { transform: scale(0.95); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b89326);
+      color: #071012;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .counter {
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .status-bar {
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--status-bg);
+      color: var(--gold-light);
+      text-align: center;
+      min-height: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      box-shadow: var(--card-shadow);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .card-top {
+      font-size: 1.12rem;
+      font-weight: bold;
+      color: var(--gold-light);
+      line-height: 1.5;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+    }
+    .badge-sub {
+      display: inline-block;
+      margin-top: 4px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+    .card-body {
+      margin: auto 0;
+      padding: 12px 2px;
+    }
+/* v19: Font scaling, Search & Favorites, Lap Tracker, Card Mini Tools */
+    .dua-text {
+      font-size: var(--dua-font-size, 1.28rem);
+      line-height: 2.15;
+      color: var(--dua-color);
+      font-weight: 500;
+    }
+    .search-fav-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      padding-inline-end: 30px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--subtext); }
+    .search-clear-btn {
+      position: absolute;
+      inset-inline-end: 6px;
+      background: transparent;
+      border: none;
+      color: var(--subtext);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+    }
+    .fav-filter-btn {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .fav-filter-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b89326);
+      color: #071012;
+      border-color: var(--gold);
+    }
+    .lap-tracker-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+    .lap-tracker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lap-mode-group {
+      display: flex;
+      gap: 5px;
+    }
+    .lap-mode-btn {
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--subtext);
+      font-size: 0.76rem;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .lap-mode-btn.active {
+      background: var(--gold);
+      color: #071012;
+      border-color: var(--gold);
+    }
+    .lap-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lap-tap-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #10b981;
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .lap-tap-btn.done {
+      background: #065f46;
+      color: #ffffff;
+    }
+    .lap-tap-btn:active { transform: scale(0.97); }
+    .lap-reset-btn {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--stop-btn-bg);
+      color: var(--stop-btn-text);
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .card-tools-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    .font-btn-group {
+      display: flex;
+      gap: 5px;
+    }
+    .card-mini-btn {
+      padding: 4px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .card-mini-btn:active { transform: scale(0.94); }
+    .card-mini-btn.fav-active {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: var(--gold);
+      color: #fde047;
+    }
+    .card {
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .card-hint {
+      background: var(--card-inner);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: var(--subtext);
+      line-height: 1.55;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .controls-main {
+      display: flex;
+      gap: 10px;
+    }
+    button.action-btn {
+      border: none;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease;
+      touch-action: manipulation;
+      min-height: 50px;
+    }
+    button.action-btn:active {
+      transform: scale(0.97);
+    }
+    .btn-prev {
+      background: var(--btn-prev-bg);
+      color: var(--btn-prev-text);
+      flex: 1;
+    }
+    .btn-next {
+      background: linear-gradient(135deg, #d4af37, #c19b26);
+      color: #0b1517;
+      flex: 1.8;
+      font-size: 1.08rem;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+    }
+    .btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      width: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div style="display: flex; justify-content: center; margin-bottom: 6px;">
+        <img src="data:image/webp;base64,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" width="76" height="76" decoding="async" alt="شعار التطبيق" style="width: 76px; height: 76px; border-radius: 18px; border: 1.5px solid var(--gold); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);" />
+      </div>
+      <h1 id="appTitle">جامع أدعية العمرة والقرآن والسنة</h1>
+      <div class="top-utility-bar">
+        <button class="utility-btn" id="langToggleBtn" onclick="toggleAppLanguage()">🌐 English</button>
+        <button class="utility-btn" id="themeCycleBtn" onclick="cycleAppTheme()">🎨 المظهر: ليلي ذهبي</button>
+      </div>
+    </div>
+
+    <!-- PWA Install Button (shows if installable) -->
+    <button id="pwaInstallBtn" class="download-all-btn" style="display:none; background: linear-gradient(135deg, #d4af37, #b89326); color: #071012; margin-bottom: 2px;" onclick="triggerPWAInstall()">
+      📲 تثبيت التطبيق على شاشة الهاتف (تطبيق ويب مستقل)
+    </button>
+
+    <!-- زر تحميل وحفظ التلاوات أوفلاين -->
+    <button class="download-all-btn" id="cacheBtn" onclick="downloadAllQuranAudio()">
+      📥 حفظ تلاوات القرآن كاملة أوفلاين (للعمل في الحرم بدون نت)
+    </button>
+    <div class="download-progress" id="progressWrap">
+      <div class="download-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- زر كتم الصوت والتشغيل الواضح والصريح -->
+    <div class="sound-control-panel">
+      <button id="muteToggleBtn" class="btn-sound-toggle" onclick="toggleMuteState()">
+        🔊 الصوت التلقائي: مفعّل
+      </button>
+      <button class="btn-stop-audio" id="btnStop" onclick="stopAllPlayback()">
+        ⏹️ إيقاف
+      </button>
+    </div>
+
+
+    <!-- شريط البحث الفوري والمفضلة -->
+    <div class="search-fav-bar">
+      <div class="search-input-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="🔍 ابحث في جميع الأدعية..." oninput="onSearchInput()" />
+        <button id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()" aria-label="Clear">✕</button>
+      </div>
+      <button id="favFilterBtn" class="fav-filter-btn" onclick="toggleFavoritesView()">⭐ المفضلة (0)</button>
+    </div>
+
+    <!-- 8 Sections Switcher -->
+    <div class="tabs-container">
+      <button class="tab-btn active" id="tabUmrah" onclick="switchSection('umrah')">
+        🕋 مناسك العمرة (12)
+      </button>
+      <button class="tab-btn" id="tabAdhkar" onclick="switchSection('adhkar')">
+        🌅 الصباح والمساء (20)
+      </button>
+      <button class="tab-btn" id="tabQuran" onclick="switchSection('quran')">
+        📖 القرآن الكريم (73)
+      </button>
+      <button class="tab-btn" id="tabSunnah" onclick="switchSection('sunnah')">
+        📿 جوامع السنة (29)
+      </button>
+      <button class="tab-btn" id="tabFamily" onclick="switchSection('family')">
+        👨‍👩‍👧‍👦 الزوجة والأولاد (16)
+      </button>
+      <button class="tab-btn" id="tabKinship" onclick="switchSection('kinship')">
+        🌿 الأرحام والأقارب (11)
+      </button>
+      <button class="tab-btn" id="tabFriends" onclick="switchSection('friends')">
+        🤝 الأهل والأصدقاء (12)
+      </button>
+      <button class="tab-btn" id="tabUmmahDeceased" onclick="switchSection('ummahDeceased')">
+        🌍 الأمة والمتوفى (27)
+      </button>
+    </div>
+
+    <!-- شريط التصنيف الفرعي السريع للأبواب المركبة -->
+    <div id="subFilterBar" class="sub-filter-bar"></div>
+
+    <!-- عدّاد أشواط الطواف والسعي (يظهر في قسم العمرة) -->
+    <div id="lapTrackerBox" class="lap-tracker-box">
+      <div class="lap-tracker-header">
+        <span id="lapTrackerTitle" style="font-size:0.78rem; font-weight:bold; color:var(--gold-light);">🧭 عدّاد الأشواط (7 أشواط)</span>
+        <div class="lap-mode-group">
+          <button id="lapModeTawaf" class="lap-mode-btn active" onclick="setLapMode('tawaf')">🕋 الطواف</button>
+          <button id="lapModeSai" class="lap-mode-btn" onclick="setLapMode('sai')">⛰️ السعي</button>
+        </div>
+      </div>
+      <div class="lap-controls-row">
+        <button id="lapTapBtn" class="lap-tap-btn" onclick="incrementLap()">🕋 الطواف: شوط 0 من 7 (اضغط للعدّ)</button>
+        <button id="lapResetBtn" class="lap-reset-btn" onclick="resetLap()">↺ تصفير</button>
+      </div>
+    </div>
+
+    <div class="counter" id="cardCounter">بطاقة 1 من 12</div>
+    <div class="status-bar" id="statusMessage">جاهز - اضغط "التالي والتشغيل" للاستماع</div>
+
+    <div class="card" id="duaCard">
+      <div class="card-tools-row">
+        <div class="font-btn-group">
+          <button class="card-mini-btn" id="fontDecBtn" onclick="adjustFontSize(-0.1)" title="تصغير الخط">أ-</button>
+          <button class="card-mini-btn" id="fontIncBtn" onclick="adjustFontSize(0.1)" title="تكبير الخط">أ+</button>
+        </div>
+        <button class="card-mini-btn" id="cardFavBtn" onclick="toggleCurrentFavorite()">☆ مفضلة</button>
+      </div>
+      <div class="card-top">
+        <div id="stageTitle">...</div>
+        <div class="badge-sub" id="stageBadge">...</div>
+      </div>
+      <div class="card-body">
+        <div class="dua-text" id="duaText">...</div>
+        <button id="tasbihBtn" class="tasbih-counter-btn" onclick="incrementTasbih()">🔄 عدّاد التكرار: 0 / 3</button>
+      </div>
+      <div class="card-hint" id="hintText">...</div>
+    </div>
+
+    <audio id="quranAudio" playsinline></audio>
+
+    <div class="controls-main">
+      <button class="action-btn btn-prev" id="btnPrev" onclick="prevCard()">السابق</button>
+      <button class="action-btn btn-next" id="btnNext" onclick="nextCard()">التالي والتشغيل 🔊</button>
+    </div>
+
+    <button class="action-btn btn-secondary" id="btnReplay" onclick="playCurrent(true)">إعادة الاستماع للدعاء 🔄</button>
+  </div>
+
+  <script src="duas-data.js?v=20"></script>
+  <script>
+    let currentSubFilter = 'all';
+    let currentSection = 'umrah';
+    let isFavoritesMode = false;
+    let searchQuery = '';
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    let favoriteKeys = new Set(Array.isArray(safeGetJSON('umrah_favorites_v1', [])) ? safeGetJSON('umrah_favorites_v1', []) : []);
+    let duaFontSize = parseFloat(localStorage.getItem('umrah_font_scale') || '1.28') || 1.28;
+    let lapState = safeGetJSON('umrah_lap_state', { mode: 'tawaf', tawaf: 0, sai: 0 });
+    let wakeLockSentinel = null;
+    const AUDIO_CACHE_NAME = 'umrah-duas-audio-v1';
+    let preloadAudio = null;
+    function getPreloadAudio() {
+      if (!preloadAudio) {
+        preloadAudio = new Audio();
+        preloadAudio.preload = 'auto';
+      }
+      return preloadAudio;
+    }
+
+    function vibrateTap() {
+      if (navigator.vibrate) { try { navigator.vibrate(22); } catch (e) {} }
+    }
+    function vibrateComplete() {
+      if (navigator.vibrate) { try { navigator.vibrate([35, 55, 80]); } catch (e) {} }
+    }
+
+    async function acquireWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        if (!wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+        }
+      } catch (e) {}
+    }
+    async function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+      }
+    }
+
+    function stripArabicDiacritics(str) {
+      return (str || '')
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .toLowerCase();
+    }
+
+    function getCardKey(card, secName, idx) {
+      if (card._key) return card._key;
+      return `${secName}::${card.title}`;
+    }
+
+    function getAllTaggedCards() {
+      const sections = [
+        ['umrah', umrahCards],
+        ['adhkar', adhkarCards],
+        ['quran', quranCards],
+        ['sunnah', sunnahCards],
+        ['family', familyCards],
+        ['kinship', kinshipCards],
+        ['friends', friendsCards],
+        ['ummahDeceased', ummahDeceasedCards]
+      ];
+      const all = [];
+      for (const [sec, arr] of sections) {
+        arr.forEach((c, idx) => {
+          const resolved = (sec === 'adhkar') ? resolveCardForCurrentTime(c, true) : c;
+          all.push(Object.assign({}, resolved, { _key: getCardKey(c, sec, idx), _sec: sec }));
+        });
+      }
+      return all;
+    }
+
+    function applyFontSizeUI() {
+      duaFontSize = Math.max(1.0, Math.min(1.9, Math.round(duaFontSize * 100) / 100));
+      document.documentElement.style.setProperty('--dua-font-size', duaFontSize + 'rem');
+      localStorage.setItem('umrah_font_scale', String(duaFontSize));
+    }
+
+    function adjustFontSize(delta) {
+      duaFontSize += delta;
+      applyFontSizeUI();
+      vibrateTap();
+    }
+
+    function saveLastPosition() {
+      if (isFavoritesMode || searchQuery.trim()) return;
+      try {
+        localStorage.setItem('umrah_last_pos', JSON.stringify({
+          section: currentSection,
+          subFilter: currentSubFilter,
+          index: currentIndex
+        }));
+      } catch (e) {}
+    }
+
+    function updateMediaSession(card) {
+      if (!('mediaSession' in navigator) || !card) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: card.title,
+          artist: card.badge || (currentLang === 'ar' ? 'جامع أدعية العمرة' : 'Umrah Duas'),
+          album: i18n[currentLang].title,
+          artwork: [
+            { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+          ]
+        });
+        navigator.mediaSession.setActionHandler('play', () => playCurrent(true));
+        navigator.mediaSession.setActionHandler('pause', () => stopAllPlayback());
+        navigator.mediaSession.setActionHandler('stop', () => stopAllPlayback());
+        navigator.mediaSession.setActionHandler('previoustrack', () => prevCard());
+        navigator.mediaSession.setActionHandler('nexttrack', () => nextCard());
+      } catch (e) {}
+    }
+
+    function renderLapTracker() {
+      const box = document.getElementById('lapTrackerBox');
+      if (!box) return;
+      if (currentSection !== 'umrah' || isFavoritesMode || searchQuery.trim()) {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'flex';
+      const mode = lapState.mode || 'tawaf';
+      const count = lapState[mode] || 0;
+      document.getElementById('lapTrackerTitle').innerText = currentLang === 'ar'
+        ? '🧭 عدّاد الأشواط (7 أشواط)'
+        : '🧭 7-Lap Ritual Counter';
+      const btnT = document.getElementById('lapModeTawaf');
+      const btnS = document.getElementById('lapModeSai');
+      btnT.classList.toggle('active', mode === 'tawaf');
+      btnS.classList.toggle('active', mode === 'sai');
+      btnT.innerText = currentLang === 'ar' ? `🕋 الطواف (${lapState.tawaf}/7)` : `🕋 Tawaf (${lapState.tawaf}/7)`;
+      btnS.innerText = currentLang === 'ar' ? `⛰️ السعي (${lapState.sai}/7)` : `⛰️ Sa'i (${lapState.sai}/7)`;
+
+      const tapBtn = document.getElementById('lapTapBtn');
+      const resetBtn = document.getElementById('lapResetBtn');
+      resetBtn.innerText = currentLang === 'ar' ? '↺ تصفير' : '↺ Reset';
+
+      const labelAr = mode === 'tawaf' ? '🕋 الطواف' : '⛰️ السعي';
+      const labelEn = mode === 'tawaf' ? '🕋 Tawaf' : "⛰️ Sa'i";
+      if (count >= 7) {
+        tapBtn.classList.add('done');
+        tapBtn.innerText = currentLang === 'ar'
+          ? `✅ اكتمل ${labelAr} (7 / 7) — تقبّل الله`
+          : `✅ ${labelEn} Completed (7 / 7)`;
+      } else {
+        tapBtn.classList.remove('done');
+        tapBtn.innerText = currentLang === 'ar'
+          ? `${labelAr}: شوط ${count} من 7 (اضغط بعد كل شوط)`
+          : `${labelEn}: Lap ${count} of 7 (Tap per lap)`;
+      }
+    }
+
+    function setLapMode(mode) {
+      lapState.mode = mode;
+      localStorage.setItem('umrah_lap_state', JSON.stringify(lapState));
+      vibrateTap();
+      renderLapTracker();
+    }
+
+    function incrementLap() {
+      const mode = lapState.mode || 'tawaf';
+      if ((lapState[mode] || 0) < 7) {
+        lapState[mode] = (lapState[mode] || 0) + 1;
+        localStorage.setItem('umrah_lap_state', JSON.stringify(lapState));
+        if (lapState[mode] === 7) vibrateComplete();
+        else vibrateTap();
+        renderLapTracker();
+      }
+    }
+
+    function resetLap() {
+      const mode = lapState.mode || 'tawaf';
+      lapState[mode] = 0;
+      localStorage.setItem('umrah_lap_state', JSON.stringify(lapState));
+      vibrateTap();
+      renderLapTracker();
+    }
+
+    function updateFavFilterButton() {
+      const btn = document.getElementById('favFilterBtn');
+      if (!btn) return;
+      btn.classList.toggle('active', isFavoritesMode);
+      btn.innerText = currentLang === 'ar'
+        ? `⭐ المفضلة (${favoriteKeys.size})`
+        : `⭐ Favorites (${favoriteKeys.size})`;
+    }
+
+    function toggleFavoritesView() {
+      stopAllPlayback();
+      isFavoritesMode = !isFavoritesMode;
+      currentIndex = 0;
+      updateFavFilterButton();
+      renderSubFilterBar();
+      renderLapTracker();
+      renderCard();
+      if (isFavoritesMode) {
+        setStatus(currentLang === 'ar'
+          ? `⭐ عرض الأدعية المفضلة (${favoriteKeys.size})`
+          : `⭐ Showing Favorites (${favoriteKeys.size})`);
+      } else {
+        setStatus(i18n[currentLang].readyStatus);
+      }
+    }
+
+    function toggleCurrentFavorite() {
+      const list = getActiveList();
+      const card = list[currentIndex];
+      if (!card || card._empty) return;
+      const key = card._key || getCardKey(card, currentSection, currentIndex);
+      if (favoriteKeys.has(key)) {
+        favoriteKeys.delete(key);
+      } else {
+        favoriteKeys.add(key);
+      }
+      localStorage.setItem('umrah_favorites_v1', JSON.stringify(Array.from(favoriteKeys)));
+      vibrateTap();
+      updateFavFilterButton();
+      if (isFavoritesMode && currentIndex >= getActiveList().length) {
+        currentIndex = Math.max(0, getActiveList().length - 1);
+      }
+      renderCard();
+    }
+
+    function onSearchInput() {
+      const inp = document.getElementById('searchInput');
+      const clr = document.getElementById('searchClearBtn');
+      searchQuery = inp ? inp.value : '';
+      if (clr) clr.style.display = searchQuery ? 'block' : 'none';
+      stopAllPlayback();
+      currentIndex = 0;
+      renderSubFilterBar();
+      renderLapTracker();
+      renderCard();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('searchInput');
+      if (inp) inp.value = '';
+      onSearchInput();
+    }
+    let adhkarTimeOverride = null; // null = auto by clock, 'morning' or 'evening'
+
+    function getAutoAdhkarPeriod() {
+      const now = new Date();
+      const h = now.getHours();
+      // 4:00 AM (4) to 11:00 AM (10:59) -> Morning (أذكار الصباح)
+      if (h >= 4 && h < 11) return { mode: 'morning', inWindow: true };
+      // 4:00 PM (16) to 11:00 PM (22:59) -> Evening (أذكار المساء)
+      if (h >= 16 && h < 23) return { mode: 'evening', inWindow: true };
+      // Outside active windows: 11:00 AM..3:59 PM defaults to morning; 11:00 PM..3:59 AM defaults to evening
+      if (h >= 11 && h < 16) return { mode: 'morning', inWindow: false };
+      return { mode: 'evening', inWindow: false };
+    }
+
+    function getEffectiveAdhkarMode() {
+      if (adhkarTimeOverride === 'morning' || adhkarTimeOverride === 'evening') {
+        return { mode: adhkarTimeOverride, inWindow: getAutoAdhkarPeriod().inWindow, isManual: true };
+      }
+      const auto = getAutoAdhkarPeriod();
+      return { mode: auto.mode, inWindow: auto.inWindow, isManual: false };
+    }
+
+    function resolveCardForCurrentTime(card, forceAdhkar = false) {
+      if (!forceAdhkar && currentSection !== 'adhkar') return card;
+      const mode = getEffectiveAdhkarMode().mode;
+      const resolvedTitle = (mode === 'evening' ? card.titleEvening : card.titleMorning) || card.title;
+      const resolvedDua = (mode === 'evening' ? card.duaEvening : card.duaMorning) || card.dua;
+      const resolvedSpeech = (mode === 'evening' ? card.speechEvening : card.speechMorning) || card.speech;
+      return Object.assign({}, card, {
+        title: resolvedTitle,
+        dua: resolvedDua,
+        speech: resolvedSpeech
+      });
+    }
+    let currentTasbihCount = 0;
+    let currentIndex = 0;
+    let isMuted = false;
+    let isAutoAdvanceActive = false;
+    let autoAdvanceTimer = null;
+    let autoCountdownInterval = null;
+    let playbackSessionId = 0;
+    const quranAudio = document.getElementById('quranAudio');
+    window.currentUtterance = null;
+    const localAudioBlobCache = {};
+
+    let currentLang = localStorage.getItem('umrah_app_lang') || 'ar';
+    let currentThemeIndex = 0;
+    let isAudioCached = false;
+
+    const themesList = [
+      { id: 'dark-gold', ar: '🌑 ليلي ذهبي', en: '🌑 Dark Gold', meta: '#071012' },
+      { id: 'islamic-green', ar: '🕌 أخضر إسلامي', en: '🕌 Islamic Green', meta: '#041d15' },
+      { id: 'light-white', ar: '☀️ أبيض نهاري', en: '☀️ Light White', meta: '#f4f6f8' },
+      { id: 'warm-parchment', ar: '📜 ورقي دافئ', en: '📜 Warm Parchment', meta: '#f5efe2' }
+    ];
+
+    const i18n = {
+      ar: {
+        title: 'جامع أدعية العمرة والقرآن والسنة',
+        langBtn: '🌐 English',
+        themePrefix: '🎨 المظهر: ',
+        installBtn: '📲 تثبيت التطبيق على شاشة الهاتف (تطبيق ويب مستقل)',
+        cacheBtn: '📥 حفظ تلاوات القرآن كاملة أوفلاين (للعمل في الحرم بدون نت)',
+        cacheDoneBtn: '✅ تم حفظ التلاوات كاملة أوفلاين 100% بنجاح!',
+        soundOn: '🔊 الصوت التلقائي: مفعّل',
+        soundOff: '🔇 الصوت التلقائي: صامت',
+        stopBtn: '⏹️ إيقاف',
+        tabUmrah: '🕋 مناسك العمرة (12)',
+        tabAdhkar: '🌅 الصباح والمساء (20)',
+        tabQuran: '📖 القرآن الكريم (73)',
+        tabSunnah: '📿 جوامع السنة (29)',
+        tabFamily: '👨‍👩‍👧‍👦 الزوجة والأولاد (16)',
+        tabKinship: '🌿 الأرحام والأقارب (11)',
+        tabFriends: '🤝 الأهل والأصدقاء (12)',
+        tabUmmahDeceased: '🌍 الأمة والمتوفى (27)',
+        prevBtn: 'السابق',
+        nextOn: 'التالي والتشغيل التلقائي 🔊',
+        nextOff: 'التالي (تقدم تلقائي صامت) ⏭️',
+        replayBtn: 'إعادة الاستماع للدعاء 🔄',
+        readyStatus: 'جاهز - اضغط "التالي والتشغيل التلقائي" للتنقل المستمر',
+        mutedStatus: '🔇 الوضع الصامت مفعّل - سيتقدم تلقائياً حسب مدة القراءة عند الضغط على التالي',
+        unmutedStatus: '🔊 تم تفعيل الصوت التلقائي',
+        stoppedStatus: '⏹️ تم إيقاف التشغيل والتنقل التلقائي',
+        secUmrahStatus: '🕋 تم فتح مناسك العمرة (12)',
+        secAdhkarStatus: '🌅 تم فتح أذكار الصباح والمساء الصحيحة (20)',
+        secQuranStatus: '📖 تم فتح أدعية القرآن الكريم (73)',
+        secSunnahStatus: '📿 تم فتح جوامع أدعية النبي ﷺ الصحيحة (29)',
+        secFamilyStatus: '👨‍👩‍👧‍👦 تم فتح أدعية الزوجة والأولاد والأسرة (16)',
+        secKinshipStatus: '🌿 تم فتح أدعية الأرحام والأعمام والأخوال (11)',
+        secFriendsStatus: '🤝 تم فتح أدعية الأهل والأصدقاء بظهر الغيب (12)',
+        secUmmahDeceasedStatus: '🌍 تم فتح أدعية عموم الأمة والمتوفى والجنائز (27)',
+        voiceLabel: '🎙️ صوت الأدعية:',
+        noMaleVoiceWarn: '⚠️ هاتفك لا يحتوي إلا على صوت أنثوي مثبت؛ حمّل صوتاً رجالياً من إعدادات نطق النص في هاتفك',
+        playingQuran: '🔊 يتلو الآن تلاوة القرآن الكريم...',
+        playingDua: '🔊 يتلو الآن بصوت القارئ الرجالي...',
+        doneCard: '✅ تم الاستماع للدعاء كاملاً - اضغط "التالي"',
+        doneUmrah: '🎉 أتممت مناسك العمرة كاملة، تقبل الله منا ومنكم.',
+        doneAdhkar: '🎉 أتممت أذكار الصباح والمساء، حفظك الله بحفظه.',
+        doneQuran: '🎉 أتممت جميع أدعية القرآن الكريم.',
+        doneSunnah: '🎉 أتممت جوامع أدعية النبي ﷺ، جعلها الله في ميزان حسناتك.'
+      },
+      en: {
+        title: 'Umrah, Quran & Sunnah Duas',
+        langBtn: '🌐 العربية',
+        themePrefix: '🎨 Theme: ',
+        installBtn: '📲 Install App on Home Screen (Standalone PWA)',
+        cacheBtn: '📥 Save All Quran Audio Offline (Works Without Internet)',
+        cacheDoneBtn: '✅ All Quran Audio Saved 100% Offline!',
+        soundOn: '🔊 Auto Audio: ON',
+        soundOff: '🔇 Auto Audio: MUTED',
+        stopBtn: '⏹️ Stop',
+        tabUmrah: '🕋 Umrah Rites (12)',
+        tabAdhkar: '🌅 Morning & Evening (20)',
+        tabQuran: '📖 Holy Quran (73)',
+        tabSunnah: '📿 Prophetic Sunnah (29)',
+        tabFamily: '👨‍👩‍👧‍👦 Spouse & Children (16)',
+        tabKinship: '🌿 Kinship & Relatives (11)',
+        tabFriends: '🤝 Family & Friends (12)',
+        tabUmmahDeceased: '🌍 Ummah & Deceased (27)',
+        prevBtn: 'Previous',
+        nextOn: 'Next & Auto-Play 🔊',
+        nextOff: 'Next (Silent Auto-Advance) ⏭️',
+        replayBtn: 'Replay Audio 🔄',
+        readyStatus: 'Ready - Tap "Next & Auto-Play" for continuous mode',
+        mutedStatus: '🔇 Muted - will auto-advance based on reading duration when Next is pressed',
+        unmutedStatus: '🔊 Auto audio enabled',
+        stoppedStatus: '⏹️ Playback & auto-advance stopped',
+        secUmrahStatus: '🕋 Opened Umrah Rites (12)',
+        secAdhkarStatus: '🌅 Opened Morning & Evening Adhkar (20)',
+        secQuranStatus: '📖 Opened Holy Quran Duas (73)',
+        secSunnahStatus: '📿 Opened Prophetic Sunnah Duas (29)',
+        secFamilyStatus: '👨‍👩‍👧‍👦 Opened Spouse & Children Duas (16)',
+        secKinshipStatus: '🌿 Opened Kinship & Relatives Duas (11)',
+        secFriendsStatus: '🤝 Opened Family & Friends Duas (12)',
+        secUmmahDeceasedStatus: '🌍 Opened Ummah & Deceased Duas (27)',
+        voiceLabel: '🎙️ Dua Male Voice:',
+        noMaleVoiceWarn: '⚠️ Only female Arabic TTS installed on device; install a male Arabic voice in phone TTS Settings',
+        playingQuran: '🔊 Reciting Holy Quran verse...',
+        playingDua: '🔊 Reciting Dua with Male Voice...',
+        doneCard: '✅ Finished listening - Tap "Next"',
+        doneUmrah: '🎉 Completed all Umrah Rites. May Allah accept your Umrah!',
+        doneAdhkar: '🎉 Completed Morning & Evening Adhkar.',
+        doneQuran: '🎉 Completed all Holy Quran Duas.',
+        doneSunnah: '🎉 Completed all Prophetic Sunnah Duas.'
+      }
+    };
+
+    function applyLanguageUI() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('appTitle').innerText = t.title;
+      document.getElementById('langToggleBtn').innerText = t.langBtn;
+      updateThemeButtonLabel();
+
+      const installBtn = document.getElementById('pwaInstallBtn');
+      if (installBtn) installBtn.innerText = t.installBtn;
+
+      const cacheBtn = document.getElementById('cacheBtn');
+      if (cacheBtn) cacheBtn.innerText = isAudioCached ? t.cacheDoneBtn : t.cacheBtn;
+
+      const muteBtn = document.getElementById('muteToggleBtn');
+      const btnNext = document.getElementById('btnNext');
+      if (isMuted) {
+        muteBtn.innerHTML = t.soundOff;
+        btnNext.innerHTML = t.nextOff;
+      } else {
+        muteBtn.innerHTML = t.soundOn;
+        btnNext.innerHTML = t.nextOn;
+      }
+
+      document.getElementById('btnStop').innerHTML = t.stopBtn;
+      const adhkarModeNow = getEffectiveAdhkarMode().mode;
+      const adhkarCountNow = adhkarCards.filter(c => !c.timeOfDay || c.timeOfDay === 'both' || c.timeOfDay === adhkarModeNow).length;
+      if (currentLang === 'ar') {
+        document.getElementById('tabUmrah').innerHTML = `🕋 مناسك العمرة (${umrahCards.length})`;
+        document.getElementById('tabAdhkar').innerHTML = adhkarModeNow === 'morning'
+          ? `🌅 أذكار الصباح (${adhkarCountNow})`
+          : `🌆 أذكار المساء (${adhkarCountNow})`;
+        document.getElementById('tabQuran').innerHTML = `📖 القرآن الكريم (${quranCards.length})`;
+        document.getElementById('tabSunnah').innerHTML = `📿 جوامع السنة (${sunnahCards.length})`;
+        document.getElementById('tabFamily').innerHTML = `👨‍👩‍👧‍👦 الزوجة والأولاد (${familyCards.length})`;
+        document.getElementById('tabKinship').innerHTML = `🌿 الأرحام والأقارب (${kinshipCards.length})`;
+        document.getElementById('tabFriends').innerHTML = `🤝 الأهل والأصدقاء (${friendsCards.length})`;
+        document.getElementById('tabUmmahDeceased').innerHTML = `🌍 الأمة والمتوفى (${ummahDeceasedCards.length})`;
+      } else {
+        document.getElementById('tabUmrah').innerHTML = `🕋 Umrah Rites (${umrahCards.length})`;
+        document.getElementById('tabAdhkar').innerHTML = adhkarModeNow === 'morning'
+          ? `🌅 Morning Adhkar (${adhkarCountNow})`
+          : `🌆 Evening Adhkar (${adhkarCountNow})`;
+        document.getElementById('tabQuran').innerHTML = `📖 Holy Quran (${quranCards.length})`;
+        document.getElementById('tabSunnah').innerHTML = `📿 Prophetic Sunnah (${sunnahCards.length})`;
+        document.getElementById('tabFamily').innerHTML = `👨‍👩‍👧‍👦 Spouse & Children (${familyCards.length})`;
+        document.getElementById('tabKinship').innerHTML = `🌿 Kinship & Relatives (${kinshipCards.length})`;
+        document.getElementById('tabFriends').innerHTML = `🤝 Family & Friends (${friendsCards.length})`;
+        document.getElementById('tabUmmahDeceased').innerHTML = `🌍 Ummah & Deceased (${ummahDeceasedCards.length})`;
+      }
+      const sInp = document.getElementById('searchInput');
+      if (sInp) sInp.placeholder = currentLang === 'ar' ? '🔍 ابحث في جميع الأدعية...' : '🔍 Search all Duas...';
+      updateFavFilterButton();
+      renderLapTracker();
+      renderSubFilterBar();
+      document.getElementById('btnPrev').innerText = t.prevBtn;
+      document.getElementById('btnReplay').innerHTML = t.replayBtn;
+
+
+      renderCard();
+      setStatus(isMuted ? t.mutedStatus : t.readyStatus);
+    }
+
+    function toggleAppLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('umrah_app_lang', currentLang);
+      applyLanguageUI();
+    }
+
+    function updateThemeButtonLabel() {
+      const themeObj = themesList[currentThemeIndex];
+      const prefix = i18n[currentLang].themePrefix;
+      const label = currentLang === 'ar' ? themeObj.ar : themeObj.en;
+      document.getElementById('themeCycleBtn').innerText = prefix + label;
+    }
+
+    function applyThemeByIndex(idx) {
+      currentThemeIndex = (idx + themesList.length) % themesList.length;
+      const themeObj = themesList[currentThemeIndex];
+      document.documentElement.setAttribute('data-theme', themeObj.id);
+      localStorage.setItem('umrah_app_theme', themeObj.id);
+      updateThemeButtonLabel();
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', themeObj.meta);
+      }
+    }
+
+    function cycleAppTheme() {
+      applyThemeByIndex(currentThemeIndex + 1);
+    }
+
+    function clearAutoTimers() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      if (autoCountdownInterval) {
+        clearInterval(autoCountdownInterval);
+        autoCountdownInterval = null;
+      }
+    }
+
+    function stopMediaOnly() {
+      playbackSessionId++;
+      clearAutoTimers();
+      if (quranAudio) {
+        quranAudio.onended = null;
+        quranAudio.onerror = null;
+        quranAudio.pause();
+        try { quranAudio.currentTime = 0; } catch (e) {}
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function stopAllPlayback() {
+      isAutoAdvanceActive = false;
+      stopMediaOnly();
+      releaseWakeLock();
+      setStatus(i18n[currentLang].stoppedStatus);
+    }
+
+    function scheduleAutoNext(delayMs, sessionId) {
+      if (sessionId !== undefined && sessionId !== playbackSessionId) return;
+      clearAutoTimers();
+      if (!isAutoAdvanceActive) return;
+
+      const activeSession = playbackSessionId;
+      const list = getActiveList();
+      if (currentIndex >= list.length - 1) {
+        isAutoAdvanceActive = false;
+        let doneMsg = i18n[currentLang].doneUmrah;
+        if (currentSection === 'quran') doneMsg = i18n[currentLang].doneQuran;
+        if (currentSection === 'adhkar') doneMsg = i18n[currentLang].doneAdhkar;
+        if (currentSection === 'sunnah') doneMsg = i18n[currentLang].doneSunnah;
+        setStatus(doneMsg);
+        return;
+      }
+
+      let remainingSec = Math.max(1, Math.ceil(delayMs / 1000));
+      const updateCountdownText = () => {
+        if (!isAutoAdvanceActive || activeSession !== playbackSessionId) return;
+        if (isMuted) {
+          setStatus(currentLang === 'ar'
+            ? `🔇 وضع القراءة الصامتة التلقائي — الانتقال للبطاقة التالية خلال ${remainingSec} ث...`
+            : `🔇 Silent auto-advance — moving to next card in ${remainingSec}s...`);
+        } else {
+          setStatus(currentLang === 'ar'
+            ? `⏭️ اكتملت التلاوة — الانتقال للبطاقة التالية خلال ${remainingSec} ث...`
+            : `⏭️ Finished — moving to next card in ${remainingSec}s...`);
+        }
+      };
+
+      updateCountdownText();
+      autoCountdownInterval = setInterval(() => {
+        if (!isAutoAdvanceActive || activeSession !== playbackSessionId) {
+          clearInterval(autoCountdownInterval);
+          autoCountdownInterval = null;
+          return;
+        }
+        remainingSec--;
+        if (remainingSec > 0) {
+          updateCountdownText();
+        } else {
+          clearInterval(autoCountdownInterval);
+          autoCountdownInterval = null;
+        }
+      }, 1000);
+
+      autoAdvanceTimer = setTimeout(() => {
+        clearAutoTimers();
+        if (!isAutoAdvanceActive || activeSession !== playbackSessionId) return;
+        if (currentIndex < getActiveList().length - 1) {
+          currentIndex++;
+          renderCard();
+          playCurrent();
+        } else {
+          isAutoAdvanceActive = false;
+        }
+      }, delayMs);
+    }
+
+    function toggleMuteState() {
+      const t = i18n[currentLang];
+      const wasAutoActive = isAutoAdvanceActive;
+      isMuted = !isMuted;
+      const btn = document.getElementById('muteToggleBtn');
+      const btnNext = document.getElementById('btnNext');
+      if (isMuted) {
+        stopMediaOnly();
+        btn.innerHTML = t.soundOff;
+        btn.style.background = '#2a1717';
+        btn.style.borderColor = '#ef4444';
+        btn.style.color = '#fca5a5';
+        btnNext.innerHTML = t.nextOff;
+        if (wasAutoActive) {
+          isAutoAdvanceActive = true;
+          playCurrent();
+        } else {
+          setStatus(t.mutedStatus);
+        }
+      } else {
+        stopMediaOnly();
+        btn.innerHTML = t.soundOn;
+        btn.style.background = 'var(--sound-btn-bg)';
+        btn.style.borderColor = 'var(--border)';
+        btn.style.color = 'var(--gold-light)';
+        btnNext.innerHTML = t.nextOn;
+        setStatus(t.unmutedStatus);
+        if (wasAutoActive) {
+          isAutoAdvanceActive = true;
+        }
+        playCurrent();
+      }
+    }
+
+    const subFilterConfigs = {
+      family: [
+        { id: 'all', ar: 'الكل (16)', en: 'All (16)' },
+        { id: 'quran', ar: 'قرآنية (5)', en: 'Quranic (5)' },
+        { id: 'spouse', ar: 'الزوجة والألفة (5)', en: 'Spouse (5)' },
+        { id: 'children', ar: 'تحصين الأولاد (6)', en: 'Children (6)' }
+      ],
+      kinship: [
+        { id: 'all', ar: 'الكل (11)', en: 'All (11)' },
+        { id: 'general', ar: 'صلة الأرحام (3)', en: 'General (3)' },
+        { id: 'paternal', ar: 'الأعمام والعمات (4)', en: 'Paternal (4)' },
+        { id: 'maternal', ar: 'الأخوال والخالات (4)', en: 'Maternal (4)' }
+      ],
+      friends: [
+        { id: 'all', ar: 'الكل (12)', en: 'All (12)' },
+        { id: 'success', ar: 'التوفيق والرزق (4)', en: 'Success (4)' },
+        { id: 'relief', ar: 'تفريج الكروب (4)', en: 'Relief (4)' },
+        { id: 'healing', ar: 'الشفاء والعافية (4)', en: 'Healing (4)' }
+      ],
+      ummahDeceased: [
+        { id: 'all', ar: 'الكل (27)', en: 'All (27)' },
+        { id: 'ummah', ar: 'عموم الأمة (11)', en: 'Ummah (11)' },
+        { id: 'janazah', ar: 'صلاة الجنازة (5)', en: 'Funeral (5)' },
+        { id: 'childDeceased', ar: 'الصغير والسقط (2)', en: 'Child (2)' },
+        { id: 'grave', ar: 'القبر والآخرة (9)', en: 'Grave & Hereafter (9)' }
+      ]
+    };
+
+    function setAdhkarTimeMode(mode) {
+      stopAllPlayback();
+      adhkarTimeOverride = mode; // 'morning', 'evening', or null (auto)
+      currentIndex = 0;
+      renderSubFilterBar();
+      renderLapTracker();
+      renderCard();
+      const eff = getEffectiveAdhkarMode();
+      setStatus(currentLang === 'ar'
+        ? (eff.mode === 'morning'
+            ? '🌅 تم تفعيل أذكار الصباح (صيغة الصباح الصحيحة)'
+            : '🌆 تم تفعيل أذكار المساء (صيغة المساء الصحيحة)')
+        : (eff.mode === 'morning'
+            ? '🌅 Morning Adhkar activated (Morning phrasing)'
+            : '🌆 Evening Adhkar activated (Evening phrasing)'));
+    }
+
+    function renderSubFilterBar() {
+      const bar = document.getElementById('subFilterBar');
+      if (!bar) return;
+      if (isFavoritesMode || searchQuery.trim()) {
+        bar.style.display = 'none';
+        bar.innerHTML = '';
+        return;
+      }
+
+      if (currentSection === 'adhkar') {
+        const eff = getEffectiveAdhkarMode();
+        const autoInfo = getAutoAdhkarPeriod();
+        bar.style.display = 'flex';
+        bar.style.flexDirection = 'column';
+        bar.style.alignItems = 'center';
+        bar.style.gap = '6px';
+
+        const windowBadge = document.createElement('div');
+        windowBadge.style.fontSize = '0.73rem';
+        windowBadge.style.color = autoInfo.inWindow ? '#34d399' : 'var(--gold-light)';
+        windowBadge.style.fontWeight = 'bold';
+        if (currentLang === 'ar') {
+          windowBadge.innerText = autoInfo.inWindow
+            ? (eff.mode === 'morning'
+                ? '⏰ التوقيت النشط تلقائياً: أذكار الصباح (٤:٠٠ ص – ١١:٠٠ ص)'
+                : '⏰ التوقيت النشط تلقائياً: أذكار المساء (٤:٠٠ م – ١١:٠٠ م)')
+            : (eff.mode === 'morning'
+                ? '🕒 خارج أوقات الذروة (الصباح ٤–١١ ص | المساء ٤–١١ م) — معروض: الصباح'
+                : '🕒 خارج أوقات الذروة (الصباح ٤–١١ ص | المساء ٤–١١ م) — معروض: المساء');
+        } else {
+          windowBadge.innerText = autoInfo.inWindow
+            ? (eff.mode === 'morning'
+                ? '⏰ Active Window: Morning Adhkar (4:00 AM – 11:00 AM)'
+                : '⏰ Active Window: Evening Adhkar (4:00 PM – 11:00 PM)')
+            : (eff.mode === 'morning'
+                ? '🕒 Outside Peak Windows (AM 4–11 | PM 4–11) — Showing Morning'
+                : '🕒 Outside Peak Windows (AM 4–11 | PM 4–11) — Showing Evening');
+        }
+        bar.innerHTML = '';
+        bar.appendChild(windowBadge);
+
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.gap = '6px';
+        row.style.justifyContent = 'center';
+
+        const morningBtn = document.createElement('button');
+        morningBtn.className = 'sub-pill' + (eff.mode === 'morning' ? ' active' : '');
+        morningBtn.innerText = currentLang === 'ar' ? '🌅 أذكار الصباح (٤ ص - ١١ ص)' : '🌅 Morning (4 AM - 11 AM)';
+        morningBtn.onclick = () => setAdhkarTimeMode('morning');
+
+        const eveningBtn = document.createElement('button');
+        eveningBtn.className = 'sub-pill' + (eff.mode === 'evening' ? ' active' : '');
+        eveningBtn.innerText = currentLang === 'ar' ? '🌆 أذكار المساء (٤ م - ١١ م)' : '🌆 Evening (4 PM - 11 PM)';
+        eveningBtn.onclick = () => setAdhkarTimeMode('evening');
+
+        row.appendChild(morningBtn);
+        row.appendChild(eveningBtn);
+        bar.appendChild(row);
+        return;
+      }
+
+      bar.style.flexDirection = 'row';
+      const cfg = subFilterConfigs[currentSection];
+      if (!cfg) {
+        bar.style.display = 'none';
+        bar.innerHTML = '';
+        return;
+      }
+      bar.style.display = 'flex';
+      bar.innerHTML = '';
+      cfg.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'sub-pill' + (currentSubFilter === item.id ? ' active' : '');
+        btn.innerText = currentLang === 'ar' ? item.ar : item.en;
+        btn.onclick = () => setSubFilter(item.id);
+        bar.appendChild(btn);
+      });
+    }
+
+    function setSubFilter(subId) {
+      stopAllPlayback();
+      currentSubFilter = subId;
+      currentIndex = 0;
+      renderSubFilterBar();
+      renderLapTracker();
+      renderCard();
+    }
+
+    function getRawSectionList() {
+      if (currentSection === 'umrah') return umrahCards;
+      if (currentSection === 'adhkar') return adhkarCards;
+      if (currentSection === 'quran') return quranCards;
+      if (currentSection === 'sunnah') return sunnahCards;
+      if (currentSection === 'family') return familyCards;
+      if (currentSection === 'kinship') return kinshipCards;
+      if (currentSection === 'friends') return friendsCards;
+      return ummahDeceasedCards;
+    }
+
+    function getActiveList() {
+      const q = stripArabicDiacritics(searchQuery.trim());
+      if (q) {
+        const matches = getAllTaggedCards().filter(item => {
+          const hay = stripArabicDiacritics(item.title + ' ' + item.badge + ' ' + item.dua + ' ' + item.hint);
+          return hay.includes(q);
+        });
+        if (matches.length > 0) return matches;
+        return [{
+          _empty: true,
+          title: currentLang === 'ar' ? 'لا توجد نتائج مطابقة' : 'No matching Duas found',
+          badge: currentLang === 'ar' ? 'نتائج البحث' : 'Search Results',
+          dua: currentLang === 'ar' ? 'جرّب كلمة أخرى مثل: المغفرة، الرزق، الذرية، الإخلاص، الشفاء.' : 'Try another keyword.',
+          speech: '',
+          hint: currentLang === 'ar' ? 'امسح مربع البحث للعودة إلى البطاقات.' : 'Clear the search box to return to cards.'
+        }];
+      }
+
+      if (isFavoritesMode) {
+        const favs = getAllTaggedCards().filter(item => favoriteKeys.has(item._key));
+        if (favs.length > 0) return favs;
+        return [{
+          _empty: true,
+          title: currentLang === 'ar' ? 'قائمة المفضلة فارغة' : 'No Favorites Yet',
+          badge: currentLang === 'ar' ? '⭐ المفضلة' : '⭐ Favorites',
+          dua: currentLang === 'ar' ? 'اضغط على زر النجمة (☆) أعلى أي دعاء لحفظه هنا للرجوع السريع.' : 'Tap the star (☆) on any card to save it here for quick access.',
+          speech: '',
+          hint: currentLang === 'ar' ? 'اضغط على "المفضلة" مرة أخرى للعودة.' : 'Tap Favorites again to return.'
+        }];
+      }
+
+      const raw = getRawSectionList();
+      if (currentSection === 'adhkar') {
+        const mode = getEffectiveAdhkarMode().mode;
+        return raw
+          .filter(item => !item.timeOfDay || item.timeOfDay === 'both' || item.timeOfDay === mode)
+          .map((item, idx) => Object.assign(resolveCardForCurrentTime(item), { _key: getCardKey(item, 'adhkar', idx) }));
+      }
+      const filtered = (currentSubFilter === 'all' || !subFilterConfigs[currentSection])
+        ? raw
+        : raw.filter(item => item.subCat === currentSubFilter);
+      return filtered.map((item, idx) => Object.assign({}, item, { _key: getCardKey(item, currentSection, idx) }));
+    }
+
+    function switchSection(sec) {
+      const t = i18n[currentLang];
+      stopAllPlayback();
+
+      isFavoritesMode = false;
+      searchQuery = '';
+      const sInp = document.getElementById('searchInput');
+      if (sInp) sInp.value = '';
+      const sClr = document.getElementById('searchClearBtn');
+      if (sClr) sClr.style.display = 'none';
+      updateFavFilterButton();
+
+      currentSection = sec;
+      currentSubFilter = 'all';
+      currentIndex = 0;
+      
+      document.getElementById('tabUmrah').classList.toggle('active', sec === 'umrah');
+      document.getElementById('tabAdhkar').classList.toggle('active', sec === 'adhkar');
+      document.getElementById('tabQuran').classList.toggle('active', sec === 'quran');
+      document.getElementById('tabSunnah').classList.toggle('active', sec === 'sunnah');
+      document.getElementById('tabFamily').classList.toggle('active', sec === 'family');
+      document.getElementById('tabKinship').classList.toggle('active', sec === 'kinship');
+      document.getElementById('tabFriends').classList.toggle('active', sec === 'friends');
+      document.getElementById('tabUmmahDeceased').classList.toggle('active', sec === 'ummahDeceased');
+      
+      renderSubFilterBar();
+      renderLapTracker();
+      renderCard();
+      if (sec === 'umrah') setStatus(t.secUmrahStatus);
+      else if (sec === 'adhkar') {
+        const eff = getEffectiveAdhkarMode();
+        setStatus(currentLang === 'ar'
+          ? (eff.mode === 'morning'
+              ? '🌅 تم فتح أذكار الصباح (٤:٠٠ ص – ١١:٠٠ ص) بصيغة الصباح الصحيحة'
+              : '🌆 تم فتح أذكار المساء (٤:٠٠ م – ١١:٠٠ م) بصيغة المساء الصحيحة')
+          : (eff.mode === 'morning'
+              ? '🌅 Opened Morning Adhkar (4:00 AM – 11:00 AM)'
+              : '🌆 Opened Evening Adhkar (4:00 PM – 11:00 PM)'));
+      }
+      else if (sec === 'quran') setStatus(t.secQuranStatus);
+      else if (sec === 'sunnah') setStatus(t.secSunnahStatus);
+      else if (sec === 'family') setStatus(t.secFamilyStatus);
+      else if (sec === 'kinship') setStatus(t.secKinshipStatus);
+      else if (sec === 'friends') setStatus(t.secFriendsStatus);
+      else setStatus(t.secUmmahDeceasedStatus);
+    }
+
+    function setStatus(msg) {
+      document.getElementById('statusMessage').innerText = msg;
+    }
+
+    function renderCard() {
+      const list = getActiveList();
+      if (currentIndex >= list.length) currentIndex = 0;
+      const card = list[currentIndex];
+
+      document.getElementById('stageTitle').innerText = card.title;
+      document.getElementById('stageBadge').innerText = card.badge;
+      document.getElementById('duaText').innerText = card.dua;
+      document.getElementById('hintText').innerText = "💡 " + card.hint;
+      document.getElementById('cardCounter').innerText = currentLang === 'ar'
+        ? `بطاقة ${currentIndex + 1} من ${list.length}`
+        : `Card ${currentIndex + 1} of ${list.length}`;
+
+      const favBtn = document.getElementById('cardFavBtn');
+      if (favBtn) {
+        if (card._empty) {
+          favBtn.style.visibility = 'hidden';
+        } else {
+          favBtn.style.visibility = 'visible';
+          const isFav = favoriteKeys.has(card._key || getCardKey(card, currentSection, currentIndex));
+          favBtn.classList.toggle('fav-active', isFav);
+          favBtn.innerText = currentLang === 'ar'
+            ? (isFav ? '⭐ بالمفضلة' : '☆ مفضلة')
+            : (isFav ? '⭐ Saved' : '☆ Save');
+        }
+      }
+
+      updateTasbihUI(0, card.repeat || 1);
+      saveLastPosition();
+      updateMediaSession(card);
+    }
+
+    function updateTasbihUI(count, target) {
+      currentTasbihCount = count;
+      const tasbihBtn = document.getElementById('tasbihBtn');
+      if (!tasbihBtn) return;
+      if (target && target > 1) {
+        tasbihBtn.style.display = 'inline-block';
+        if (count >= target) {
+          tasbihBtn.style.background = '#065f46';
+          tasbihBtn.style.color = '#ffffff';
+          tasbihBtn.innerText = currentLang === 'ar'
+            ? `✅ اكتمل التكرار (${count} / ${target})`
+            : `✅ Completed (${count} / ${target})`;
+        } else {
+          tasbihBtn.style.background = 'rgba(16, 185, 129, 0.15)';
+          tasbihBtn.style.color = '#a7f3d0';
+          tasbihBtn.innerText = currentLang === 'ar'
+            ? `🔄 عدّاد التكرار: ${count} / ${target} (اضغط للعدّ)`
+            : `🔄 Repeat Counter: ${count} / ${target} (Tap to count)`;
+        }
+      } else {
+        tasbihBtn.style.display = 'none';
+      }
+    }
+
+    function incrementTasbih() {
+      const list = getActiveList();
+      const card = list[currentIndex];
+      if (!card.repeat) return;
+      if (currentTasbihCount < card.repeat) {
+        const nextCount = currentTasbihCount + 1;
+        updateTasbihUI(nextCount, card.repeat);
+        if (nextCount >= card.repeat) vibrateComplete();
+        else vibrateTap();
+      }
+    }
+
+    function getEveryAyahUrl(surah, ayah) {
+      const s = String(surah).padStart(3, '0');
+      const a = String(ayah).padStart(3, '0');
+      return `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
+    }
+
+    function collectAllQuranAudioItems() {
+      const seen = new Set();
+      const items = [];
+      const addRange = (list) => {
+        list.forEach(c => {
+          if (c.surahNum && c.startAyah) {
+            const end = c.endAyah || c.startAyah;
+            for (let a = c.startAyah; a <= end; a++) {
+              const key = `${c.surahNum}_${a}`;
+              if (!seen.has(key)) {
+                seen.add(key);
+                items.push({ key, url: getEveryAyahUrl(c.surahNum, a) });
+              }
+            }
+          }
+        });
+      };
+      addRange(quranCards);
+      addRange(umrahCards);
+      addRange(adhkarCards);
+      addRange(sunnahCards);
+      addRange(familyCards);
+      addRange(ummahDeceasedCards);
+      return items;
+    }
+
+    async function checkExistingOfflineCache() {
+      if (!('caches' in window)) return;
+      try {
+        const cache = await caches.open(AUDIO_CACHE_NAME);
+        const keys = await cache.keys();
+        const total = collectAllQuranAudioItems().length;
+        if (keys.length >= Math.floor(total * 0.9)) {
+          isAudioCached = true;
+          const btn = document.getElementById('cacheBtn');
+          if (btn) {
+            btn.innerText = i18n[currentLang].cacheDoneBtn;
+            btn.style.background = '#064e3b';
+            btn.style.borderColor = '#34d399';
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function downloadAllQuranAudio() {
+      const btn = document.getElementById('cacheBtn');
+      const progressWrap = document.getElementById('progressWrap');
+      const progressBar = document.getElementById('progressBar');
+
+      progressWrap.style.display = 'block';
+      btn.disabled = true;
+      btn.style.opacity = '0.75';
+
+      const urlsToCache = collectAllQuranAudioItems();
+      const total = urlsToCache.length;
+      let completed = 0;
+
+      const persistentCache = ('caches' in window) ? await caches.open(AUDIO_CACHE_NAME).catch(() => null) : null;
+
+      setStatus(currentLang === 'ar'
+        ? `⏳ جاري التحميل السريع للتلاوات وحفظها دائماً (0 من ${total})...`
+        : `⏳ Fast-caching Quran audio persistently (0 of ${total})...`);
+
+      const BATCH_SIZE = 6;
+      for (let i = 0; i < urlsToCache.length; i += BATCH_SIZE) {
+        const batch = urlsToCache.slice(i, i + BATCH_SIZE);
+        await Promise.all(batch.map(async (item) => {
+          try {
+            if (persistentCache) {
+              const existing = await persistentCache.match(item.url);
+              if (!existing) {
+                const resp = await fetch(item.url);
+                if (resp.ok) {
+                  await persistentCache.put(item.url, resp.clone());
+                }
+              }
+            } else if (!localAudioBlobCache[item.key]) {
+              const resp = await fetch(item.url);
+              if (resp.ok) {
+                const blob = await resp.blob();
+                localAudioBlobCache[item.key] = URL.createObjectURL(blob);
+              }
+            }
+          } catch (e) {
+            console.warn("Preload error for:", item.url, e);
+          } finally {
+            completed++;
+          }
+        }));
+        const pct = Math.round((completed / total) * 100);
+        progressBar.style.width = pct + '%';
+        setStatus(currentLang === 'ar'
+          ? `📥 جاري حفظ التلاوات أوفلاين: ${completed} من ${total} (${pct}%)...`
+          : `📥 Saving offline audio: ${completed} of ${total} (${pct}%)...`);
+      }
+
+      isAudioCached = true;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.innerText = i18n[currentLang].cacheDoneBtn;
+      btn.style.background = "#064e3b";
+      btn.style.borderColor = "#34d399";
+      vibrateComplete();
+      setStatus(currentLang === 'ar'
+        ? "🎉 تم حفظ جميع التلاوات بشكل دائم! التطبيق يعمل الآن بدون إنترنت بنسبة 100%."
+        : "🎉 All audio saved persistently! App now works 100% offline.");
+    }
+
+    function playAyahSequence(surah, startAyah, current, end, sessionId, repNum = 1, totalReps = 1) {
+      if (sessionId !== playbackSessionId) return;
+      const t = i18n[currentLang];
+
+      if (current > end) {
+        updateTasbihUI(repNum, totalReps);
+        if (repNum < totalReps) {
+          playAyahSequence(surah, startAyah, startAyah, end, sessionId, repNum + 1, totalReps);
+          return;
+        }
+        if (isAutoAdvanceActive) {
+          scheduleAutoNext(1200, sessionId);
+        } else {
+          setStatus(t.doneCard);
+        }
+        return;
+      }
+
+      const key = `${surah}_${current}`;
+      const audioSource = localAudioBlobCache[key] || getEveryAyahUrl(surah, current);
+
+      // Preload next ayah in background for gapless playback
+      const nextAyahToPreload = (current < end) ? (current + 1) : (repNum < totalReps ? startAyah : null);
+      if (nextAyahToPreload !== null) {
+        const nextKey = `${surah}_${nextAyahToPreload}`;
+        const nextSrc = localAudioBlobCache[nextKey] || getEveryAyahUrl(surah, nextAyahToPreload);
+        const pa = getPreloadAudio();
+        if (pa.src !== nextSrc) {
+          pa.src = nextSrc;
+          try { pa.load(); } catch (e) {}
+        }
+      }
+      const repLabel = totalReps > 1
+        ? (currentLang === 'ar' ? ` (${repNum} من ${totalReps})` : ` (${repNum} of ${totalReps})`)
+        : '';
+
+      setStatus(isAutoAdvanceActive
+        ? (currentLang === 'ar' ? `🔁 تلاوة تلقائية مستمرة${repLabel}...` : `🔁 Continuous Auto-Recitation${repLabel}...`)
+        : `${t.playingQuran}${repLabel}`);
+
+      quranAudio.onended = null;
+      quranAudio.onerror = null;
+
+      const isSameSrc = (startAyah === end && repNum > 1 && quranAudio.src && quranAudio.src.endsWith(audioSource.slice(-10)));
+      if (isSameSrc) {
+        try { quranAudio.currentTime = 0; } catch (e) {}
+      } else {
+        quranAudio.pause();
+        quranAudio.src = audioSource;
+      }
+
+      quranAudio.onended = () => {
+        if (sessionId !== playbackSessionId) return;
+        playAyahSequence(surah, startAyah, current + 1, end, sessionId, repNum, totalReps);
+      };
+
+      quranAudio.onerror = () => {
+        if (sessionId !== playbackSessionId) return;
+        const card = getActiveList()[currentIndex];
+        speakFallback(card ? card.speech : '', sessionId, repNum, totalReps);
+      };
+
+      quranAudio.play().catch(() => {
+        if (sessionId !== playbackSessionId) return;
+        const card = getActiveList()[currentIndex];
+        speakFallback(card ? card.speech : '', sessionId, repNum, totalReps);
+      });
+    }
+
+    let cachedArabicVoice = null;
+    function getBestArabicVoice() {
+      if (cachedArabicVoice) return cachedArabicVoice;
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      cachedArabicVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) || null;
+      return cachedArabicVoice;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => { cachedArabicVoice = null; };
+    }
+
+    function estimateReadingDurationMs(cardOrText) {
+      const txt = typeof cardOrText === 'string'
+        ? cardOrText
+        : ((cardOrText && (cardOrText.speech || cardOrText.dua)) || '');
+      const cleanLen = txt.replace(/[\u064B-\u065F\u0670]/g, '').length;
+      const reps = (typeof cardOrText === 'object' && cardOrText && cardOrText.repeat) ? cardOrText.repeat : 1;
+      // Short dhikr repeated 10x or 100x takes ~1.5s per breath; single long duas get 4s..28s
+      if (reps >= 10 && cleanLen <= 40) {
+        return Math.max(1500, cleanLen * 75);
+      }
+      return Math.max(3500, Math.min(28000, cleanLen * 95));
+    }
+
+    function splitArabicIntoClauses(text) {
+      // Split long supplications on natural Arabic punctuation so mobile TTS engines never cut off mid-sentence
+      const rawParts = text.split(/([،؛.!؟\n]+)/);
+      const chunks = [];
+      let current = '';
+      for (let i = 0; i < rawParts.length; i++) {
+        const part = rawParts[i];
+        if (!part) continue;
+        if ((current + part).length > 130 && current.trim().length > 20) {
+          chunks.push(current.trim());
+          current = part;
+        } else {
+          current += part;
+        }
+      }
+      if (current.trim()) chunks.push(current.trim());
+      return chunks.length > 0 ? chunks : [text];
+    }
+
+    function runSilentRepeatCycle(card, sessionId, repNum, totalReps) {
+      if (sessionId !== playbackSessionId || !isAutoAdvanceActive) return;
+      const singlePassMs = estimateReadingDurationMs(card);
+      if (totalReps <= 1) {
+        scheduleAutoNext(singlePassMs, sessionId);
+        return;
+      }
+
+      let remainingSec = Math.max(1, Math.ceil(singlePassMs / 1000));
+      const updateSilentRepStatus = () => {
+        if (sessionId !== playbackSessionId || !isAutoAdvanceActive) return;
+        setStatus(currentLang === 'ar'
+          ? `🔇 قراءة صامتة — تكرار (${repNum} من ${totalReps}) • متبقي ${remainingSec} ث...`
+          : `🔇 Silent reading — repeat (${repNum} of ${totalReps}) • ${remainingSec}s left...`);
+      };
+
+      updateSilentRepStatus();
+      clearAutoTimers();
+      autoCountdownInterval = setInterval(() => {
+        if (sessionId !== playbackSessionId || !isAutoAdvanceActive) {
+          clearInterval(autoCountdownInterval);
+          autoCountdownInterval = null;
+          return;
+        }
+        remainingSec--;
+        if (remainingSec > 0) {
+          updateSilentRepStatus();
+        } else {
+          clearInterval(autoCountdownInterval);
+          autoCountdownInterval = null;
+        }
+      }, 1000);
+
+      autoAdvanceTimer = setTimeout(() => {
+        clearAutoTimers();
+        if (sessionId !== playbackSessionId || !isAutoAdvanceActive) return;
+        updateTasbihUI(repNum, totalReps);
+        if (repNum < totalReps) {
+          runSilentRepeatCycle(card, sessionId, repNum + 1, totalReps);
+        } else {
+          scheduleAutoNext(1200, sessionId);
+        }
+      }, singlePassMs);
+    }
+
+    function playCurrent(force = false) {
+      const list = getActiveList();
+      const card = list[currentIndex];
+      if (!card || card._empty) return;
+      const totalReps = card.repeat && card.repeat > 1 ? card.repeat : 1;
+
+      stopMediaOnly();
+      acquireWakeLock();
+      updateMediaSession(card);
+      const sessionId = playbackSessionId;
+      updateTasbihUI(0, totalReps);
+
+      if (isMuted && !force) {
+        if (isAutoAdvanceActive) {
+          runSilentRepeatCycle(card, sessionId, 1, totalReps);
+        }
+        return;
+      }
+
+      if (card.surahNum && card.startAyah) {
+        const end = card.endAyah || card.startAyah;
+        playAyahSequence(card.surahNum, card.startAyah, card.startAyah, end, sessionId, 1, totalReps);
+      } else {
+        speakFallback(card.speech, sessionId, 1, totalReps);
+      }
+    }
+
+    function speakFallback(text, sessionId, repNum = 1, totalReps = 1) {
+      if (sessionId === undefined) sessionId = playbackSessionId;
+      if (sessionId !== playbackSessionId) return;
+
+      const t = i18n[currentLang];
+      if (!('speechSynthesis' in window)) {
+        if (isAutoAdvanceActive) {
+          const singleMs = estimateReadingDurationMs(text);
+          scheduleAutoNext(singleMs * totalReps, sessionId);
+        } else {
+          setStatus(currentLang === 'ar' ? "⚠️ المتصفح لا يدعم نطق الكلام." : "⚠️ Speech synthesis not supported.");
+        }
+        return;
+      }
+
+      const chosenVoice = getBestArabicVoice();
+      const clauses = splitArabicIntoClauses(text);
+      const cleanFullLen = text.replace(/[\u064B-\u065F\u0670]/g, '').length;
+      const minExpectedSpeechMs = Math.max(1400, cleanFullLen * 58);
+      const speechStartTime = Date.now();
+      let clauseIndex = 0;
+
+      const keepAliveTimer = setInterval(() => {
+        if (sessionId !== playbackSessionId) {
+          clearInterval(keepAliveTimer);
+          return;
+        }
+        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+      }, 4000);
+
+      function finishSpeechSequence() {
+        clearInterval(keepAliveTimer);
+        if (sessionId !== playbackSessionId) return;
+        const elapsed = Date.now() - speechStartTime;
+        const remainingMinWait = Math.max(0, minExpectedSpeechMs - elapsed);
+
+        setTimeout(() => {
+          if (sessionId !== playbackSessionId) return;
+          updateTasbihUI(repNum, totalReps);
+
+          if (repNum < totalReps) {
+            setStatus(currentLang === 'ar'
+              ? `🔁 اكتملت المرة ${repNum} من ${totalReps} — جاري التكرار...`
+              : `🔁 Completed ${repNum} of ${totalReps} — repeating...`);
+            setTimeout(() => {
+              if (sessionId === playbackSessionId) {
+                speakFallback(text, sessionId, repNum + 1, totalReps);
+              }
+            }, 350);
+            return;
+          }
+
+          if (isAutoAdvanceActive) {
+            scheduleAutoNext(1200, sessionId);
+          } else {
+            setStatus(t.doneCard);
+          }
+        }, remainingMinWait);
+      }
+
+      function speakNextClause() {
+        if (sessionId !== playbackSessionId) {
+          clearInterval(keepAliveTimer);
+          return;
+        }
+        if (clauseIndex >= clauses.length) {
+          finishSpeechSequence();
+          return;
+        }
+
+        const chunkText = clauses[clauseIndex];
+        const utterance = new SpeechSynthesisUtterance(chunkText);
+        window.currentUtterance = utterance;
+
+        if (chosenVoice) {
+          utterance.voice = chosenVoice;
+          utterance.lang = chosenVoice.lang || 'ar-SA';
+        } else {
+          utterance.lang = 'ar-SA';
+        }
+
+        utterance.rate = 0.88;
+        utterance.pitch = 0.85;
+
+        utterance.onstart = function() {
+          if (sessionId !== playbackSessionId) return;
+          const prefix = isAutoAdvanceActive ? '🔁 ' : '🔊 ';
+          const repLabel = totalReps > 1 ? ` [${repNum}/${totalReps}]` : '';
+          setStatus(currentLang === 'ar'
+            ? `${prefix}يتلو الآن${repLabel}...`
+            : `${prefix}Reciting${repLabel}...`);
+        };
+
+        const handleClauseComplete = function() {
+          if (sessionId !== playbackSessionId) return;
+          clauseIndex++;
+          setTimeout(() => {
+            if (sessionId === playbackSessionId) {
+              speakNextClause();
+            }
+          }, 140);
+        };
+
+        const maxClauseMs = Math.max(4000, chunkText.length * 135);
+        const clauseWatchdog = setTimeout(() => {
+          if (sessionId !== playbackSessionId) return;
+          if (!window.speechSynthesis.speaking) {
+            handleClauseComplete();
+          }
+        }, maxClauseMs);
+
+        utterance.onend = function() {
+          clearTimeout(clauseWatchdog);
+          handleClauseComplete();
+        };
+
+        utterance.onerror = function(ev) {
+          clearTimeout(clauseWatchdog);
+          if (sessionId !== playbackSessionId) return;
+          if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) {
+            return;
+          }
+          clearInterval(keepAliveTimer);
+          if (isAutoAdvanceActive) {
+            const singleMs = estimateReadingDurationMs(text);
+            const remainingPasses = Math.max(1, totalReps - repNum + 1);
+            scheduleAutoNext(singleMs * remainingPasses, sessionId);
+          } else {
+            setStatus(currentLang === 'ar' ? "⚠️ تأكد من رفع صوت الوسائط بالهاتف." : "⚠️ Please check your device media volume.");
+          }
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      window.speechSynthesis.resume();
+      speakNextClause();
+    }
+
+    function nextCard() {
+      const t = i18n[currentLang];
+      const list = getActiveList();
+      isAutoAdvanceActive = true;
+      if (currentIndex < list.length - 1) {
+        currentIndex++;
+        renderCard();
+        playCurrent();
+      } else {
+        isAutoAdvanceActive = false;
+        let doneMsg = t.doneUmrah;
+        if (currentSection === 'quran') doneMsg = t.doneQuran;
+        if (currentSection === 'adhkar') doneMsg = t.doneAdhkar;
+        if (currentSection === 'sunnah') doneMsg = t.doneSunnah;
+        setStatus(doneMsg);
+      }
+    }
+
+    function prevCard() {
+      stopMediaOnly();
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCard();
+        playCurrent();
+      }
+    }
+
+    // Swipe left/right on card for one-handed navigation
+    (function initCardSwipe() {
+      const cardEl = document.getElementById('duaCard');
+      if (!cardEl) return;
+      let startX = 0, startY = 0;
+      cardEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      cardEl.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = Math.abs(e.changedTouches[0].clientY - startY);
+        if (Math.abs(dx) > 55 && dy < 65) {
+          vibrateTap();
+          const isRtl = document.documentElement.dir === 'rtl';
+          const goNext = isRtl ? (dx > 0) : (dx < 0);
+          if (goNext) nextCard();
+          else prevCard();
+        }
+      }, { passive: true });
+    })();
+
+    // Auto-refresh Morning/Evening Adhkar window when returning to foreground or crossing 4AM/4PM
+    let lastAutoAdhkarMode = getAutoAdhkarPeriod().mode;
+    function checkAdhkarClockTransition() {
+      const nowMode = getAutoAdhkarPeriod().mode;
+      if (nowMode !== lastAutoAdhkarMode) {
+        lastAutoAdhkarMode = nowMode;
+        if (adhkarTimeOverride === null) {
+          applyLanguageUI();
+        }
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkAdhkarClockTransition();
+        if (isAutoAdvanceActive) acquireWakeLock();
+      }
+    });
+    setInterval(checkAdhkarClockTransition, 60000);
+
+    // Initialize saved theme, font size, language & resume last position on startup
+    (function initPreferences() {
+      applyFontSizeUI();
+      const savedThemeId = localStorage.getItem('umrah_app_theme') || 'dark-gold';
+      const foundIdx = themesList.findIndex(th => th.id === savedThemeId);
+      applyThemeByIndex(foundIdx >= 0 ? foundIdx : 0);
+
+      // Restore last opened section & card
+      try {
+        const last = JSON.parse(localStorage.getItem('umrah_last_pos') || 'null');
+        const validSecs = ['umrah', 'adhkar', 'quran', 'sunnah', 'family', 'kinship', 'friends', 'ummahDeceased'];
+        if (last && validSecs.includes(last.section)) {
+          currentSection = last.section;
+          currentSubFilter = last.subFilter || 'all';
+          currentIndex = Math.max(0, parseInt(last.index, 10) || 0);
+          validSecs.forEach(s => {
+            const idMap = {
+              umrah: 'tabUmrah', adhkar: 'tabAdhkar', quran: 'tabQuran', sunnah: 'tabSunnah',
+              family: 'tabFamily', kinship: 'tabKinship', friends: 'tabFriends', ummahDeceased: 'tabUmmahDeceased'
+            };
+            const el = document.getElementById(idMap[s]);
+            if (el) el.classList.toggle('active', s === currentSection);
+          });
+        }
+      } catch (e) {}
+
+      applyLanguageUI();
+      setTimeout(checkExistingOfflineCache, 800);
+    })();
+  </script>
+
+  <script>
+    // Register Service Worker v5 & force immediate update check
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        setTimeout(() => navigator.serviceWorker.register('./sw.js?v=20').then(reg => {
+          reg.update();
+          console.log('PWA ServiceWorker v5 registered:', reg.scope);
+        }).catch(err => {
+          console.log('PWA ServiceWorker registration failed:', err);
+        }), 1200);
+      });
+    }
+
+    // PWA Install Prompt handling
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const installBtn = document.getElementById('pwaInstallBtn');
+      if (installBtn) installBtn.style.display = 'flex';
+    });
+
+    async function triggerPWAInstall() {
+      if (!deferredPrompt) {
+        alert('لتثبيت التطبيق:\nاضغط على قائمة المتصفح (⋮) ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
+        return;
+      }
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        const installBtn = document.getElementById('pwaInstallBtn');
+        if (installBtn) installBtn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+  </script>
+
+</body>
+</html>

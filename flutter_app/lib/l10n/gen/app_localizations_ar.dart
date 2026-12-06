@@ -1,0 +1,1244 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get small => 'الصغرى';
+
+  @override
+  String get middle => 'الوسطى';
+
+  @override
+  String get aqabah => 'العقبة';
+
+  @override
+  String get confirmReset => 'تأكيد التصفير';
+
+  @override
+  String resetTheCurrentCounterOf(Object activeLapCount) {
+    return 'هل تريد تصفير العدّاد الحالي ($activeLapCount من 7)؟';
+  }
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get reset => 'تصفير';
+
+  @override
+  String allahuAkbarPebbleOf7(Object before) {
+    return 'الله أكبر — الحصاة $before من 7';
+  }
+
+  @override
+  String countedLapOf7(Object before) {
+    return 'تم احتساب الشوط $before من 7';
+  }
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get tawaf => 'الطواف';
+
+  @override
+  String get saI => 'السعي';
+
+  @override
+  String get jamarat => 'الجمرات';
+
+  @override
+  String get completed => 'تقبّل الله طاعتك ✓';
+
+  @override
+  String get allahuAkbarTap => 'الله أكبر · اضغط هنا';
+
+  @override
+  String get tapAfterEachLap => 'اضغط بعد كل شوط';
+
+  @override
+  String get undo2 => 'تراجع (-1)';
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String get off => 'ع';
+
+  @override
+  String get translation => 'تبديل لغة الترجمة';
+
+  @override
+  String get nightMode => 'الوضع الليلي';
+
+  @override
+  String get duas => 'الأدعية';
+
+  @override
+  String get umrah => 'العمرة';
+
+  @override
+  String get counter => 'العدّاد';
+
+  @override
+  String get qibla => 'القبلة';
+
+  @override
+  String get chooseDuaSection201 => 'اختر قسم الأدعية (201 دعاء)';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String saved(Object favoritesCount) {
+    return 'المفضلة ($favoritesCount)';
+  }
+
+  @override
+  String get wasiyya => 'الوصايا';
+
+  @override
+  String get prayerTimesQiblaUpdatedOffline =>
+      'تم تحديث المواقيت والقبلة محلياً بناءً على موقعك ✓';
+
+  @override
+  String get locationServiceGpsIsOff =>
+      'خدمة الموقع (GPS) متوقفة. يمكنك تفعيلها أو اختيار مدينتك من القائمة.';
+
+  @override
+  String get locationPermissionDeclinedYouCan =>
+      'لم يتم منح إذن الموقع. يمكنك اختيار مدينتك يدوياً في أي وقت.';
+
+  @override
+  String get locationPermissionIsBlockedIn =>
+      'إذن الموقع محظور في إعدادات الجهاز. يمكنك تفعيله من الإعدادات أو اختيار مدينة.';
+
+  @override
+  String get gpsTimedOutIndoorsTry =>
+      'استغرق تحديد الموقع وقتاً طويلاً (جرّب بالقرب من نافذة أو اختر مدينتك من القائمة).';
+
+  @override
+  String get couldNotReadGpsRight =>
+      'تعذّر قراءة GPS الآن. تأكد من تفعيل الموقع أو اختر مدينتك من القائمة.';
+
+  @override
+  String get n100Offline => 'محلي بدون إنترنت';
+
+  @override
+  String get locating => 'جاري التحديد...';
+
+  @override
+  String get useMyGps => 'تحديد موقعي (GPS)';
+
+  @override
+  String get cityMethod => 'المدينة والطريقة';
+
+  @override
+  String get privacyFirstCoordinatesStayStrictly =>
+      'خصوصية تامة: يُستخدم الموقع محلياً على جهازك فقط لحساب المواقيت والقبلة ولا يُرسل لأي خادم.';
+
+  @override
+  String get nextPrayer => 'الصلاة القادمة';
+
+  @override
+  String get inLabel => 'متبقي';
+
+  @override
+  String get qiblaCompass => 'بوصلة القبلة';
+
+  @override
+  String get nearTheKaaba => 'بجوار الكعبة المشرفة';
+
+  @override
+  String get youAreInMakkahMay =>
+      'أنت داخل مكة المكرمة — تقبّل الله عمرتك وطاعتك';
+
+  @override
+  String get alignedWithTheQibla => 'أنت الآن باتجاه القبلة الشريفة ✓';
+
+  @override
+  String turnRight(Object deltaToQibla) {
+    return 'استدر يميناً بمقدار $deltaToQibla°';
+  }
+
+  @override
+  String turnLeft(Object deltaToQibla) {
+    return 'استدر يساراً بمقدار $deltaToQibla°';
+  }
+
+  @override
+  String distanceToKaabaKmMove(Object distanceToKaabaKm) {
+    return 'المسافة إلى الكعبة: $distanceToKaabaKm كم · حرّك الهاتف على شكل ∞ للمعايرة';
+  }
+
+  @override
+  String get orientNorth => 'تدوير الشمال:';
+
+  @override
+  String get liveCompassRotatesAutomaticallyOn =>
+      'البوصلة الحية تعمل تلقائياً على الهواتف المزودة بمستشعر مغناطيسي.';
+
+  @override
+  String get todaySPrayerTimes => 'مواقيت الصلاة اليوم';
+
+  @override
+  String get next => 'القادمة';
+
+  @override
+  String get midnight => 'منتصف الليل';
+
+  @override
+  String get last3rdTahajjud => 'الثلث الأخير (التهجد)';
+
+  @override
+  String get openMorningAdhkar => 'انتقل إلى أذكار الصباح';
+
+  @override
+  String get openEveningAdhkar => 'انتقل إلى أذكار المساء';
+
+  @override
+  String get authenticPropheticRemembranceForThis =>
+      'الذكر المأثور بعد الصلاة وبداية اليوم ومسائه';
+
+  @override
+  String get cityPrayerCalculation => 'المدينة وإعدادات حساب الصلاة';
+
+  @override
+  String get calculationMethod => 'طريقة الحساب';
+
+  @override
+  String get asrJuristic => 'مذهب العصر:';
+
+  @override
+  String get searchCityMakkahCairoJakarta =>
+      'ابحث عن مدينة (مكة، القاهرة، جاكرتا...)';
+
+  @override
+  String umrah2(Object umrahDone, Object kUmrahGuideSteps) {
+    return 'رحلة العمرة ($umrahDone/$kUmrahGuideSteps)';
+  }
+
+  @override
+  String hajj(Object hajjDone, Object kHajjGuideSteps) {
+    return 'دليل الحج ($hajjDone/$kHajjGuideSteps)';
+  }
+
+  @override
+  String stepOf(Object stepNumber, Object totalSteps) {
+    return 'خطوة $stepNumber من $totalSteps';
+  }
+
+  @override
+  String get counter7 => 'العدّاد (7)';
+
+  @override
+  String get done => 'تمّت ✓';
+
+  @override
+  String get mark => 'إتمام';
+
+  @override
+  String dua(Object i) {
+    return 'دعاء $i';
+  }
+
+  @override
+  String get stopAudio => 'إيقاف الصوت';
+
+  @override
+  String get listenToDua => 'استماع للدعاء';
+
+  @override
+  String get jamarat2 => 'عدّاد الجمرات';
+
+  @override
+  String get counter2 => 'العدّاد (7)';
+
+  @override
+  String get addPrayerRequest => 'إضافة وصية دعاء';
+
+  @override
+  String get personName => 'الاسم (مثال: الوالدة، أحمد...)';
+
+  @override
+  String get prayerRequest => 'الدعاء المطلوب';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get goodnessInThisWorldHereafter => 'الدعاء بخيري الدنيا والآخرة';
+
+  @override
+  String get personalDuaListWasiyya => 'قائمة الوصايا (أمانات الدعاء)';
+
+  @override
+  String get saveNamesRequestsToPray =>
+      'احفظ أسماء من أوصاك بالدعاء في الحرم — تعمل 100% أوفلاين';
+
+  @override
+  String get addPrayerRequest2 => 'إضافة اسم ووصية دعاء';
+
+  @override
+  String get uncheckAll => 'إعادة التحديد لعمرة جديدة';
+
+  @override
+  String all(Object all) {
+    return 'الكل ($all)';
+  }
+
+  @override
+  String pending(Object pendingCount) {
+    return 'متبقي ($pendingCount)';
+  }
+
+  @override
+  String prayed(Object doneCount) {
+    return 'تم الدعاء ($doneCount)';
+  }
+
+  @override
+  String get addYourParentsFamilyAnd =>
+      'أضف أسماء والديك وأهلك وأحبابك لتدعو لهم بظهر الغيب في الطواف والسعي والملتزم.';
+
+  @override
+  String get noItemsInThisFilter => 'لا توجد عناصر في هذا التصنيف';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String index(Object sectionTitle, Object list) {
+    return 'فهرس $sectionTitle ($list)';
+  }
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get saved2 => '★ محفوظ';
+
+  @override
+  String get save2 => '★ حفظ';
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String positionOfTotal(Object index, Object total) {
+    return '$index من $total';
+  }
+
+  @override
+  String get listen => 'استماع';
+
+  @override
+  String stop(Object currentRep, Object totalReps) {
+    return 'إيقاف ($currentRep/$totalReps)';
+  }
+
+  @override
+  String get stop2 => 'إيقاف';
+
+  @override
+  String get nextDua => 'الدعاء التالي';
+
+  @override
+  String get confirmLapReset => 'تأكيد تصفير الأشواط';
+
+  @override
+  String resetCounterCurrentlyOf7(Object modeName, Object count) {
+    return 'هل أنت متأكد من تصفير عدّاد $modeName (الحالي: $count من 7)؟';
+  }
+
+  @override
+  String get lap => '+ شوط';
+
+  @override
+  String get duaTranslationTransliteration => 'ترجمة الأدعية والنطق';
+
+  @override
+  String get translit => 'نطق لاتيني';
+
+  @override
+  String get quranSourcesSaheehInternationalEn =>
+      'مصادر ترجمة القرآن: Saheeh International (EN) • جالندھری (UR) • Kemenag RI (ID)';
+
+  @override
+  String get autoSystem => 'تلقائي (النظام)';
+
+  @override
+  String get adhkarRemindersAndroidWidget =>
+      'تذكيرات الأذكار وويدجت الشاشة الرئيسية';
+
+  @override
+  String get n100OfflineOnDeviceReminders =>
+      'تذكيرات محلية 100% بدون إنترنت • ولإضافة الويدجت: اضغط مطوّلاً على الشاشة الرئيسية ← الأدوات (Widgets) ← رفيق.';
+
+  @override
+  String get scheduledOfflineRemindersTheHome =>
+      'تعمل تذكيرات الأذكار وويدجت الشاشة الرئيسية على تطبيق أندرويد المثبّت على جهازك.';
+
+  @override
+  String get morningAdhkar => 'أذكار الصباح ☀️';
+
+  @override
+  String get eveningAdhkar => 'أذكار المساء 🌙';
+
+  @override
+  String get fridayAlKahfSalawat10 => 'الجمعة (الكهف والصلاة على النبي ﷺ)';
+
+  @override
+  String get homeScreenWidgetUpdatedWith =>
+      'تم تحديث ويدجت الشاشة الرئيسية بالدعاء الحالي ✓';
+
+  @override
+  String get addTheWidgetFromYour => 'أضف الويدجت أولاً من شاشة جهازك الرئيسية';
+
+  @override
+  String get syncWidget => 'تحديث الويدجت';
+
+  @override
+  String get testReminderNotificationSent => 'تم إرسال إشعار تجريبي ✓';
+
+  @override
+  String get testAlert => 'إشعار تجريبي';
+
+  @override
+  String get couldNotSaveImage => 'تعذر حفظ الصورة، تم نسخ النص بدلاً منها';
+
+  @override
+  String get formattedDuaCopiedForSharing => 'تم نسخ الدعاء منسّقاً للمشاركة';
+
+  @override
+  String get shareDuaCard => 'مشاركة بطاقة الدعاء';
+
+  @override
+  String get saveImagePng => 'حفظ كصورة PNG';
+
+  @override
+  String get copyText => 'نسخ منسّق';
+
+  @override
+  String get noMatchingDuasFound => 'لا توجد نتائج مطابقة';
+
+  @override
+  String get searchResults => 'نتائج البحث';
+
+  @override
+  String get tryAnotherArabicKeywordSuch =>
+      'جرّب كلمة أخرى مثل: المغفرة، الرزق، الذرية، الإخلاص، الشفاء.';
+
+  @override
+  String get clearTheSearchBoxTo => 'امسح مربع البحث للعودة إلى جميع البطاقات.';
+
+  @override
+  String get noFavoritesYet => 'قائمة المفضلة فارغة';
+
+  @override
+  String get tapTheStarButtonOn =>
+      'اضغط على أيقونة النجمة أعلى أي دعاء لحفظه هنا للرجوع السريع أثناء الطواف والسعي.';
+
+  @override
+  String get tapTheFavoritesButtonAgain =>
+      'اضغط على زر المفضلة مرة أخرى للعودة إلى الأقسام.';
+
+  @override
+  String opened(Object effectiveAdhkarMode) {
+    return 'تم فتح قسم $effectiveAdhkarMode';
+  }
+
+  @override
+  String showingFavorites(Object favoriteKeys) {
+    return 'عرض الأدعية المفضلة ($favoriteKeys)';
+  }
+
+  @override
+  String silentReadingRepeatS(
+    Object repNum,
+    Object totalReps,
+    Object remainingSec,
+  ) {
+    return 'قراءة صامتة — تكرار ($repNum / $totalReps) • $remainingSec ث';
+  }
+
+  @override
+  String silentAutoAdvanceNextIn(Object remainingSec) {
+    return 'قراءة صامتة تلقائية — التالي خلال $remainingSec ث';
+  }
+
+  @override
+  String finishedMovingToNextCard(Object remainingSec) {
+    return 'اكتملت التلاوة — الانتقال للبطاقة التالية خلال $remainingSec ث';
+  }
+
+  @override
+  String cachingQuranRecitationsOffline0(Object items) {
+    return 'جاري حفظ تلاوات القرآن أوفلاين (0 / $items)...';
+  }
+
+  @override
+  String savingOfflineAudio(Object completed, Object total, Object pct) {
+    return 'حفظ التلاوات أوفلاين: $completed من $total ($pct%)';
+  }
+
+  @override
+  String get allQuranRecitationsCachedReady =>
+      'تم حفظ جميع التلاوات أوفلاين بنجاح! التطبيق جاهز للعمل بدون إنترنت.';
+
+  @override
+  String get darkGold => 'ليلي ذهبي';
+
+  @override
+  String get haramEmerald => 'أخضر إسلامي';
+
+  @override
+  String get pureDaylight => 'نهاري نقي';
+
+  @override
+  String get warmParchment => 'ورقي دافئ';
+
+  @override
+  String get ummAlQuraMakkah => 'أم القرى (مكة المكرمة)';
+
+  @override
+  String get muslimWorldLeague => 'رابطة العالم الإسلامي';
+
+  @override
+  String get egyptianGeneralAuthority => 'الهيئة المصرية العامة للمساحة';
+
+  @override
+  String get univOfIslamicSciencesKarachi => 'جامعة العلوم الإسلامية (كراتشي)';
+
+  @override
+  String get isnaNorthAmerica => 'الجمعية الإسلامية بأمريكا الشمالية (ISNA)';
+
+  @override
+  String get kemenagIndonesia => 'وزارة الشؤون الدينية الإندونيسية (KEMENAG)';
+
+  @override
+  String get diyanetTurkey => 'رئاسة الشؤون الدينية التركية (Diyanet)';
+
+  @override
+  String get ummAlQura => 'أم القرى';
+
+  @override
+  String get mwl => 'رابطة العالم';
+
+  @override
+  String get egypt => 'المصرية';
+
+  @override
+  String get karachi => 'كراتشي';
+
+  @override
+  String get standardShafiIMalikiHanbali => 'الجمهور (الشافعي/المالكي/الحنبلي)';
+
+  @override
+  String get hanafi => 'الحنفي';
+
+  @override
+  String get standard => 'الجمهور';
+
+  @override
+  String get fajr => 'الفجر';
+
+  @override
+  String get sunrise => 'الشروق';
+
+  @override
+  String get dhuhr => 'الظهر';
+
+  @override
+  String get asr => 'العصر';
+
+  @override
+  String get maghrib => 'المغرب';
+
+  @override
+  String get isha => 'العشاء';
+
+  @override
+  String get zikrUmrahDuas => 'رفيق · يومي وعمرة وحج';
+
+  @override
+  String get searchAll201Duas => 'ابحث في جميع الأدعية (201 دعاء)...';
+
+  @override
+  String get settingsTheme => 'الإعدادات والمظهر';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get appearance => 'اختر المظهر';
+
+  @override
+  String get duaTypographySize => 'حجم خط الدعاء';
+
+  @override
+  String get offlineQuranAudio => 'التلاوات أوفلاين (للحرم بدون نت)';
+
+  @override
+  String get cacheMisharyAlafasyQuranRecitations =>
+      'احفظ تلاوات الآيات بصوت الشيخ مشاري العفاسي للاستماع داخل الحرم دون إنترنت.';
+
+  @override
+  String get saveAllQuranAudioOffline => 'تحميل وحفظ جميع التلاوات أوفلاين';
+
+  @override
+  String get allQuranAudioSavedOffline => 'تم حفظ التلاوات أوفلاين بنجاح';
+
+  @override
+  String get previous => 'السابق';
+
+  @override
+  String get readySwipeOrTapNext =>
+      'جاهز — اسحب البطاقة أو اضغط التالي للاستماع والتنقل التلقائي';
+
+  @override
+  String get silentModeAutoAdvancesBy =>
+      'الوضع الصامت مفعّل — تنقل تلقائي حسب مدة القراءة';
+
+  @override
+  String get autoAudioEnabled2 => 'تم تفعيل التلاوة الصوتية التلقائية';
+
+  @override
+  String get playbackStopped => 'تم إيقاف التشغيل والتنقل التلقائي';
+
+  @override
+  String get recitingHolyQuranVerse => 'يتلو الآن تلاوة القرآن الكريم...';
+
+  @override
+  String get recitingSupplication => 'يتلو الدعاء الآن...';
+
+  @override
+  String get finishedRecitingTapNextTo =>
+      'اكتملت التلاوة — اضغط التالي للانتقال';
+
+  @override
+  String get morning4Am11Am => 'أذكار الصباح (٤ ص – ١١ ص)';
+
+  @override
+  String get evening4Pm11Pm => 'أذكار المساء (٤ م – ١١ م)';
+
+  @override
+  String get umrahRites => 'مناسك العمرة';
+
+  @override
+  String get holyQuran => 'القرآن الكريم';
+
+  @override
+  String get sunnahDuas => 'جوامع السنة';
+
+  @override
+  String get spouseKids => 'الزوجة والأولاد';
+
+  @override
+  String get kinship => 'الأرحام والأقارب';
+
+  @override
+  String get friends => 'الأهل والأصدقاء';
+
+  @override
+  String get ummahDeceased => 'الأمة والمتوفى';
+
+  @override
+  String completed2(Object current, Object target) {
+    return 'اكتمل التكرار ($current / $target)';
+  }
+
+  @override
+  String repeatCounterTap(Object current, Object target) {
+    return 'عدّاد التكرار: $current / $target (اضغط للعدّ)';
+  }
+
+  @override
+  String get completedAllUmrahRitesMay =>
+      'أتممت مناسك العمرة كاملة، تقبّل الله منا ومنكم.';
+
+  @override
+  String get completedAdhkarMayAllahProtect =>
+      'أتممت أذكار الصباح والمساء، حفظك الله بحفظه.';
+
+  @override
+  String get completedAllHolyQuranDuas => 'أتممت جميع أدعية القرآن الكريم.';
+
+  @override
+  String get completedAllPropheticSunnahDuas => 'أتممت جوامع أدعية النبي ﷺ.';
+
+  @override
+  String get completedAllDuasInThis =>
+      'أتممت جميع أدعية هذا القسم، تقبّل الله دعاءك.';
+
+  @override
+  String get sectionMorningAdhkar => 'أذكار الصباح';
+
+  @override
+  String get sectionEveningAdhkar => 'أذكار المساء';
+
+  @override
+  String get morningAdhkarSwitched => 'تم تفعيل أذكار الصباح بصيغتها الصحيحة';
+
+  @override
+  String get eveningAdhkarSwitched => 'تم تفعيل أذكار المساء بصيغتها الصحيحة';
+
+  @override
+  String get loopOn => 'تم تفعيل تكرار الدعاء الحالي للحفظ';
+
+  @override
+  String get loopOff => 'تم إيقاف التكرار المستمر للدعاء الحالي';
+
+  @override
+  String qiblaBearingDistance(Object degrees, Object direction, Object km) {
+    return 'اتجاه القبلة: $degrees° ($direction) · المسافة $km كم';
+  }
+
+  @override
+  String get duaCardDownloaded => 'تم تحميل بطاقة الدعاء كصورة PNG بنجاح';
+
+  @override
+  String duaCardSaved(Object filename) {
+    return 'تم حفظ بطاقة الدعاء في: $filename';
+  }
+
+  @override
+  String get shareBrand => 'رفيق · يومي وعمرة وحج (بدون إنترنت)';
+
+  @override
+  String get translationOff => 'بدون ترجمة';
+
+  @override
+  String get sourceQuran => 'القرآن الكريم';
+
+  @override
+  String get sourceHadith => 'حديث';
+
+  @override
+  String get sourceAthar => 'أثر';
+
+  @override
+  String get sourceGeneral => 'دعاء عام';
+
+  @override
+  String get tagHealing => 'الشفاء والعافية';
+
+  @override
+  String get tagProvision => 'الرزق والبركة';
+
+  @override
+  String get tagChildren => 'الذرية الصالحة';
+
+  @override
+  String get tagRelief => 'تفريج الكرب';
+
+  @override
+  String get tagMercy => 'الرحمة والمغفرة';
+
+  @override
+  String get tagSuccess => 'النجاح والتوفيق';
+
+  @override
+  String get toolChecklist => 'قائمة التجهيز';
+
+  @override
+  String get toolWayBack => 'طريق العودة';
+
+  @override
+  String get toolEmergency => 'الطوارئ';
+
+  @override
+  String get checklistTitle => 'التجهيز وحقيبة السفر';
+
+  @override
+  String get checklistResetQuestion => 'مسح جميع العلامات والبدء من جديد؟';
+
+  @override
+  String get checklistDocuments => 'الأوراق الرسمية';
+
+  @override
+  String get checklistClothing => 'الإحرام والملابس';
+
+  @override
+  String get checklistHealth => 'الصحة';
+
+  @override
+  String get checklistPhoneMoney => 'الجوال والمال';
+
+  @override
+  String get checklistBeforeTravel => 'قبل السفر';
+
+  @override
+  String get itemPassport => 'جواز السفر (تأكد من تاريخ انتهائه)';
+
+  @override
+  String get itemVisa => 'التأشيرة وتصريح العمرة أو الحج';
+
+  @override
+  String get itemCopies => 'صور من الجواز والتأشيرة';
+
+  @override
+  String get itemVaccines => 'شهادة التطعيم (راجع الاشتراطات الحالية)';
+
+  @override
+  String get itemBooking => 'عنوان الفندق وحجوزات السفر';
+
+  @override
+  String get itemIhram => 'ملابس الإحرام مع طقم احتياطي';
+
+  @override
+  String get itemClothes => 'ملابس مريحة ومحتشمة';
+
+  @override
+  String get itemFootwear => 'نعال مريح سبق استعماله';
+
+  @override
+  String get itemBeltBag => 'حزام أو حقيبة صغيرة للجوال والمال';
+
+  @override
+  String get itemUnscented => 'صابون وأدوات نظافة بدون عطر';
+
+  @override
+  String get itemMedicines => 'أدويتك مع الوصفات الطبية';
+
+  @override
+  String get itemFirstAid => 'لاصق طبي وإسعافات أولية';
+
+  @override
+  String get itemBottle => 'قارورة ماء قابلة للتعبئة';
+
+  @override
+  String get itemSun => 'وقاية من الشمس كالمظلة';
+
+  @override
+  String get itemSim => 'شريحة اتصال سعودية أو تجوال';
+
+  @override
+  String get itemCharger => 'الشاحن وبطارية متنقلة';
+
+  @override
+  String get itemMoney => 'نقود وبطاقة مصرفية';
+
+  @override
+  String get itemOfflineAudio =>
+      'احفظ الصوتيات للاستماع دون إنترنت (من الإعدادات)';
+
+  @override
+  String get itemRawdah => 'احجز زيارة الروضة في تطبيق نسك';
+
+  @override
+  String get itemLearnSteps => 'اقرأ خطوات العمرة في الدليل';
+
+  @override
+  String get itemContacts => 'أضف مسؤول مجموعتك إلى جهات الطوارئ';
+
+  @override
+  String get itemFamily => 'شارك خطة سفرك مع أهلك';
+
+  @override
+  String get openNusuk => 'افتح نسك';
+
+  @override
+  String get emergencyTitle => 'أرقام الطوارئ';
+
+  @override
+  String get emergencyInsideSaudi =>
+      'هذه الأرقام تعمل داخل المملكة العربية السعودية ما لم يُذكر غير ذلك.';
+
+  @override
+  String get numberUnified => 'الطوارئ الموحد (مكة والمدينة والرياض والشرقية)';
+
+  @override
+  String get numberAmbulance => 'الإسعاف (الهلال الأحمر)';
+
+  @override
+  String get numberCivilDefense => 'الدفاع المدني (الحريق والإنقاذ)';
+
+  @override
+  String get numberPolice => 'الشرطة';
+
+  @override
+  String get numberHealth => 'مركز وزارة الصحة';
+
+  @override
+  String get numberPilgrimCare =>
+      'مركز العناية بضيوف الرحمن (وزارة الحج والعمرة)';
+
+  @override
+  String get numberPilgrimCareAbroad =>
+      'مركز العناية بضيوف الرحمن (من داخل المملكة وخارجها)';
+
+  @override
+  String get myContacts => 'جهاتي الخاصة';
+
+  @override
+  String get myContactsHint =>
+      'مسؤول المجموعة أو الأهل أو سفارة بلدك. تُحفظ في هذا الجهاز فقط.';
+
+  @override
+  String get addContact => 'إضافة جهة اتصال';
+
+  @override
+  String get contactName => 'الاسم';
+
+  @override
+  String get contactPhone => 'رقم الهاتف';
+
+  @override
+  String contactDeleteQuestion(Object name) {
+    return 'حذف $name من جهاتك؟';
+  }
+
+  @override
+  String get call => 'اتصال';
+
+  @override
+  String numberCopied(Object number) {
+    return 'تم نسخ الرقم: $number';
+  }
+
+  @override
+  String get wayBackTitle => 'طريق العودة';
+
+  @override
+  String get wayBackHint =>
+      'احفظ المكان وأنت واقف عند مدخله. يعمل بدون إنترنت ويبقى في جهازك فقط.';
+
+  @override
+  String get placeHotel => 'الفندق';
+
+  @override
+  String get placeTent => 'الخيمة أو نقطة التجمع';
+
+  @override
+  String get saveThisPlace => 'احفظ موقعي الحالي';
+
+  @override
+  String get updatePlace => 'استبدله بموقعي الحالي';
+
+  @override
+  String get placeReplaceQuestion => 'استبدال المكان المحفوظ بموقعك الحالي؟';
+
+  @override
+  String placeWeakSignalQuestion(Object meters) {
+    return 'الإشارة ضعيفة وقد يخطئ الموقع بمقدار $meters م. هل تحفظه رغم ذلك؟';
+  }
+
+  @override
+  String get placeDeleteQuestion => 'حذف هذا المكان المحفوظ؟';
+
+  @override
+  String get placeCopied => 'تم نسخ رابط الموقع';
+
+  @override
+  String get placeNearby => 'أنت قريب جداً';
+
+  @override
+  String metersAway(Object meters) {
+    return 'على بعد $meters م';
+  }
+
+  @override
+  String kilometersAway(Object km) {
+    return 'على بعد $km كم';
+  }
+
+  @override
+  String locationAccuracy(Object meters) {
+    return 'دقة موقعك الآن نحو $meters م';
+  }
+
+  @override
+  String noCompassDirection(Object direction) {
+    return 'لا توجد بوصلة: اتجه نحو $direction';
+  }
+
+  @override
+  String get tryAgain => 'أعد المحاولة';
+
+  @override
+  String get linkCopied => 'تم نسخ الرابط';
+
+  @override
+  String counterDoneTitle(Object name) {
+    return 'اكتمل $name';
+  }
+
+  @override
+  String get counterDoneMessage => 'تقبّل الله منك.';
+
+  @override
+  String nextStepInGuide(Object step) {
+    return 'التالي في الدليل: $step';
+  }
+
+  @override
+  String get openGuideStep => 'افتح هذه الخطوة';
+
+  @override
+  String get startSaiCounter => 'ابدأ عدّاد السعي';
+
+  @override
+  String nextPillar(Object pillar) {
+    return 'التالي: $pillar';
+  }
+
+  @override
+  String get counterStartAgain => 'ابدأ عدّاً جديداً';
+
+  @override
+  String get umrahCompleteTitle => 'اكتملت عمرتك';
+
+  @override
+  String get umrahAcceptMessage => 'تقبّل الله عمرتك.';
+
+  @override
+  String get hajjCompleteTitle => 'اكتمل حجّك';
+
+  @override
+  String get hajjAcceptMessage => 'تقبّل الله حجّك.';
+
+  @override
+  String get guideClearTicks => 'امسح العلامات للمرة القادمة';
+
+  @override
+  String get quran => 'القرآن';
+
+  @override
+  String get suraList => 'السور';
+
+  @override
+  String get juzList => 'الأجزاء';
+
+  @override
+  String juzN(Object n) {
+    return 'الجزء $n';
+  }
+
+  @override
+  String ayatCount(Object n) {
+    return '$n آية';
+  }
+
+  @override
+  String get meccan => 'مكية';
+
+  @override
+  String get medinan => 'مدنية';
+
+  @override
+  String get searchQuran => 'ابحث في السور والآيات';
+
+  @override
+  String ayahMatches(Object n) {
+    return 'آيات مطابقة: $n';
+  }
+
+  @override
+  String get khatmaTitle => 'الختمة';
+
+  @override
+  String get khatmaIntro => 'اقرأ القرآن كاملاً في عدد الأيام الذي تختاره.';
+
+  @override
+  String get khatmaStart => 'ابدأ الختمة';
+
+  @override
+  String khatmaToday(Object place) {
+    return 'ورد اليوم حتى $place';
+  }
+
+  @override
+  String get khatmaOnTrack => 'على الخطة';
+
+  @override
+  String khatmaBehind(Object juz) {
+    return 'متأخر بمقدار $juz جزء';
+  }
+
+  @override
+  String khatmaDayOf(Object day, Object days) {
+    return 'اليوم $day من $days';
+  }
+
+  @override
+  String khatmaProgress(Object percent) {
+    return 'قرأت $percent% من القرآن';
+  }
+
+  @override
+  String get continueReading => 'تابع القراءة';
+
+  @override
+  String get startReading => 'ابدأ القراءة';
+
+  @override
+  String get khatmaStop => 'إيقاف الختمة';
+
+  @override
+  String get khatmaStopQuestion => 'إيقاف هذه الختمة؟ تبقى علامة القراءة.';
+
+  @override
+  String get khatmaDone => 'اكتملت الختمة';
+
+  @override
+  String khatmaCompleted(Object n) {
+    return 'الختمات المكتملة: $n';
+  }
+
+  @override
+  String get khatmaNew => 'ابدأ ختمة جديدة';
+
+  @override
+  String get playFromHere => 'تشغيل من هذه الآية';
+
+  @override
+  String get markStoppedHere => 'قرأت إلى هنا';
+
+  @override
+  String get bookmarkHere => 'موضع توقفك';
+
+  @override
+  String get ayahCopied => 'تم نسخ الآية';
+
+  @override
+  String get saveSuraAudio => 'حفظ صوت السورة';
+
+  @override
+  String get suraAudioSaved => 'حُفظ الصوت: يعمل دون إنترنت';
+
+  @override
+  String get saveAudioFailed =>
+      'تعذّر حفظ بعض الصوت. تحقق من الإنترنت وأعد المحاولة.';
+
+  @override
+  String nextSura(Object name) {
+    return 'التالي: $name';
+  }
+
+  @override
+  String previousSura(Object name) {
+    return 'السابق: $name';
+  }
+
+  @override
+  String get sajda => 'سجدة';
+
+  @override
+  String get quranSource =>
+      'نص القرآن: مشروع تنزيل (tanzil.net) بالرسم العثماني دون تغيير. التلاوة: مشاري العفاسي (everyayah.com).';
+
+  @override
+  String khatmaDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يوماً',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '$count يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get khatmaTodayDone => 'أتممت ورد اليوم';
+
+  @override
+  String get azanAlertsTitle => 'الأذان وتنبيهات الصلاة';
+
+  @override
+  String get azanAlertsSubtitle =>
+      'تنبيهات الأذان وقبل الصلاة تعمل 100% أوفلاين من مواقيت جهازك.';
+
+  @override
+  String get azanMasterToggle => 'تفعيل الأذان عند دخول وقت الصلاة';
+
+  @override
+  String get azanPrayersLabel => 'الصلوات';
+
+  @override
+  String get prePrayerReminder => 'التنبيه قبل الصلاة القادمة';
+
+  @override
+  String get prePrayerOff => 'إيقاف';
+
+  @override
+  String prePrayerMins(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String get muadhinVoiceLabel => 'صوت المؤذن (الأذان)';
+
+  @override
+  String get muadhinMakkah => 'الحرم المكي · الشيخ علي ملا';
+
+  @override
+  String get muadhinMadinah => 'الحرم المدني · الشيخ عصام بخاري';
+
+  @override
+  String get muadhinAlafasy => 'الشيخ مشاري العفاسي';
+
+  @override
+  String get muadhinAbdulBasit => 'الشيخ عبد الباسط عبد الصمد';
+
+  @override
+  String get muadhinRifat => 'الشيخ محمد رفعت';
+
+  @override
+  String get previewAzan => 'استماع';
+
+  @override
+  String get stopAzan => 'إيقاف';
+
+  @override
+  String get testAzanBtn => 'تجربة الأذان';
+
+  @override
+  String get azanTestStarted =>
+      'جاري تجربة الأذان… اضغط إيقاف من الإشعار للإسكات.';
+
+  @override
+  String get khatmaDailyReminder => 'تذكير يومي بورد الختمة';
+
+  @override
+  String get khatmaReminderHint =>
+      'يذكّرك بورد اليوم والمتبقي إذا لم تُتمه بعد.';
+
+  @override
+  String khatmaRemainingJuz(Object juz) {
+    return '$juz جزء';
+  }
+
+  @override
+  String get shareAppBtn => 'شارك تطبيق رفيق مع الآخرين';
+
+  @override
+  String get shareAppSubtitle =>
+      'الدال على الخير كفاعله — شارك التطبيق المجاني بدون إعلانات.';
+
+  @override
+  String get shareAppMessage =>
+      'جرّب تطبيق «رفيق: يومي وعمرة وحج» (مجاني وبدون إنترنت أو إعلانات) — المصحف والختمة، الأذان، الأذكار، ودليل العمرة والحج:\nأندرويد: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nالويب: https://umrah-duas-companion.web.app';
+
+  @override
+  String get shareAppCopied => 'تم نسخ رسالة وروابط مشاركة التطبيق ✓';
+
+  @override
+  String get sectionAfterPrayerAdhkar => 'خاتمة الصلاة';
+
+  @override
+  String get afterPrayerPill => 'بعد الصلاة';
+
+  @override
+  String get afterPrayerSwitched => 'تم تفعيل أذكار بعد الصلاة (خاتمة الصلاة)';
+}

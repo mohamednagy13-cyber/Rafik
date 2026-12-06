@@ -1,0 +1,1238 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Indonesian (`id`).
+class AppLocalizationsId extends AppLocalizations {
+  AppLocalizationsId([String locale = 'id']) : super(locale);
+
+  @override
+  String get small => 'Ula';
+
+  @override
+  String get middle => 'Wusta';
+
+  @override
+  String get aqabah => 'Aqabah';
+
+  @override
+  String get confirmReset => 'Konfirmasi Atur Ulang';
+
+  @override
+  String resetTheCurrentCounterOf(Object activeLapCount) {
+    return 'Atur ulang penghitung ($activeLapCount dari 7)?';
+  }
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get reset => 'Atur ulang';
+
+  @override
+  String allahuAkbarPebbleOf7(Object before) {
+    return 'Allahu Akbar — Kerikil $before dari 7';
+  }
+
+  @override
+  String countedLapOf7(Object before) {
+    return 'Putaran $before dari 7 dihitung';
+  }
+
+  @override
+  String get undo => 'Urungkan';
+
+  @override
+  String get tawaf => 'Tawaf';
+
+  @override
+  String get saI => 'Sa\'i';
+
+  @override
+  String get jamarat => 'Jamarat';
+
+  @override
+  String get completed => 'Selesai ✓';
+
+  @override
+  String get allahuAkbarTap => 'Allahu Akbar · Ketuk';
+
+  @override
+  String get tapAfterEachLap => 'Ketuk setiap selesai satu putaran';
+
+  @override
+  String get undo2 => 'Urungkan (-1)';
+
+  @override
+  String get favorites => 'Favorit';
+
+  @override
+  String get off => 'MATI';
+
+  @override
+  String get translation => 'Terjemahan';
+
+  @override
+  String get nightMode => 'Mode Malam';
+
+  @override
+  String get duas => 'Doa';
+
+  @override
+  String get umrah => 'Umrah';
+
+  @override
+  String get counter => 'Penghitung';
+
+  @override
+  String get qibla => 'Kiblat';
+
+  @override
+  String get chooseDuaSection201 => 'Pilih Kategori Doa (201)';
+
+  @override
+  String get search => 'Cari';
+
+  @override
+  String saved(Object favoritesCount) {
+    return 'Tersimpan ($favoritesCount)';
+  }
+
+  @override
+  String get wasiyya => 'Titipan Doa';
+
+  @override
+  String get prayerTimesQiblaUpdatedOffline =>
+      'Jadwal salat & kiblat diperbarui dari GPS Anda ✓';
+
+  @override
+  String get locationServiceGpsIsOff =>
+      'Layanan lokasi (GPS) mati. Aktifkan atau pilih kota dari daftar.';
+
+  @override
+  String get locationPermissionDeclinedYouCan =>
+      'Izin lokasi ditolak. Anda dapat memilih kota secara manual.';
+
+  @override
+  String get locationPermissionIsBlockedIn =>
+      'Izin lokasi diblokir di pengaturan perangkat. Pilih kota atau aktifkan di pengaturan.';
+
+  @override
+  String get gpsTimedOutIndoorsTry =>
+      'GPS tidak merespons di dalam ruangan. Coba dekat jendela atau pilih kota dari daftar.';
+
+  @override
+  String get couldNotReadGpsRight =>
+      'GPS tidak dapat dibaca. Pastikan lokasi aktif atau pilih kota.';
+
+  @override
+  String get n100Offline => '100% Offline';
+
+  @override
+  String get locating => 'Mencari lokasi...';
+
+  @override
+  String get useMyGps => 'Gunakan GPS Saya';
+
+  @override
+  String get cityMethod => 'Kota & Metode';
+
+  @override
+  String get privacyFirstCoordinatesStayStrictly =>
+      'Privasi utama: koordinat tetap di perangkat Anda — tidak pernah dikirim ke server mana pun.';
+
+  @override
+  String get nextPrayer => 'SALAT BERIKUTNYA';
+
+  @override
+  String get inLabel => 'Dalam';
+
+  @override
+  String get qiblaCompass => 'Kompas Kiblat';
+
+  @override
+  String get nearTheKaaba => 'Dekat Ka\'bah';
+
+  @override
+  String get youAreInMakkahMay =>
+      'Anda berada di Makkah — semoga Allah menerima umrah Anda';
+
+  @override
+  String get alignedWithTheQibla => 'Sudah menghadap kiblat ✓';
+
+  @override
+  String turnRight(Object deltaToQibla) {
+    return 'Putar ke kanan $deltaToQibla°';
+  }
+
+  @override
+  String turnLeft(Object deltaToQibla) {
+    return 'Putar ke kiri $deltaToQibla°';
+  }
+
+  @override
+  String distanceToKaabaKmMove(Object distanceToKaabaKm) {
+    return 'Jarak ke Ka\'bah: $distanceToKaabaKm km · Gerakkan ponsel membentuk ∞ untuk kalibrasi';
+  }
+
+  @override
+  String get orientNorth => 'Arahkan ke Utara:';
+
+  @override
+  String get liveCompassRotatesAutomaticallyOn =>
+      'Kompas langsung berputar otomatis pada ponsel yang memiliki magnetometer.';
+
+  @override
+  String get todaySPrayerTimes => 'Jadwal Salat Hari Ini';
+
+  @override
+  String get next => 'Berikutnya';
+
+  @override
+  String get midnight => 'Tengah malam';
+
+  @override
+  String get last3rdTahajjud => 'Sepertiga malam terakhir (Tahajud)';
+
+  @override
+  String get openMorningAdhkar => 'Buka Zikir Pagi';
+
+  @override
+  String get openEveningAdhkar => 'Buka Zikir Petang';
+
+  @override
+  String get authenticPropheticRemembranceForThis =>
+      'Zikir dari sunnah untuk waktu ini';
+
+  @override
+  String get cityPrayerCalculation => 'Kota & Perhitungan Salat';
+
+  @override
+  String get calculationMethod => 'Metode Perhitungan';
+
+  @override
+  String get asrJuristic => 'Mazhab Asar:';
+
+  @override
+  String get searchCityMakkahCairoJakarta =>
+      'Cari kota (Makkah, Kairo, Jakarta...)';
+
+  @override
+  String umrah2(Object umrahDone, Object kUmrahGuideSteps) {
+    return 'Umrah ($umrahDone/$kUmrahGuideSteps)';
+  }
+
+  @override
+  String hajj(Object hajjDone, Object kHajjGuideSteps) {
+    return 'Haji ($hajjDone/$kHajjGuideSteps)';
+  }
+
+  @override
+  String stepOf(Object stepNumber, Object totalSteps) {
+    return 'Langkah $stepNumber dari $totalSteps';
+  }
+
+  @override
+  String get counter7 => 'Penghitung (7)';
+
+  @override
+  String get done => 'Selesai ✓';
+
+  @override
+  String get mark => 'Tandai';
+
+  @override
+  String dua(Object i) {
+    return 'Doa $i';
+  }
+
+  @override
+  String get stopAudio => 'Hentikan Audio';
+
+  @override
+  String get listenToDua => 'Dengarkan Doa';
+
+  @override
+  String get jamarat2 => 'Jamarat';
+
+  @override
+  String get counter2 => 'Penghitung';
+
+  @override
+  String get addPrayerRequest => 'Tambah Titipan Doa';
+
+  @override
+  String get personName => 'Nama';
+
+  @override
+  String get prayerRequest => 'Isi Doa';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get goodnessInThisWorldHereafter => 'Kebaikan dunia & akhirat';
+
+  @override
+  String get personalDuaListWasiyya => 'Daftar Titipan Doa';
+
+  @override
+  String get saveNamesRequestsToPray =>
+      'Simpan nama & permintaan doa untuk dibaca di depan Ka\'bah — 100% offline';
+
+  @override
+  String get addPrayerRequest2 => 'Tambah Titipan Doa';
+
+  @override
+  String get uncheckAll => 'Hapus semua centang';
+
+  @override
+  String all(Object all) {
+    return 'Semua ($all)';
+  }
+
+  @override
+  String pending(Object pendingCount) {
+    return 'Belum ($pendingCount)';
+  }
+
+  @override
+  String prayed(Object doneCount) {
+    return 'Sudah didoakan ($doneCount)';
+  }
+
+  @override
+  String get addYourParentsFamilyAnd =>
+      'Tambahkan orang tua, keluarga, dan orang tercinta agar tidak lupa mendoakan mereka di Ka\'bah.';
+
+  @override
+  String get noItemsInThisFilter => 'Tidak ada item pada filter ini';
+
+  @override
+  String get delete => 'Hapus';
+
+  @override
+  String index(Object sectionTitle, Object list) {
+    return 'Indeks $sectionTitle ($list)';
+  }
+
+  @override
+  String get close => 'Tutup';
+
+  @override
+  String get saved2 => '★ Tersimpan';
+
+  @override
+  String get save2 => '★ Simpan';
+
+  @override
+  String get share => 'Bagikan';
+
+  @override
+  String positionOfTotal(Object index, Object total) {
+    return '$index dari $total';
+  }
+
+  @override
+  String get listen => 'Dengarkan';
+
+  @override
+  String stop(Object currentRep, Object totalReps) {
+    return 'Berhenti ($currentRep/$totalReps)';
+  }
+
+  @override
+  String get stop2 => 'Berhenti';
+
+  @override
+  String get nextDua => 'Doa Berikutnya';
+
+  @override
+  String get confirmLapReset => 'Konfirmasi Atur Ulang Putaran';
+
+  @override
+  String resetCounterCurrentlyOf7(Object modeName, Object count) {
+    return 'Atur ulang penghitung $modeName (saat ini $count dari 7)?';
+  }
+
+  @override
+  String get lap => '+ Putaran';
+
+  @override
+  String get duaTranslationTransliteration => 'Terjemahan & Transliterasi Doa';
+
+  @override
+  String get translit => 'Latin';
+
+  @override
+  String get quranSourcesSaheehInternationalEn =>
+      'Sumber terjemahan Quran: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)';
+
+  @override
+  String get autoSystem => 'Ikuti Sistem';
+
+  @override
+  String get adhkarRemindersAndroidWidget => 'Pengingat Zikir & Widget Android';
+
+  @override
+  String get n100OfflineOnDeviceReminders =>
+      'Pengingat 100% offline. Untuk memasang widget: tekan lama layar utama → Widget → Rafik.';
+
+  @override
+  String get scheduledOfflineRemindersTheHome =>
+      'Pengingat offline & widget layar utama aktif pada aplikasi Android yang terpasang.';
+
+  @override
+  String get morningAdhkar => 'Zikir Pagi';
+
+  @override
+  String get eveningAdhkar => 'Zikir Petang';
+
+  @override
+  String get fridayAlKahfSalawat10 => 'Jumat (Al-Kahfi & Selawat · 10.00)';
+
+  @override
+  String get homeScreenWidgetUpdatedWith =>
+      'Widget diperbarui dengan doa saat ini ✓';
+
+  @override
+  String get addTheWidgetFromYour =>
+      'Pasang dulu widget dari layar utama Android Anda';
+
+  @override
+  String get syncWidget => 'Sinkronkan Widget';
+
+  @override
+  String get testReminderNotificationSent => 'Notifikasi percobaan terkirim ✓';
+
+  @override
+  String get testAlert => 'Uji Notifikasi';
+
+  @override
+  String get couldNotSaveImage => 'Gambar tidak dapat disimpan';
+
+  @override
+  String get formattedDuaCopiedForSharing => 'Doa disalin untuk dibagikan';
+
+  @override
+  String get shareDuaCard => 'Bagikan Kartu Doa';
+
+  @override
+  String get saveImagePng => 'Simpan Gambar PNG';
+
+  @override
+  String get copyText => 'Salin Teks';
+
+  @override
+  String get noMatchingDuasFound => 'Doa tidak ditemukan';
+
+  @override
+  String get searchResults => 'Hasil Pencarian';
+
+  @override
+  String get tryAnotherArabicKeywordSuch =>
+      'Coba kata kunci lain, misalnya ampunan, rezeki, atau kesembuhan.';
+
+  @override
+  String get clearTheSearchBoxTo =>
+      'Kosongkan kotak pencarian untuk kembali ke kartu Anda.';
+
+  @override
+  String get noFavoritesYet => 'Belum Ada Favorit';
+
+  @override
+  String get tapTheStarButtonOn =>
+      'Ketuk tombol bintang pada kartu doa untuk menyimpannya di sini.';
+
+  @override
+  String get tapTheFavoritesButtonAgain =>
+      'Ketuk tombol Favorit lagi untuk kembali.';
+
+  @override
+  String opened(Object effectiveAdhkarMode) {
+    return '$effectiveAdhkarMode dibuka';
+  }
+
+  @override
+  String showingFavorites(Object favoriteKeys) {
+    return 'Menampilkan Favorit ($favoriteKeys)';
+  }
+
+  @override
+  String silentReadingRepeatS(
+    Object repNum,
+    Object totalReps,
+    Object remainingSec,
+  ) {
+    return 'Baca senyap — ulangan ($repNum / $totalReps) • $remainingSec dtk';
+  }
+
+  @override
+  String silentAutoAdvanceNextIn(Object remainingSec) {
+    return 'Lanjut otomatis — berikutnya dalam $remainingSec dtk';
+  }
+
+  @override
+  String finishedMovingToNextCard(Object remainingSec) {
+    return 'Selesai — kartu berikutnya dalam $remainingSec dtk';
+  }
+
+  @override
+  String cachingQuranRecitationsOffline0(Object items) {
+    return 'Menyimpan tilawah Quran untuk offline (0 / $items)...';
+  }
+
+  @override
+  String savingOfflineAudio(Object completed, Object total, Object pct) {
+    return 'Menyimpan audio offline: $completed / $total ($pct%)';
+  }
+
+  @override
+  String get allQuranRecitationsCachedReady =>
+      'Semua tilawah tersimpan! Siap didengarkan offline.';
+
+  @override
+  String get darkGold => 'Emas Gelap';
+
+  @override
+  String get haramEmerald => 'Zamrud Haram';
+
+  @override
+  String get pureDaylight => 'Terang';
+
+  @override
+  String get warmParchment => 'Perkamen Hangat';
+
+  @override
+  String get ummAlQuraMakkah => 'Umm al-Qura (Makkah)';
+
+  @override
+  String get muslimWorldLeague => 'Liga Muslim Dunia';
+
+  @override
+  String get egyptianGeneralAuthority => 'Otoritas Umum Mesir';
+
+  @override
+  String get univOfIslamicSciencesKarachi => 'Univ. Ilmu Islam, Karachi';
+
+  @override
+  String get isnaNorthAmerica => 'ISNA (Amerika Utara)';
+
+  @override
+  String get kemenagIndonesia => 'KEMENAG (Indonesia)';
+
+  @override
+  String get diyanetTurkey => 'Diyanet (Turki)';
+
+  @override
+  String get ummAlQura => 'Umm al-Qura';
+
+  @override
+  String get mwl => 'MWL';
+
+  @override
+  String get egypt => 'Mesir';
+
+  @override
+  String get karachi => 'Karachi';
+
+  @override
+  String get standardShafiIMalikiHanbali =>
+      'Standar (Syafi\'i / Maliki / Hambali)';
+
+  @override
+  String get hanafi => 'Hanafi';
+
+  @override
+  String get standard => 'Standar';
+
+  @override
+  String get fajr => 'Subuh';
+
+  @override
+  String get sunrise => 'Terbit';
+
+  @override
+  String get dhuhr => 'Zuhur';
+
+  @override
+  String get asr => 'Asar';
+
+  @override
+  String get maghrib => 'Magrib';
+
+  @override
+  String get isha => 'Isya';
+
+  @override
+  String get zikrUmrahDuas => 'Rafik · Harian, Umrah & Haji';
+
+  @override
+  String get searchAll201Duas => 'Cari di 201 doa...';
+
+  @override
+  String get settingsTheme => 'Pengaturan & Tema';
+
+  @override
+  String get language => 'Bahasa';
+
+  @override
+  String get appearance => 'Tampilan';
+
+  @override
+  String get duaTypographySize => 'Ukuran Huruf Doa';
+
+  @override
+  String get offlineQuranAudio => 'Audio Quran Offline';
+
+  @override
+  String get cacheMisharyAlafasyQuranRecitations =>
+      'Simpan tilawah Mishary Alafasy agar bisa didengarkan tanpa internet.';
+
+  @override
+  String get saveAllQuranAudioOffline => 'Simpan Semua Audio Quran';
+
+  @override
+  String get allQuranAudioSavedOffline => 'Semua Audio Quran Tersimpan';
+
+  @override
+  String get previous => 'Sebelumnya';
+
+  @override
+  String get readySwipeOrTapNext =>
+      'Siap — geser atau ketuk Berikutnya untuk tilawah berkelanjutan';
+
+  @override
+  String get silentModeAutoAdvancesBy =>
+      'Mode senyap — lanjut otomatis sesuai durasi baca';
+
+  @override
+  String get autoAudioEnabled2 => 'Audio otomatis aktif';
+
+  @override
+  String get playbackStopped => 'Pemutaran dihentikan';
+
+  @override
+  String get recitingHolyQuranVerse => 'Melantunkan ayat Al-Quran...';
+
+  @override
+  String get recitingSupplication => 'Melantunkan doa...';
+
+  @override
+  String get finishedRecitingTapNextTo =>
+      'Selesai — ketuk Berikutnya untuk melanjutkan';
+
+  @override
+  String get morning4Am11Am => 'Pagi (04.00 – 11.00)';
+
+  @override
+  String get evening4Pm11Pm => 'Petang (16.00 – 23.00)';
+
+  @override
+  String get umrahRites => 'Manasik Umrah';
+
+  @override
+  String get holyQuran => 'Al-Quran';
+
+  @override
+  String get sunnahDuas => 'Doa Sunnah';
+
+  @override
+  String get spouseKids => 'Pasangan & Anak';
+
+  @override
+  String get kinship => 'Kerabat';
+
+  @override
+  String get friends => 'Sahabat';
+
+  @override
+  String get ummahDeceased => 'Umat & Almarhum';
+
+  @override
+  String completed2(Object current, Object target) {
+    return 'Selesai ($current / $target)';
+  }
+
+  @override
+  String repeatCounterTap(Object current, Object target) {
+    return 'Hitungan: $current / $target (Ketuk)';
+  }
+
+  @override
+  String get completedAllUmrahRitesMay =>
+      'Semua doa umrah selesai. Semoga Allah menerima umrah Anda!';
+
+  @override
+  String get completedAdhkarMayAllahProtect =>
+      'Zikir selesai. Semoga Allah melindungi Anda.';
+
+  @override
+  String get completedAllHolyQuranDuas => 'Semua doa Al-Quran selesai.';
+
+  @override
+  String get completedAllPropheticSunnahDuas => 'Semua doa sunnah selesai.';
+
+  @override
+  String get completedAllDuasInThis => 'Semua doa di bagian ini selesai.';
+
+  @override
+  String get sectionMorningAdhkar => 'Zikir Pagi';
+
+  @override
+  String get sectionEveningAdhkar => 'Zikir Petang';
+
+  @override
+  String get morningAdhkarSwitched => 'Beralih ke Zikir Pagi';
+
+  @override
+  String get eveningAdhkarSwitched => 'Beralih ke Zikir Petang';
+
+  @override
+  String get loopOn => 'Mengulang doa ini untuk dihafal';
+
+  @override
+  String get loopOff => 'Pengulangan doa dimatikan';
+
+  @override
+  String qiblaBearingDistance(Object degrees, Object direction, Object km) {
+    return 'Arah Kiblat: $degrees° ($direction) · $km km';
+  }
+
+  @override
+  String get duaCardDownloaded => 'Kartu doa berhasil diunduh';
+
+  @override
+  String duaCardSaved(Object filename) {
+    return 'Kartu doa disimpan: $filename';
+  }
+
+  @override
+  String get shareBrand => 'Rafik · Harian, Umrah & Haji (Offline)';
+
+  @override
+  String get translationOff => 'Mati';
+
+  @override
+  String get sourceQuran => 'Al-Quran';
+
+  @override
+  String get sourceHadith => 'Hadis';
+
+  @override
+  String get sourceAthar => 'Atsar sahabat';
+
+  @override
+  String get sourceGeneral => 'Doa umum';
+
+  @override
+  String get tagHealing => 'Kesembuhan';
+
+  @override
+  String get tagProvision => 'Rezeki';
+
+  @override
+  String get tagChildren => 'Anak saleh';
+
+  @override
+  String get tagRelief => 'Kelapangan';
+
+  @override
+  String get tagMercy => 'Rahmat & Ampunan';
+
+  @override
+  String get tagSuccess => 'Kesuksesan';
+
+  @override
+  String get toolChecklist => 'Daftar Siap';
+
+  @override
+  String get toolWayBack => 'Jalan Pulang';
+
+  @override
+  String get toolEmergency => 'Darurat';
+
+  @override
+  String get checklistTitle => 'Persiapan & Bawaan';
+
+  @override
+  String get checklistResetQuestion => 'Hapus semua centang dan mulai lagi?';
+
+  @override
+  String get checklistDocuments => 'Dokumen';
+
+  @override
+  String get checklistClothing => 'Ihram & Pakaian';
+
+  @override
+  String get checklistHealth => 'Kesehatan';
+
+  @override
+  String get checklistPhoneMoney => 'Ponsel & Uang';
+
+  @override
+  String get checklistBeforeTravel => 'Sebelum Berangkat';
+
+  @override
+  String get itemPassport => 'Paspor (periksa masa berlakunya)';
+
+  @override
+  String get itemVisa => 'Visa dan izin umrah atau haji';
+
+  @override
+  String get itemCopies => 'Salinan paspor dan visa';
+
+  @override
+  String get itemVaccines => 'Sertifikat vaksin (periksa aturan terbaru)';
+
+  @override
+  String get itemBooking => 'Alamat hotel dan pemesanan perjalanan';
+
+  @override
+  String get itemIhram => 'Pakaian ihram, beserta cadangan';
+
+  @override
+  String get itemClothes => 'Pakaian nyaman dan sopan';
+
+  @override
+  String get itemFootwear => 'Alas kaki nyaman yang sudah biasa dipakai';
+
+  @override
+  String get itemBeltBag => 'Tas pinggang untuk ponsel dan uang';
+
+  @override
+  String get itemUnscented => 'Sabun dan perlengkapan mandi tanpa parfum';
+
+  @override
+  String get itemMedicines => 'Obat pribadi beserta resepnya';
+
+  @override
+  String get itemFirstAid => 'Plester dan P3K dasar';
+
+  @override
+  String get itemBottle => 'Botol minum isi ulang';
+
+  @override
+  String get itemSun => 'Pelindung matahari, misalnya payung';
+
+  @override
+  String get itemSim => 'Kartu SIM Saudi atau roaming';
+
+  @override
+  String get itemCharger => 'Pengisi daya dan power bank';
+
+  @override
+  String get itemMoney => 'Uang tunai dan kartu bank';
+
+  @override
+  String get itemOfflineAudio => 'Simpan audio untuk offline (di Pengaturan)';
+
+  @override
+  String get itemRawdah => 'Pesan kunjungan Raudhah di Nusuk';
+
+  @override
+  String get itemLearnSteps => 'Pelajari langkah umrah di panduan';
+
+  @override
+  String get itemContacts => 'Tambahkan ketua rombongan ke kontak darurat';
+
+  @override
+  String get itemFamily => 'Beri tahu keluarga rencana perjalanan';
+
+  @override
+  String get openNusuk => 'Buka Nusuk';
+
+  @override
+  String get emergencyTitle => 'Nomor Darurat';
+
+  @override
+  String get emergencyInsideSaudi =>
+      'Nomor ini berlaku di dalam Arab Saudi kecuali disebutkan lain.';
+
+  @override
+  String get numberUnified =>
+      'Darurat terpadu (Makkah, Madinah, Riyadh, Timur)';
+
+  @override
+  String get numberAmbulance => 'Ambulans (Bulan Sabit Merah)';
+
+  @override
+  String get numberCivilDefense =>
+      'Pertahanan Sipil (kebakaran dan penyelamatan)';
+
+  @override
+  String get numberPolice => 'Polisi';
+
+  @override
+  String get numberHealth => 'Layanan Kementerian Kesehatan';
+
+  @override
+  String get numberPilgrimCare =>
+      'Pusat layanan jamaah (Kementerian Haji dan Umrah)';
+
+  @override
+  String get numberPilgrimCareAbroad => 'Layanan jamaah, juga dari luar negeri';
+
+  @override
+  String get myContacts => 'Kontak Saya';
+
+  @override
+  String get myContactsHint =>
+      'Ketua rombongan, keluarga, atau kedutaan negara Anda. Hanya tersimpan di ponsel ini.';
+
+  @override
+  String get addContact => 'Tambah Kontak';
+
+  @override
+  String get contactName => 'Nama';
+
+  @override
+  String get contactPhone => 'Nomor telepon';
+
+  @override
+  String contactDeleteQuestion(Object name) {
+    return 'Hapus $name dari kontak Anda?';
+  }
+
+  @override
+  String get call => 'Telepon';
+
+  @override
+  String numberCopied(Object number) {
+    return 'Nomor disalin: $number';
+  }
+
+  @override
+  String get wayBackTitle => 'Temukan Jalan Pulang';
+
+  @override
+  String get wayBackHint =>
+      'Simpan tempat saat Anda berdiri di pintu masuknya. Berfungsi tanpa internet dan hanya tersimpan di ponsel ini.';
+
+  @override
+  String get placeHotel => 'Hotel';
+
+  @override
+  String get placeTent => 'Tenda atau titik kumpul';
+
+  @override
+  String get saveThisPlace => 'Simpan posisi saya sekarang';
+
+  @override
+  String get updatePlace => 'Ganti dengan posisi saya sekarang';
+
+  @override
+  String get placeReplaceQuestion =>
+      'Ganti tempat tersimpan dengan posisi sekarang?';
+
+  @override
+  String placeWeakSignalQuestion(Object meters) {
+    return 'Sinyal lemah: posisi bisa meleset $meters m. Tetap simpan?';
+  }
+
+  @override
+  String get placeDeleteQuestion => 'Hapus tempat tersimpan ini?';
+
+  @override
+  String get placeCopied => 'Tautan lokasi disalin';
+
+  @override
+  String get placeNearby => 'Anda sudah sangat dekat';
+
+  @override
+  String metersAway(Object meters) {
+    return '$meters m lagi';
+  }
+
+  @override
+  String kilometersAway(Object km) {
+    return '$km km lagi';
+  }
+
+  @override
+  String locationAccuracy(Object meters) {
+    return 'Akurasi posisi Anda sekitar $meters m';
+  }
+
+  @override
+  String noCompassDirection(Object direction) {
+    return 'Tanpa kompas: menuju arah $direction';
+  }
+
+  @override
+  String get tryAgain => 'Coba lagi';
+
+  @override
+  String get linkCopied => 'Tautan disalin';
+
+  @override
+  String counterDoneTitle(Object name) {
+    return '$name selesai';
+  }
+
+  @override
+  String get counterDoneMessage => 'Semoga Allah menerimanya dari Anda.';
+
+  @override
+  String nextStepInGuide(Object step) {
+    return 'Berikutnya di panduan: $step';
+  }
+
+  @override
+  String get openGuideStep => 'Buka langkah ini';
+
+  @override
+  String get startSaiCounter => 'Mulai penghitung Sa\'i';
+
+  @override
+  String nextPillar(Object pillar) {
+    return 'Berikutnya: $pillar';
+  }
+
+  @override
+  String get counterStartAgain => 'Mulai hitungan baru';
+
+  @override
+  String get umrahCompleteTitle => 'Umrah Anda selesai';
+
+  @override
+  String get umrahAcceptMessage => 'Semoga Allah menerima umrah Anda.';
+
+  @override
+  String get hajjCompleteTitle => 'Haji Anda selesai';
+
+  @override
+  String get hajjAcceptMessage => 'Semoga Allah menerima haji Anda.';
+
+  @override
+  String get guideClearTicks => 'Hapus tanda untuk lain kali';
+
+  @override
+  String get quran => 'Al-Quran';
+
+  @override
+  String get suraList => 'Surah';
+
+  @override
+  String get juzList => 'Juz';
+
+  @override
+  String juzN(Object n) {
+    return 'Juz $n';
+  }
+
+  @override
+  String ayatCount(Object n) {
+    return '$n ayat';
+  }
+
+  @override
+  String get meccan => 'Makkiyah';
+
+  @override
+  String get medinan => 'Madaniyah';
+
+  @override
+  String get searchQuran => 'Cari surah atau ayat';
+
+  @override
+  String ayahMatches(Object n) {
+    return 'Ayat ditemukan: $n';
+  }
+
+  @override
+  String get khatmaTitle => 'Khatam Al-Quran';
+
+  @override
+  String get khatmaIntro =>
+      'Khatamkan Al-Quran dalam jumlah hari yang Anda pilih.';
+
+  @override
+  String get khatmaStart => 'Mulai khatam';
+
+  @override
+  String khatmaToday(Object place) {
+    return 'Hari ini baca sampai $place';
+  }
+
+  @override
+  String get khatmaOnTrack => 'Sesuai rencana';
+
+  @override
+  String khatmaBehind(Object juz) {
+    return 'Tertinggal $juz juz';
+  }
+
+  @override
+  String khatmaDayOf(Object day, Object days) {
+    return 'Hari ke-$day dari $days';
+  }
+
+  @override
+  String khatmaProgress(Object percent) {
+    return '$percent% Al-Quran terbaca';
+  }
+
+  @override
+  String get continueReading => 'Lanjutkan membaca';
+
+  @override
+  String get startReading => 'Mulai membaca';
+
+  @override
+  String get khatmaStop => 'Hentikan khatam ini';
+
+  @override
+  String get khatmaStopQuestion =>
+      'Hentikan khatam ini? Penanda Anda tetap tersimpan.';
+
+  @override
+  String get khatmaDone => 'Khatam selesai';
+
+  @override
+  String khatmaCompleted(Object n) {
+    return 'Khatam selesai: $n';
+  }
+
+  @override
+  String get khatmaNew => 'Mulai khatam baru';
+
+  @override
+  String get playFromHere => 'Putar dari ayat ini';
+
+  @override
+  String get markStoppedHere => 'Saya membaca sampai sini';
+
+  @override
+  String get bookmarkHere => 'Tempat Anda berhenti';
+
+  @override
+  String get ayahCopied => 'Ayat disalin';
+
+  @override
+  String get saveSuraAudio => 'Simpan audio surah ini';
+
+  @override
+  String get suraAudioSaved => 'Audio tersimpan: bisa tanpa internet';
+
+  @override
+  String get saveAudioFailed =>
+      'Sebagian audio gagal disimpan. Periksa internet lalu coba lagi.';
+
+  @override
+  String nextSura(Object name) {
+    return 'Berikutnya: $name';
+  }
+
+  @override
+  String previousSura(Object name) {
+    return 'Sebelumnya: $name';
+  }
+
+  @override
+  String get sajda => 'Sajdah';
+
+  @override
+  String get quranSource =>
+      'Teks Al-Quran: Tanzil Project (tanzil.net), rasm Utsmani, tanpa perubahan. Tilawah: Mishary Alafasy (everyayah.com).';
+
+  @override
+  String khatmaDays(int count) {
+    return '$count hari';
+  }
+
+  @override
+  String get khatmaTodayDone => 'Bacaan hari ini selesai';
+
+  @override
+  String get azanAlertsTitle => 'Azan & Pengingat Salat';
+
+  @override
+  String get azanAlertsSubtitle =>
+      'Alarm Azan & pengingat sebelum salat 100% offline di perangkat Anda.';
+
+  @override
+  String get azanMasterToggle => 'Aktifkan Azan saat Waktu Salat';
+
+  @override
+  String get azanPrayersLabel => 'Salat';
+
+  @override
+  String get prePrayerReminder => 'Ingatkan Sebelum Salat Berikutnya';
+
+  @override
+  String get prePrayerOff => 'Mati';
+
+  @override
+  String prePrayerMins(int minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String get muadhinVoiceLabel => 'Suara Azan (Muazin)';
+
+  @override
+  String get muadhinMakkah => 'Makkah · Syekh Ali Mulla';
+
+  @override
+  String get muadhinMadinah => 'Madinah · Syekh Essam Bukhari';
+
+  @override
+  String get muadhinAlafasy => 'Syekh Mishary Alafasy';
+
+  @override
+  String get muadhinAbdulBasit => 'Syekh Abdul Basit';
+
+  @override
+  String get muadhinRifat => 'Syekh Muhammad Rifat';
+
+  @override
+  String get previewAzan => 'Pratinjau';
+
+  @override
+  String get stopAzan => 'Berhenti';
+
+  @override
+  String get testAzanBtn => 'Uji Azan';
+
+  @override
+  String get azanTestStarted =>
+      'Memutar uji Azan… ketuk Berhenti di notifikasi untuk mematikan.';
+
+  @override
+  String get khatmaDailyReminder => 'Pengingat Khatam Harian';
+
+  @override
+  String get khatmaReminderHint =>
+      'Mengingatkan target bacaan harian jika belum selesai.';
+
+  @override
+  String khatmaRemainingJuz(Object juz) {
+    return '$juz Juz';
+  }
+
+  @override
+  String get shareAppBtn => 'Bagikan Aplikasi Rafik';
+
+  @override
+  String get shareAppSubtitle =>
+      'Bagikan aplikasi gratis, bebas iklan, dan offline ini ke keluarga & teman.';
+
+  @override
+  String get shareAppMessage =>
+      'Coba Rafik: Harian, Umrah & Haji (100% gratis & offline) — Al-Qur\'an, Khatam, Azan, 201 Doa & Panduan Umrah/Haji:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+
+  @override
+  String get shareAppCopied => 'Pesan & tautan aplikasi disalin ✓';
+
+  @override
+  String get sectionAfterPrayerAdhkar => 'Zikir Setelah Salat';
+
+  @override
+  String get afterPrayerPill => 'Setelah Salat';
+
+  @override
+  String get afterPrayerSwitched => 'Zikir Setelah Salat dipilih';
+}

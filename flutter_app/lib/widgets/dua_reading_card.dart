@@ -1,0 +1,489 @@
+import 'package:flutter/material.dart';
+import '../l10n/app_lang.dart';
+import '../l10n/card_labels.dart';
+import '../models/dua_card.dart';
+import '../state/app_controller.dart';
+import '../theme/app_themes.dart';
+import 'dua_index_sheet.dart';
+import 'share_card_sheet.dart';
+
+/// Sakina Minimal — Calm, generous-whitespace single-viewport Dua sanctuary card.
+class DuaReadingCard extends StatelessWidget {
+  final AppController controller;
+  final DuaCard card;
+  final int index;
+  final int total;
+
+  const DuaReadingCard({
+    super.key,
+    required this.controller,
+    required this.card,
+    required this.index,
+    required this.total,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final t = controller.strings;
+    final isFav = controller.isFavorite(card);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final progress = total > 0 ? (index + 1) / total : 1.0;
+
+    return GestureDetector(
+      onHorizontalDragEnd: (details) {
+        final v = details.primaryVelocity ?? 0;
+        if (v.abs() < 240) return;
+        final isRtl = Directionality.of(context) == TextDirection.rtl;
+        final goNext = isRtl ? (v > 0) : (v < 0);
+        if (goNext) {
+          controller.nextCard(autoPlay: true);
+        } else {
+          controller.prevCard(autoPlay: false);
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 4, 18, 0),
+        child: Column(
+          children: [
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: tokens.border, width: 1.0),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(
+                        alpha:
+                            tokens.brightness == Brightness.dark ? 0.42 : 0.06,
+                      ),
+                      blurRadius: 28,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
+                ),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Quiet Top Meta Row: Soft Gold Badge + Quiet Save & Share pills
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: tokens.gold.withValues(alpha: 0.13),
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (card.hasQuranAudio) ...[
+                                Icon(
+                                  Icons.graphic_eq_rounded,
+                                  size: 13,
+                                  color: tokens.gold,
+                                ),
+                                const SizedBox(width: 4),
+                              ],
+                              Text(
+                                CardLabels.badge(card.badge, context.appLang),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: tokens.gold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        if (!card.isEmptyPlaceholder) ...[
+                          _QuietPill(
+                            label: isFav
+                                ? (context.l10n.saved2)
+                                : (context.l10n.save2),
+                            active: isFav,
+                            tokens: tokens,
+                            onTap: controller.toggleCurrentFavorite,
+                          ),
+                          const SizedBox(width: 6),
+                          _QuietIconBtn(
+                            icon: Icons.ios_share_rounded,
+                            tooltip: context.l10n.share,
+                            tokens: tokens,
+                            onTap: () {
+                              showModalBottomSheet<void>(
+                                context: context,
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (_) => ShareCardSheet(
+                                  card: card,
+                                  translationLang: controller.translationLang,
+                                ),
+                              );
+                            },
+                          ),
+                        ],
+                      ],
+                    ),
+
+                    // Center Breathing Dua Sanctuary
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: reduceMotion
+                            ? Duration.zero
+                            : const Duration(milliseconds: 200),
+                        child: LayoutBuilder(
+                          key: ValueKey('${card.keyId}_${card.title}'),
+                          builder: (context, constraints) {
+                            return SingleChildScrollView(
+                              physics: const ClampingScrollPhysics(),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: (constraints.maxHeight - 20)
+                                      .clamp(0.0, double.infinity),
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Text(
+                                      CardLabels.title(
+                                          card.title, context.appLang),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                        color: tokens.textSecondary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 14),
+                                    Directionality(
+                                      textDirection: TextDirection.rtl,
+                                      child: SelectableText(
+                                        card.dua,
+                                        textAlign: TextAlign.center,
+                                        style: AppThemes.duaTextStyle(
+                                          tokens,
+                                          controller.duaFontSize,
+                                        ).copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          height: 2.0,
+                                        ),
+                                      ),
+                                    ),
+
+                                    if (controller.showTransliteration &&
+                                        (card.tr?.isNotEmpty ?? false)) ...[
+                                      const SizedBox(height: 12),
+                                      Directionality(
+                                        textDirection: TextDirection.ltr,
+                                        child: Text(
+                                          card.tr!,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            height: 1.55,
+                                            fontStyle: FontStyle.italic,
+                                            color: tokens.goldStrong,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+
+                                    if (controller.translationLang !=
+                                            TranslationLang.off &&
+                                        (card
+                                                .translationFor(
+                                                    controller.translationLang)
+                                                ?.isNotEmpty ??
+                                            false)) ...[
+                                      const SizedBox(height: 14),
+                                      Directionality(
+                                        textDirection:
+                                            controller.translationLang.direction,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 14,
+                                            vertical: 11,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: tokens.surfaceElevated,
+                                            borderRadius:
+                                                BorderRadius.circular(16),
+                                          ),
+                                          child: SelectableText(
+                                            card.translationFor(
+                                                controller.translationLang)!,
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize:
+                                                  controller.translationLang ==
+                                                          TranslationLang.ur
+                                                      ? 16.0
+                                                      : 14.0,
+                                              height:
+                                                  controller.translationLang ==
+                                                          TranslationLang.ur
+                                                      ? 1.85
+                                                      : 1.6,
+                                              color: tokens.textSecondary,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+
+                                    if (card.sourceLine(context.l10n) != null) ...[
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        card.sourceLine(context.l10n)!,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: tokens.textSecondary,
+                                        ),
+                                      ),
+                                    ],
+
+                                    if (card.repeat > 1) ...[
+                                      const SizedBox(height: 14),
+                                      Center(
+                                        child: _TasbihPill(
+                                          current: controller.tasbihCount,
+                                          target: card.repeat,
+                                          label: t.repeatLabel(
+                                            controller.tasbihCount,
+                                            card.repeat,
+                                          ),
+                                          tokens: tokens,
+                                          onTap: controller.incrementTasbih,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+
+                    // Subtle Single-Line Hint Footer
+                    Container(
+                      padding: const EdgeInsets.only(top: 10),
+                      decoration: BoxDecoration(
+                        border: Border(top: BorderSide(color: tokens.border)),
+                      ),
+                      child: Text(
+                        card.hint,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          height: 1.45,
+                          color: tokens.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Quiet Progress Indicator & 1-Tap Index Trigger
+            InkWell(
+              borderRadius: BorderRadius.circular(99),
+              onTap: () {
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (_) => DuaIndexSheet(controller: controller),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      context.l10n.positionOfTotal(index + 1, total),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    SizedBox(
+                      width: 110,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(99),
+                        child: LinearProgressIndicator(
+                          value: progress,
+                          minHeight: 4,
+                          backgroundColor: tokens.surfaceElevated,
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(tokens.emerald),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _QuietPill extends StatelessWidget {
+  final String label;
+  final bool active;
+  final AppThemeTokens tokens;
+  final VoidCallback onTap;
+
+  const _QuietPill({
+    required this.label,
+    required this.active,
+    required this.tokens,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: active ? tokens.emeraldSurface : Colors.transparent,
+      borderRadius: BorderRadius.circular(99),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: onTap,
+        child: Container(
+          height: 32,
+          padding: const EdgeInsets.symmetric(horizontal: 11),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(
+              color: active ? Colors.transparent : tokens.border,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: active ? tokens.emerald : tokens.textSecondary,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuietIconBtn extends StatelessWidget {
+  final IconData icon;
+  final String tooltip;
+  final AppThemeTokens tokens;
+  final VoidCallback onTap;
+
+  const _QuietIconBtn({
+    required this.icon,
+    required this.tooltip,
+    required this.tokens,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(99),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(99),
+          onTap: onTap,
+          child: Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: tokens.border),
+            ),
+            child: Icon(icon, size: 15, color: tokens.textSecondary),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TasbihPill extends StatelessWidget {
+  final int current;
+  final int target;
+  final String label;
+  final AppThemeTokens tokens;
+  final VoidCallback onTap;
+
+  const _TasbihPill({
+    required this.current,
+    required this.target,
+    required this.label,
+    required this.tokens,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final completed = current >= target;
+    return Material(
+      color: completed ? tokens.emerald : tokens.emeraldSurface,
+      borderRadius: BorderRadius.circular(99),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                completed
+                    ? Icons.check_circle_rounded
+                    : Icons.touch_app_rounded,
+                size: 16,
+                color: completed ? Colors.white : tokens.onEmeraldSurface,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w800,
+                  color: completed ? Colors.white : tokens.onEmeraldSurface,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

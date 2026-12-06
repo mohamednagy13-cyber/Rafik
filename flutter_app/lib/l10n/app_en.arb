@@ -1,0 +1,773 @@
+{
+  "@@locale": "en",
+  "small": "Small",
+  "middle": "Middle",
+  "aqabah": "Aqabah",
+  "confirmReset": "Confirm Reset",
+  "resetTheCurrentCounterOf": "Reset the current counter ({activeLapCount} of 7)?",
+  "@resetTheCurrentCounterOf": {
+    "placeholders": {
+      "activeLapCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "reset": "Reset",
+  "allahuAkbarPebbleOf7": "Allahu Akbar — Pebble {before} of 7",
+  "@allahuAkbarPebbleOf7": {
+    "placeholders": {
+      "before": {
+        "type": "Object"
+      }
+    }
+  },
+  "countedLapOf7": "Counted Lap {before} of 7",
+  "@countedLapOf7": {
+    "placeholders": {
+      "before": {
+        "type": "Object"
+      }
+    }
+  },
+  "undo": "Undo",
+  "tawaf": "Tawaf",
+  "saI": "Sa'i",
+  "jamarat": "Jamarat",
+  "completed": "Completed ✓",
+  "allahuAkbarTap": "Allahu Akbar · Tap",
+  "tapAfterEachLap": "Tap after each lap",
+  "undo2": "Undo",
+  "favorites": "Favorites",
+  "off": "OFF",
+  "translation": "Translation",
+  "nightMode": "Night Mode",
+  "duas": "Duas",
+  "umrah": "Umrah",
+  "counter": "Counter",
+  "qibla": "Qibla",
+  "chooseDuaSection201": "Choose Dua Section (201)",
+  "search": "Search",
+  "saved": "Saved ({favoritesCount})",
+  "@saved": {
+    "placeholders": {
+      "favoritesCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "wasiyya": "Wasiyya",
+  "prayerTimesQiblaUpdatedOffline": "Prayer times & Qibla updated offline from your GPS ✓",
+  "locationServiceGpsIsOff": "Location service (GPS) is off. Enable it or choose a city from the list.",
+  "locationPermissionDeclinedYouCan": "Location permission declined. You can pick any city manually.",
+  "locationPermissionIsBlockedIn": "Location permission is blocked in device settings. Choose a city or enable it in settings.",
+  "gpsTimedOutIndoorsTry": "GPS timed out indoors. Try near a window or pick your city from the list.",
+  "couldNotReadGpsRight": "Could not read GPS right now. Ensure location is enabled or pick a city.",
+  "n100Offline": "100% Offline",
+  "locating": "Locating...",
+  "useMyGps": "Use My GPS",
+  "cityMethod": "City & Method",
+  "privacyFirstCoordinatesStayStrictly": "Privacy-first: coordinates stay strictly on your device — never transmitted to any server.",
+  "nextPrayer": "NEXT PRAYER",
+  "inLabel": "In",
+  "qiblaCompass": "Qibla Compass",
+  "nearTheKaaba": "Near the Kaaba",
+  "youAreInMakkahMay": "You are in Makkah — may Allah accept your Umrah",
+  "alignedWithTheQibla": "Aligned with the Qibla ✓",
+  "turnRight": "Turn right {deltaToQibla}°",
+  "@turnRight": {
+    "placeholders": {
+      "deltaToQibla": {
+        "type": "Object"
+      }
+    }
+  },
+  "turnLeft": "Turn left {deltaToQibla}°",
+  "@turnLeft": {
+    "placeholders": {
+      "deltaToQibla": {
+        "type": "Object"
+      }
+    }
+  },
+  "distanceToKaabaKmMove": "Distance to Kaaba: {distanceToKaabaKm} km · Move phone in ∞ to calibrate",
+  "@distanceToKaabaKmMove": {
+    "placeholders": {
+      "distanceToKaabaKm": {
+        "type": "Object"
+      }
+    }
+  },
+  "orientNorth": "Orient North:",
+  "liveCompassRotatesAutomaticallyOn": "Live compass rotates automatically on phones with a magnetometer.",
+  "todaySPrayerTimes": "Today's Prayer Times",
+  "next": "Next",
+  "midnight": "Midnight",
+  "last3rdTahajjud": "Last 3rd (Tahajjud)",
+  "openMorningAdhkar": "Open Morning Adhkar",
+  "openEveningAdhkar": "Open Evening Adhkar",
+  "authenticPropheticRemembranceForThis": "Authentic Prophetic remembrance for this time of day",
+  "cityPrayerCalculation": "City & Prayer Calculation",
+  "calculationMethod": "Calculation Method",
+  "asrJuristic": "Asr Juristic:",
+  "searchCityMakkahCairoJakarta": "Search city (Makkah, Cairo, Jakarta...)",
+  "umrah2": "Umrah ({umrahDone}/{kUmrahGuideSteps})",
+  "@umrah2": {
+    "placeholders": {
+      "umrahDone": {
+        "type": "Object"
+      },
+      "kUmrahGuideSteps": {
+        "type": "Object"
+      }
+    }
+  },
+  "hajj": "Hajj ({hajjDone}/{kHajjGuideSteps})",
+  "@hajj": {
+    "placeholders": {
+      "hajjDone": {
+        "type": "Object"
+      },
+      "kHajjGuideSteps": {
+        "type": "Object"
+      }
+    }
+  },
+  "stepOf": "Step {stepNumber} of {totalSteps}",
+  "@stepOf": {
+    "placeholders": {
+      "stepNumber": {
+        "type": "Object"
+      },
+      "totalSteps": {
+        "type": "Object"
+      }
+    }
+  },
+  "counter7": "Counter (7)",
+  "done": "Done ✓",
+  "mark": "Mark",
+  "dua": "Dua {i}",
+  "@dua": {
+    "placeholders": {
+      "i": {
+        "type": "Object"
+      }
+    }
+  },
+  "stopAudio": "Stop Audio",
+  "listenToDua": "Listen to Dua",
+  "jamarat2": "Jamarat",
+  "counter2": "Counter",
+  "addPrayerRequest": "Add Prayer Request",
+  "personName": "Person Name",
+  "prayerRequest": "Prayer Request",
+  "save": "Save",
+  "goodnessInThisWorldHereafter": "Goodness in this world & Hereafter",
+  "personalDuaListWasiyya": "Personal Dua List (Wasiyya)",
+  "saveNamesRequestsToPray": "Save names & requests to pray for at the Kaaba — 100% offline",
+  "addPrayerRequest2": "Add Prayer Request",
+  "uncheckAll": "Uncheck all",
+  "all": "All ({all})",
+  "@all": {
+    "placeholders": {
+      "all": {
+        "type": "Object"
+      }
+    }
+  },
+  "pending": "Pending ({pendingCount})",
+  "@pending": {
+    "placeholders": {
+      "pendingCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "prayed": "Prayed ({doneCount})",
+  "@prayed": {
+    "placeholders": {
+      "doneCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "addYourParentsFamilyAnd": "Add your parents, family, and loved ones so you never forget to pray for them at the Kaaba.",
+  "noItemsInThisFilter": "No items in this filter",
+  "delete": "Delete",
+  "index": "{sectionTitle} Index ({list})",
+  "@index": {
+    "placeholders": {
+      "sectionTitle": {
+        "type": "Object"
+      },
+      "list": {
+        "type": "Object"
+      }
+    }
+  },
+  "close": "Close",
+  "saved2": "★ Saved",
+  "save2": "★ Save",
+  "share": "Share",
+  "positionOfTotal": "{index} of {total}",
+  "@positionOfTotal": {
+    "placeholders": {
+      "index": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "listen": "Listen",
+  "stop": "Stop ({currentRep}/{totalReps})",
+  "@stop": {
+    "placeholders": {
+      "currentRep": {
+        "type": "Object"
+      },
+      "totalReps": {
+        "type": "Object"
+      }
+    }
+  },
+  "stop2": "Stop",
+  "nextDua": "Next Dua",
+  "confirmLapReset": "Confirm Lap Reset",
+  "resetCounterCurrentlyOf7": "Reset {modeName} counter (currently {count} of 7)?",
+  "@resetCounterCurrentlyOf7": {
+    "placeholders": {
+      "modeName": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "lap": "+ Lap",
+  "duaTranslationTransliteration": "Dua Translation & Transliteration",
+  "translit": "Translit",
+  "quranSourcesSaheehInternationalEn": "Quran sources: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)",
+  "autoSystem": "Auto System",
+  "adhkarRemindersAndroidWidget": "Adhkar Reminders & Android Widget",
+  "n100OfflineOnDeviceReminders": "100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafik.",
+  "scheduledOfflineRemindersTheHome": "Scheduled offline reminders & the Home-Screen Widget are active on the installed Android app.",
+  "morningAdhkar": "Morning Adhkar",
+  "eveningAdhkar": "Evening Adhkar",
+  "fridayAlKahfSalawat10": "Friday (Al-Kahf & Salawat · 10 AM)",
+  "homeScreenWidgetUpdatedWith": "Home-screen widget updated with current Dua ✓",
+  "addTheWidgetFromYour": "Add the widget from your Android Home Screen first",
+  "syncWidget": "Sync Widget",
+  "testReminderNotificationSent": "Test reminder notification sent ✓",
+  "testAlert": "Test Alert",
+  "couldNotSaveImage": "Could not save image",
+  "formattedDuaCopiedForSharing": "Formatted Dua copied for sharing",
+  "shareDuaCard": "Share Dua Card",
+  "saveImagePng": "Save Image PNG",
+  "copyText": "Copy Text",
+  "noMatchingDuasFound": "No matching Duas found",
+  "searchResults": "Search Results",
+  "tryAnotherArabicKeywordSuch": "Try another Arabic keyword such as forgiveness, rizq, or healing.",
+  "clearTheSearchBoxTo": "Clear the search box to return to your cards.",
+  "noFavoritesYet": "No Favorites Yet",
+  "tapTheStarButtonOn": "Tap the star button on any Dua card to save it here for quick access.",
+  "tapTheFavoritesButtonAgain": "Tap the Favorites button again to return.",
+  "opened": "Opened {effectiveAdhkarMode}",
+  "@opened": {
+    "placeholders": {
+      "effectiveAdhkarMode": {
+        "type": "Object"
+      }
+    }
+  },
+  "showingFavorites": "Showing Favorites ({favoriteKeys})",
+  "@showingFavorites": {
+    "placeholders": {
+      "favoriteKeys": {
+        "type": "Object"
+      }
+    }
+  },
+  "silentReadingRepeatS": "Silent reading — repeat ({repNum} / {totalReps}) • {remainingSec}s",
+  "@silentReadingRepeatS": {
+    "placeholders": {
+      "repNum": {
+        "type": "Object"
+      },
+      "totalReps": {
+        "type": "Object"
+      },
+      "remainingSec": {
+        "type": "Object"
+      }
+    }
+  },
+  "silentAutoAdvanceNextIn": "Silent auto-advance — next in {remainingSec}s",
+  "@silentAutoAdvanceNextIn": {
+    "placeholders": {
+      "remainingSec": {
+        "type": "Object"
+      }
+    }
+  },
+  "finishedMovingToNextCard": "Finished — moving to next card in {remainingSec}s",
+  "@finishedMovingToNextCard": {
+    "placeholders": {
+      "remainingSec": {
+        "type": "Object"
+      }
+    }
+  },
+  "cachingQuranRecitationsOffline0": "Caching Quran recitations offline (0 / {items})...",
+  "@cachingQuranRecitationsOffline0": {
+    "placeholders": {
+      "items": {
+        "type": "Object"
+      }
+    }
+  },
+  "savingOfflineAudio": "Saving offline audio: {completed} / {total} ({pct}%)",
+  "@savingOfflineAudio": {
+    "placeholders": {
+      "completed": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      },
+      "pct": {
+        "type": "Object"
+      }
+    }
+  },
+  "allQuranRecitationsCachedReady": "All Quran recitations cached! Ready for offline listening.",
+  "darkGold": "Dark Gold",
+  "haramEmerald": "Haram Emerald",
+  "pureDaylight": "Pure Daylight",
+  "warmParchment": "Warm Parchment",
+  "ummAlQuraMakkah": "Umm al-Qura (Makkah)",
+  "muslimWorldLeague": "Muslim World League",
+  "egyptianGeneralAuthority": "Egyptian General Authority",
+  "univOfIslamicSciencesKarachi": "Univ. of Islamic Sciences, Karachi",
+  "isnaNorthAmerica": "ISNA (North America)",
+  "kemenagIndonesia": "KEMENAG (Indonesia)",
+  "diyanetTurkey": "Diyanet (Turkey)",
+  "ummAlQura": "Umm al-Qura",
+  "mwl": "MWL",
+  "egypt": "Egypt",
+  "karachi": "Karachi",
+  "standardShafiIMalikiHanbali": "Standard (Shafi'i / Maliki / Hanbali)",
+  "hanafi": "Hanafi",
+  "standard": "Standard",
+  "fajr": "Fajr",
+  "sunrise": "Sunrise",
+  "dhuhr": "Dhuhr",
+  "asr": "Asr",
+  "maghrib": "Maghrib",
+  "isha": "Isha",
+  "zikrUmrahDuas": "Rafik: Daily, Umrah & Hajj",
+  "searchAll201Duas": "Search all 201 Duas...",
+  "settingsTheme": "Settings & Theme",
+  "language": "Language",
+  "appearance": "Appearance",
+  "duaTypographySize": "Dua Typography Size",
+  "offlineQuranAudio": "Offline Quran Audio",
+  "cacheMisharyAlafasyQuranRecitations": "Cache Mishary Alafasy Quran recitations for 100% offline listening.",
+  "saveAllQuranAudioOffline": "Save All Quran Audio Offline",
+  "allQuranAudioSavedOffline": "All Quran Audio Saved Offline",
+  "previous": "Previous",
+  "readySwipeOrTapNext": "Ready — Swipe or tap Next for continuous recitation",
+  "silentModeAutoAdvancesBy": "Silent mode — auto-advances by reading duration",
+  "autoAudioEnabled2": "Auto audio enabled",
+  "playbackStopped": "Playback stopped",
+  "recitingHolyQuranVerse": "Reciting Holy Quran verse...",
+  "recitingSupplication": "Reciting supplication...",
+  "finishedRecitingTapNextTo": "Finished reciting — tap Next to continue",
+  "morning4Am11Am": "Morning (4 AM – 11 AM)",
+  "evening4Pm11Pm": "Evening (4 PM – 11 PM)",
+  "umrahRites": "Umrah Rites",
+  "holyQuran": "Holy Quran",
+  "sunnahDuas": "Sunnah Duas",
+  "spouseKids": "Spouse & Kids",
+  "kinship": "Kinship",
+  "friends": "Friends",
+  "ummahDeceased": "Ummah & Deceased",
+  "completed2": "Completed ({current} / {target})",
+  "@completed2": {
+    "placeholders": {
+      "current": {
+        "type": "Object"
+      },
+      "target": {
+        "type": "Object"
+      }
+    }
+  },
+  "repeatCounterTap": "Repeat Counter: {current} / {target} (Tap)",
+  "@repeatCounterTap": {
+    "placeholders": {
+      "current": {
+        "type": "Object"
+      },
+      "target": {
+        "type": "Object"
+      }
+    }
+  },
+  "completedAllUmrahRitesMay": "Completed all Umrah Rites. May Allah accept your Umrah!",
+  "completedAdhkarMayAllahProtect": "Completed Adhkar. May Allah protect you.",
+  "completedAllHolyQuranDuas": "Completed all Holy Quran Duas.",
+  "completedAllPropheticSunnahDuas": "Completed all Prophetic Sunnah Duas.",
+  "completedAllDuasInThis": "Completed all Duas in this section.",
+  "sectionMorningAdhkar": "Morning Adhkar",
+  "sectionEveningAdhkar": "Evening Adhkar",
+  "morningAdhkarSwitched": "Switched to Morning Adhkar",
+  "eveningAdhkarSwitched": "Switched to Evening Adhkar",
+  "loopOn": "Looping current Dua for memorization",
+  "loopOff": "Single-Dua loop turned off",
+  "qiblaBearingDistance": "Qibla Bearing: {degrees}° ({direction}) · {km} km",
+  "@qiblaBearingDistance": {
+    "placeholders": {
+      "degrees": {
+        "type": "Object"
+      },
+      "direction": {
+        "type": "Object"
+      },
+      "km": {
+        "type": "Object"
+      }
+    }
+  },
+  "duaCardDownloaded": "Downloaded Dua card PNG successfully",
+  "duaCardSaved": "Saved Dua card image: {filename}",
+  "@duaCardSaved": {
+    "placeholders": {
+      "filename": {
+        "type": "Object"
+      }
+    }
+  },
+  "shareBrand": "Rafik · Daily, Umrah & Hajj (Offline)",
+  "translationOff": "Off",
+  "sourceQuran": "Quran",
+  "sourceHadith": "Hadith",
+  "sourceAthar": "Companion report",
+  "sourceGeneral": "General supplication",
+  "tagHealing": "Healing",
+  "tagProvision": "Provision (Rizq)",
+  "tagChildren": "Righteous Children",
+  "tagRelief": "Relief",
+  "tagMercy": "Mercy & Forgiveness",
+  "tagSuccess": "Success",
+  "toolChecklist": "Checklist",
+  "toolWayBack": "Way back",
+  "toolEmergency": "Emergency",
+  "checklistTitle": "Preparation & packing",
+  "checklistResetQuestion": "Clear all ticks and start again?",
+  "checklistDocuments": "Documents",
+  "checklistClothing": "Ihram & clothing",
+  "checklistHealth": "Health",
+  "checklistPhoneMoney": "Phone & money",
+  "checklistBeforeTravel": "Before you travel",
+  "itemPassport": "Passport (check its expiry date)",
+  "itemVisa": "Visa and Umrah or Hajj permit",
+  "itemCopies": "Copies of passport and visa",
+  "itemVaccines": "Vaccination certificate (check current rules)",
+  "itemBooking": "Hotel address and travel bookings",
+  "itemIhram": "Ihram garments, with a spare set",
+  "itemClothes": "Comfortable, modest clothes",
+  "itemFootwear": "Broken-in comfortable footwear",
+  "itemBeltBag": "Belt bag for phone and money",
+  "itemUnscented": "Unscented soap and toiletries",
+  "itemMedicines": "Your medicines, with prescriptions",
+  "itemFirstAid": "Plasters and basic first aid",
+  "itemBottle": "Refillable water bottle",
+  "itemSun": "Sun protection, such as an umbrella",
+  "itemSim": "Saudi SIM card or roaming",
+  "itemCharger": "Charger and power bank",
+  "itemMoney": "Cash and bank card",
+  "itemOfflineAudio": "Save the audio for offline use (Settings)",
+  "itemRawdah": "Book the Rawdah visit in Nusuk",
+  "itemLearnSteps": "Read through the Umrah steps in the guide",
+  "itemContacts": "Add your group leader to emergency contacts",
+  "itemFamily": "Share your travel plan with family",
+  "openNusuk": "Open Nusuk",
+  "emergencyTitle": "Emergency numbers",
+  "emergencyInsideSaudi": "These numbers work inside Saudi Arabia unless noted.",
+  "numberUnified": "Unified emergency (Makkah, Madinah, Riyadh, Eastern)",
+  "numberAmbulance": "Ambulance (Red Crescent)",
+  "numberCivilDefense": "Civil Defence (fire and rescue)",
+  "numberPolice": "Police",
+  "numberHealth": "Ministry of Health advice line",
+  "numberPilgrimCare": "Pilgrim care centre (Ministry of Hajj and Umrah)",
+  "numberPilgrimCareAbroad": "Pilgrim care centre, also from abroad",
+  "myContacts": "My contacts",
+  "myContactsHint": "Group leader, family, or your country's embassy. Kept on this phone only.",
+  "addContact": "Add contact",
+  "contactName": "Name",
+  "contactPhone": "Phone number",
+  "contactDeleteQuestion": "Remove {name} from your contacts?",
+  "@contactDeleteQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "call": "Call",
+  "numberCopied": "Number copied: {number}",
+  "@numberCopied": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "wayBackTitle": "Find your way back",
+  "wayBackHint": "Save a place while you are standing at its entrance. It works without internet and stays on this phone.",
+  "placeHotel": "Hotel",
+  "placeTent": "Tent or meeting point",
+  "saveThisPlace": "Save where I am now",
+  "updatePlace": "Replace with where I am now",
+  "placeReplaceQuestion": "Replace the saved place with where you are now?",
+  "placeWeakSignalQuestion": "The signal is weak: the position may be off by {meters} m. Save it anyway?",
+  "@placeWeakSignalQuestion": {
+    "placeholders": {
+      "meters": {
+        "type": "Object"
+      }
+    }
+  },
+  "placeDeleteQuestion": "Delete this saved place?",
+  "placeCopied": "Location link copied",
+  "placeNearby": "You are very close",
+  "metersAway": "{meters} m away",
+  "@metersAway": {
+    "placeholders": {
+      "meters": {
+        "type": "Object"
+      }
+    }
+  },
+  "kilometersAway": "{km} km away",
+  "@kilometersAway": {
+    "placeholders": {
+      "km": {
+        "type": "Object"
+      }
+    }
+  },
+  "locationAccuracy": "Your position is accurate to about {meters} m",
+  "@locationAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "Object"
+      }
+    }
+  },
+  "noCompassDirection": "No compass: head {direction}",
+  "@noCompassDirection": {
+    "placeholders": {
+      "direction": {
+        "type": "Object"
+      }
+    }
+  },
+  "tryAgain": "Try again",
+  "linkCopied": "Link copied",
+  "counterDoneTitle": "{name} complete",
+  "@counterDoneTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "counterDoneMessage": "May Allah accept it from you.",
+  "nextStepInGuide": "Next in the guide: {step}",
+  "@nextStepInGuide": {
+    "placeholders": {
+      "step": {
+        "type": "Object"
+      }
+    }
+  },
+  "openGuideStep": "Open this step",
+  "startSaiCounter": "Start the Sa'i counter",
+  "nextPillar": "Next: {pillar}",
+  "@nextPillar": {
+    "placeholders": {
+      "pillar": {
+        "type": "Object"
+      }
+    }
+  },
+  "counterStartAgain": "Start a new count",
+  "umrahCompleteTitle": "Your Umrah is complete",
+  "umrahAcceptMessage": "May Allah accept your Umrah.",
+  "hajjCompleteTitle": "Your Hajj is complete",
+  "hajjAcceptMessage": "May Allah accept your Hajj.",
+  "guideClearTicks": "Clear the ticks for next time",
+  "quran": "Quran",
+  "suraList": "Surahs",
+  "juzList": "Juz",
+  "juzN": "Juz {n}",
+  "@juzN": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "ayatCount": "{n} ayat",
+  "@ayatCount": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "meccan": "Meccan",
+  "medinan": "Medinan",
+  "searchQuran": "Search surahs or ayat",
+  "ayahMatches": "Ayat found: {n}",
+  "@ayahMatches": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaTitle": "Khatma",
+  "khatmaIntro": "Read the whole Quran in the number of days you choose.",
+  "khatmaStart": "Start khatma",
+  "khatmaToday": "Today, read up to {place}",
+  "@khatmaToday": {
+    "placeholders": {
+      "place": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaOnTrack": "On track",
+  "khatmaBehind": "{juz} juz behind",
+  "@khatmaBehind": {
+    "placeholders": {
+      "juz": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaDayOf": "Day {day} of {days}",
+  "@khatmaDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaProgress": "{percent}% of the Quran read",
+  "@khatmaProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "continueReading": "Continue reading",
+  "startReading": "Start reading",
+  "khatmaStop": "Stop this khatma",
+  "khatmaStopQuestion": "Stop this khatma? Your bookmark stays.",
+  "khatmaDone": "Khatma complete",
+  "khatmaCompleted": "Khatmas completed: {n}",
+  "@khatmaCompleted": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaNew": "Start a new khatma",
+  "playFromHere": "Play from this ayah",
+  "markStoppedHere": "I read up to here",
+  "bookmarkHere": "Where you stopped",
+  "ayahCopied": "Ayah copied",
+  "saveSuraAudio": "Save this surah's audio",
+  "suraAudioSaved": "Audio saved: works without internet",
+  "saveAudioFailed": "Some audio could not be saved. Check the internet and try again.",
+  "nextSura": "Next: {name}",
+  "@nextSura": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "previousSura": "Previous: {name}",
+  "@previousSura": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "sajda": "Sajda",
+  "quranSource": "Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).",
+  "khatmaDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@khatmaDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "khatmaTodayDone": "Today's reading is done",
+  "azanAlertsTitle": "Azan & Prayer Alerts",
+  "azanAlertsSubtitle": "100% offline Azan alarms & pre-prayer reminders calculated on-device.",
+  "azanMasterToggle": "Enable Azan at Prayer Times",
+  "azanPrayersLabel": "Prayers",
+  "prePrayerReminder": "Remind Before Next Prayer",
+  "prePrayerOff": "Off",
+  "prePrayerMins": "{minutes} min",
+  "@prePrayerMins": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "muadhinVoiceLabel": "Azan Voice (Muadhin)",
+  "muadhinMakkah": "Makkah · Sheikh Ali Mulla",
+  "muadhinMadinah": "Madinah · Sheikh Essam Bukhari",
+  "muadhinAlafasy": "Sheikh Mishary Alafasy",
+  "muadhinAbdulBasit": "Sheikh Abdul Basit",
+  "muadhinRifat": "Sheikh Muhammad Rifat",
+  "previewAzan": "Preview",
+  "stopAzan": "Stop",
+  "testAzanBtn": "Test Azan",
+  "azanTestStarted": "Playing Azan test… tap Stop in the notification to silence.",
+  "khatmaDailyReminder": "Daily Khatma Reminder",
+  "khatmaReminderHint": "Reminds you of today's Quran target if not completed yet.",
+  "khatmaRemainingJuz": "{juz} Juz",
+  "@khatmaRemainingJuz": {
+    "placeholders": {
+      "juz": {
+        "type": "Object"
+      }
+    }
+  },
+  "shareAppBtn": "Share Rafik with Others",
+  "shareAppSubtitle": "Share this free, ad-free offline companion with family & friends.",
+  "shareAppMessage": "Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, 201 Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app",
+  "shareAppCopied": "App invitation & links copied to clipboard ✓",
+  "sectionAfterPrayerAdhkar": "After-Prayer Adhkar",
+  "afterPrayerPill": "After Prayer",
+  "afterPrayerSwitched": "After-Prayer Adhkar (Khatimat al-Salah) selected"
+}

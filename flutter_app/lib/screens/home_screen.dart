@@ -1,0 +1,873 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../l10n/app_lang.dart';
+import '../models/dua_card.dart';
+import '../state/app_controller.dart';
+import '../theme/app_themes.dart';
+import '../widgets/dua_reading_card.dart';
+import '../widgets/playback_dock.dart';
+import '../widgets/settings_sheet.dart';
+import 'haram_mode_tab.dart';
+import 'prayer_qibla_tab.dart';
+import 'quran_tab.dart';
+import 'umrah_guide_tab.dart';
+import 'wasiyya_tab.dart';
+
+/// Calm, clutter-free 5-tab mobile experience.
+/// Tabs: Duas · Quran · Umrah & Hajj guide · Counter · Prayer & Qibla
+class HomeScreen extends StatefulWidget {
+  final AppController controller;
+
+  const HomeScreen({super.key, required this.controller});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // Tabs: 0 Duas, then these (Qibla is the last, 4).
+  static const _quranTab = 1;
+  static const _guideTab = 2;
+  static const _counterTab = 3;
+  int _activeTab = 0;
+  String? _guideStepId; // set when the counter opens the guide at a step
+  bool _isSearchOpen = false;
+  final TextEditingController _searchCtrl = TextEditingController();
+  final FocusNode _searchFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.onNavigateToDuasTab = () {
+      if (mounted && _activeTab != 0) {
+        setState(() => _activeTab = 0);
+      }
+    };
+    widget.controller.onNavigateToTab = (tab) {
+      if (!mounted) return;
+      final idx = switch (tab) {
+        'duas' => 0,
+        'quran' => _quranTab,
+        'guide' => _guideTab,
+        'counter' => _counterTab,
+        'qibla' => 4,
+        _ => null,
+      };
+      if (idx != null && _activeTab != idx) {
+        setState(() => _activeTab = idx);
+      }
+    };
+  }
+
+  @override
+  void dispose() {
+    widget.controller.onNavigateToDuasTab = null;
+    widget.controller.onNavigateToTab = null;
+    _searchCtrl.dispose();
+    _searchFocus.dispose();
+    super.dispose();
+  }
+
+  void _openCategorySheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _SakinaCategorySheet(
+        controller: widget.controller,
+        onOpenSearch: () {
+          Navigator.of(context).pop();
+          setState(() {
+            _activeTab = 0;
+            _isSearchOpen = true;
+          });
+          Future.microtask(() => _searchFocus.requestFocus());
+        },
+        onOpenWasiyya: () {
+          Navigator.of(context).pop();
+          _openWasiyyaSheet();
+        },
+      ),
+    );
+  }
+
+  void _openWasiyyaSheet() {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => Container(
+        height: MediaQuery.of(context).size.height * 0.85,
+        decoration: BoxDecoration(
+          color: tokens.canvas,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+        ),
+        child: Column(
+          children: [
+            const SizedBox(height: 10),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: tokens.borderStrong,
+                borderRadius: BorderRadius.circular(99),
+              ),
+            ),
+            Expanded(child: WasiyyaTab(controller: widget.controller)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openSettings() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => SettingsSheet(controller: widget.controller),
+    );
+  }
+
+  /// The Duas tab's section pill, which opens the category sheet. A long
+  /// section name is cut short rather than pushing the buttons off screen.
+  Widget _sectionPicker(AppThemeTokens tokens, String title, int count) {
+    return Material(
+      color: tokens.surface,
+      borderRadius: BorderRadius.circular(99),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: _openCategorySheet,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(color: tokens.border),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w800,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 7),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 7,
+                  vertical: 1.5,
+                ),
+                decoration: BoxDecoration(
+                  color: tokens.emeraldSurface,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  '$count',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: tokens.emerald,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 18,
+                color: tokens.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final t = c.strings;
+
+    if (!c.isLoaded) {
+      return Scaffold(
+        backgroundColor: tokens.canvas,
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: CircularProgressIndicator(
+                  color: tokens.emerald,
+                  strokeWidth: 3,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                t.appTitle,
+                style: TextStyle(
+                  color: tokens.textPrimary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final list = c.activeList;
+    final card = c.currentCard;
+    final activeSec = c.currentSection;
+    final sectionTitle = c.isFavoritesMode
+        ? (context.l10n.favorites)
+        : t.sectionLabel(activeSec, adhkarMode: c.effectiveAdhkarMode);
+    final sectionCount =
+        c.isFavoritesMode ? c.favoritesCount : c.sectionCount(activeSec);
+    final isDark = tokens.brightness == Brightness.dark;
+    final langCode = c.translationLang == TranslationLang.off
+        ? (context.l10n.off)
+        : c.translationLang.shortCode;
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () {
+          if (_activeTab != 0) return;
+          c.nextCard(autoPlay: true);
+        },
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
+          if (_activeTab != 0) return;
+          c.prevCard(autoPlay: false);
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          backgroundColor: tokens.canvas,
+          body: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Column(
+                children: [
+                  // 1. Ultra-Clean Sakina Top Bar
+                  SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 10, 18, 8),
+                      child: Row(
+                        children: [
+                          // The dua section picker only means something on the
+                          // Duas tab; the other tabs show their name instead.
+                          // Either one gives way to the buttons on a narrow
+                          // phone.
+                          Expanded(
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: _activeTab != 0
+                                  ? Padding(
+                                      padding:
+                                          const EdgeInsetsDirectional.only(
+                                        start: 4,
+                                      ),
+                                      child: Text(
+                                        [
+                                          context.l10n.duas,
+                                          context.l10n.quran,
+                                          context.l10n.umrah,
+                                          context.l10n.counter,
+                                          context.l10n.qibla,
+                                        ][_activeTab],
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w800,
+                                          color: tokens.textPrimary,
+                                        ),
+                                      ),
+                                    )
+                                  : _sectionPicker(
+                                      tokens,
+                                      sectionTitle,
+                                      sectionCount,
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+
+                          // 1-Tap Translation Language Cycle Pill (ع / EN / اردو / ID)
+                          Tooltip(
+                            message: context.l10n.translation,
+                            child: _TopCircleBtn(
+                              tokens: tokens,
+                              onTap: c.cycleTranslationLang,
+                              child: Text(
+                                langCode,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: c.translationLang ==
+                                          TranslationLang.off
+                                      ? tokens.textPrimary
+                                      : tokens.emerald,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+
+                          // 1-Tap Night / Light Mode Toggle
+                          Tooltip(
+                            message: context.l10n.nightMode,
+                            child: _TopCircleBtn(
+                              tokens: tokens,
+                              onTap: c.toggleSakinaNightMode,
+                              child: Icon(
+                                isDark
+                                    ? Icons.wb_sunny_outlined
+                                    : Icons.dark_mode_outlined,
+                                size: 19,
+                                color: tokens.textPrimary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+
+                          // Settings & Tools
+                          Tooltip(
+                            message: t.settingsTitle,
+                            child: _TopCircleBtn(
+                              tokens: tokens,
+                              onTap: _openSettings,
+                              child: Icon(
+                                Icons.tune_rounded,
+                                size: 19,
+                                color: tokens.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  // Optional Collapsible Search Bar (only when triggered from sheet)
+                  if (_activeTab == 0 && _isSearchOpen)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 6),
+                      child: SizedBox(
+                        height: 40,
+                        child: TextField(
+                          controller: _searchCtrl,
+                          focusNode: _searchFocus,
+                          onChanged: c.setSearchQuery,
+                          style: const TextStyle(fontSize: 13.5),
+                          decoration: InputDecoration(
+                            hintText: t.searchHint,
+                            prefixIcon: Icon(
+                              Icons.search_rounded,
+                              size: 18,
+                              color: tokens.emerald,
+                            ),
+                            suffixIcon: IconButton(
+                              icon: const Icon(Icons.close_rounded, size: 18),
+                              onPressed: () {
+                                _searchCtrl.clear();
+                                c.setSearchQuery('');
+                                setState(() => _isSearchOpen = false);
+                              },
+                            ),
+                            filled: true,
+                            fillColor: tokens.surface,
+                            contentPadding: EdgeInsets.zero,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(99),
+                              borderSide: BorderSide(color: tokens.border),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(99),
+                              borderSide: BorderSide(color: tokens.border),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                  // 2. Active Tab Single-Viewport Content
+                  if (_activeTab == 0) ...[
+                    // Quiet Morning / After-Prayer / Evening pills when viewing Adhkar
+                    if (activeSec == DuaSection.adhkar &&
+                        !c.isFavoritesMode &&
+                        c.searchQuery.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              _AdhkarChip(
+                                label: context.l10n.sectionMorningAdhkar,
+                                selected: c.effectiveAdhkarMode ==
+                                    AdhkarTimeMode.morning,
+                                tokens: tokens,
+                                onTap: () => c.setAdhkarTimeMode(
+                                  AdhkarTimeMode.morning,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              _AdhkarChip(
+                                label: t.afterPrayerPill,
+                                selected: c.effectiveAdhkarMode ==
+                                    AdhkarTimeMode.afterPrayer,
+                                tokens: tokens,
+                                onTap: () => c.setAdhkarTimeMode(
+                                  AdhkarTimeMode.afterPrayer,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              _AdhkarChip(
+                                label: context.l10n.sectionEveningAdhkar,
+                                selected: c.effectiveAdhkarMode ==
+                                    AdhkarTimeMode.evening,
+                                tokens: tokens,
+                                onTap: () => c.setAdhkarTimeMode(
+                                  AdhkarTimeMode.evening,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (card != null)
+                      Expanded(
+                        child: DuaReadingCard(
+                          controller: c,
+                          card: card,
+                          index: c.currentIndex.clamp(
+                            0,
+                            (list.length - 1).clamp(0, list.length),
+                          ),
+                          total: list.length,
+                        ),
+                      ),
+                    PlaybackDock(controller: c),
+                  ] else if (_activeTab == _quranTab) ...[
+                    Expanded(child: QuranTab(controller: c)),
+                  ] else if (_activeTab == _guideTab) ...[
+                    Expanded(
+                      child: UmrahGuideTab(
+                        controller: c,
+                        initialStepId: _guideStepId,
+                        onOpenHaramCounter: (mode, {String? jamaratPillar}) {
+                          c.setLapMode(mode);
+                          if (jamaratPillar != null) {
+                            c.setJamaratPillar(jamaratPillar);
+                          }
+                          setState(() => _activeTab = _counterTab);
+                        },
+                        onOpenWasiyya: _openWasiyyaSheet,
+                      ),
+                    ),
+                  ] else if (_activeTab == _counterTab) ...[
+                    Expanded(
+                      child: HaramModeTab(
+                        controller: c,
+                        onOpenGuideStep: (stepId) {
+                          c.setGuideMode('umrah');
+                          setState(() {
+                            _guideStepId = stepId;
+                            _activeTab = _guideTab;
+                          });
+                        },
+                      ),
+                    ),
+                  ] else ...[
+                    Expanded(
+                      child: PrayerQiblaTab(
+                        controller: c,
+                        onOpenAdhkar: (mode) {
+                          c.setAdhkarTimeMode(mode);
+                          c.switchSection(DuaSection.adhkar);
+                          setState(() => _activeTab = 0);
+                        },
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          // 3. Bottom navigation (5 tabs)
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(
+              color: tokens.surface,
+              border: Border(top: BorderSide(color: tokens.border)),
+            ),
+            child: NavigationBar(
+              height: 60,
+              backgroundColor: tokens.surface,
+              indicatorColor: tokens.emeraldSurface,
+              selectedIndex: _activeTab,
+              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+              // Five labels share a narrow phone: slightly smaller there, so
+              // a long one (Indonesian "Penghitung") stays on one line.
+              labelTextStyle: MediaQuery.sizeOf(context).width < 360
+                  ? WidgetStateProperty.resolveWith(
+                      (states) => Theme.of(context)
+                          .textTheme
+                          .labelMedium
+                          ?.copyWith(
+                            fontSize: 11,
+                            letterSpacing: 0,
+                            color: states.contains(WidgetState.selected)
+                                ? Theme.of(context).colorScheme.onSurface
+                                : Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                          ),
+                    )
+                  : null,
+              onDestinationSelected: (idx) {
+                HapticFeedback.selectionClick();
+                setState(() {
+                  _activeTab = idx;
+                  _guideStepId = null;
+                });
+              },
+              destinations: [
+                NavigationDestination(
+                  icon: Icon(Icons.menu_book_outlined,
+                      size: 21, color: tokens.textSecondary),
+                  selectedIcon: Icon(Icons.menu_book_rounded,
+                      size: 21, color: tokens.emerald),
+                  label: context.l10n.duas,
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.auto_stories_outlined,
+                      size: 21, color: tokens.textSecondary),
+                  selectedIcon: Icon(Icons.auto_stories_rounded,
+                      size: 21, color: tokens.emerald),
+                  label: context.l10n.quran,
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.mosque_outlined,
+                      size: 21, color: tokens.textSecondary),
+                  selectedIcon: Icon(Icons.mosque_rounded,
+                      size: 21, color: tokens.emerald),
+                  label: context.l10n.umrah,
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.add_circle_outline_rounded,
+                      size: 21, color: tokens.textSecondary),
+                  selectedIcon: Icon(Icons.add_circle_rounded,
+                      size: 21, color: tokens.emerald),
+                  label: context.l10n.counter,
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.explore_outlined,
+                      size: 21, color: tokens.textSecondary),
+                  selectedIcon: Icon(Icons.explore_rounded,
+                      size: 21, color: tokens.emerald),
+                  label: context.l10n.qibla,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TopCircleBtn extends StatelessWidget {
+  final AppThemeTokens tokens;
+  final VoidCallback onTap;
+  final Widget child;
+
+  const _TopCircleBtn({
+    required this.tokens,
+    required this.onTap,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: tokens.surface,
+      shape: CircleBorder(side: BorderSide(color: tokens.border)),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(width: 38, height: 38, child: Center(child: child)),
+      ),
+    );
+  }
+}
+
+class _AdhkarChip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final AppThemeTokens tokens;
+  final VoidCallback onTap;
+
+  const _AdhkarChip({
+    required this.label,
+    required this.selected,
+    required this.tokens,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? tokens.emerald : tokens.surface,
+      borderRadius: BorderRadius.circular(99),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(
+              color: selected ? tokens.emerald : tokens.border,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: selected ? Colors.white : tokens.textSecondary,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Clean 2-column Sakina Bottom Sheet for choosing any of the 8 Dua categories,
+/// Favorites, Search, or Personal Wasiyya list — keeping the main screen calm!
+class _SakinaCategorySheet extends StatelessWidget {
+  final AppController controller;
+  final VoidCallback onOpenSearch;
+  final VoidCallback onOpenWasiyya;
+
+  const _SakinaCategorySheet({
+    required this.controller,
+    required this.onOpenSearch,
+    required this.onOpenWasiyya,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final t = controller.strings;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+      ),
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: tokens.borderStrong,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              context.l10n.chooseDuaSection201,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: tokens.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 14),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: DuaSection.values.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                mainAxisExtent: 54,
+              ),
+              itemBuilder: (context, idx) {
+                final sec = DuaSection.values[idx];
+                final selected = !controller.isFavoritesMode &&
+                    controller.currentSection == sec;
+                final label = t.sectionLabel(
+                  sec,
+                  adhkarMode: controller.effectiveAdhkarMode,
+                );
+                final count = controller.sectionCount(sec);
+                return Material(
+                  color: selected ? tokens.emeraldSurface : tokens.canvas,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    side: BorderSide(
+                      color: selected ? tokens.emerald : tokens.border,
+                    ),
+                  ),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () {
+                      controller.switchSection(sec);
+                      Navigator.of(context).pop();
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              label,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.2,
+                                fontWeight: FontWeight.w700,
+                                color: selected
+                                    ? tokens.emerald
+                                    : tokens.textPrimary,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '$count',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w800,
+                              color: selected
+                                  ? tokens.emerald
+                                  : tokens.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 12),
+            // Quick Tools Row: Search · Favorites · Wasiyya List
+            // Icon above the label, so a label never breaks mid-word.
+            Row(
+              children: [
+                _SheetToolButton(
+                  icon: Icons.search_rounded,
+                  label: context.l10n.search,
+                  color: tokens.textPrimary,
+                  onTap: onOpenSearch,
+                ),
+                const SizedBox(width: 8),
+                _SheetToolButton(
+                  icon: Icons.star_rounded,
+                  label: context.l10n.saved(controller.favoritesCount),
+                  color: tokens.gold,
+                  onTap: () {
+                    controller.toggleFavoritesMode();
+                    Navigator.of(context).pop();
+                  },
+                ),
+                const SizedBox(width: 8),
+                _SheetToolButton(
+                  icon: Icons.volunteer_activism_rounded,
+                  label: context.l10n.wasiyya,
+                  color: tokens.emerald,
+                  onTap: onOpenWasiyya,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SheetToolButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _SheetToolButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    return Expanded(
+      child: Material(
+        color: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: tokens.border),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 20, color: color),
+                const SizedBox(height: 4),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: color,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

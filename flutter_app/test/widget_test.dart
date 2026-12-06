@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:umrah_duas/main.dart';
+
+void main() {
+  testWidgets(
+      'Sakina Minimal renders clean 4-tab layout, physical Left=Back / Right=Next arrows, 8-category sheet, EN/UR/ID translations for Duas & Illustrated Umrah Steps, Counter, and Qibla',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'umrah_app_lang': 'ar'});
+
+    await tester.pumpWidget(const UmrahDuasApp());
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 250)),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // 1. Clean Duas tab & physical Left(Back) / Right(Next) arrow check
+    expect(find.text('مناسك العمرة'), findsOneWidget);
+    expect(find.text('1 من 12'), findsOneWidget);
+    expect(find.text('استماع'), findsOneWidget);
+
+    final leftArrow = find.byIcon(Icons.chevron_left_rounded);
+    final rightArrow = find.byIcon(Icons.chevron_right_rounded);
+    expect(leftArrow, findsOneWidget);
+    expect(rightArrow, findsOneWidget);
+    expect(
+      tester.getCenter(leftArrow).dx,
+      lessThan(tester.getCenter(rightArrow).dx),
+    );
+
+    // Right arrow -> Next Dua (1 -> 2), Left arrow -> Back (2 -> 1)
+    await tester.tap(rightArrow);
+    await tester.pump();
+    expect(find.text('2 من 12'), findsOneWidget);
+    await tester.tap(leftArrow);
+    await tester.pump();
+    expect(find.text('1 من 12'), findsOneWidget);
+
+    // 2. Tap top language cycle button (ع -> EN -> اردو -> ID)
+    await tester.tap(find.text('ع'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Here I am, O Allah, for Umrah'), findsOneWidget);
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('حاضر ہوں اے اللہ عمرہ کے لیے'), findsOneWidget);
+
+    await tester.tap(find.text('اردو'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Aku memenuhi panggilan-Mu ya Allah'), findsOneWidget);
+
+    // 3. Open clean 8-category bottom sheet & verify all sections accessible
+    await tester.tap(find.text('مناسك العمرة'));
+    await tester.pumpAndSettle();
+    expect(find.text('اختر قسم الأدعية (201 دعاء)'), findsOneWidget);
+    expect(find.text('القرآن الكريم'), findsOneWidget);
+    expect(find.text('الأمة والمتوفى'), findsOneWidget);
+    await tester.tap(find.text('مناسك العمرة').last);
+    await tester.pumpAndSettle();
+
+    // 4. Switch to Illustrated Umrah Guide tab (currently ID translation active -> step translates too!)
+    await tester.tap(find.text('العمرة'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('رحلة العمرة'), findsOneWidget);
+    expect(find.text('Ihram di Miqat'), findsOneWidget); // Step title translated to Indonesian!
+    expect(find.textContaining('نِيَّةُ الإِحْرَامِ عِنْدَ المِيقَاتِ'), findsOneWidget);
+    expect(find.text('استماع للدعاء'), findsOneWidget);
+
+    // 5. Switch to Counter tab (Tawaf / Sa'i / Jamarat)
+    await tester.tap(find.text('العدّاد'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 / 7'), findsOneWidget);
+    await tester.tap(find.text('الجمرات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('0 / 7'));
+    await tester.pump();
+    expect(find.text('1 / 7'), findsOneWidget);
+
+    // 6. Switch to Qibla & Prayer tab
+    await tester.tap(find.text('القبلة'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('بوصلة القبلة'), findsOneWidget);
+    expect(find.text('مكة المكرمة · السعودية'), findsOneWidget);
+  });
+}

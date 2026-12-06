@@ -1,0 +1,297 @@
+import 'package:flutter/material.dart';
+
+import '../l10n/app_lang.dart';
+import '../models/azan_settings.dart';
+import '../services/android_widget_reminder_service.dart';
+import '../state/app_controller.dart';
+import '../theme/app_themes.dart';
+
+/// Offline Azan alerts, pre-prayer lead time, and 5-Muadhin voice selector.
+class AzanSettingsCard extends StatelessWidget {
+  final AppController controller;
+  final AppThemeTokens tokens;
+
+  const AzanSettingsCard({
+    super.key,
+    required this.controller,
+    required this.tokens,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final supported = AndroidWidgetReminderService.isSupported;
+    final prayerNames = [
+      l10n.fajr,
+      l10n.dhuhr,
+      l10n.asr,
+      l10n.maghrib,
+      l10n.isha,
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: tokens.surfaceElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tokens.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.mosque_outlined, color: tokens.emerald),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.azanAlertsTitle,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13.5,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.azanAlertsSubtitle,
+            style: TextStyle(
+              fontSize: 11.5,
+              color: tokens.textSecondary,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Master Azan switch
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.azanMasterToggle,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+              ),
+              Switch.adaptive(
+                value: controller.azanEnabled,
+                activeThumbColor: tokens.emerald,
+                onChanged: controller.setAzanEnabled,
+              ),
+            ],
+          ),
+
+          // Individual 5 prayer chips
+          const SizedBox(height: 6),
+          Text(
+            l10n.azanPrayersLabel,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: tokens.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (var i = 0; i < 5; i++)
+                FilterChip(
+                  label: Text(
+                    prayerNames[i],
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: controller.azanPrayers[i]
+                          ? tokens.emerald
+                          : tokens.textSecondary,
+                    ),
+                  ),
+                  selected: controller.azanPrayers[i],
+                  selectedColor: tokens.emeraldSurface,
+                  checkmarkColor: tokens.emerald,
+                  backgroundColor: tokens.surface,
+                  side: BorderSide(
+                    color: controller.azanPrayers[i]
+                        ? tokens.emerald
+                        : tokens.border,
+                  ),
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
+                  onSelected: (v) => controller.setAzanPrayerEnabled(i, v),
+                ),
+            ],
+          ),
+
+          // Pre-prayer lead time
+          const SizedBox(height: 12),
+          Text(
+            l10n.prePrayerReminder,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: tokens.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final mins in kPrePrayerMinuteOptions)
+                ChoiceChip(
+                  label: Text(
+                    mins == 0 ? l10n.prePrayerOff : l10n.prePrayerMins(mins),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: controller.prePrayerMinutes == mins
+                          ? tokens.onGold
+                          : tokens.textPrimary,
+                    ),
+                  ),
+                  selected: controller.prePrayerMinutes == mins,
+                  selectedColor: tokens.gold,
+                  backgroundColor: tokens.surface,
+                  side: BorderSide(
+                    color: controller.prePrayerMinutes == mins
+                        ? tokens.gold
+                        : tokens.border,
+                  ),
+                  showCheckmark: false,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
+                  onSelected: (_) => controller.setPrePrayerMinutes(mins),
+                ),
+            ],
+          ),
+
+          // 5 Muadhin voices with offline preview
+          const SizedBox(height: 14),
+          Text(
+            l10n.muadhinVoiceLabel,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: tokens.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          for (final voice in MuadhinVoice.values) ...[
+            _MuadhinTile(
+              voice: voice,
+              selected: controller.muadhin == voice,
+              previewing: controller.previewingMuadhin == voice,
+              tokens: tokens,
+              onSelect: () => controller.setMuadhin(voice),
+              onPreview: () => controller.toggleAzanPreview(voice),
+            ),
+            const SizedBox(height: 6),
+          ],
+
+          if (supported) ...[
+            const SizedBox(height: 4),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: tokens.emerald,
+                side: BorderSide(color: tokens.emerald),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(11),
+                ),
+              ),
+              onPressed: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                await controller.testAzan();
+                messenger.showSnackBar(
+                  SnackBar(content: Text(l10n.azanTestStarted)),
+                );
+              },
+              icon: const Icon(Icons.volume_up_rounded, size: 17),
+              label: Text(l10n.testAzanBtn),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _MuadhinTile extends StatelessWidget {
+  final MuadhinVoice voice;
+  final bool selected;
+  final bool previewing;
+  final AppThemeTokens tokens;
+  final VoidCallback onSelect;
+  final VoidCallback onPreview;
+
+  const _MuadhinTile({
+    required this.voice,
+    required this.selected,
+    required this.previewing,
+    required this.tokens,
+    required this.onSelect,
+    required this.onPreview,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Material(
+      color: selected ? tokens.emeraldSurface : tokens.surface,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onSelect,
+        child: Container(
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 6, 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: selected ? tokens.emerald : tokens.border,
+              width: selected ? 1.4 : 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                selected
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_off_rounded,
+                size: 18,
+                color: selected ? tokens.emerald : tokens.textSecondary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  voice.label(l10n),
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: previewing ? l10n.stopAzan : l10n.previewAzan,
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  previewing ? Icons.stop_circle_rounded : Icons.play_circle_outline_rounded,
+                  color: previewing ? tokens.danger : tokens.emerald,
+                  size: 22,
+                ),
+                onPressed: onPreview,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

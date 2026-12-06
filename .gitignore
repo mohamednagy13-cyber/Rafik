@@ -1,0 +1,14 @@
+# Local caches, backups & archives
+.firebase/
+.claude/
+backups/
+*.zip
+.DS_Store
+
+# Signing secrets & machine-local configs (NEVER commit)
+**/key.properties
+**/local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
