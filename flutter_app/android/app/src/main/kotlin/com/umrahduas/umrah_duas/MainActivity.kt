@@ -161,12 +161,6 @@ class MainActivity : FlutterActivity() {
                     result.success(true)
                 }
 
-                "setWidgetFontSize" -> {
-                    val fontSize = (call.argument<Double>("fontSize") ?: 26.0).toFloat()
-                    DuaHomeWidgetProvider.saveFontSizeAndRefresh(applicationContext, fontSize)
-                    result.success(true)
-                }
-
                 "updatePrayerWidget" -> {
                     val lat = call.argument<Double>("lat") ?: 21.4225
                     val lng = call.argument<Double>("lng") ?: 39.8262

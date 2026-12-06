@@ -29,41 +29,6 @@ object PrayerTimeEngine {
         EVENING("evening");
 
         companion object {
-            fun fromKey(key: String?): AdhkarMode? = values().firstOrNull { it.key == key }
-        }
-    }
-
-    /**
-     * Automatic prayer-aware Adhkar mode:
-     *  - 0..25 min after any of the 5 prayers -> AFTER_PRAYER (خاتمة الصلاة)
-     *  - Between Fajr and Dhuhr -> MORNING (أذكار الصباح)
-     *  - After Isha (until Fajr) -> EVENING (أذكار المساء)
-     *  - Between Dhuhr and Isha (outside post-prayer windows) -> AFTER_PRAYER
-     */
-    fun autoAdhkarMode(
-        context: Context,
-        utcNowMs: Long = System.currentTimeMillis(),
-        afterPrayerWindowMinutes: Int = 25,
-    ): AdhkarMode {
-        val config = loadConfig(context)
-        val today = computeDay(config, dayOffset = 0, utcNowMs = utcNowMs)
-        val nowMin = nowMinutesInCity(config, utcNowMs)
-        val mins = today.minutes
-        for (pMin in mins) {
-            val diff = nowMin - pMin
-            if (diff in 0 until afterPrayerWindowMinutes) return AdhkarMode.AFTER_PRAYER
-        }
-        if (nowMin in mins[0] until mins[1]) return AdhkarMode.MORNING
-        if (nowMin >= mins[4] || nowMin < mins[0]) return AdhkarMode.EVENING
-        return AdhkarMode.AFTER_PRAYER
-    }
-
-    enum class AdhkarMode(val key: String) {
-        MORNING("morning"),
-        AFTER_PRAYER("afterPrayer"),
-        EVENING("evening");
-
-        companion object {
             fun fromKey(key: String?): AdhkarMode? = when (key) {
                 "morning" -> MORNING
                 "afterPrayer" -> AFTER_PRAYER

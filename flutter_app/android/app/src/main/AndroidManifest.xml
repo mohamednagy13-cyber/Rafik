@@ -65,9 +65,6 @@
                 <action android:name="com.umrahduas.umrah_duas.ACTION_MODE_MORNING" />
                 <action android:name="com.umrahduas.umrah_duas.ACTION_MODE_AFTER_PRAYER" />
                 <action android:name="com.umrahduas.umrah_duas.ACTION_MODE_EVENING" />
-                <action android:name="com.umrahduas.umrah_duas.ACTION_MODE_MORNING" />
-                <action android:name="com.umrahduas.umrah_duas.ACTION_MODE_AFTER_PRAYER" />
-                <action android:name="com.umrahduas.umrah_duas.ACTION_MODE_EVENING" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
