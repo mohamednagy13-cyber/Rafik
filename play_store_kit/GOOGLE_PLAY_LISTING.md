@@ -1,7 +1,7 @@
-# Google Play Store Submission Kit — Rafik: Daily, Umrah & Hajj (`v4.1.0+19`)
+# Google Play Store Submission Kit — Rafik: Daily, Umrah & Hajj (`v4.2.0+20`)
 
 - **Application ID:** `com.umrahduas.umrah_duas`
-- **Version:** `4.1.0` (Version Code `19`)
+- **Version:** `4.2.0` (Version Code `20`)
 - **Signed Release Bundle (`.aab`):** `e:\Mobile_app\Umrah\flutter_app\build\app\outputs\bundle\release\app-release.aab`
 - **Live Privacy Policy URL:** `https://umrah-duas-companion.web.app/privacy.html`
 - **Live Web App URL:** `https://umrah-duas-companion.web.app`
@@ -41,7 +41,7 @@
 • **Full 4-Language Experience (AR · EN · UR · ID):** Complete native UI, first-launch language picker, Hajj & Umrah guides, notifications, and RTL/LTR home widgets in Arabic, English, Urdu, and Indonesian.
 • **Pilgrim Toolkit (100% Offline):** Hotel/Tent Way Back compass, 22-item packing checklist (with Nusuk link), and built-in Saudi emergency numbers + personal contacts.
 • **211+ Authentic Duas & Adhkar Across 8 Categories:** Umrah Rites, Morning/After-Prayer/Evening Adhkar, Holy Quran, Prophetic Sunnah, Family & Children, Kinship, Friends, and Ummah & Deceased.
-• **Illustrated Umrah & Hajj Guide + Redesigned 7-Lap Counter:** Real Makkah photography, rulings in 4 languages, animated 7-segment Tawaf/Sa'i/Jamarat ring with inline round Dua, and Wasiyya personal dua queue.
+• **Vertical Umrah & Hajj Travel Guide Timeline + 7-Lap Counter:** Connected step-by-step vertical route rail for Umrah (9 stops) & Hajj (10 stops) with real Makkah photography, inline Duas & audio, rulings in 4 languages, animated 7-segment Tawaf/Sa'i/Jamarat ring, and Wasiyya personal dua queue.
 
 ---
 
@@ -55,7 +55,7 @@
 • **ويدجت الأذكار الذكي وأذكار بعد الصلاة (خاتمة الصلاة):** يعرض تلقائياً **خاتمة الصلاة** بعد كل صلاة، و**أذكار الصباح** بين الفجر والظهر، و**أذكار المساء** بعد العشاء — مع شريط اختيار أنيق (صباح · بعد الصلاة · مساء) مباشرة على الويدجت، ومزامنة حجم الخط مع إعدادات التطبيق.
 • **دعم كامل لـ 4 لغات (العربية، الإنجليزية، الأردية، الإندونيسية):** واجهة كاملة، وشاشة اختيار اللغة، ودليل العمرة والحج، والتنبيهات، وويدجت الشاشة الرئيسية.
 • **أدوات المعتمر والحاج (أوفلاين):** بوصلة العودة للفندق والخيمة، قائمة التجهيزات ورابط نسك، وأرقام الطوارئ السعودية وجهات اتصالك.
-• **موسوعة الأدعية والأذكار ودليل العمرة والحج المصوّر وعدّاد الأشواط المطوّر** وقائمة الوصايا ومشاركة التطبيق بضغطة واحدة.
+• **دليل العمرة والحج التفاعلي كمسار رحلة عمودي:** تنقّل سلس عبر محطات العمرة (9 محطات) والحج (10 محطات) بخط زمني متصل، صور حقيقية للمشاعر، أدعية وصوتيات داخل كل محطة، وعدّاد أشواط مطوّر وقائمة الوصايا ومشاركة التطبيق بضغطة واحدة.
 
 ---
 
@@ -67,49 +67,49 @@
 
 ---
 
-## 5. Release Notes (`v4.1.0+19`) — Ready to Paste (≤ 500 chars each)
+## 5. Release Notes (`v4.2.0+20`) — Ready to Paste (≤ 500 chars each)
 
-### English (`en-US` — 494 chars)
+### English (`en-US`)
 ```text
-✨ Welcome to Rafik (رفيق) v4.1.0!
+✨ Rafik (رفيق) v4.2.0 — Major Update!
 
-🏷️ New Name: Renamed to Rafik: Daily, Umrah & Hajj (100% Offline).
-🕌 Offline Azan & 5 Muadhin Voices: Makkah (Ali Mulla), Madinah (Essam Bukhari), Alafasy, Abdul Basit & Muhammad Rifat + Stop button & pre-prayer alerts (5–30 min).
-📖 Daily Khatma Reminder: Shows today's Quran target & remaining Juz.
-📿 Smarter Adhkar Widget: Auto-switches Morning, After-Prayer (خاتمة الصلاة) & Evening + 3-pill selector & synced font size.
-🔗 1-Tap Share App in Settings.
+🗺️ New Vertical Umrah & Hajj Guide: Connected step-by-step timeline with inline Duas, audio & Done·Next flow.
+🕌 Offline Azan (5 Muadhins): Makkah, Madinah, Alafasy, Abdul Basit & M. Rifat + Stop button & pre-prayer alerts (5–30 min).
+📖 Daily Khatma Reminder: Today's Quran target & remaining Juz.
+📿 Smart Adhkar Widget: Auto Morning, After-Prayer & Evening + 3-pill selector & font sync.
+🔗 1-Tap Share App.
 ```
 
-### Arabic (`ar` — 430 chars)
+### Arabic (`ar`)
 ```text
-✨ أهلاً بكم في «رفيق» (Rafik) v4.1.0!
+✨ تحديث رئيسي: رفيق (Rafik) v4.2.0!
 
-🏷️ اسم جديد: رفيق: يومي وعمرة وحج (بدون إنترنت).
-🕌 الأذان أوفلاين بـ 5 مؤذنين: الحرم المكي، المدني، العفاسي، عبد الباسط، ومحمد رفعت + زر إيقاف وتنبيه قبل الصلاة (5–30 د).
-📖 تذكير يومي بالختمة: يذكّرك بورد اليوم والمتبقي حسب تقدمك.
-📿 ويدجت أذكار ذكي: يتبدّل تلقائياً بين الصباح وبعد الصلاة (خاتمة الصلاة) والمساء، مع اختيار يدوي من الويدجت ومزامنة حجم الخط.
+🗺️ دليل العمرة والحج كمسار رحلة عمودي جديد: خط زمني متصل لجميع المحطات مع توسيع فوري للأدعية والصوتيات وانتقال «تم · التالي».
+🕌 أذان أوفلاين بـ 5 مؤذنين: المكي، المدني، العفاسي، عبد الباسط، ومحمد رفعت + زر إيقاف وتنبيه قبل الصلاة (5–30 د).
+📖 تذكير يومي بالختمة بورد اليوم والمتبقي.
+📿 ويدجت أذكار ذكي: صباح، خاتمة الصلاة، ومساء تلقائياً + اختيار يدوي ومزامنة حجم الخط.
 🔗 مشاركة التطبيق بضغطة واحدة.
 ```
 
-### Urdu (`ur` — 401 chars)
+### Urdu (`ur`)
 ```text
-✨ «رفیق» (Rafik) v4.1.0 میں خوش آمدید!
+✨ رفیق (Rafik) v4.2.0 — بڑی اپ ڈیٹ!
 
-🏷️ نیا نام: رفیق — روزانہ، عمرہ اور حج (آف لائن)۔
-🕌 5 مشہور مؤذنین کی آف لائن اذان: مکہ، مدینہ، العفاسی، عبدالباسط اور محمد رفعت + نماز سے پہلے یاد دہانی (5–30 منٹ)۔
-📖 روزانہ ختمِ قرآن یاد دہانی: آپ کے ہدف اور باقی پاروں کے مطابق۔
-📿 اسمارٹ اذکار ویجیٹ: صبح، بعد نماز اور شام خودکار تبدیلی، دستی انتخاب اور ایپ کے مطابق فونٹ سائز۔
-🔗 سیٹنگز سے ایپ شیئر کریں۔
+🗺️ نیا عمودی عمرہ و حج ٹریول گائیڈ: جڑی ہوئی ٹائم لائن، ہر مرحلے میں دعائیں، آڈیو اور «مکمل · اگلا» نیویگیشن۔
+🕌 5 مشہور مؤذنین کی آف لائن اذان: مکہ، مدینہ، العفاسی، عبدالباسط اور محمد رفعت + نماز سے پہلے یاد دہانی۔
+📖 روزانہ ختمِ قرآن یاد دہانی (آج کا ہدف اور باقی پارے)۔
+📿 اسمارٹ اذکار ویجیٹ: صبح، بعد نماز اور شام خودکار تبدیلی، دستی انتخاب اور فونٹ سائز سنک۔
+🔗 ایک کلک میں ایپ شیئر کریں۔
 ```
 
-### Indonesian (`id` — 447 chars)
+### Indonesian (`id`)
 ```text
-✨ Selamat datang di Rafik (رفيق) v4.1.0!
+✨ Rafik (رفيق) v4.2.0 — Pembaruan Besar!
 
-🏷️ Nama Baru: Rafik: Harian, Umrah & Haji (100% Offline).
-🕌 Azan Offline & 5 Muazin: Makkah, Madinah, Alafasy, Abdul Basit & Muhammad Rifat + tombol Hentikan & pengingat sebelum salat (5–30 mnt).
-📖 Pengingat Khatam Harian: Menampilkan target & sisa Juz hari ini.
-📿 Widget Zikir Cerdas: Otomatis Pagi, Ba'da Salat & Petang + pemilih 3 mode & sinkronisasi ukuran huruf.
+🗺️ Panduan Perjalanan Vertikal Umrah & Haji: Garis waktu langkah demi langkah dengan doa, audio & tombol Selesai·Lanjut.
+🕌 Azan Offline (5 Muazin): Makkah, Madinah, Alafasy, Abdul Basit & Muhammad Rifat + pengingat sebelum salat (5–30 mnt).
+📖 Pengingat Khatam Harian sesuai target & sisa Juz.
+📿 Widget Zikir Cerdas: Otomatis Pagi, Ba'da Salat & Petang + pemilih 3 mode & sinkron ukuran huruf.
 🔗 Bagikan Aplikasi sekali ketuk.
 ```
 
@@ -117,6 +117,6 @@
 
 ## 6. Upload Steps in Google Play Console
 1. Open [Google Play Console](https://play.google.com/console) → select your app → update Main Store Listing title & descriptions to **Rafik: Daily, Umrah & Hajj**.
-2. Under **Production** (or **Closed testing**) → **Create new release** → upload `flutter_app/build/app/outputs/bundle/release/app-release.aab` (`v4.1.0+19`).
+2. Under **Production** (or **Closed testing**) → **Create new release** → upload `flutter_app/build/app/outputs/bundle/release/app-release.aab` (`v4.2.0+20`).
 3. Paste the localized Release Notes (`en-US`, `ar`, `ur`, `id`) from Section 5 above → **Save & Publish**.
 4. For the Web App, deploy `flutter_app/build/web` via `firebase deploy --only hosting`.
