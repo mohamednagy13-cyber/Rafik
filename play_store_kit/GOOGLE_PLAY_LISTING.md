@@ -1,7 +1,7 @@
-# Google Play Store Submission Kit — Rafik: Daily, Umrah & Hajj (`v4.2.0+20`)
+# Google Play Store Submission Kit — Rafik: Daily, Umrah & Hajj (`v4.2.0+21`)
 
 - **Application ID:** `com.umrahduas.umrah_duas`
-- **Version:** `4.2.0` (Version Code `20`)
+- **Version:** `4.2.0` (Version Code `21`)
 - **Signed Release Bundle (`.aab`):** `e:\Mobile_app\Umrah\flutter_app\build\app\outputs\bundle\release\app-release.aab`
 - **Live Privacy Policy URL:** `https://umrah-duas-companion.web.app/privacy.html`
 - **Live Web App URL:** `https://umrah-duas-companion.web.app`
@@ -67,7 +67,7 @@
 
 ---
 
-## 5. Release Notes (`v4.2.0+20`) — Ready to Paste (≤ 500 chars each)
+## 5. Release Notes (`v4.2.0+21`) — Ready to Paste (≤ 500 chars each)
 
 ### English (`en-US`)
 ```text
@@ -117,6 +117,6 @@
 
 ## 6. Upload Steps in Google Play Console
 1. Open [Google Play Console](https://play.google.com/console) → select your app → update Main Store Listing title & descriptions to **Rafik: Daily, Umrah & Hajj**.
-2. Under **Production** (or **Closed testing**) → **Create new release** → upload `flutter_app/build/app/outputs/bundle/release/app-release.aab` (`v4.2.0+20`).
+2. Under **Production** (or **Closed testing**) → **Create new release** → upload `flutter_app/build/app/outputs/bundle/release/app-release.aab` (`v4.2.0+21`).
 3. Paste the localized Release Notes (`en-US`, `ar`, `ur`, `id`) from Section 5 above → **Save & Publish**.
 4. For the Web App, deploy `flutter_app/build/web` via `firebase deploy --only hosting`.
