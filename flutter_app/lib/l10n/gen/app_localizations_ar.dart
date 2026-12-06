@@ -1241,4 +1241,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get afterPrayerSwitched => 'تم تفعيل أذكار بعد الصلاة (خاتمة الصلاة)';
+
+  @override
+  String get guideNextStop => 'المحطة التالية';
+
+  @override
+  String get guidePrevStop => 'السابقة';
+
+  @override
+  String get guideDoneNext => 'تمت · المحطة التالية';
 }

@@ -1235,4 +1235,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get afterPrayerSwitched => 'Zikir Setelah Salat dipilih';
+
+  @override
+  String get guideNextStop => 'Tahap Berikutnya';
+
+  @override
+  String get guidePrevStop => 'Sebelumnya';
+
+  @override
+  String get guideDoneNext => 'Selesai · Lanjut';
 }

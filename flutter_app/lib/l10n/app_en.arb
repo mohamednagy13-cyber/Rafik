@@ -769,5 +769,8 @@
   "shareAppCopied": "App invitation & links copied to clipboard ✓",
   "sectionAfterPrayerAdhkar": "After-Prayer Adhkar",
   "afterPrayerPill": "After Prayer",
-  "afterPrayerSwitched": "After-Prayer Adhkar (Khatimat al-Salah) selected"
+  "afterPrayerSwitched": "After-Prayer Adhkar (Khatimat al-Salah) selected",
+  "guideNextStop": "Next Stop",
+  "guidePrevStop": "Previous",
+  "guideDoneNext": "Done · Next Stop"
 }

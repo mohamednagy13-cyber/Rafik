@@ -357,5 +357,8 @@
   "shareAppCopied": "Pesan & tautan aplikasi disalin ✓",
   "sectionAfterPrayerAdhkar": "Zikir Setelah Salat",
   "afterPrayerPill": "Setelah Salat",
-  "afterPrayerSwitched": "Zikir Setelah Salat dipilih"
+  "afterPrayerSwitched": "Zikir Setelah Salat dipilih",
+  "guideNextStop": "Tahap Berikutnya",
+  "guidePrevStop": "Sebelumnya",
+  "guideDoneNext": "Selesai · Lanjut"
 }

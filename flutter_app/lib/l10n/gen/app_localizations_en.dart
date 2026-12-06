@@ -1246,4 +1246,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get afterPrayerSwitched =>
       'After-Prayer Adhkar (Khatimat al-Salah) selected';
+
+  @override
+  String get guideNextStop => 'Next Stop';
+
+  @override
+  String get guidePrevStop => 'Previous';
+
+  @override
+  String get guideDoneNext => 'Done · Next Stop';
 }

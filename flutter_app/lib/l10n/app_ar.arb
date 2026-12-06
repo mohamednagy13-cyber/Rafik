@@ -357,5 +357,8 @@
   "shareAppCopied": "تم نسخ رسالة وروابط مشاركة التطبيق ✓",
   "sectionAfterPrayerAdhkar": "خاتمة الصلاة",
   "afterPrayerPill": "بعد الصلاة",
-  "afterPrayerSwitched": "تم تفعيل أذكار بعد الصلاة (خاتمة الصلاة)"
+  "afterPrayerSwitched": "تم تفعيل أذكار بعد الصلاة (خاتمة الصلاة)",
+  "guideNextStop": "المحطة التالية",
+  "guidePrevStop": "السابقة",
+  "guideDoneNext": "تمت · المحطة التالية"
 }

@@ -1227,4 +1227,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get afterPrayerSwitched => 'نماز کے بعد کے اذکار منتخب ہو گئے';
+
+  @override
+  String get guideNextStop => 'اگلا مرحلہ';
+
+  @override
+  String get guidePrevStop => 'پچھلا';
+
+  @override
+  String get guideDoneNext => 'مکمل · اگلا مرحلہ';
 }

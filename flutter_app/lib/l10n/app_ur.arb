@@ -357,5 +357,8 @@
   "shareAppCopied": "ایپ کا پیغام اور لنکس کاپی ہو گئے ✓",
   "sectionAfterPrayerAdhkar": "نماز کے بعد کے اذکار",
   "afterPrayerPill": "بعد نماز",
-  "afterPrayerSwitched": "نماز کے بعد کے اذکار منتخب ہو گئے"
+  "afterPrayerSwitched": "نماز کے بعد کے اذکار منتخب ہو گئے",
+  "guideNextStop": "اگلا مرحلہ",
+  "guidePrevStop": "پچھلا",
+  "guideDoneNext": "مکمل · اگلا مرحلہ"
 }

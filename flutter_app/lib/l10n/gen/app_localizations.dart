@@ -2253,6 +2253,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After-Prayer Adhkar (Khatimat al-Salah) selected'**
   String get afterPrayerSwitched;
+
+  /// No description provided for @guideNextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Stop'**
+  String get guideNextStop;
+
+  /// No description provided for @guidePrevStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get guidePrevStop;
+
+  /// No description provided for @guideDoneNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Done · Next Stop'**
+  String get guideDoneNext;
 }
 
 class _AppLocalizationsDelegate
