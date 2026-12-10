@@ -9,7 +9,7 @@ import 'support/app_host.dart';
 
 void main() {
   testWidgets(
-      'Al-Mataf Sunstone Light & Dark themes and 5 bespoke nav icons (including Holy Mosque) render cleanly at 320dp',
+      'Al-Mataf Sunstone Light & Dark themes, 4 bespoke nav icons (Holy Mosque on Guide), and integrated Counter inside Guide render cleanly at 320dp',
       (tester) async {
     final c = await startController(tester, {'umrah_app_lang': 'en'});
     await showScreen(
@@ -21,37 +21,45 @@ void main() {
       inScaffold: false,
     );
 
-    // Verify all 5 bespoke custom-painted bottom bar icons exist,
-    // including the Holy Mosque icon on the Guide tab.
-    expect(find.byType(RafikNavIcon), findsNWidgets(5));
-    final navIcons = tester
-        .widgetList<RafikNavIcon>(find.byType(RafikNavIcon))
+    // Verify 4 bespoke bottom bar icons (Counter removed from bottom bar
+    // and integrated directly inside the Umrah & Hajj Guide tab).
+    final navBarIcons = tester
+        .widgetList<RafikNavIcon>(
+          find.descendant(
+            of: find.byType(NavigationBar),
+            matching: find.byType(RafikNavIcon),
+          ),
+        )
         .map((w) => w.kind)
         .toList();
-    expect(navIcons, [
+    expect(navBarIcons, [
       RafikNavIconKind.duas,
       RafikNavIconKind.quran,
       RafikNavIconKind.holyMosque,
-      RafikNavIconKind.counter,
       RafikNavIconKind.qibla,
     ]);
 
-    // Verify Al-Mataf Sunstone Light palette tokens (sampled from Option 2 comp)
+    // Verify Al-Mataf Sunstone Light & Dark palette tokens
     expect(AppThemeTokens.warmParchment.headerBg, const Color(0xFF165E52));
     expect(AppThemeTokens.warmParchment.canvas, const Color(0xFFF2F4F3));
     expect(AppThemeTokens.warmParchment.gold, const Color(0xFFC3965B));
 
-    // Toggle to Kaaba Basalt Night mode and tap the Holy Mosque Guide tab
     await c.toggleSakinaNightMode();
     await tester.pumpAndSettle();
     expect(c.themeId, AppThemeId.darkGold);
     expect(AppThemeTokens.darkGold.canvas, const Color(0xFF0F1418));
     expect(AppThemeTokens.darkGold.emerald, const Color(0xFF38B2A0));
 
+    // Open Guide tab via Holy Mosque icon, then switch to integrated Counter segment
     await tester.tap(find.byWidgetPredicate(
       (w) => w is RafikNavIcon && w.kind == RafikNavIconKind.holyMosque,
     ));
     await tester.pumpAndSettle();
+    expect(find.text('Counter'), findsOneWidget);
+
+    await tester.tap(find.text('Counter'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 / 7'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

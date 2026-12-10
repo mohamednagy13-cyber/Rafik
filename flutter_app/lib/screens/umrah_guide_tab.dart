@@ -10,17 +10,15 @@ import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/completion_sheet.dart';
 import '../widgets/pilgrim_tools_bar.dart';
+import '../widgets/rafik_nav_icons.dart';
 import '../widgets/umrah_step_illustration.dart';
+import 'haram_mode_tab.dart';
 
-/// Interactive Vertical Travel Guide Timeline for Umrah (9 stops) & Hajj (10 stops).
-///
-/// Each stop sits on a connected vertical route rail (auto-mirrored for RTL/LTR)
-/// with completion nodes, scannable collapsed cards, and an inline expanded guide
-/// containing real holy-site photography, 4-language rulings, integrated Duas + audio,
-/// and direct Counter / Jamarat / Wasiyya shortcuts.
+/// Interactive Vertical Travel Guide Timeline for Umrah (9 stops), Hajj (10 stops),
+/// and the integrated 7-Lap Ritual Counter (Tawaf / Sa'i / Jamarat).
 class UmrahGuideTab extends StatefulWidget {
   final AppController controller;
-  final void Function(String lapMode, {String? jamaratPillar})
+  final void Function(String lapMode, {String? jamaratPillar})?
       onOpenHaramCounter;
   final VoidCallback onOpenWasiyya;
 
@@ -30,7 +28,7 @@ class UmrahGuideTab extends StatefulWidget {
   const UmrahGuideTab({
     super.key,
     required this.controller,
-    required this.onOpenHaramCounter,
+    this.onOpenHaramCounter,
     required this.onOpenWasiyya,
     this.initialStepId,
   });
@@ -160,10 +158,34 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
     });
   }
 
+  void _openIntegratedCounter(String lapMode, {String? jamaratPillar}) {
+    final c = widget.controller;
+    c.setLapMode(lapMode);
+    if (jamaratPillar != null) {
+      c.setJamaratPillar(jamaratPillar);
+    }
+    c.setGuideMode('counter');
+    widget.onOpenHaramCounter?.call(lapMode, jamaratPillar: jamaratPillar);
+  }
+
+  void _jumpToStepFromCounter(String stepId) {
+    final c = widget.controller;
+    final umrahIdx = kUmrahGuideSteps.indexWhere((s) => s.id == stepId);
+    final hajjIdx = kHajjGuideSteps.indexWhere((s) => s.id == stepId);
+    if (hajjIdx >= 0 && umrahIdx < 0) {
+      c.setGuideMode('hajj');
+      _selectStep(hajjIdx, true);
+    } else {
+      c.setGuideMode('umrah');
+      _selectStep(umrahIdx >= 0 ? umrahIdx : _firstIncompleteUmrah(c), false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final isCounter = c.guideMode == 'counter';
     final isHajj = c.guideMode == 'hajj';
 
     final umrahDone = c.completedUmrahSteps.length;
@@ -180,7 +202,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 1. Clean Umrah | Hajj Pill Switcher
+          // 1. Clean 3-Way Switcher: Umrah | Hajj | Integrated 7-Lap Counter
           Container(
             padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
@@ -194,7 +216,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     icon: Icons.mosque_rounded,
                     label:
                         context.l10n.umrah2(umrahDone, kUmrahGuideSteps.length),
-                    selected: !isHajj,
+                    selected: !isHajj && !isCounter,
                     tokens: tokens,
                     onTap: () {
                       c.setGuideMode('umrah');
@@ -202,7 +224,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     },
                   ),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: 3),
                 Expanded(
                   child: _GuideSegmentBtn(
                     icon: Icons.landscape_rounded,
@@ -216,50 +238,76 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     },
                   ),
                 ),
+                const SizedBox(width: 3),
+                Expanded(
+                  child: _GuideSegmentBtn(
+                    iconWidget: RafikNavIcon(
+                      kind: RafikNavIconKind.counter,
+                      selected: isCounter,
+                      color: isCounter ? tokens.emerald : tokens.textSecondary,
+                      accentColor: tokens.gold,
+                      size: 14,
+                    ),
+                    label: context.l10n.counter,
+                    selected: isCounter,
+                    tokens: tokens,
+                    onTap: () => c.setGuideMode('counter'),
+                  ),
+                ),
               ],
             ),
           ),
 
-          const SizedBox(height: 8),
-
-          // 2. Offline Pilgrim Toolkit (Checklist · Way Back · Emergency)
-          const PilgrimToolsBar(),
-
-          const SizedBox(height: 8),
-
-          // 3. Slim Journey Progress Bar
-          ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: LinearProgressIndicator(
-              value: totalSteps == 0 ? 0 : doneCount / totalSteps,
-              minHeight: 5,
-              backgroundColor: tokens.surfaceElevated,
-              valueColor: AlwaysStoppedAnimation<Color>(tokens.emerald),
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          // 4. Vertical Connected Travel Guide Timeline
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var idx = 0; idx < totalSteps; idx++)
-                    _buildTimelineRow(
-                      context,
-                      idx: idx,
-                      totalSteps: totalSteps,
-                      activeIdx: activeIdx,
-                      isHajj: isHajj,
-                      tokens: tokens,
-                    ),
-                ],
+          if (isCounter) ...[
+            const SizedBox(height: 6),
+            Expanded(
+              child: HaramModeTab(
+                controller: c,
+                onOpenGuideStep: _jumpToStepFromCounter,
               ),
             ),
-          ),
+          ] else ...[
+            const SizedBox(height: 8),
+
+            // 2. Offline Pilgrim Toolkit (Checklist · Way Back · Emergency)
+            const PilgrimToolsBar(),
+
+            const SizedBox(height: 8),
+
+            // 3. Slim Journey Progress Bar
+            ClipRRect(
+              borderRadius: BorderRadius.circular(99),
+              child: LinearProgressIndicator(
+                value: totalSteps == 0 ? 0 : doneCount / totalSteps,
+                minHeight: 5,
+                backgroundColor: tokens.surfaceElevated,
+                valueColor: AlwaysStoppedAnimation<Color>(tokens.emerald),
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            // 4. Vertical Connected Travel Guide Timeline
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var idx = 0; idx < totalSteps; idx++)
+                      _buildTimelineRow(
+                        context,
+                        idx: idx,
+                        totalSteps: totalSteps,
+                        activeIdx: activeIdx,
+                        isHajj: isHajj,
+                        tokens: tokens,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -639,7 +687,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                             label: context.l10n.counter7,
                             filled: false,
                             onTap: () =>
-                                widget.onOpenHaramCounter(step.lapModeLink!),
+                                _openIntegratedCounter(step.lapModeLink!),
                           ),
                           const SizedBox(width: 5),
                         ],
@@ -980,7 +1028,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     if (step.counterModeLink != null)
                       InkWell(
                         borderRadius: BorderRadius.circular(99),
-                        onTap: () => widget.onOpenHaramCounter(
+                        onTap: () => _openIntegratedCounter(
                           step.counterModeLink!,
                           jamaratPillar: step.jamaratPillarLink,
                         ),
@@ -1277,14 +1325,16 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
 }
 
 class _GuideSegmentBtn extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final String label;
   final bool selected;
   final AppThemeTokens tokens;
   final VoidCallback onTap;
 
   const _GuideSegmentBtn({
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     required this.label,
     required this.selected,
     required this.tokens,
@@ -1301,23 +1351,26 @@ class _GuideSegmentBtn extends StatelessWidget {
         borderRadius: BorderRadius.circular(99),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 6),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                size: 14,
-                color: selected ? tokens.emerald : tokens.textSecondary,
-              ),
-              const SizedBox(width: 5),
+              if (iconWidget != null)
+                iconWidget!
+              else if (icon != null)
+                Icon(
+                  icon,
+                  size: 13.5,
+                  color: selected ? tokens.emerald : tokens.textSecondary,
+                ),
+              const SizedBox(width: 4),
               Flexible(
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 11.5,
                     fontWeight: FontWeight.w800,
                     color: selected ? tokens.emerald : tokens.textSecondary,
                   ),

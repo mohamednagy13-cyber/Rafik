@@ -28,7 +28,7 @@ A complete, zero-network, zero-ad companion uniting daily worship (5 bundled fam
 ## Capabilities and Constraints
 
 - **Stack:** Flutter (Material 3) targeting Android (Google Play, `com.umrahduas.umrah_duas`, signed `.aab`) and Web PWA (Firebase Hosting).
-- **Must preserve:** All 5 bottom-level tabs (`Duas`, `Quran`, `Umrah & Hajj Guide`, `Counter`, `Prayer & Qibla`), full 4-language RTL/LTR support (`ar`, `en`, `ur`, `id`) including narrow 320dp phone screens, dynamic Dua font sizing (`Amiri` for Arabic script + `NotoSansArabic` or compatible Arabic/Latin/Urdu UI face), offline-first architecture, zero ads/login, and Light & Dark theme switching.
+- **Must preserve:** All 4 bottom-level tabs (`Duas`, `Quran`, `Umrah & Hajj Guide` with integrated 7-Lap Counter, `Prayer & Qibla`), full 4-language RTL/LTR support (`ar`, `en`, `ur`, `id`) including narrow 320dp phone screens, dynamic Dua font sizing (`Amiri` for Arabic script + `NotoSansArabic` or compatible Arabic/Latin/Urdu UI face), offline-first architecture, zero ads/login, and Light & Dark theme switching.
 - **Redesign scope:** Full visual & interface redesign (color system, surface hierarchy, cards, navigation bar/chrome, typography scale, and visual craft) with Light & Dark modes.
 
 ## Brand Commitments

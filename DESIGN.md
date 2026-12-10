@@ -54,13 +54,12 @@
    - Live Context Strip (tappable to jump to Prayer & Qibla): Offline next-prayer countdown using `FontFeature.tabularFigures()`, warm sandstone Muadhin pill, and a sleek `3.5px` sandstone Khatma progress bar whenever a Khatma plan is active.
 2. **Curved Marble / Basalt Sheet:**
    - Rises smoothly with `24px` top corner radius (`tokens.canvas`), housing all 5 single-viewport tabs without nesting redundant outer chrome.
-3. **Bespoke 5-Tab Bottom Navigation Bar (`RafikNavIcon`):**
+3. **Bespoke 4-Tab Bottom Navigation Bar (`RafikNavIcon`):**
    - Custom-painted 24×24 vector icons (`flutter_app/lib/widgets/rafik_nav_icons.dart`) with `1.65px` stroked inactive states and two-tone Haram-teal + warm sandstone active states inside a `16px`-radius celadon/deep-teal M3 indicator pill:
      1. **Duas:** Cupped Supplication Hands (`RafikNavIconKind.duas`)
      2. **Quran:** Open Mushaf on Wooden Rahl Stand (`RafikNavIconKind.quran`)
-     3. **Guide (Umrah & Hajj):** Holy Mosque / Al-Masjid al-Haram — Kaaba with sandstone Kiswah band framed by twin Haram minarets & sanctuary arch (`RafikNavIconKind.holyMosque`)
-     4. **Counter:** 7-Bead Tasbih / Tawaf Lap Ring (`RafikNavIconKind.counter`)
-     5. **Prayer & Qibla:** Architectural Qibla Mihrab Compass (`RafikNavIconKind.qibla`)
+     3. **Guide (Umrah, Hajj & Integrated 7-Lap Counter):** Holy Mosque / Al-Masjid al-Haram — Kaaba with sandstone Kiswah band framed by twin Haram minarets & sanctuary arch (`RafikNavIconKind.holyMosque`). Houses the 3-way pill switcher (`Umrah · Hajj · Counter`, where the integrated Counter segment uses the 7-bead Tasbih ring `RafikNavIconKind.counter`).
+     4. **Prayer & Qibla:** Architectural Qibla Mihrab Compass (`RafikNavIconKind.qibla`)
 
 ---
 

@@ -11,14 +11,13 @@ import '../widgets/dua_reading_card.dart';
 import '../widgets/playback_dock.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/settings_sheet.dart';
-import 'haram_mode_tab.dart';
 import 'prayer_qibla_tab.dart';
 import 'quran_tab.dart';
 import 'umrah_guide_tab.dart';
 import 'wasiyya_tab.dart';
 
-/// Calm, clutter-free 5-tab mobile experience.
-/// Tabs: Duas · Quran · Umrah & Hajj guide · Counter · Prayer & Qibla
+/// Calm, clutter-free 4-tab mobile experience.
+/// Tabs: Duas · Quran · Umrah & Hajj Guide (with integrated 7-Lap Counter) · Prayer & Qibla
 class HomeScreen extends StatefulWidget {
   final AppController controller;
 
@@ -29,12 +28,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Tabs: 0 Duas, then these (Qibla is the last, 4).
+  // Tabs: 0 Duas, 1 Quran, 2 Umrah & Hajj Guide (includes integrated Counter), 3 Prayer & Qibla.
   static const _quranTab = 1;
   static const _guideTab = 2;
-  static const _counterTab = 3;
+  static const _qiblaTab = 3;
   int _activeTab = 0;
-  String? _guideStepId; // set when the counter opens the guide at a step
+  String? _guideStepId; // set when a flow opens the guide at a specific step
   bool _isSearchOpen = false;
   final TextEditingController _searchCtrl = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
@@ -49,12 +48,18 @@ class _HomeScreenState extends State<HomeScreen> {
     };
     widget.controller.onNavigateToTab = (tab) {
       if (!mounted) return;
+      if (tab == 'counter') {
+        widget.controller.setGuideMode('counter');
+        if (_activeTab != _guideTab) {
+          setState(() => _activeTab = _guideTab);
+        }
+        return;
+      }
       final idx = switch (tab) {
         'duas' => 0,
         'quran' => _quranTab,
         'guide' => _guideTab,
-        'counter' => _counterTab,
-        'qibla' => 4,
+        'qibla' => _qiblaTab,
         _ => null,
       };
       if (idx != null && _activeTab != idx) {
@@ -223,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
             borderRadius: BorderRadius.circular(10),
             onTap: () {
               HapticFeedback.selectionClick();
-              setState(() => _activeTab = 4);
+              setState(() => _activeTab = _qiblaTab);
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
@@ -387,7 +392,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 context.l10n.duas,
                                                 context.l10n.quran,
                                                 context.l10n.umrah,
-                                                context.l10n.counter,
                                                 context.l10n.qibla,
                                               ][_activeTab],
                                               maxLines: 1,
@@ -603,30 +607,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               child: UmrahGuideTab(
                                 controller: c,
                                 initialStepId: _guideStepId,
-                                onOpenHaramCounter: (
-                                  mode, {
-                                  String? jamaratPillar,
-                                }) {
-                                  c.setLapMode(mode);
-                                  if (jamaratPillar != null) {
-                                    c.setJamaratPillar(jamaratPillar);
-                                  }
-                                  setState(() => _activeTab = _counterTab);
-                                },
                                 onOpenWasiyya: _openWasiyyaSheet,
-                              ),
-                            ),
-                          ] else if (_activeTab == _counterTab) ...[
-                            Expanded(
-                              child: HaramModeTab(
-                                controller: c,
-                                onOpenGuideStep: (stepId) {
-                                  c.setGuideMode('umrah');
-                                  setState(() {
-                                    _guideStepId = stepId;
-                                    _activeTab = _guideTab;
-                                  });
-                                },
                               ),
                             ),
                           ] else ...[
@@ -650,7 +631,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // 3. Bottom navigation (5 tabs with custom architectural vector icons)
+          // 3. Bottom navigation (4 spacious tabs with custom architectural vector icons)
           bottomNavigationBar: Container(
             decoration: BoxDecoration(
               color: tokens.surface,
@@ -668,7 +649,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           .textTheme
                           .labelMedium
                           ?.copyWith(
-                            fontSize: 10.5,
+                            fontSize: 11,
                             fontWeight: states.contains(WidgetState.selected)
                                 ? FontWeight.w800
                                 : FontWeight.w600,
@@ -731,21 +712,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     accentColor: tokens.gold,
                   ),
                   label: context.l10n.umrah,
-                ),
-                NavigationDestination(
-                  icon: RafikNavIcon(
-                    kind: RafikNavIconKind.counter,
-                    selected: false,
-                    color: tokens.textSecondary,
-                    accentColor: tokens.gold,
-                  ),
-                  selectedIcon: RafikNavIcon(
-                    kind: RafikNavIconKind.counter,
-                    selected: true,
-                    color: tokens.emerald,
-                    accentColor: tokens.gold,
-                  ),
-                  label: context.l10n.counter,
                 ),
                 NavigationDestination(
                   icon: RafikNavIcon(
