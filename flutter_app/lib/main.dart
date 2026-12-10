@@ -77,9 +77,10 @@ class _UmrahDuasAppState extends State<UmrahDuasApp>
         SystemChrome.setSystemUIOverlayStyle(
           SystemUiOverlayStyle(
             statusBarColor: Colors.transparent,
-            statusBarIconBrightness:
-                isDark ? Brightness.light : Brightness.dark,
-            statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+            // Deep Haram teal / basalt sanctuary header sits behind status bar
+            // in both Light and Dark modes, so light status icons stay crisp.
+            statusBarIconBrightness: Brightness.light,
+            statusBarBrightness: Brightness.dark,
             systemNavigationBarColor: tokens.surface,
             systemNavigationBarIconBrightness:
                 isDark ? Brightness.light : Brightness.dark,

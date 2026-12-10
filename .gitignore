@@ -1,6 +1,8 @@
 # Local caches, backups & archives
 .firebase/
 .claude/
+.impeccable/mocks/
+.impeccable/*payload.json
 backups/
 *.zip
 .DS_Store

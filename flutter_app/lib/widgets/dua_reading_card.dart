@@ -50,24 +50,25 @@ class DuaReadingCard extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: tokens.surface,
-                  borderRadius: BorderRadius.circular(28),
+                  borderRadius: BorderRadius.circular(22),
                   border: Border.all(color: tokens.border, width: 1.0),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(
-                        alpha:
-                            tokens.brightness == Brightness.dark ? 0.42 : 0.06,
-                      ),
-                      blurRadius: 28,
-                      offset: const Offset(0, 12),
-                    ),
-                  ],
+                  boxShadow: tokens.brightness == Brightness.dark
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: const Color(0xFF0F191C).withValues(
+                              alpha: 0.045,
+                            ),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
                 ),
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Quiet Top Meta Row: Soft Gold Badge + Quiet Save & Share pills
+                    // Quiet Top Meta Row: Warm Sandstone Badge + Save & Share
                     Row(
                       children: [
                         Container(
@@ -76,7 +77,7 @@ class DuaReadingCard extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: tokens.gold.withValues(alpha: 0.13),
+                            color: tokens.gold.withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(99),
                           ),
                           child: Row(
@@ -86,7 +87,7 @@ class DuaReadingCard extends StatelessWidget {
                                 Icon(
                                   Icons.graphic_eq_rounded,
                                   size: 13,
-                                  color: tokens.gold,
+                                  color: tokens.goldStrong,
                                 ),
                                 const SizedBox(width: 4),
                               ],
@@ -95,7 +96,7 @@ class DuaReadingCard extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: tokens.gold,
+                                  color: tokens.goldStrong,
                                 ),
                               ),
                             ],

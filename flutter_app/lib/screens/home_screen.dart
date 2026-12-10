@@ -3,10 +3,13 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
 import '../models/dua_card.dart';
+import '../models/quran.dart';
+import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/dua_reading_card.dart';
 import '../widgets/playback_dock.dart';
+import '../widgets/rafik_nav_icons.dart';
 import '../widgets/settings_sheet.dart';
 import 'haram_mode_tab.dart';
 import 'prayer_qibla_tab.dart';
@@ -131,20 +134,19 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// The Duas tab's section pill, which opens the category sheet. A long
-  /// section name is cut short rather than pushing the buttons off screen.
+  /// The Duas tab's section pill inside the Haram-teal Sanctuary Header.
   Widget _sectionPicker(AppThemeTokens tokens, String title, int count) {
     return Material(
-      color: tokens.surface,
+      color: tokens.headerSurface,
       borderRadius: BorderRadius.circular(99),
       child: InkWell(
         borderRadius: BorderRadius.circular(99),
         onTap: _openCategorySheet,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: tokens.border),
+            border: Border.all(color: tokens.onHeader.withValues(alpha: 0.16)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -155,9 +157,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: tokens.textPrimary,
+                    color: tokens.onHeader,
                   ),
                 ),
               ),
@@ -168,27 +170,125 @@ class _HomeScreenState extends State<HomeScreen> {
                   vertical: 1.5,
                 ),
                 decoration: BoxDecoration(
-                  color: tokens.emeraldSurface,
+                  color: tokens.gold,
                   borderRadius: BorderRadius.circular(99),
                 ),
                 child: Text(
                   '$count',
                   style: TextStyle(
-                    fontSize: 11.5,
+                    fontSize: 11,
                     fontWeight: FontWeight.w800,
-                    color: tokens.emerald,
+                    color: tokens.onGold,
                   ),
                 ),
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 3),
               Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 18,
-                color: tokens.textSecondary,
+                color: tokens.onHeaderMuted,
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  /// Compact live prayer + Khatma context strip inside the Sanctuary Header.
+  Widget _buildSanctuaryContextStrip(
+    BuildContext context,
+    AppController c,
+    AppThemeTokens tokens,
+  ) {
+    final schedule = c.todayPrayerSchedule;
+    final nextInfo = schedule.nextPrayerStatus(c.selectedCityNow);
+    final nextLabel = nextInfo.nextPrayer.label(context.l10n);
+    final nextTime = PrayerCalculator.formatTime12h(
+      nextInfo.nextTime,
+      context.appLang,
+    );
+    final remaining = PrayerCalculator.formatCountdown(nextInfo.remaining);
+    final khatma = c.quranProgress.khatma;
+    final khatmaFraction = khatma != null
+        ? (c.quranProgress.readCount / Quran.ayahTotal).clamp(0.0, 1.0)
+        : null;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 2, 18, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: () {
+              HapticFeedback.selectionClick();
+              setState(() => _activeTab = 4);
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.notifications_active_outlined,
+                    size: 14,
+                    color: tokens.gold,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      '$nextLabel · $nextTime (${context.l10n.inLabel} $remaining)',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.onHeaderMuted,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 112),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: tokens.gold,
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Text(
+                        c.muadhin.label(context.l10n),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w800,
+                          color: tokens.onGold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (khatmaFraction != null) ...[
+            const SizedBox(height: 5),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(99),
+              child: LinearProgressIndicator(
+                value: khatmaFraction,
+                minHeight: 3.5,
+                backgroundColor: tokens.onHeader.withValues(alpha: 0.16),
+                valueColor: AlwaysStoppedAnimation<Color>(tokens.gold),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -255,289 +355,327 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Focus(
         autofocus: true,
         child: Scaffold(
-          backgroundColor: tokens.canvas,
+          backgroundColor: tokens.headerBg,
           body: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
               child: Column(
                 children: [
-                  // 1. Ultra-Clean Sakina Top Bar
-                  SafeArea(
-                    bottom: false,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(18, 10, 18, 8),
-                      child: Row(
+                  // 1. Al-Mataf Sunstone Sanctuary Top Header
+                  Container(
+                    color: tokens.headerBg,
+                    child: SafeArea(
+                      bottom: false,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          // The dua section picker only means something on the
-                          // Duas tab; the other tabs show their name instead.
-                          // Either one gives way to the buttons on a narrow
-                          // phone.
-                          Expanded(
-                            child: Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: _activeTab != 0
-                                  ? Padding(
-                                      padding:
-                                          const EdgeInsetsDirectional.only(
-                                        start: 4,
-                                      ),
-                                      child: Text(
-                                        [
-                                          context.l10n.duas,
-                                          context.l10n.quran,
-                                          context.l10n.umrah,
-                                          context.l10n.counter,
-                                          context.l10n.qibla,
-                                        ][_activeTab],
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w800,
-                                          color: tokens.textPrimary,
-                                        ),
-                                      ),
-                                    )
-                                  : _sectionPicker(
-                                      tokens,
-                                      sectionTitle,
-                                      sectionCount,
-                                    ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-
-                          // 1-Tap Translation Language Cycle Pill (ع / EN / اردو / ID)
-                          Tooltip(
-                            message: context.l10n.translation,
-                            child: _TopCircleBtn(
-                              tokens: tokens,
-                              onTap: c.cycleTranslationLang,
-                              child: Text(
-                                langCode,
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: c.translationLang ==
-                                          TranslationLang.off
-                                      ? tokens.textPrimary
-                                      : tokens.emerald,
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(18, 10, 18, 6),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: _activeTab != 0
+                                        ? Padding(
+                                            padding:
+                                                const EdgeInsetsDirectional.only(
+                                              start: 2,
+                                            ),
+                                            child: Text(
+                                              [
+                                                context.l10n.duas,
+                                                context.l10n.quran,
+                                                context.l10n.umrah,
+                                                context.l10n.counter,
+                                                context.l10n.qibla,
+                                              ][_activeTab],
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                fontSize: 18.5,
+                                                fontWeight: FontWeight.w800,
+                                                letterSpacing: -0.2,
+                                                color: tokens.onHeader,
+                                              ),
+                                            ),
+                                          )
+                                        : _sectionPicker(
+                                            tokens,
+                                            sectionTitle,
+                                            sectionCount,
+                                          ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
+                                const SizedBox(width: 8),
 
-                          // 1-Tap Night / Light Mode Toggle
-                          Tooltip(
-                            message: context.l10n.nightMode,
-                            child: _TopCircleBtn(
-                              tokens: tokens,
-                              onTap: c.toggleSakinaNightMode,
-                              child: Icon(
-                                isDark
-                                    ? Icons.wb_sunny_outlined
-                                    : Icons.dark_mode_outlined,
-                                size: 19,
-                                color: tokens.textPrimary,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
+                                // 1-Tap Translation Language Cycle Pill
+                                Tooltip(
+                                  message: context.l10n.translation,
+                                  child: _TopCircleBtn(
+                                    tokens: tokens,
+                                    onTap: c.cycleTranslationLang,
+                                    child: Text(
+                                      langCode,
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w800,
+                                        color: c.translationLang ==
+                                                TranslationLang.off
+                                            ? tokens.onHeader
+                                            : tokens.gold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 7),
 
-                          // Settings & Tools
-                          Tooltip(
-                            message: t.settingsTitle,
-                            child: _TopCircleBtn(
-                              tokens: tokens,
-                              onTap: _openSettings,
-                              child: Icon(
-                                Icons.tune_rounded,
-                                size: 19,
-                                color: tokens.textPrimary,
-                              ),
+                                // 1-Tap Light / Basalt Night Toggle
+                                Tooltip(
+                                  message: context.l10n.nightMode,
+                                  child: _TopCircleBtn(
+                                    tokens: tokens,
+                                    onTap: c.toggleSakinaNightMode,
+                                    child: Icon(
+                                      isDark
+                                          ? Icons.wb_sunny_outlined
+                                          : Icons.dark_mode_outlined,
+                                      size: 18.5,
+                                      color: tokens.onHeader,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 7),
+
+                                // Settings & Tools
+                                Tooltip(
+                                  message: t.settingsTitle,
+                                  child: _TopCircleBtn(
+                                    tokens: tokens,
+                                    onTap: _openSettings,
+                                    child: Icon(
+                                      Icons.tune_rounded,
+                                      size: 18.5,
+                                      color: tokens.onHeader,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
+                          _buildSanctuaryContextStrip(context, c, tokens),
                         ],
                       ),
                     ),
                   ),
 
-                  // Optional Collapsible Search Bar (only when triggered from sheet)
-                  if (_activeTab == 0 && _isSearchOpen)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 6),
-                      child: SizedBox(
-                        height: 40,
-                        child: TextField(
-                          controller: _searchCtrl,
-                          focusNode: _searchFocus,
-                          onChanged: c.setSearchQuery,
-                          style: const TextStyle(fontSize: 13.5),
-                          decoration: InputDecoration(
-                            hintText: t.searchHint,
-                            prefixIcon: Icon(
-                              Icons.search_rounded,
-                              size: 18,
-                              color: tokens.emerald,
-                            ),
-                            suffixIcon: IconButton(
-                              icon: const Icon(Icons.close_rounded, size: 18),
-                              onPressed: () {
-                                _searchCtrl.clear();
-                                c.setSearchQuery('');
-                                setState(() => _isSearchOpen = false);
-                              },
-                            ),
-                            filled: true,
-                            fillColor: tokens.surface,
-                            contentPadding: EdgeInsets.zero,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(99),
-                              borderSide: BorderSide(color: tokens.border),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(99),
-                              borderSide: BorderSide(color: tokens.border),
-                            ),
-                          ),
+                  // 2. Curved Cool Thassos Marble / Kaaba Basalt Main Sheet
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: tokens.canvas,
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(24),
                         ),
                       ),
-                    ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 8),
+                          // Optional Collapsible Search Bar
+                          if (_activeTab == 0 && _isSearchOpen)
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(18, 0, 18, 6),
+                              child: SizedBox(
+                                height: 40,
+                                child: TextField(
+                                  controller: _searchCtrl,
+                                  focusNode: _searchFocus,
+                                  onChanged: c.setSearchQuery,
+                                  style: const TextStyle(fontSize: 13.5),
+                                  decoration: InputDecoration(
+                                    hintText: t.searchHint,
+                                    prefixIcon: Icon(
+                                      Icons.search_rounded,
+                                      size: 18,
+                                      color: tokens.emerald,
+                                    ),
+                                    suffixIcon: IconButton(
+                                      icon: const Icon(
+                                        Icons.close_rounded,
+                                        size: 18,
+                                      ),
+                                      onPressed: () {
+                                        _searchCtrl.clear();
+                                        c.setSearchQuery('');
+                                        setState(() => _isSearchOpen = false);
+                                      },
+                                    ),
+                                    filled: true,
+                                    fillColor: tokens.surface,
+                                    contentPadding: EdgeInsets.zero,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(99),
+                                      borderSide: BorderSide(
+                                        color: tokens.border,
+                                      ),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(99),
+                                      borderSide: BorderSide(
+                                        color: tokens.border,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
 
-                  // 2. Active Tab Single-Viewport Content
-                  if (_activeTab == 0) ...[
-                    // Quiet Morning / After-Prayer / Evening pills when viewing Adhkar
-                    if (activeSec == DuaSection.adhkar &&
-                        !c.isFavoritesMode &&
-                        c.searchQuery.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              _AdhkarChip(
-                                label: context.l10n.sectionMorningAdhkar,
-                                selected: c.effectiveAdhkarMode ==
-                                    AdhkarTimeMode.morning,
-                                tokens: tokens,
-                                onTap: () => c.setAdhkarTimeMode(
-                                  AdhkarTimeMode.morning,
+                          // Active Tab Single-Viewport Content
+                          if (_activeTab == 0) ...[
+                            if (activeSec == DuaSection.adhkar &&
+                                !c.isFavoritesMode &&
+                                c.searchQuery.isEmpty)
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  0,
+                                  16,
+                                  4,
+                                ),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      _AdhkarChip(
+                                        label:
+                                            context.l10n.sectionMorningAdhkar,
+                                        selected: c.effectiveAdhkarMode ==
+                                            AdhkarTimeMode.morning,
+                                        tokens: tokens,
+                                        onTap: () => c.setAdhkarTimeMode(
+                                          AdhkarTimeMode.morning,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      _AdhkarChip(
+                                        label: t.afterPrayerPill,
+                                        selected: c.effectiveAdhkarMode ==
+                                            AdhkarTimeMode.afterPrayer,
+                                        tokens: tokens,
+                                        onTap: () => c.setAdhkarTimeMode(
+                                          AdhkarTimeMode.afterPrayer,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      _AdhkarChip(
+                                        label:
+                                            context.l10n.sectionEveningAdhkar,
+                                        selected: c.effectiveAdhkarMode ==
+                                            AdhkarTimeMode.evening,
+                                        tokens: tokens,
+                                        onTap: () => c.setAdhkarTimeMode(
+                                          AdhkarTimeMode.evening,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                              const SizedBox(width: 6),
-                              _AdhkarChip(
-                                label: t.afterPrayerPill,
-                                selected: c.effectiveAdhkarMode ==
-                                    AdhkarTimeMode.afterPrayer,
-                                tokens: tokens,
-                                onTap: () => c.setAdhkarTimeMode(
-                                  AdhkarTimeMode.afterPrayer,
+                            if (card != null)
+                              Expanded(
+                                child: DuaReadingCard(
+                                  controller: c,
+                                  card: card,
+                                  index: c.currentIndex.clamp(
+                                    0,
+                                    (list.length - 1).clamp(0, list.length),
+                                  ),
+                                  total: list.length,
                                 ),
                               ),
-                              const SizedBox(width: 6),
-                              _AdhkarChip(
-                                label: context.l10n.sectionEveningAdhkar,
-                                selected: c.effectiveAdhkarMode ==
-                                    AdhkarTimeMode.evening,
-                                tokens: tokens,
-                                onTap: () => c.setAdhkarTimeMode(
-                                  AdhkarTimeMode.evening,
-                                ),
+                            PlaybackDock(controller: c),
+                          ] else if (_activeTab == _quranTab) ...[
+                            Expanded(child: QuranTab(controller: c)),
+                          ] else if (_activeTab == _guideTab) ...[
+                            Expanded(
+                              child: UmrahGuideTab(
+                                controller: c,
+                                initialStepId: _guideStepId,
+                                onOpenHaramCounter: (
+                                  mode, {
+                                  String? jamaratPillar,
+                                }) {
+                                  c.setLapMode(mode);
+                                  if (jamaratPillar != null) {
+                                    c.setJamaratPillar(jamaratPillar);
+                                  }
+                                  setState(() => _activeTab = _counterTab);
+                                },
+                                onOpenWasiyya: _openWasiyyaSheet,
                               ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    if (card != null)
-                      Expanded(
-                        child: DuaReadingCard(
-                          controller: c,
-                          card: card,
-                          index: c.currentIndex.clamp(
-                            0,
-                            (list.length - 1).clamp(0, list.length),
-                          ),
-                          total: list.length,
-                        ),
-                      ),
-                    PlaybackDock(controller: c),
-                  ] else if (_activeTab == _quranTab) ...[
-                    Expanded(child: QuranTab(controller: c)),
-                  ] else if (_activeTab == _guideTab) ...[
-                    Expanded(
-                      child: UmrahGuideTab(
-                        controller: c,
-                        initialStepId: _guideStepId,
-                        onOpenHaramCounter: (mode, {String? jamaratPillar}) {
-                          c.setLapMode(mode);
-                          if (jamaratPillar != null) {
-                            c.setJamaratPillar(jamaratPillar);
-                          }
-                          setState(() => _activeTab = _counterTab);
-                        },
-                        onOpenWasiyya: _openWasiyyaSheet,
+                            ),
+                          ] else if (_activeTab == _counterTab) ...[
+                            Expanded(
+                              child: HaramModeTab(
+                                controller: c,
+                                onOpenGuideStep: (stepId) {
+                                  c.setGuideMode('umrah');
+                                  setState(() {
+                                    _guideStepId = stepId;
+                                    _activeTab = _guideTab;
+                                  });
+                                },
+                              ),
+                            ),
+                          ] else ...[
+                            Expanded(
+                              child: PrayerQiblaTab(
+                                controller: c,
+                                onOpenAdhkar: (mode) {
+                                  c.setAdhkarTimeMode(mode);
+                                  c.switchSection(DuaSection.adhkar);
+                                  setState(() => _activeTab = 0);
+                                },
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                  ] else if (_activeTab == _counterTab) ...[
-                    Expanded(
-                      child: HaramModeTab(
-                        controller: c,
-                        onOpenGuideStep: (stepId) {
-                          c.setGuideMode('umrah');
-                          setState(() {
-                            _guideStepId = stepId;
-                            _activeTab = _guideTab;
-                          });
-                        },
-                      ),
-                    ),
-                  ] else ...[
-                    Expanded(
-                      child: PrayerQiblaTab(
-                        controller: c,
-                        onOpenAdhkar: (mode) {
-                          c.setAdhkarTimeMode(mode);
-                          c.switchSection(DuaSection.adhkar);
-                          setState(() => _activeTab = 0);
-                        },
-                      ),
-                    ),
-                  ],
+                  ),
                 ],
               ),
             ),
           ),
 
-          // 3. Bottom navigation (5 tabs)
+          // 3. Bottom navigation (5 tabs with custom architectural vector icons)
           bottomNavigationBar: Container(
             decoration: BoxDecoration(
               color: tokens.surface,
               border: Border(top: BorderSide(color: tokens.border)),
             ),
             child: NavigationBar(
-              height: 60,
+              height: 64,
               backgroundColor: tokens.surface,
               indicatorColor: tokens.emeraldSurface,
               selectedIndex: _activeTab,
               labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-              // Five labels share a narrow phone: slightly smaller there, so
-              // a long one (Indonesian "Penghitung") stays on one line.
               labelTextStyle: MediaQuery.sizeOf(context).width < 360
                   ? WidgetStateProperty.resolveWith(
                       (states) => Theme.of(context)
                           .textTheme
                           .labelMedium
                           ?.copyWith(
-                            fontSize: 11,
+                            fontSize: 10.5,
+                            fontWeight: states.contains(WidgetState.selected)
+                                ? FontWeight.w800
+                                : FontWeight.w600,
                             letterSpacing: 0,
                             color: states.contains(WidgetState.selected)
-                                ? Theme.of(context).colorScheme.onSurface
-                                : Theme.of(context)
-                                    .colorScheme
-                                    .onSurfaceVariant,
+                                ? tokens.emerald
+                                : tokens.textSecondary,
                           ),
                     )
                   : null,
@@ -550,38 +688,78 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               destinations: [
                 NavigationDestination(
-                  icon: Icon(Icons.menu_book_outlined,
-                      size: 21, color: tokens.textSecondary),
-                  selectedIcon: Icon(Icons.menu_book_rounded,
-                      size: 21, color: tokens.emerald),
+                  icon: RafikNavIcon(
+                    kind: RafikNavIconKind.duas,
+                    selected: false,
+                    color: tokens.textSecondary,
+                    accentColor: tokens.gold,
+                  ),
+                  selectedIcon: RafikNavIcon(
+                    kind: RafikNavIconKind.duas,
+                    selected: true,
+                    color: tokens.emerald,
+                    accentColor: tokens.gold,
+                  ),
                   label: context.l10n.duas,
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.auto_stories_outlined,
-                      size: 21, color: tokens.textSecondary),
-                  selectedIcon: Icon(Icons.auto_stories_rounded,
-                      size: 21, color: tokens.emerald),
+                  icon: RafikNavIcon(
+                    kind: RafikNavIconKind.quran,
+                    selected: false,
+                    color: tokens.textSecondary,
+                    accentColor: tokens.gold,
+                  ),
+                  selectedIcon: RafikNavIcon(
+                    kind: RafikNavIconKind.quran,
+                    selected: true,
+                    color: tokens.emerald,
+                    accentColor: tokens.gold,
+                  ),
                   label: context.l10n.quran,
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.mosque_outlined,
-                      size: 21, color: tokens.textSecondary),
-                  selectedIcon: Icon(Icons.mosque_rounded,
-                      size: 21, color: tokens.emerald),
+                  icon: RafikNavIcon(
+                    kind: RafikNavIconKind.holyMosque,
+                    selected: false,
+                    color: tokens.textSecondary,
+                    accentColor: tokens.gold,
+                  ),
+                  selectedIcon: RafikNavIcon(
+                    kind: RafikNavIconKind.holyMosque,
+                    selected: true,
+                    color: tokens.emerald,
+                    accentColor: tokens.gold,
+                  ),
                   label: context.l10n.umrah,
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.add_circle_outline_rounded,
-                      size: 21, color: tokens.textSecondary),
-                  selectedIcon: Icon(Icons.add_circle_rounded,
-                      size: 21, color: tokens.emerald),
+                  icon: RafikNavIcon(
+                    kind: RafikNavIconKind.counter,
+                    selected: false,
+                    color: tokens.textSecondary,
+                    accentColor: tokens.gold,
+                  ),
+                  selectedIcon: RafikNavIcon(
+                    kind: RafikNavIconKind.counter,
+                    selected: true,
+                    color: tokens.emerald,
+                    accentColor: tokens.gold,
+                  ),
                   label: context.l10n.counter,
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.explore_outlined,
-                      size: 21, color: tokens.textSecondary),
-                  selectedIcon: Icon(Icons.explore_rounded,
-                      size: 21, color: tokens.emerald),
+                  icon: RafikNavIcon(
+                    kind: RafikNavIconKind.qibla,
+                    selected: false,
+                    color: tokens.textSecondary,
+                    accentColor: tokens.gold,
+                  ),
+                  selectedIcon: RafikNavIcon(
+                    kind: RafikNavIconKind.qibla,
+                    selected: true,
+                    color: tokens.emerald,
+                    accentColor: tokens.gold,
+                  ),
                   label: context.l10n.qibla,
                 ),
               ],
@@ -607,8 +785,10 @@ class _TopCircleBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: tokens.surface,
-      shape: CircleBorder(side: BorderSide(color: tokens.border)),
+      color: tokens.headerSurface,
+      shape: CircleBorder(
+        side: BorderSide(color: tokens.onHeader.withValues(alpha: 0.16)),
+      ),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
