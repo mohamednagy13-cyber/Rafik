@@ -11,6 +11,9 @@ backups/
 # Signing secrets & machine-local configs (NEVER commit)
 **/key.properties
 **/local.properties
+secrets/
+*service-account*.json
+*play-store-key*.json
 *.jks
 *.keystore
 *.p12
