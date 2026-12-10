@@ -643,7 +643,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                       colors: [
                         Color(0x44000000),
                         Color(0x22000000),
-                        Color(0xDA051611),
+                        Color(0xDA0E2925),
                       ],
                       stops: [0.0, 0.42, 1.0],
                     ),
@@ -666,15 +666,15 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE4C067),
+                        color: tokens.gold,
                         borderRadius: BorderRadius.circular(99),
                       ),
                       child: Text(
                         context.l10n.stepOf(step.stepNumber, totalSteps),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0A1C16),
+                          color: tokens.onGold,
                         ),
                       ),
                     ),
@@ -1400,7 +1400,7 @@ class _BannerPillBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: filled ? const Color(0xFF2EB886) : const Color(0x55000000),
+      color: filled ? const Color(0xFF165E52) : const Color(0x55000000),
       borderRadius: BorderRadius.circular(99),
       child: InkWell(
         borderRadius: BorderRadius.circular(99),
@@ -1411,7 +1411,7 @@ class _BannerPillBtn extends StatelessWidget {
             borderRadius: BorderRadius.circular(99),
             border: Border.all(
               color: filled
-                  ? const Color(0xFF2EB886)
+                  ? const Color(0xFF38B2A0)
                   : const Color(0x66FFFFFF),
             ),
           ),

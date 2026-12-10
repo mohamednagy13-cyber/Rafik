@@ -143,14 +143,14 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                       begin: Alignment.topRight,
                       end: Alignment.bottomLeft,
                       colors: [
-                        Color(0xFF0A1D20),
-                        Color(0xFF061113),
+                        Color(0xFF0E2925),
+                        Color(0xFF0F1418),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(22),
                     border: Border.all(
-                      color: const Color(0xFFDAB64A),
-                      width: 1.8,
+                      color: const Color(0xFFD7AE76),
+                      width: 1.6,
                     ),
                   ),
                   child: Column(
@@ -177,7 +177,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFF6E3A1),
+                                color: Color(0xFFEBD0A4),
                               ),
                             ),
                           ),
@@ -190,7 +190,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFFDAB64A),
+                          color: Color(0xFFD7AE76),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -203,7 +203,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      const Divider(color: Color(0x47DAB64A), height: 1),
+                      const Divider(color: Color(0x47D7AE76), height: 1),
                       const SizedBox(height: 16),
                       Directionality(
                         textDirection: TextDirection.rtl,
