@@ -42,7 +42,7 @@ node .agents/skills/google-play-publisher/scripts/publish_google_play.mjs --dry-
 Before running the live upload, state clearly:
 - Package: `com.umrahduas.umrah_duas`
 - Version: `<versionName> (<versionCode>)`
-- Target Track: `internal` / `alpha` / `beta` / `production`
+- Target Track: `internal` / `alpha` (Closed testing, or a custom closed-testing track name discovered via `--check-version`) / `beta` / `production`
 - Release Status: `draft` (safe — review in Play Console) vs `completed` (immediate rollout) vs `inProgress` (staged rollout `--rollout 0.1..0.9`)
 - Languages included: `en-US`, `ar`, `ur`, `id`
 

@@ -35,7 +35,12 @@ const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const PUBLISHER_SCOPE = 'https://www.googleapis.com/auth/androidpublisher';
 
 const MAX_RELEASE_NOTE_CHARS = 500;
-const VALID_TRACKS = ['internal', 'alpha', 'beta', 'production'];
+const TRACK_ALIASES = {
+  closed: 'alpha',
+  'closed-testing': 'alpha',
+  open: 'beta',
+  'open-testing': 'beta',
+};
 const VALID_STATUSES = ['draft', 'completed', 'inProgress', 'halted'];
 
 // Map headings in GOOGLE_PLAY_LISTING.md -> Google Play BCP-47 locale codes
@@ -108,9 +113,11 @@ function parseArgs(argv) {
     }
   }
 
-  if (!VALID_TRACKS.includes(opts.track)) {
-    throw new Error(`Invalid --track "${opts.track}". Allowed: ${VALID_TRACKS.join(', ')}`);
+  if (!opts.track || !opts.track.trim()) {
+    throw new Error('Missing --track value (e.g., internal, alpha, beta, production, or your custom closed-testing track name)');
   }
+  const normalizedTrack = opts.track.trim();
+  opts.track = TRACK_ALIASES[normalizedTrack.toLowerCase()] || normalizedTrack;
   if (!VALID_STATUSES.includes(opts.status)) {
     throw new Error(`Invalid --status "${opts.status}". Allowed: ${VALID_STATUSES.join(', ')}`);
   }
@@ -508,7 +515,7 @@ Usage:
   node .agents/skills/google-play-publisher/scripts/publish_google_play.mjs [options]
 
 Options:
-  --track <internal|alpha|beta|production>   Target Play track (default: internal)
+  --track <track>                            Play track: internal, alpha (Closed testing), beta, production, or custom closed track name (default: internal)
   --status <draft|completed|inProgress>      Release status (default: draft)
   --rollout <0.01..0.99>                     Fraction when --status inProgress
   --aab <path>                               Signed .aab path
