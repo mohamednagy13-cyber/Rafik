@@ -8,6 +8,7 @@ import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/dua_reading_card.dart';
 import '../widgets/live_clock.dart';
+import '../widgets/mosque_scene.dart';
 import '../widgets/playback_dock.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/settings_sheet.dart';
@@ -416,8 +417,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 children: [
                   // 1. Al-Mataf Sunstone Sanctuary Top Header
-                  Container(
-                    color: tokens.headerBg,
+                  _HeaderBackdrop(
+                    controller: c,
+                    scene: _activeTab == HomeTab.today,
                     child: SafeArea(
                       bottom: false,
                       child: Column(
@@ -761,6 +763,34 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The header's plain teal, or on Today the mosque under the current sky.
+class _HeaderBackdrop extends StatelessWidget {
+  final AppController controller;
+  final bool scene;
+  final Widget child;
+
+  const _HeaderBackdrop({
+    required this.controller,
+    required this.scene,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final ground = Theme.of(context).extension<AppThemeTokens>()!.headerBg;
+    if (!scene) return ColoredBox(color: ground, child: child);
+    return LiveClock(
+      builder: (context) => MosqueScene(
+        schedule: controller.todayPrayerSchedule,
+        now: controller.selectedCityNow,
+        ground: ground,
+        groundHeight: TodayHeader.groundHeight(context),
+        child: child,
       ),
     );
   }

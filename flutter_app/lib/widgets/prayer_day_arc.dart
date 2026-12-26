@@ -33,12 +33,15 @@ class PrayerDayArc extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: 44,
+          height: 58,
           width: double.infinity,
           child: CustomPaint(
             painter: _ArcPainter(
               position: positionOf(schedule, now),
               nextIndex: schedule.fivePrayers.indexWhere((p) => p.$1 == next),
+              night:
+                  now.isBefore(schedule.sunrise) ||
+                  now.isAfter(schedule.maghrib),
               rtl: Directionality.of(context) == TextDirection.rtl,
               tokens: tokens,
             ),
@@ -110,12 +113,14 @@ class _ArcPainter extends CustomPainter {
   final double position;
   final int nextIndex;
   final bool rtl;
+  final bool night;
   final AppThemeTokens tokens;
 
   const _ArcPainter({
     required this.position,
     required this.nextIndex,
     required this.rtl,
+    required this.night,
     required this.tokens,
   });
 
@@ -143,7 +148,7 @@ class _ArcPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 2
-      ..color = tokens.onHeader.withValues(alpha: 0.22);
+      ..color = tokens.onHeader.withValues(alpha: 0.4);
     canvas.drawPath(path, stroke);
 
     final passed = Path()..moveTo(at(0).dx, at(0).dy);
@@ -182,23 +187,38 @@ class _ArcPainter extends CustomPainter {
         canvas.drawCircle(
           center,
           3,
-          Paint()
-            ..color = t <= position
-                ? tokens.gold
-                : tokens.onHeaderMuted.withValues(alpha: 0.7),
+          Paint()..color = t <= position ? tokens.gold : tokens.onHeader,
         );
       }
     }
 
-    // The sun, with a clear ring so it reads over a prayer point.
-    final sun = at(position);
-    canvas.drawCircle(sun, 9, Paint()..color = tokens.headerBg);
+    // The sun by day and the moon by night, each with its glow.
+    final here = at(position);
+    final light = night ? const Color(0xFFF4EFE0) : const Color(0xFFFFD583);
     canvas.drawCircle(
-      sun,
-      9,
-      Paint()..color = tokens.onHeader.withValues(alpha: 0.2),
+      here,
+      14,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [light.withValues(alpha: 0.6), light.withValues(alpha: 0)],
+        ).createShader(Rect.fromCircle(center: here, radius: 14)),
     );
-    canvas.drawCircle(sun, 5.5, Paint()..color = tokens.gold);
+    final disc = Path()..addOval(Rect.fromCircle(center: here, radius: 7));
+    canvas.drawPath(
+      night
+          ? Path.combine(
+              PathOperation.difference,
+              disc,
+              Path()..addOval(
+                Rect.fromCircle(
+                  center: here + const Offset(3.4, -2),
+                  radius: 6,
+                ),
+              ),
+            )
+          : disc,
+      Paint()..color = light,
+    );
   }
 
   @override
@@ -206,5 +226,6 @@ class _ArcPainter extends CustomPainter {
       old.position != position ||
       old.nextIndex != nextIndex ||
       old.rtl != rtl ||
+      old.night != night ||
       old.tokens != tokens;
 }

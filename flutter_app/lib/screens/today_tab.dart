@@ -38,6 +38,10 @@ class TodayHeader extends StatelessWidget {
     required this.onOpenPrayer,
   });
 
+  /// The prayer names and times at the bottom, which stand on plain ground.
+  static double groundHeight(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(35) + 18;
+
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;

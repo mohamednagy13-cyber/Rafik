@@ -1493,4 +1493,40 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get setLocationHint => 'یہ مکہ مکرمہ کے اوقات ہیں۔';
+
+  @override
+  String get sebhaCustomize => 'تسبیح کا انداز';
+
+  @override
+  String get sebhaShape => 'دانوں کی شکل';
+
+  @override
+  String get sebhaColor => 'رنگ';
+
+  @override
+  String get sebhaRound => 'گول';
+
+  @override
+  String get sebhaOval => 'بیضوی';
+
+  @override
+  String get sebhaFaceted => 'تراشیدہ';
+
+  @override
+  String get sebhaWood => 'زیتون کی لکڑی';
+
+  @override
+  String get sebhaAmber => 'عنبر';
+
+  @override
+  String get sebhaCarnelian => 'عقیق';
+
+  @override
+  String get sebhaEmerald => 'زمرد';
+
+  @override
+  String get sebhaOnyx => 'سیاہ عقیق';
+
+  @override
+  String get sebhaPearl => 'موتی';
 }

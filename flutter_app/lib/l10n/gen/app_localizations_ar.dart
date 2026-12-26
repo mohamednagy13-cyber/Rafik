@@ -1512,4 +1512,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get setLocationHint => 'الأوقات المعروضة لمكة المكرمة.';
+
+  @override
+  String get sebhaCustomize => 'شكل السبحة';
+
+  @override
+  String get sebhaShape => 'شكل الحبات';
+
+  @override
+  String get sebhaColor => 'اللون';
+
+  @override
+  String get sebhaRound => 'دائرية';
+
+  @override
+  String get sebhaOval => 'بيضاوية';
+
+  @override
+  String get sebhaFaceted => 'مضلّعة';
+
+  @override
+  String get sebhaWood => 'خشب الزيتون';
+
+  @override
+  String get sebhaAmber => 'كهرمان';
+
+  @override
+  String get sebhaCarnelian => 'عقيق';
+
+  @override
+  String get sebhaEmerald => 'زمرد';
+
+  @override
+  String get sebhaOnyx => 'عقيق أسود';
+
+  @override
+  String get sebhaPearl => 'لؤلؤ';
 }

@@ -429,5 +429,17 @@
   "minutesSigned": "{n} منٹ",
   "adjustReset": "سب صفر کریں",
   "setLocation": "اپنا مقام منتخب کریں",
-  "setLocationHint": "یہ مکہ مکرمہ کے اوقات ہیں۔"
+  "setLocationHint": "یہ مکہ مکرمہ کے اوقات ہیں۔",
+  "sebhaCustomize": "تسبیح کا انداز",
+  "sebhaShape": "دانوں کی شکل",
+  "sebhaColor": "رنگ",
+  "sebhaRound": "گول",
+  "sebhaOval": "بیضوی",
+  "sebhaFaceted": "تراشیدہ",
+  "sebhaWood": "زیتون کی لکڑی",
+  "sebhaAmber": "عنبر",
+  "sebhaCarnelian": "عقیق",
+  "sebhaEmerald": "زمرد",
+  "sebhaOnyx": "سیاہ عقیق",
+  "sebhaPearl": "موتی"
 }

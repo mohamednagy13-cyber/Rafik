@@ -429,5 +429,17 @@
   "minutesSigned": "{n} د",
   "adjustReset": "تصفير الكل",
   "setLocation": "حدّد موقعك",
-  "setLocationHint": "الأوقات المعروضة لمكة المكرمة."
+  "setLocationHint": "الأوقات المعروضة لمكة المكرمة.",
+  "sebhaCustomize": "شكل السبحة",
+  "sebhaShape": "شكل الحبات",
+  "sebhaColor": "اللون",
+  "sebhaRound": "دائرية",
+  "sebhaOval": "بيضاوية",
+  "sebhaFaceted": "مضلّعة",
+  "sebhaWood": "خشب الزيتون",
+  "sebhaAmber": "كهرمان",
+  "sebhaCarnelian": "عقيق",
+  "sebhaEmerald": "زمرد",
+  "sebhaOnyx": "عقيق أسود",
+  "sebhaPearl": "لؤلؤ"
 }

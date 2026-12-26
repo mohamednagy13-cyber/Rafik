@@ -1515,4 +1515,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setLocationHint => 'These are the times for Makkah.';
+
+  @override
+  String get sebhaCustomize => 'Sebha style';
+
+  @override
+  String get sebhaShape => 'Bead shape';
+
+  @override
+  String get sebhaColor => 'Color';
+
+  @override
+  String get sebhaRound => 'Round';
+
+  @override
+  String get sebhaOval => 'Oval';
+
+  @override
+  String get sebhaFaceted => 'Faceted';
+
+  @override
+  String get sebhaWood => 'Olive wood';
+
+  @override
+  String get sebhaAmber => 'Amber';
+
+  @override
+  String get sebhaCarnelian => 'Carnelian';
+
+  @override
+  String get sebhaEmerald => 'Emerald';
+
+  @override
+  String get sebhaOnyx => 'Onyx';
+
+  @override
+  String get sebhaPearl => 'Pearl';
 }

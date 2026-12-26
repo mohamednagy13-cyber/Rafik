@@ -52,7 +52,8 @@
    - Full-bleed `tokens.headerBg` behind Android transparent status bar (`Brightness.light` status bar icons in both Light and Dark modes).
    - Primary row: section picker pill on Duas, tab title elsewhere, then the circular controls: translation cycle (Duas and Guide only, where it changes something), Light/Basalt Night toggle, Settings.
    - Live context strip (tap to open Prayer & Qibla): next prayer with its countdown in `FontFeature.tabularFigures()`, and the city. On the Prayer tab itself, where the countdown is already on the page, it shows the Hijri date and the city.
-   - On Today the header also holds the **prayer day arc** (`PrayerDayArc`): five prayers on one arc, passed ones filled, the next one ringed, the sun at the current time.
+   - On Today the header also holds the **prayer day arc** (`PrayerDayArc`): five prayers on one arc, passed ones filled, the next one ringed, the sun (the moon at night) at the current time.
+   - Behind it, and behind the next prayer card, stands the **mosque scene** (`MosqueScene`): drawn, not a photo, with a sky that moves through night, dawn, day, afternoon and sunset with the day's own prayer times. Every sky keeps white text above 4.5:1, and the ground is the header teal so it joins the sheet below.
 2. **Curved Marble / Basalt Sheet:**
    - Rises smoothly with `24px` top corner radius (`tokens.canvas`), housing all 5 single-viewport tabs without nesting redundant outer chrome.
 3. **Bespoke 5-Tab Bottom Navigation Bar (`RafikNavIcon`):**
@@ -65,7 +66,7 @@
 
 4. **Today (`TodayTab`):** one screen for "what now". Order: the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, Quran reading or khatma, then Tasbih and Qibla tiles. No streaks, scores or targets missed.
 5. **Prayer & Qibla order:** next prayer, today's times, compass, location, adhkar shortcut. Each prayer can be moved by up to 30 minutes to match the local mosque; azan alarms and widgets follow the same change.
-6. **Tasbih (`TasbihScreen`):** the whole lower area is the tap target. Counts are per phrase and per day, with a target of 33, 100 or none.
+6. **Tasbih (`TasbihScreen`, `Sebha`):** a sebha hangs around the count, and the whole area is the tap target. Each count draws one bead across the gap at the bottom; the imam bead and tassel arrive when a round is complete. Three bead shapes and six materials, chosen from the palette button. Beads stand still when the phone asks for reduced motion. Counts are per phrase and per day, with a target of 33, 100 or none.
 
 ---
 

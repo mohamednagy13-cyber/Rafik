@@ -10,6 +10,7 @@ import 'package:umrah_duas/screens/tasbih_screen.dart';
 import 'package:umrah_duas/screens/today_tab.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
 import 'package:umrah_duas/state/app_controller.dart';
+import 'package:umrah_duas/widgets/mosque_scene.dart';
 import 'package:umrah_duas/widgets/prayer_day_arc.dart';
 
 import 'support/app_host.dart';
@@ -70,6 +71,28 @@ void main() {
         expect(at, inInclusiveRange(0, 1));
         expect(at, greaterThanOrEqualTo(last));
         last = at;
+      }
+    });
+
+    test('the sky is night before Fajr and after Isha, day at Dhuhr', () {
+      final s = _makkah();
+      SkyColors sky(DateTime t) => SkyColors.at(s, t);
+      expect(sky(DateTime(2026, 12, 26, 2)).stars, 1);
+      expect(sky(s.dhuhr).stars, 0);
+      expect(sky(s.maghrib).bottom, SkyColors.sunset.bottom);
+      expect(sky(s.isha).stars, 1);
+    });
+
+    test('white text stays readable on every sky', () {
+      final s = _makkah();
+      for (var m = 0; m < 24 * 60; m += 10) {
+        final sky = SkyColors.at(
+          s,
+          DateTime(2026, 12, 26).add(Duration(minutes: m)),
+        );
+        for (final c in [sky.top, sky.bottom]) {
+          expect(1.05 / (c.computeLuminance() + 0.05), greaterThan(4.5));
+        }
       }
     });
 

@@ -1,9 +1,55 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:umrah_duas/widgets/sebha.dart';
+import 'package:umrah_duas/state/app_controller.dart';
+import 'package:umrah_duas/screens/tasbih_screen.dart';
+import 'package:umrah_duas/models/sebha_style.dart';
+import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/models/dhikr_phrase.dart';
 import 'package:umrah_duas/state/tasbih_counter.dart';
+import 'support/app_host.dart';
 
 void main() {
+  testWidgets('each count draws a bead across, and the style is kept', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final counter = TasbihCounter();
+    await counter.load();
+    await showScreen(
+      tester,
+      AppController(),
+      () => TasbihScreen(counter: counter),
+      inScaffold: false,
+    );
+    SebhaPainter painter() => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<SebhaPainter>()
+        .first;
+    expect(painter().drawn, 0);
+    await tester.tap(find.text(AppLang.en.l10n.tasbihTap));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(painter().drawn, inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+    expect(painter().drawn, 1);
+
+    await tester.tap(find.byIcon(Icons.palette_outlined));
+    await tester.pumpAndSettle();
+    final amber = find.text(AppLang.en.l10n.sebhaAmber);
+    await tester.ensureVisible(amber);
+    await tester.pumpAndSettle();
+    await tester.tap(amber);
+    await tester.pumpAndSettle();
+    expect(painter().color, SebhaColor.amber);
+    final again = TasbihCounter();
+    await again.load();
+    expect(again.color, SebhaColor.amber);
+    expect(again.shape, SebhaShape.round);
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   late DateTime now;
   TasbihCounter counter() => TasbihCounter(now: () => now);

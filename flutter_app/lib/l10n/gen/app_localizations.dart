@@ -2685,6 +2685,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These are the times for Makkah.'**
   String get setLocationHint;
+
+  /// No description provided for @sebhaCustomize.
+  ///
+  /// In en, this message translates to:
+  /// **'Sebha style'**
+  String get sebhaCustomize;
+
+  /// No description provided for @sebhaShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Bead shape'**
+  String get sebhaShape;
+
+  /// No description provided for @sebhaColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get sebhaColor;
+
+  /// No description provided for @sebhaRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get sebhaRound;
+
+  /// No description provided for @sebhaOval.
+  ///
+  /// In en, this message translates to:
+  /// **'Oval'**
+  String get sebhaOval;
+
+  /// No description provided for @sebhaFaceted.
+  ///
+  /// In en, this message translates to:
+  /// **'Faceted'**
+  String get sebhaFaceted;
+
+  /// No description provided for @sebhaWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive wood'**
+  String get sebhaWood;
+
+  /// No description provided for @sebhaAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get sebhaAmber;
+
+  /// No description provided for @sebhaCarnelian.
+  ///
+  /// In en, this message translates to:
+  /// **'Carnelian'**
+  String get sebhaCarnelian;
+
+  /// No description provided for @sebhaEmerald.
+  ///
+  /// In en, this message translates to:
+  /// **'Emerald'**
+  String get sebhaEmerald;
+
+  /// No description provided for @sebhaOnyx.
+  ///
+  /// In en, this message translates to:
+  /// **'Onyx'**
+  String get sebhaOnyx;
+
+  /// No description provided for @sebhaPearl.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl'**
+  String get sebhaPearl;
 }
 
 class _AppLocalizationsDelegate

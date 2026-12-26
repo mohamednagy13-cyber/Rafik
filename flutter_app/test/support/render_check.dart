@@ -77,6 +77,10 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
     await tester.tap(find.text(l10n.tasbihTap));
     await settle();
     expect(find.text(l10n.tasbihToday(1)), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.palette_outlined));
+    await settle();
+    expect(find.text(l10n.sebhaShape), findsOneWidget);
+    await closeSheet();
     await closeSheet();
 
     await tester.tap(find.text(l10n.duas).last);
