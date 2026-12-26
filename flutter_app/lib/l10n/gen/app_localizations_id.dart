@@ -1482,7 +1482,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get adjustTimesHint =>
-      'Cocokkan dengan jadwal masjid Anda dengan memajukan atau memundurkan salat beberapa menit. Azan, pengingat, dan widget mengikuti waktu ini.';
+      'Cocokkan dengan jadwal masjid Anda dengan memajukan atau memundurkan salat beberapa menit. Azan, pengingat, dan widget mengikuti waktu ini. Disimpan untuk kota Anda saat ini.';
 
   @override
   String get minutesEarlier => 'Lebih awal 1 menit';
@@ -1497,4 +1497,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get adjustReset => 'Kembalikan semua ke nol';
+
+  @override
+  String get setLocation => 'Atur lokasi Anda';
+
+  @override
+  String get setLocationHint => 'Ini waktu salat untuk Makkah.';
 }

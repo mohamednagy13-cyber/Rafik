@@ -203,6 +203,14 @@ class AdhkarReminderReceiver : BroadcastReceiver() {
 
             val launchIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra(
+                    PrayerAlarmReceiver.EXTRA_OPEN_TAB,
+                    when (type) {
+                        TYPE_MORNING -> "adhkar_morning"
+                        TYPE_EVENING -> "adhkar_evening"
+                        else -> "duas"
+                    },
+                )
             }
             val contentIntent = PendingIntent.getActivity(
                 context,

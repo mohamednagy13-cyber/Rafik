@@ -48,4 +48,16 @@ void main() {
       expect(lastCity(), city[lang]);
     }
   });
+
+  test('adjusted prayer times reach the azan alarms and widgets', () async {
+    SharedPreferences.setMockInitialValues({});
+    final controller = AppController();
+    await controller.init();
+    await controller.setPrayerAdjustment(3, 4);
+    await pumpEventQueue();
+    expect(
+      calls.lastWhere((c) => c.method == 'updatePrayerWidget').arguments['adjustments'],
+      [0, 0, 0, 4, 0],
+    );
+  });
 }

@@ -423,9 +423,11 @@
   "tasbihResetQuestion": "هل تريد تصفير عدّ هذا الذكر لليوم؟",
   "qiblaBearingShort": "{degrees}° {direction}",
   "adjustTimes": "ضبط الأوقات",
-  "adjustTimesHint": "قدّم أو أخّر أي صلاة بضع دقائق لتوافق توقيت مسجدك. يتبع الأذان والتنبيهات والأداة هذه الأوقات.",
+  "adjustTimesHint": "قدّم أو أخّر أي صلاة بضع دقائق لتوافق توقيت مسجدك. يتبع الأذان والتنبيهات والأداة هذه الأوقات. ويُحفظ التعديل لمدينتك الحالية.",
   "minutesEarlier": "تقديم دقيقة",
   "minutesLater": "تأخير دقيقة",
   "minutesSigned": "{n} د",
-  "adjustReset": "تصفير الكل"
+  "adjustReset": "تصفير الكل",
+  "setLocation": "حدّد موقعك",
+  "setLocationHint": "الأوقات المعروضة لمكة المكرمة."
 }

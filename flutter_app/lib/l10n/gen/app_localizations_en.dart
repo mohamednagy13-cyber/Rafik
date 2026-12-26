@@ -146,7 +146,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Privacy-first: coordinates stay strictly on your device — never transmitted to any server.';
 
   @override
-  String get nextPrayer => 'NEXT PRAYER';
+  String get nextPrayer => 'Next prayer';
 
   @override
   String get inLabel => 'In';
@@ -1494,7 +1494,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adjustTimesHint =>
-      'Match your mosque\'s timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times.';
+      'Match your mosque\'s timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times. Kept for the city you are in.';
 
   @override
   String get minutesEarlier => '1 minute earlier';
@@ -1509,4 +1509,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adjustReset => 'Set all to zero';
+
+  @override
+  String get setLocation => 'Set your location';
+
+  @override
+  String get setLocationHint => 'These are the times for Makkah.';
 }

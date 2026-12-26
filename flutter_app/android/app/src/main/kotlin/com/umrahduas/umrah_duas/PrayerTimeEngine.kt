@@ -22,6 +22,7 @@ import kotlin.math.tan
  */
 object PrayerTimeEngine {
     const val PREFS_NAME = "umrah_prayer_widget_prefs"
+    private const val AFTER_PRAYER_MS = 25 * 60_000L
 
     enum class AdhkarMode(val key: String) {
         MORNING("morning"),
@@ -48,23 +49,40 @@ object PrayerTimeEngine {
      */
     fun autoAdhkarMode(context: Context, utcNowMs: Long = System.currentTimeMillis()): AdhkarMode {
         val config = loadConfig(context)
-        val today = computeDay(config, dayOffset = 0, utcNowMs = utcNowMs)
-        val nowMin = nowMinutesInCity(config, utcNowMs)
-        val mins = today.minutes // [Fajr, Dhuhr, Asr, Maghrib, Isha]
+        return adhkarModeAt(activeDay(config, utcNowMs), utcNowMs)
+    }
 
-        for (p in mins) {
-            val diff = nowMin - p
-            if (diff in 0..24) return AdhkarMode.AFTER_PRAYER
-        }
-        val fajr = mins[0]
-        val dhuhr = mins[1]
-        val isha = mins[4]
+    fun adhkarModeAt(day: DaySchedule, utcNowMs: Long): AdhkarMode {
+        val times = day.epochMillis // [Fajr, Dhuhr, Asr, Maghrib, Isha]
         return when {
-            nowMin in fajr until dhuhr -> AdhkarMode.MORNING
-            nowMin >= isha || nowMin < fajr -> AdhkarMode.EVENING
+            times.any { utcNowMs >= it && utcNowMs < it + AFTER_PRAYER_MS } -> AdhkarMode.AFTER_PRAYER
+            utcNowMs < times[0] || utcNowMs >= times[4] -> AdhkarMode.EVENING
+            utcNowMs < times[1] -> AdhkarMode.MORNING
             else -> AdhkarMode.AFTER_PRAYER
         }
     }
+
+    /**
+     * The prayer day that this moment belongs to: the calendar day, except that in
+     * northern summers Isha can fall after midnight and Fajr just before it. Yesterday
+     * lasts until its Isha is over, and tomorrow starts at its Fajr. Same rule as
+     * PrayerCalculator.activeSchedule in the app.
+     */
+    fun activeDay(config: LocationConfig, utcNowMs: Long = System.currentTimeMillis()): DaySchedule {
+        val yesterday = computeDay(config, dayOffset = -1, utcNowMs = utcNowMs)
+        if (utcNowMs < yesterday.epochMillis[4] + AFTER_PRAYER_MS) return yesterday
+        val tomorrow = computeDay(config, dayOffset = 1, utcNowMs = utcNowMs)
+        if (utcNowMs >= tomorrow.epochMillis[0]) return tomorrow
+        return computeDay(config, dayOffset = 0, utcNowMs = utcNowMs)
+    }
+
+    /** The five prayers from yesterday to two days ahead, for [nextTime]. */
+    fun daysAround(config: LocationConfig, utcNowMs: Long): List<DaySchedule> =
+        (-1..2).map { computeDay(config, dayOffset = it, utcNowMs = utcNowMs) }
+
+    /** The first time still to come that is [leadMs] before [prayer] on any of [days]. */
+    fun nextTime(days: List<DaySchedule>, prayer: Int, leadMs: Long, utcNowMs: Long): Long =
+        days.map { it.epochMillis[prayer] - leadMs }.first { it > utcNowMs + 10_000L }
 
     data class LocationConfig(
         val lat: Double,
@@ -144,14 +162,6 @@ object PrayerTimeEngine {
                 for (i in 0 until 5) putInt("adjust_$i", adjustments.getOrElse(i) { 0 })
             }
             .apply()
-    }
-
-    /** Current minute-of-day in the configured city's timezone. */
-    fun nowMinutesInCity(config: LocationConfig, utcNowMs: Long = System.currentTimeMillis()): Int {
-        val cityCal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-            timeInMillis = utcNowMs + (config.tzHours * 3600000.0).toLong()
-        }
-        return cityCal.get(Calendar.HOUR_OF_DAY) * 60 + cityCal.get(Calendar.MINUTE)
     }
 
     /** Computes today's (dayOffset = 0) or tomorrow's (dayOffset = 1) 5 prayer times. */

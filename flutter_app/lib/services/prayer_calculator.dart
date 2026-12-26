@@ -860,6 +860,31 @@ class PrayerCalculator {
         .add(Duration(minutes: totalMinutes));
   }
 
+  /// How long the after-prayer adhkar show after each prayer.
+  static const Duration afterPrayerWindow = Duration(minutes: 25);
+
+  /// The prayer day that [cityNow] belongs to. It is the calendar day, except
+  /// that in northern summers Isha can fall after midnight and Fajr just before
+  /// it: yesterday lasts until its Isha is over, and tomorrow starts at its Fajr.
+  /// [on] gives the schedule of a calendar day. Android follows the same rule.
+  static PrayerSchedule activeSchedule(
+    DateTime cityNow,
+    PrayerSchedule Function(DateTime day) on,
+  ) {
+    DateTime day(int offset) =>
+        DateTime(cityNow.year, cityNow.month, cityNow.day + offset);
+    if (cityNow.hour < 4) {
+      final yesterday = on(day(-1));
+      if (cityNow.isBefore(yesterday.isha.add(afterPrayerWindow))) {
+        return yesterday;
+      }
+    } else if (cityNow.hour >= 20) {
+      final tomorrow = on(day(1));
+      if (!cityNow.isBefore(tomorrow.fajr)) return tomorrow;
+    }
+    return on(day(0));
+  }
+
   /// The furthest a prayer can be moved, in minutes either way.
   static const int maxAdjustment = 30;
 

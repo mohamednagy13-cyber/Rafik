@@ -44,6 +44,7 @@ flutter:
     - assets/data/duas.json
     - assets/data/card_labels.json
     - assets/data/quran/
+    - assets/data/quran/editions/
     - assets/audio/azan/
     - assets/images/logo.png
     - assets/images/icon-512.png
