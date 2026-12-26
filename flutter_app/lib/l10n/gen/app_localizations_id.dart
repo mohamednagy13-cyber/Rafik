@@ -1603,4 +1603,7 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get mapDataCredit =>
       'Data peta © kontributor OpenStreetMap, Overture Maps Foundation';
+
+  @override
+  String get walkingDirections => 'Rute jalan kaki di Peta';
 }

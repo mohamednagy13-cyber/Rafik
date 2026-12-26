@@ -12,6 +12,7 @@ import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/pilgrim_sheet.dart';
+import '../widgets/pilgrim_tools_bar.dart';
 import '../widgets/prayer_day_arc.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/umrah_step_illustration.dart';
@@ -168,6 +169,9 @@ class _TodayTabState extends State<TodayTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
       children: [
+        // Lost or in trouble, nobody should have to scroll or search.
+        const PilgrimToolsBar(),
+        gap,
         if (!_c.hasPrayerLocation) ...[_locationCard(context), gap],
         // A pilgrim mid-rite needs the next step before anything else.
         if (onJourney) ...[guide, gap],

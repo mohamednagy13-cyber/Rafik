@@ -1612,4 +1612,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mapDataCredit =>
       'بيانات الخرائط © مساهمو OpenStreetMap ومؤسسة Overture Maps';
+
+  @override
+  String get walkingDirections => 'اتجاهات المشي في الخرائط';
 }

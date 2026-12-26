@@ -1008,5 +1008,6 @@
   "placesHint": "Check access and visiting times before you go.",
   "todayDoorDetail": "Gates and Rawdah",
   "todayPlacesDetail": "Makkah and Madinah",
-  "mapDataCredit": "Map data © OpenStreetMap contributors, Overture Maps Foundation"
+  "mapDataCredit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
+  "walkingDirections": "Walking directions in Maps"
 }

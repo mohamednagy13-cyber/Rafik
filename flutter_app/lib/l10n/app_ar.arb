@@ -461,5 +461,6 @@
   "placesHint": "تأكد من أوقات الزيارة وإمكانية الوصول قبل الذهاب.",
   "todayDoorDetail": "الأبواب والروضة",
   "todayPlacesDetail": "مكة والمدينة",
-  "mapDataCredit": "بيانات الخرائط © مساهمو OpenStreetMap ومؤسسة Overture Maps"
+  "mapDataCredit": "بيانات الخرائط © مساهمو OpenStreetMap ومؤسسة Overture Maps",
+  "walkingDirections": "اتجاهات المشي في الخرائط"
 }

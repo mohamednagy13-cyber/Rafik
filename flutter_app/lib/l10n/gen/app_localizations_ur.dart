@@ -1596,4 +1596,7 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get mapDataCredit =>
       'نقشے کا ڈیٹا © OpenStreetMap معاونین، Overture Maps Foundation';
+
+  @override
+  String get walkingDirections => 'نقشے میں پیدل راستہ';
 }

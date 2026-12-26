@@ -2874,6 +2874,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map data © OpenStreetMap contributors, Overture Maps Foundation'**
   String get mapDataCredit;
+
+  /// No description provided for @walkingDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking directions in Maps'**
+  String get walkingDirections;
 }
 
 class _AppLocalizationsDelegate

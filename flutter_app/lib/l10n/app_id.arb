@@ -461,5 +461,6 @@
   "placesHint": "Periksa akses dan jam kunjungan sebelum pergi.",
   "todayDoorDetail": "Pintu dan Raudhah",
   "todayPlacesDetail": "Makkah dan Madinah",
-  "mapDataCredit": "Data peta © kontributor OpenStreetMap, Overture Maps Foundation"
+  "mapDataCredit": "Data peta © kontributor OpenStreetMap, Overture Maps Foundation",
+  "walkingDirections": "Rute jalan kaki di Peta"
 }

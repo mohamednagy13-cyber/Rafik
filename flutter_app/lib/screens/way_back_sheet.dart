@@ -99,6 +99,19 @@ class _WayBackSheetState extends State<WayBackSheet> with LiveDirection {
         .showSnackBar(SnackBar(content: Text(context.l10n.placeCopied)));
   }
 
+  /// Turn-by-turn through the streets, left to the phone's maps app.
+  Future<void> _directions(SavedPlace place) {
+    final uri = Uri.parse('https://www.google.com/maps/dir/?api=1'
+        '&destination=${place.lat.toStringAsFixed(6)},'
+        '${place.lng.toStringAsFixed(6)}&travelmode=walking');
+    return openOrCopy(
+      context,
+      uri,
+      copy: uri.toString(),
+      copiedMessage: context.l10n.placeCopied,
+    );
+  }
+
   Widget _placeCard(AppThemeTokens tokens, String id) {
     final l10n = context.l10n;
     final place = _saved[id];
@@ -148,6 +161,17 @@ class _WayBackSheetState extends State<WayBackSheet> with LiveDirection {
                 heading: heading,
                 lat: place.lat,
                 lng: place.lng,
+              ),
+            ],
+            if (place != null) ...[
+              const SizedBox(height: 10),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                    backgroundColor: tokens.emerald,
+                    foregroundColor: Colors.white),
+                onPressed: () => _directions(place),
+                icon: const Icon(Icons.directions_walk_rounded),
+                label: Text(l10n.walkingDirections),
               ),
             ],
             const SizedBox(height: 10),

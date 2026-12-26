@@ -1616,4 +1616,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapDataCredit =>
       'Map data © OpenStreetMap contributors, Overture Maps Foundation';
+
+  @override
+  String get walkingDirections => 'Walking directions in Maps';
 }

@@ -461,5 +461,6 @@
   "placesHint": "جانے سے پہلے اوقات اور رسائی معلوم کر لیں۔",
   "todayDoorDetail": "دروازے اور ریاض الجنۃ",
   "todayPlacesDetail": "مکہ اور مدینہ",
-  "mapDataCredit": "نقشے کا ڈیٹا © OpenStreetMap معاونین، Overture Maps Foundation"
+  "mapDataCredit": "نقشے کا ڈیٹا © OpenStreetMap معاونین، Overture Maps Foundation",
+  "walkingDirections": "نقشے میں پیدل راستہ"
 }

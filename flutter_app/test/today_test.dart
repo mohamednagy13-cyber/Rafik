@@ -318,6 +318,20 @@ void main() {
     expect(find.byType(DoorsSheet), findsOneWidget);
   });
 
+  testWidgets('the way back and the emergency numbers are on Today', (
+    tester,
+  ) async {
+    final c = await startController(tester);
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        inScaffold: false);
+    final l10n = AppLang.en.l10n;
+    // Reachable without scrolling.
+    expect(find.text(l10n.toolWayBack).hitTestable(), findsOneWidget);
+    await tester.tap(find.text(l10n.toolEmergency));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.emergencyTitle), findsOneWidget);
+  });
+
   testWidgets('large system text does not break Today', (tester) async {
     final c = await startController(tester);
     await showScreen(

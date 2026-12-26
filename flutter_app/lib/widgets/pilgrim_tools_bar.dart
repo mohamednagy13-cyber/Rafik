@@ -30,7 +30,7 @@ class PilgrimToolsBar extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             onTap: () => showPilgrimSheet(context, sheet()),
             child: Container(
-              height: 40,
+              height: 48,
               padding: const EdgeInsets.symmetric(horizontal: 6),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
