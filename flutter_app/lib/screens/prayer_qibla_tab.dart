@@ -10,6 +10,7 @@ import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../widgets/mosque_scene.dart';
 import '../widgets/pilgrim_sheet.dart';
 
 class PrayerQiblaTab extends StatefulWidget {
@@ -131,20 +132,15 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
         // 1. Next Prayer Hero Countdown Card
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: [
-                tokens.surfaceElevated,
-                tokens.surface,
-              ],
-            ),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: tokens.borderStrong, width: 1.2),
-          ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: MosqueScene(
+            schedule: schedule,
+            now: cityNow,
+            ground: tokens.headerBg,
+            groundHeight: 26,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           child: Column(
             children: [
               Row(
@@ -156,10 +152,9 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                       Text(
                         context.l10n.nextPrayer,
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: context.appLang.isRtl ? 0 : 1.0,
-                          color: tokens.textSecondary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: tokens.onHeader,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -167,9 +162,9 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                         nextInfo.nextPrayer.label(context.l10n),
                         style: TextStyle(
                           fontFamily: 'Amiri',
-                          fontSize: 28,
+                          fontSize: 32,
                           fontWeight: FontWeight.w700,
-                          color: tokens.goldStrong,
+                          color: tokens.onHeader,
                           height: 1.15,
                         ),
                       ),
@@ -186,7 +181,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
-                          color: tokens.textPrimary,
+                          color: tokens.onHeader,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -196,7 +191,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: tokens.gold.withValues(alpha: 0.16),
+                          color: Colors.black.withValues(alpha: 0.28),
                           borderRadius: BorderRadius.circular(99),
                         ),
                         child: Text(
@@ -205,7 +200,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                             fontSize: 12.5,
                             fontWeight: FontWeight.w800,
                             fontFeatures: const [FontFeature.tabularFigures()],
-                            color: tokens.goldStrong,
+                            color: tokens.onHeader,
                           ),
                         ),
                       ),
@@ -213,17 +208,19 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 74),
               ClipRRect(
                 borderRadius: BorderRadius.circular(99),
                 child: LinearProgressIndicator(
                   value: nextInfo.progress,
                   minHeight: 6,
-                  backgroundColor: tokens.surfaceSubtle,
+                  backgroundColor: tokens.onHeader.withValues(alpha: 0.2),
                   valueColor: AlwaysStoppedAnimation<Color>(tokens.gold),
                 ),
               ),
             ],
+          ),
+            ),
           ),
         ),
 

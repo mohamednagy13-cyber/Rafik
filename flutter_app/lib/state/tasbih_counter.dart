@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/dhikr_phrase.dart';
+import '../models/sebha_style.dart';
 
 /// The free tasbih: a count for each phrase that starts again every day.
 /// Kept on this phone only.
@@ -11,6 +12,8 @@ class TasbihCounter extends ChangeNotifier {
   static const _countsKey = 'rafik_tasbih_counts_v1';
   static const _phraseKey = 'rafik_tasbih_phrase_v1';
   static const _targetKey = 'rafik_tasbih_target_v1';
+  static const _shapeKey = 'rafik_sebha_shape_v1';
+  static const _colorKey = 'rafik_sebha_color_v1';
 
   /// Round sizes on offer; 0 counts on without rounds.
   static const targets = [33, 100, 0];
@@ -24,9 +27,16 @@ class TasbihCounter extends ChangeNotifier {
   Map<String, int> _counts = {};
   DhikrPhrase _phrase = kDhikrPhrases.first;
   int _target = targets.first;
+  SebhaShape _shape = SebhaShape.round;
+  SebhaColor _color = SebhaColor.wood;
 
   DhikrPhrase get phrase => _phrase;
   int get target => _target;
+  SebhaShape get shape => _shape;
+  SebhaColor get color => _color;
+
+  /// Beads on the sebha: the round, or 33 when counting without one.
+  int get beads => _target == 0 ? targets.first : _target;
 
   String get _today {
     final n = _now();
@@ -57,6 +67,8 @@ class TasbihCounter extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       _phrase = DhikrPhrase.fromId(prefs.getString(_phraseKey));
+      _shape = SebhaShape.fromName(prefs.getString(_shapeKey));
+      _color = SebhaColor.fromName(prefs.getString(_colorKey));
       final target = prefs.getInt(_targetKey);
       if (target != null && targets.contains(target)) _target = target;
       final raw = prefs.getString(_countsKey);
@@ -114,6 +126,17 @@ class TasbihCounter extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_phraseKey, phrase.id);
+    } catch (_) {}
+  }
+
+  Future<void> setSebha({SebhaShape? shape, SebhaColor? color}) async {
+    _shape = shape ?? _shape;
+    _color = color ?? _color;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_shapeKey, _shape.name);
+      await prefs.setString(_colorKey, _color.name);
     } catch (_) {}
   }
 

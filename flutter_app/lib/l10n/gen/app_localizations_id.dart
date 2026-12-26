@@ -1350,4 +1350,40 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get setLocationHint => 'Ini waktu salat untuk Makkah.';
+
+  @override
+  String get sebhaCustomize => 'Gaya tasbih';
+
+  @override
+  String get sebhaShape => 'Bentuk butir';
+
+  @override
+  String get sebhaColor => 'Warna';
+
+  @override
+  String get sebhaRound => 'Bulat';
+
+  @override
+  String get sebhaOval => 'Oval';
+
+  @override
+  String get sebhaFaceted => 'Berfaset';
+
+  @override
+  String get sebhaWood => 'Kayu zaitun';
+
+  @override
+  String get sebhaAmber => 'Ambar';
+
+  @override
+  String get sebhaCarnelian => 'Akik merah';
+
+  @override
+  String get sebhaEmerald => 'Zamrud';
+
+  @override
+  String get sebhaOnyx => 'Oniks';
+
+  @override
+  String get sebhaPearl => 'Mutiara';
 }

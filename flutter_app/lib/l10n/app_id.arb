@@ -389,5 +389,17 @@
   "minutesSigned": "{n} mnt",
   "adjustReset": "Kembalikan semua ke nol",
   "setLocation": "Atur lokasi Anda",
-  "setLocationHint": "Ini waktu salat untuk Makkah."
+  "setLocationHint": "Ini waktu salat untuk Makkah.",
+  "sebhaCustomize": "Gaya tasbih",
+  "sebhaShape": "Bentuk butir",
+  "sebhaColor": "Warna",
+  "sebhaRound": "Bulat",
+  "sebhaOval": "Oval",
+  "sebhaFaceted": "Berfaset",
+  "sebhaWood": "Kayu zaitun",
+  "sebhaAmber": "Ambar",
+  "sebhaCarnelian": "Akik merah",
+  "sebhaEmerald": "Zamrud",
+  "sebhaOnyx": "Oniks",
+  "sebhaPearl": "Mutiara"
 }

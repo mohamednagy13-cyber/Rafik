@@ -867,5 +867,17 @@
   },
   "adjustReset": "Set all to zero",
   "setLocation": "Set your location",
-  "setLocationHint": "These are the times for Makkah."
+  "setLocationHint": "These are the times for Makkah.",
+  "sebhaCustomize": "Sebha style",
+  "sebhaShape": "Bead shape",
+  "sebhaColor": "Color",
+  "sebhaRound": "Round",
+  "sebhaOval": "Oval",
+  "sebhaFaceted": "Faceted",
+  "sebhaWood": "Olive wood",
+  "sebhaAmber": "Amber",
+  "sebhaCarnelian": "Carnelian",
+  "sebhaEmerald": "Emerald",
+  "sebhaOnyx": "Onyx",
+  "sebhaPearl": "Pearl"
 }
