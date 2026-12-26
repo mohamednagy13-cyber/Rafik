@@ -11,9 +11,12 @@ import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/live_clock.dart';
+import '../widgets/pilgrim_sheet.dart';
 import '../widgets/prayer_day_arc.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/umrah_step_illustration.dart';
+import 'doors_sheet.dart';
+import 'places_sheet.dart';
 import 'quran_reader.dart';
 import 'ramadan_screen.dart';
 import 'tasbih_screen.dart';
@@ -186,6 +189,8 @@ class _TodayTabState extends State<TodayTab> {
             ],
           ),
         ),
+        gap,
+        _holyMosqueTiles(context),
         if (!onJourney) ...[gap, guide],
       ],
     );
@@ -391,6 +396,40 @@ class _TodayTabState extends State<TodayTab> {
             ],
           ],
         ),
+      ),
+    );
+  }
+
+  /// For the pilgrim standing in Makkah or Madinah.
+  Widget _holyMosqueTiles(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final l10n = context.l10n;
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _Tile(
+              icon: Icon(
+                Icons.door_front_door_outlined,
+                size: 24,
+                color: tokens.emerald,
+              ),
+              title: l10n.findDoor,
+              detail: l10n.todayDoorDetail,
+              onTap: () => showPilgrimSheet(context, const DoorsSheet()),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _Tile(
+              icon: Icon(Icons.place_outlined, size: 24, color: tokens.emerald),
+              title: l10n.placesToVisit,
+              detail: l10n.todayPlacesDetail,
+              onTap: () => showPilgrimSheet(context, const PlacesSheet()),
+            ),
+          ),
+        ],
       ),
     );
   }

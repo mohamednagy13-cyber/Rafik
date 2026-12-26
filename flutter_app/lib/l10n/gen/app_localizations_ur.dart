@@ -1523,4 +1523,77 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sebhaPearl => 'موتی';
+
+  @override
+  String get findDoor => 'قریب ترین دروازہ';
+
+  @override
+  String get placesToVisit => 'زیارت کے مقامات';
+
+  @override
+  String get cityMakkah => 'مکہ مکرمہ';
+
+  @override
+  String get cityMadinah => 'مدینہ منورہ';
+
+  @override
+  String get haramName => 'مسجد الحرام';
+
+  @override
+  String get nabawiName => 'مسجد نبوی';
+
+  @override
+  String gateNumber(Object number) {
+    return 'دروازہ $number';
+  }
+
+  @override
+  String get womenEntrance => 'خواتین کا داخلی راستہ';
+
+  @override
+  String get allDoors => 'تمام دروازے';
+
+  @override
+  String get otherDoorsNearby => 'آپ کے قریب مزید';
+
+  @override
+  String get rawdahTitle => 'ریاض الجنۃ';
+
+  @override
+  String get rawdahHint =>
+      'داخلے کے لیے نسک ایپ کا اجازت نامہ ضروری ہے۔ مردوں اور خواتین کے اوقات اور راستے الگ ہیں۔';
+
+  @override
+  String get farFromMosque => 'آپ ابھی اس مسجد کے قریب نہیں ہیں۔';
+
+  @override
+  String get noDoorData =>
+      'اس مسجد کے دروازوں کے مقامات ابھی ایپ میں شامل نہیں ہیں۔';
+
+  @override
+  String get weakGpsHint =>
+      'یہاں جی پی ایس کمزور ہے۔ دروازے پر لکھا نمبر دیکھ لیں۔';
+
+  @override
+  String get doorsHint =>
+      'انٹرنیٹ کے بغیر کام کرتا ہے۔ آپ کا مقام اسی فون میں رہتا ہے۔';
+
+  @override
+  String get openInMaps => 'نقشے میں کھولیں';
+
+  @override
+  String get mapLinkCopied => 'نقشے کا لنک کاپی ہو گیا';
+
+  @override
+  String get placesHint => 'جانے سے پہلے اوقات اور رسائی معلوم کر لیں۔';
+
+  @override
+  String get todayDoorDetail => 'دروازے اور ریاض الجنۃ';
+
+  @override
+  String get todayPlacesDetail => 'مکہ اور مدینہ';
+
+  @override
+  String get mapDataCredit =>
+      'نقشے کا ڈیٹا © OpenStreetMap معاونین، Overture Maps Foundation';
 }

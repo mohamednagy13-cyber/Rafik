@@ -5,7 +5,9 @@ import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/dua_card.dart';
 import 'package:umrah_duas/models/mosque_times.dart';
 import 'package:umrah_duas/models/umrah_step.dart';
+import 'package:umrah_duas/screens/doors_sheet.dart';
 import 'package:umrah_duas/screens/home_screen.dart';
+import 'package:umrah_duas/screens/places_sheet.dart';
 import 'package:umrah_duas/screens/tasbih_screen.dart';
 import 'package:umrah_duas/screens/today_tab.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
@@ -293,6 +295,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 of 9 done'), findsOneWidget);
     expect(find.text(title), findsWidgets);
+  });
+
+  testWidgets('Today opens the door finder and the places to visit', (
+    tester,
+  ) async {
+    final c = await startController(tester);
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        inScaffold: false, size: const Size(360, 2400));
+    final l10n = AppLang.en.l10n;
+
+    await tester.tap(find.text(l10n.placesToVisit));
+    await tester.pumpAndSettle();
+    expect(find.byType(PlacesSheet), findsOneWidget);
+    await tester.tap(find.byTooltip(l10n.close));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(l10n.findDoor));
+    // Not pumpAndSettle: the GPS plugin is not there in tests.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(DoorsSheet), findsOneWidget);
   });
 
   testWidgets('large system text does not break Today', (tester) async {
