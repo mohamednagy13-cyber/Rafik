@@ -15,6 +15,7 @@ import '../widgets/prayer_day_arc.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/umrah_step_illustration.dart';
 import 'quran_reader.dart';
+import 'ramadan_screen.dart';
 import 'tasbih_screen.dart';
 
 /// "in 1 h 22 min", or "in 8 min" within the hour.
@@ -167,6 +168,10 @@ class _TodayTabState extends State<TodayTab> {
         if (!_c.hasPrayerLocation) ...[_locationCard(context), gap],
         // A pilgrim mid-rite needs the next step before anything else.
         if (onJourney) ...[guide, gap],
+        if (RamadanTodayCard.isDue(_c)) ...[
+          RamadanTodayCard(controller: _c),
+          gap,
+        ],
         _adhkarCard(context),
         gap,
         _quranCard(),

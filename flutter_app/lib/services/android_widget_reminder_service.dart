@@ -134,6 +134,21 @@ class AndroidWidgetReminderService {
     }
   }
 
+  /// Saves a PNG to Pictures/Rafik and opens the share chooser with it.
+  /// Returns false where that is not possible (web, iOS, before Android 10).
+  static Future<bool> shareImage(Uint8List png, String filename) async {
+    if (!isSupported) return false;
+    try {
+      return await _channel.invokeMethod<bool>(
+            'shareImage',
+            {'png': png, 'filename': filename},
+          ) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Opens the native Android share chooser with [text]. Returns false on Web/iOS/test.
   static Future<bool> shareText({
     required String text,
@@ -191,6 +206,7 @@ class AndroidWidgetReminderService {
     required String methodKey,
     required String madhabKey,
     required List<int> adjustments,
+    required int hijriAdjustment,
   }) async {
     if (!isSupported) return false;
     try {
@@ -203,6 +219,7 @@ class AndroidWidgetReminderService {
         'methodKey': methodKey,
         'madhabKey': madhabKey,
         'adjustments': adjustments,
+        'hijriAdjustment': hijriAdjustment,
       });
       return true;
     } catch (_) {

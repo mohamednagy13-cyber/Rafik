@@ -133,7 +133,7 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
 
     await tester.tap(find.text(l10n.quran).last);
     await settle();
-    expect(find.text(l10n.khatmaTitle), findsOneWidget);
+    expect(find.text(l10n.khatmaPlan), findsOneWidget);
 
     await tester.tap(find.text(l10n.navPrayer).last);
     await settle();

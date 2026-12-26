@@ -1,14 +1,12 @@
-import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
 import '../models/dua_card.dart';
-import '../services/card_exporter.dart';
 import '../theme/app_themes.dart';
+import 'share_image.dart';
 
 class ShareCardSheet extends StatefulWidget {
   final DuaCard card;
@@ -32,22 +30,14 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
     if (_isExporting) return;
     setState(() => _isExporting = true);
     try {
-      final boundary = _boundaryKey.currentContext?.findRenderObject()
-          as RenderRepaintBoundary?;
-      if (boundary == null) return;
-
-      final image = await boundary.toImage(pixelRatio: 3.0);
-      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (byteData == null) return;
-
-      final bytes = byteData.buffer.asUint8List();
       final ts = DateTime.now().millisecondsSinceEpoch;
       final filename = 'rafik_dua_$ts.png';
-      final result = await exportPngBytes(bytes, filename);
+      final result = await shareBoundaryImage(_boundaryKey, filename);
 
       if (!mounted) return;
       HapticFeedback.mediumImpact();
-      final msg = result != null
+      if (result == ShareImageResult.shared) return;
+      final msg = result == ShareImageResult.saved
           ? (kIsWeb
               ? context.l10n.duaCardDownloaded
               : context.l10n.duaCardSaved(filename))

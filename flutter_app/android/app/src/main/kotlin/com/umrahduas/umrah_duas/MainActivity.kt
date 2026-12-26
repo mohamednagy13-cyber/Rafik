@@ -2,11 +2,14 @@ package com.umrahduas.umrah_duas
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
@@ -150,6 +153,12 @@ class MainActivity : FlutterActivity() {
                     result.success(shared)
                 }
 
+                "shareImage" -> {
+                    val png = call.argument<ByteArray>("png")
+                    val filename = call.argument<String>("filename") ?: "rafik.png"
+                    result.success(png != null && shareImage(png, filename))
+                }
+
                 "updateHomeWidget" -> {
                     DuaHomeWidgetProvider.refreshAllWidgets(applicationContext)
                     result.success(true)
@@ -173,6 +182,11 @@ class MainActivity : FlutterActivity() {
                     val madhabKey = call.argument<String>("madhabKey") ?: "shafi"
                     val adjustments = call.argument<List<Int>>("adjustments") ?: emptyList()
 
+                    // First, so that the refresh below already uses it.
+                    PrayerTimeEngine.saveHijriAdjustment(
+                        applicationContext,
+                        call.argument<Int>("hijriAdjustment") ?: 0,
+                    )
                     PrayerTimesWidgetProvider.saveLocationAndRefresh(
                         applicationContext,
                         lat,
@@ -282,6 +296,39 @@ class MainActivity : FlutterActivity() {
 
                 else -> result.notImplemented()
             }
+        }
+    }
+
+    /**
+     * Saves the image to Pictures/Rafik, where the gallery shows it, and offers
+     * it to other apps. Before Android 10 this would need a storage permission.
+     */
+    private fun shareImage(png: ByteArray, filename: String): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false
+        return try {
+            val values = ContentValues().apply {
+                put(MediaStore.Images.Media.DISPLAY_NAME, filename)
+                put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                put(
+                    MediaStore.Images.Media.RELATIVE_PATH,
+                    Environment.DIRECTORY_PICTURES + "/Rafik",
+                )
+            }
+            val uri = contentResolver.insert(
+                MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                values,
+            ) ?: return false
+            val out = contentResolver.openOutputStream(uri) ?: return false
+            out.use { it.write(png) }
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(send, null))
+            true
+        } catch (_: Exception) {
+            false
         }
     }
 

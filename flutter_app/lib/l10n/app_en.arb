@@ -635,7 +635,6 @@
     }
   },
   "khatmaTitle": "Khatma",
-  "khatmaIntro": "Read the whole Quran in the number of days you choose.",
   "khatmaStart": "Start khatma",
   "khatmaToday": "Today, read up to {place}",
   "@khatmaToday": {
@@ -645,7 +644,6 @@
       }
     }
   },
-  "khatmaOnTrack": "On track",
   "khatmaBehind": "{juz} juz behind",
   "@khatmaBehind": {
     "placeholders": {
@@ -712,6 +710,108 @@
   },
   "sajda": "Sajda",
   "quranSource": "Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).",
+  "readerOptions": "Reading options",
+  "viewContinuous": "Continuous",
+  "viewByAyah": "Ayah by ayah",
+  "meaning": "Meaning",
+  "meaningOff": "Arabic only",
+  "meaningMissing": "The translation could not be opened. The Arabic text is complete.",
+  "textSize": "Text size",
+  "editionSource": "{title}. From QuranEnc.com, version {version}, unchanged.",
+  "@editionSource": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "pageN": "Page {n}",
+  "@pageN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "saveAyah": "Save ayah",
+  "unsaveAyah": "Remove from saved",
+  "savedAyat": "Saved",
+  "savedEmpty": "No saved ayat yet. Open a surah, tap an ayah and choose “Save ayah”.",
+  "shareAsImage": "Share as image",
+  "ayahImageSaved": "Image saved: {filename}",
+  "@ayahImageSaved": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "meaningMatches": "Found in the translation: {n}",
+  "@meaningMatches": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPlan": "Plan a khatma",
+  "khatmaPlanHint": "Finish the Quran in 3 to 240 days",
+  "khatmaPagesADay": "{pages, plural, =1{About 1 page a day} other{About {pages} pages a day}}, finishing on {date}",
+  "@khatmaPagesADay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "khatmaStartsOver": "Starts again from Al-Fatiha. Your saved ayat stay.",
+  "khatmaWithRamadan": "Finish with Ramadan",
+  "oneDayLess": "One day less",
+  "oneDayMore": "One day more",
+  "ramadan": "Ramadan",
+  "ramadanTimetable": "Ramadan timetable",
+  "ramadanInDays": "{n, plural, =1{Ramadan is expected tomorrow} other{Ramadan is expected in {n} days}}",
+  "@ramadanInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanDay": "Day {n} of Ramadan",
+  "@ramadanDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "suhoorEnds": "Suhoor ends",
+  "iftar": "Iftar",
+  "imsak": "Imsak",
+  "showImsakTitle": "Show imsak",
+  "showImsakHint": "10 minutes before Fajr, as a margin. The fast itself begins at Fajr.",
+  "ramadanBegins": "First day: {date}",
+  "@ramadanBegins": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanMoonHint": "Calculated in advance. If your country announces another day, move it here. The Hijri date changes everywhere in the app.",
+  "oneDayEarlier": "One day earlier",
+  "oneDayLater": "One day later",
+  "ramadanLastDay": "The 30th is fasted only if the new moon is not seen on the 29th.",
+  "ramadanKhatma": "Read a juz a day",
+  "ramadanKhatmaHint": "Tap a juz in the timetable to read it.",
+  "dayColumn": "Day",
   "khatmaDays": "{count, plural, =1{1 day} other{{count} days}}",
   "@khatmaDays": {
     "placeholders": {

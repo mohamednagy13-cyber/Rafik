@@ -1,15 +1,21 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
 import '../models/quran.dart';
+import '../models/quran_edition.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../widgets/ayah_sheet.dart';
 import '../widgets/completion_sheet.dart';
+import '../widgets/edition_builder.dart';
 import '../widgets/pilgrim_sheet.dart';
+import '../widgets/reader_options_sheet.dart';
 
 const _arabicDigits = '٠١٢٣٤٥٦٧٨٩';
 
@@ -120,63 +126,14 @@ class _QuranReaderState extends State<QuranReader> {
     );
   }
 
-  void _ayahActions(int aya) {
-    final l10n = context.l10n;
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    final messenger = ScaffoldMessenger.of(context);
-    final place = '${_info.name(context.appLang)} $_sura:$aya';
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: tokens.surface,
-      builder: (sheet) {
-        void run(VoidCallback action) {
-          Navigator.of(sheet).pop();
-          action();
-        }
-
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                title: Text(
-                  place,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    color: tokens.goldStrong,
-                  ),
-                ),
-              ),
-              ListTile(
-                leading: Icon(Icons.play_arrow_rounded, color: tokens.emerald),
-                title: Text(l10n.playFromHere),
-                onTap: () => run(
-                  () => _c.playQuranFrom(_sura, aya, _info.ayahCount),
-                ),
-              ),
-              ListTile(
-                leading: Icon(Icons.bookmark_rounded, color: tokens.goldStrong),
-                title: Text(l10n.markStoppedHere),
-                onTap: () => run(() => _markRead(aya)),
-              ),
-              ListTile(
-                leading: Icon(Icons.copy_rounded, color: tokens.textSecondary),
-                title: Text(l10n.copyText),
-                onTap: () => run(() {
-                  Clipboard.setData(ClipboardData(
-                    text: '${_quran.text(_sura, aya)}\n($place)',
-                  ));
-                  messenger.showSnackBar(
-                    SnackBar(content: Text(l10n.ayahCopied)),
-                  );
-                }),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
+  void _openAyah(int aya) => showAyahSheet(
+        context,
+        controller: _c,
+        quran: _quran,
+        ref: AyahRef(_sura, aya),
+        onPlay: () => _c.playQuranFrom(_sura, aya, _info.ayahCount),
+        onMarkRead: () => _markRead(aya),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -188,8 +145,10 @@ class _QuranReaderState extends State<QuranReader> {
     return Scaffold(
       backgroundColor: tokens.canvas,
       appBar: AppBar(
-        backgroundColor: tokens.surface,
-        foregroundColor: tokens.textPrimary,
+        backgroundColor: tokens.headerBg,
+        foregroundColor: tokens.onHeader,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
         title: Text(
           info.name(lang),
           style: const TextStyle(fontWeight: FontWeight.w800),
@@ -203,7 +162,7 @@ class _QuranReaderState extends State<QuranReader> {
                 tooltip: playing ? l10n.stopAudio : l10n.playFromHere,
                 icon: Icon(
                   playing ? Icons.stop_circle_rounded : Icons.play_circle_rounded,
-                  color: playing ? tokens.danger : tokens.emerald,
+                  color: tokens.onHeader,
                 ),
                 onPressed: () => playing
                     ? _c.stopAllPlayback()
@@ -221,7 +180,7 @@ class _QuranReaderState extends State<QuranReader> {
                       child: CircularProgressIndicator(
                         value: _saving,
                         strokeWidth: 2.5,
-                        color: tokens.emerald,
+                        color: tokens.onHeader,
                       ),
                     ),
                   )
@@ -234,67 +193,129 @@ class _QuranReaderState extends State<QuranReader> {
                           ? Icons.download_done_rounded
                           : Icons.download_rounded,
                       color: _audioSaved == true
-                          ? tokens.emerald
-                          : tokens.textSecondary,
+                          ? tokens.onHeaderMuted
+                          : tokens.onHeader,
                     ),
                     onPressed: _audioSaved == true ? null : _saveAudio,
                   ),
+          IconButton(
+            tooltip: l10n.readerOptions,
+            icon: const Icon(Icons.text_fields_rounded),
+            onPressed: () => showPilgrimSheet(
+              context,
+              ReaderOptionsSheet(controller: _c),
+            ),
+          ),
         ],
       ),
       body: ListenableBuilder(
-        listenable: Listenable.merge([_c, _c.quranProgress]),
-        builder: (context, _) => _ayat(tokens),
+        listenable: Listenable.merge([_c, _c.quranProgress, _c.quranLibrary]),
+        builder: (context, _) => EditionBuilder(
+          edition: _c.quranLibrary.editionFor(lang),
+          builder: (context, meaning, failed) =>
+              _c.quranLibrary.continuousFor(lang)
+                  ? _pages(meaning)
+                  : _ayat(meaning, failed),
+        ),
       ),
     );
   }
 
-  Widget _ayat(AppThemeTokens tokens) {
-    final count = _info.ayahCount;
+  /// The sura in runs of continuous text, one per page of the mushaf.
+  Widget _pages(QuranEditionText? meaning) {
+    Widget run(({int from, int to, int page}) r) => _PageRun(
+          key: ValueKey('run-$_sura-${r.from}'),
+          quran: _quran,
+          sura: _sura,
+          from: r.from,
+          to: r.to,
+          page: r.page,
+          fontSize: _c.duaFontSize,
+          playing: _c.quranPlayingAyah,
+          bookmark: _c.quranProgress.bookmark,
+          saved: _c.quranLibrary.saved,
+          onTap: _openAyah,
+        );
+    final before = _quran.pageRuns(_sura, 1, _startAya - 1);
+    final after = _quran.pageRuns(_sura, _startAya, _info.ayahCount);
+    return _scroll(
+      view: 'pages',
+      meaning: meaning,
+      before: before.length,
+      itemBefore: (i) => run(before[before.length - 1 - i]),
+      after: after.length,
+      itemAfter: (i) => run(after[i]),
+    );
+  }
+
+  /// Each ayah on its own with its meaning.
+  Widget _ayat(QuranEditionText? meaning, bool failed) {
     Widget item(int aya) => _AyahTile(
           key: ValueKey('ayah-$_sura-$aya'),
           quran: _quran,
           sura: _sura,
           aya: aya,
+          meaning: meaning,
           fontSize: _c.duaFontSize,
           playing: _c.quranPlayingAyah == AyahRef(_sura, aya),
           bookmarked: _c.quranProgress.bookmark == _quran.index(_sura, aya),
-          onTap: () => _ayahActions(aya),
+          saved: _c.quranLibrary.isSaved(_quran.index(_sura, aya)),
+          onTap: () => _openAyah(aya),
         );
-    final header = _SuraHeader(quran: _quran, sura: _sura);
+    return _scroll(
+      view: 'ayat',
+      meaning: meaning,
+      failed: failed,
+      before: _startAya - 1,
+      itemBefore: (i) => item(_startAya - 1 - i),
+      after: _info.ayahCount - _startAya + 1,
+      itemAfter: (i) => item(_startAya + i),
+    );
+  }
+
+  /// Opens at [_startAya] without measuring what is above it: the list grows
+  /// upwards from there ([itemBefore], nearest first) and downwards.
+  Widget _scroll({
+    required String view,
+    required QuranEditionText? meaning,
+    bool failed = false,
+    required int before,
+    required Widget Function(int i) itemBefore,
+    required int after,
+    required Widget Function(int i) itemAfter,
+  }) {
+    final header = _SuraHeader(quran: _quran, sura: _sura, failed: failed);
     final footer = _ReaderFooter(
       quran: _quran,
       sura: _sura,
+      meaning: meaning,
       onOpen: _goTo,
     );
-
-    if (_startAya <= 1) {
+    if (before == 0) {
       return ListView.builder(
-        key: ValueKey('sura-$_sura'),
+        key: ValueKey('$view-$_sura'),
         padding: const EdgeInsets.only(bottom: 24),
-        itemCount: count + 2,
-        itemBuilder: (_, i) => i == 0
-            ? header
-            : (i <= count ? item(i) : footer),
+        itemCount: after + 2,
+        itemBuilder: (_, i) =>
+            i == 0 ? header : (i <= after ? itemAfter(i - 1) : footer),
       );
     }
-    // Opens at [_startAya] without measuring the ayat above it: the list
-    // grows upwards from that ayah and downwards from it.
-    final center = ValueKey('from-$_sura-$_startAya');
+    final center = ValueKey('from-$view-$_sura-$_startAya');
     return CustomScrollView(
-      key: ValueKey('sura-$_sura-$_startAya'),
+      key: ValueKey('$view-$_sura-$_startAya'),
       center: center,
       slivers: [
         SliverList(
           delegate: SliverChildBuilderDelegate(
-            (_, i) => i == _startAya - 1 ? header : item(_startAya - 1 - i),
-            childCount: _startAya,
+            (_, i) => i == before ? header : itemBefore(i),
+            childCount: before + 1,
           ),
         ),
         SliverList(
           key: center,
           delegate: SliverChildBuilderDelegate(
-            (_, i) => _startAya + i <= count ? item(_startAya + i) : footer,
-            childCount: count - _startAya + 2,
+            (_, i) => i < after ? itemAfter(i) : footer,
+            childCount: after + 1,
           ),
         ),
       ],
@@ -306,7 +327,14 @@ class _SuraHeader extends StatelessWidget {
   final Quran quran;
   final int sura;
 
-  const _SuraHeader({required this.quran, required this.sura});
+  /// The chosen translation could not be opened.
+  final bool failed;
+
+  const _SuraHeader({
+    required this.quran,
+    required this.sura,
+    required this.failed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -314,23 +342,17 @@ class _SuraHeader extends StatelessWidget {
     final l10n = context.l10n;
     final info = quran.sura(sura);
     final basmala = quran.forDisplay(sura, 1).basmala;
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.gold.withValues(alpha: 0.5)),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
       child: Column(
         children: [
           Text(
             'سُورَةُ ${info.nameArabic}',
+            textAlign: TextAlign.center,
             textDirection: TextDirection.rtl,
-            style: AppThemes.duaTextStyle(tokens, 26)
-                .copyWith(fontWeight: FontWeight.w700),
+            style: AppThemes.duaTextStyle(tokens, 30)
+                .copyWith(fontWeight: FontWeight.w700, height: 1.6),
           ),
-          const SizedBox(height: 4),
           Text(
             [
               if (!context.appLang.isRtl) info.nameLatin,
@@ -338,18 +360,202 @@ class _SuraHeader extends StatelessWidget {
               info.meccan ? l10n.meccan : l10n.medinan,
             ].join(' · '),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12.5, color: tokens.textSecondary),
+            style: TextStyle(fontSize: 13, color: tokens.textSecondary),
           ),
+          if (failed) ...[
+            const SizedBox(height: 10),
+            Text(
+              l10n.meaningMissing,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13.5, color: tokens.danger),
+            ),
+          ],
           if (basmala != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Text(
               basmala,
               textAlign: TextAlign.center,
               textDirection: TextDirection.rtl,
-              style: AppThemes.duaTextStyle(tokens, 22),
+              style: AppThemes.duaTextStyle(tokens, 24)
+                  .copyWith(color: tokens.goldStrong),
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// The end-of-ayah sign with the number in Arabic digits, after a no-break
+/// space so it never sits alone on a line.
+String _ayahSign(int aya) => '\u00A0۝${_arabicNumber(aya)}';
+
+/// A run of ayat as continuous text, up to where the mushaf turns the page.
+class _PageRun extends StatefulWidget {
+  final Quran quran;
+  final int sura;
+  final int from;
+  final int to;
+  final int page;
+  final double fontSize;
+  final AyahRef? playing;
+  final int? bookmark;
+  final List<int> saved;
+  final void Function(int aya) onTap;
+
+  const _PageRun({
+    super.key,
+    required this.quran,
+    required this.sura,
+    required this.from,
+    required this.to,
+    required this.page,
+    required this.fontSize,
+    required this.playing,
+    required this.bookmark,
+    required this.saved,
+    required this.onTap,
+  });
+
+  @override
+  State<_PageRun> createState() => _PageRunState();
+}
+
+class _PageRunState extends State<_PageRun> {
+  // The key holds the sura and first ayah, and the last follows from them, so
+  // one set of recognizers serves this state for life.
+  late final List<TapGestureRecognizer> _taps = [
+    for (var aya = widget.from; aya <= widget.to; aya++)
+      TapGestureRecognizer()..onTap = () => widget.onTap(aya),
+  ];
+
+  final _text = GlobalKey();
+
+  /// Where each ayah ends in the text, in order.
+  List<int> _ends = const [];
+
+  /// A touch between the lines or words, which no span catches, still opens
+  /// the nearest ayah.
+  void _tapNear(TapUpDetails details) {
+    final box = _text.currentContext?.findRenderObject();
+    if (box is! RenderParagraph) return;
+    final at = box
+        .getPositionForOffset(box.globalToLocal(details.globalPosition))
+        .offset;
+    final i = _ends.indexWhere((end) => at < end);
+    widget.onTap(i < 0 ? widget.to : widget.from + i);
+  }
+
+  @override
+  void dispose() {
+    for (final tap in _taps) {
+      tap.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final quran = widget.quran;
+    final spans = <InlineSpan>[];
+    for (var aya = widget.from; aya <= widget.to; aya++) {
+      final index = quran.index(widget.sura, aya);
+      final tap = _taps[aya - widget.from];
+      final here = widget.bookmark == index;
+      final saved = widget.saved.contains(index);
+      final playing = widget.playing == AyahRef(widget.sura, aya);
+      TextSpan mark(IconData icon, Color color) => TextSpan(
+            text: '\u00A0${String.fromCharCode(icon.codePoint)}',
+            recognizer: tap,
+            style: TextStyle(
+              fontFamily: icon.fontFamily,
+              fontSize: widget.fontSize * 0.7,
+              color: color,
+            ),
+          );
+      spans.add(TextSpan(
+        style: TextStyle(
+          backgroundColor: playing ? tokens.emeraldSurface : null,
+        ),
+        children: [
+          TextSpan(
+            text: quran.forDisplay(widget.sura, aya).text,
+            recognizer: tap,
+          ),
+          TextSpan(
+            text: _ayahSign(aya),
+            recognizer: tap,
+            style: TextStyle(color: tokens.goldStrong),
+          ),
+          if (here) mark(Icons.flag_rounded, tokens.goldStrong),
+          if (saved) mark(Icons.bookmark_rounded, tokens.emerald),
+          const TextSpan(text: ' '),
+        ],
+      ));
+    }
+    var end = 0;
+    _ends = [for (final s in spans) end += s.toPlainText().length];
+    final last = quran.index(widget.sura, widget.to);
+    final turns =
+        last == Quran.ayahTotal - 1 || quran.pageOf(last + 1) != widget.page;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GestureDetector(
+            excludeFromSemantics: true,
+            onTapUp: _tapNear,
+            child: Text.rich(
+              TextSpan(children: spans),
+              key: _text,
+              textDirection: TextDirection.rtl,
+              textAlign: TextAlign.justify,
+              style: AppThemes.duaTextStyle(tokens, widget.fontSize),
+            ),
+          ),
+          if (turns) _PageTurn(page: widget.page),
+        ],
+      ),
+    );
+  }
+}
+
+/// Where the Madinah mushaf turns a page.
+class _PageTurn extends StatelessWidget {
+  final int page;
+
+  const _PageTurn({required this.page});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final line = Expanded(
+      child: Divider(height: 1, color: tokens.gold.withValues(alpha: 0.45)),
+    );
+    return Semantics(
+      label: context.l10n.pageN(page),
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Row(
+          children: [
+            line,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text(
+                context.appLang.isRtl ? _arabicNumber(page) : '$page',
+                style: TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.goldStrong,
+                ),
+              ),
+            ),
+            line,
+          ],
+        ),
       ),
     );
   }
@@ -359,9 +565,11 @@ class _AyahTile extends StatelessWidget {
   final Quran quran;
   final int sura;
   final int aya;
+  final QuranEditionText? meaning;
   final double fontSize;
   final bool playing;
   final bool bookmarked;
+  final bool saved;
   final VoidCallback onTap;
 
   const _AyahTile({
@@ -369,9 +577,11 @@ class _AyahTile extends StatelessWidget {
     required this.quran,
     required this.sura,
     required this.aya,
+    required this.meaning,
     required this.fontSize,
     required this.playing,
     required this.bookmarked,
+    required this.saved,
     required this.onTap,
   });
 
@@ -379,13 +589,13 @@ class _AyahTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
-    final style = AppThemes.duaTextStyle(tokens, fontSize).copyWith(height: 2.0);
+    final style = AppThemes.duaTextStyle(tokens, fontSize);
     return Material(
       color: playing ? tokens.emeraldSurface : Colors.transparent,
       child: InkWell(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
+          padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(color: tokens.border),
@@ -401,9 +611,7 @@ class _AyahTile extends StatelessWidget {
                 TextSpan(children: [
                   TextSpan(text: quran.forDisplay(sura, aya).text),
                   TextSpan(
-                    // End-of-ayah sign with the number in Arabic digits,
-                    // after a no-break space so it never sits alone on a line.
-                    text: ' ۝${_arabicNumber(aya)}',
+                    text: _ayahSign(aya),
                     style: TextStyle(color: tokens.goldStrong),
                   ),
                 ]),
@@ -411,13 +619,19 @@ class _AyahTile extends StatelessWidget {
                 textAlign: TextAlign.start,
                 style: style,
               ),
-              if (bookmarked || quran.isSajda(sura, aya))
+              if (meaning case final meaning?) ...[
+                const SizedBox(height: 4),
+                MeaningText(text: meaning, index: quran.index(sura, aya)),
+              ],
+              if (bookmarked || saved || quran.isSajda(sura, aya))
                 Wrap(
                   spacing: 12,
                   children: [
                     if (bookmarked)
-                      _Tag(Icons.bookmark_rounded, l10n.bookmarkHere,
+                      _Tag(Icons.flag_rounded, l10n.bookmarkHere,
                           tokens.goldStrong),
+                    if (saved)
+                      _Tag(Icons.bookmark_rounded, l10n.savedAyat, tokens.emerald),
                     if (quran.isSajda(sura, aya))
                       _Tag(Icons.south_rounded, l10n.sajda, tokens.emerald),
                   ],
@@ -460,11 +674,13 @@ class _Tag extends StatelessWidget {
 class _ReaderFooter extends StatelessWidget {
   final Quran quran;
   final int sura;
+  final QuranEditionText? meaning;
   final void Function(int sura) onOpen;
 
   const _ReaderFooter({
     required this.quran,
     required this.sura,
+    required this.meaning,
     required this.onOpen,
   });
 
@@ -510,9 +726,25 @@ class _ReaderFooter extends StatelessWidget {
             child: Text(
               l10n.quranSource,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11.5, color: tokens.textSecondary),
+              style: TextStyle(fontSize: 12, color: tokens.textSecondary),
             ),
           ),
+          if (meaning case final meaning?) ...[
+            const SizedBox(height: 10),
+            InkWell(
+              onTap: () => openOrCopy(
+                context,
+                Uri.parse(QuranEditionText.sourceUrl),
+                copy: QuranEditionText.sourceUrl,
+                copiedMessage: l10n.linkCopied,
+              ),
+              child: Text(
+                l10n.editionSource(meaning.edition.credit, meaning.version),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: tokens.textSecondary),
+              ),
+            ),
+          ],
         ],
       ),
     );

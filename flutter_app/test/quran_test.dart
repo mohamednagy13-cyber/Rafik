@@ -6,9 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/quran.dart';
+import 'package:umrah_duas/models/quran_edition.dart';
 import 'package:umrah_duas/screens/quran_reader.dart';
 import 'package:umrah_duas/screens/quran_tab.dart';
+import 'package:umrah_duas/state/quran_library.dart';
 import 'package:umrah_duas/state/quran_progress.dart';
+import 'package:umrah_duas/widgets/ayah_sheet.dart';
+import 'package:umrah_duas/widgets/khatma_sheet.dart';
+import 'package:umrah_duas/widgets/reader_options_sheet.dart';
 
 import 'support/app_host.dart';
 
@@ -39,6 +44,38 @@ void main() {
       expect(quran.ref(0), const AyahRef(1, 1));
       expect(quran.ref(Quran.ayahTotal - 1), const AyahRef(114, 6));
       expect(quran.sura(2).ayahCount, 286);
+    });
+
+    test('has a meaning for every ayah in each edition', () {
+      // An ayah whose words are known, so that no edition is shifted.
+      const throne = {
+        QuranEdition.saheeh: 'there is no deity except Him, the Ever-Living',
+        QuranEdition.junagarhi: 'اللہ تعالیٰ ہی معبود برحق ہے',
+        QuranEdition.kemenag: 'Yang Mahahidup, Yang terus menerus mengurus',
+        QuranEdition.muyassar: 'الله الذي لا يستحق الألوهية والعبودية إلا هو',
+      };
+      for (final edition in QuranEdition.values) {
+        final text = QuranEditionText.parse(
+          edition,
+          _read('assets/data/quran/editions/${edition.key}.json'),
+        );
+        expect(text.version, matches(RegExp(r'^\d+\.\d+\.\d+$')));
+        for (var i = 0; i < Quran.ayahTotal; i++) {
+          expect(text.text(i).trim(), isNotEmpty, reason: '$edition $i');
+        }
+        final index = quran.index(2, 255);
+        expect(text.text(index), contains(throne[edition]!));
+        expect(text.search(throne[edition]!), contains(index));
+      }
+    });
+
+    test('finds a meaning typed in plain letters', () {
+      expect(
+        QuranEditionText.fold('Allāh, [All-]Ẓāhir[12]'),
+        'allah, [all-]zahir',
+      );
+      // The Urdu file joins these two letters into one character.
+      expect(QuranEditionText.fold('وا\uFEFB'), 'والا');
     });
 
     test('is shipped unchanged, with the Tanzil notice', () {
@@ -87,6 +124,26 @@ void main() {
       expect(quran.isSajda(7, 206), isTrue);
       expect(quran.isSajda(96, 19), isTrue);
       expect(quran.isSajda(1, 1), isFalse);
+    });
+
+    test('pages match the 604-page mushaf, and runs cover each sura once', () {
+      expect(quran.pageOf(0), 1);
+      expect(quran.pageOf(quran.index(2, 1)), 2);
+      expect(quran.pageOf(quran.index(2, 255)), 42);
+      expect(quran.pageOf(quran.index(18, 1)), 293);
+      expect(quran.pageOf(quran.index(36, 1)), 440);
+      expect(quran.pageOf(quran.index(67, 1)), 562);
+      expect(quran.pageOf(Quran.ayahTotal - 1), 604);
+      for (final sura in quran.suras) {
+        var next = 1;
+        for (final run in quran.pageRuns(sura.number, 1, sura.ayahCount)) {
+          expect(run.from, next);
+          expect(quran.pageOf(quran.index(sura.number, run.to)), run.page);
+          next = run.to + 1;
+        }
+        expect(next, sura.ayahCount + 1);
+      }
+      expect(quran.pageRuns(2, 1, 0), isEmpty);
     });
 
     test('progress in juz', () {
@@ -278,6 +335,27 @@ void main() {
     });
   });
 
+  group('reading choices', () {
+    test('follow the language until chosen, then stay', () async {
+      SharedPreferences.setMockInitialValues({});
+      final library = QuranLibrary();
+      await library.load();
+      expect(library.editionFor(AppLang.en), QuranEdition.saheeh);
+      expect(library.editionFor(AppLang.ar), QuranEdition.muyassar);
+      expect(library.continuousFor(AppLang.ar), isTrue);
+      expect(library.continuousFor(AppLang.ur), isFalse);
+
+      await library.setEdition(QuranEdition.kemenag);
+      await library.setContinuous(true);
+      final again = QuranLibrary();
+      await again.load();
+      expect(again.editionFor(AppLang.en), QuranEdition.kemenag);
+      expect(again.continuousFor(AppLang.en), isTrue);
+      await again.setEdition(null);
+      expect(again.editionFor(AppLang.en), isNull);
+    });
+  });
+
   group('screens', () {
     final l10n = AppLang.en.l10n;
 
@@ -287,7 +365,12 @@ void main() {
         tester,
       ) async {
         await tester.runAsync(Quran.load);
+        await tester.runAsync(
+          () => QuranEditionText.load(QuranEdition.forLang(lang)),
+        );
         final c = await startController(tester, {'umrah_app_lang': lang.code});
+        // The same view in every language here; the continuous one is below.
+        await c.quranLibrary.setContinuous(false);
         final t = lang.l10n;
         // The space left between the app's top bar and bottom navigation.
         await showScreen(
@@ -297,7 +380,7 @@ void main() {
           lang: lang,
           size: const Size(320, 640.0 - 60 - 61),
         );
-        expect(find.text(t.khatmaTitle), findsOneWidget);
+        expect(find.text(t.khatmaPlan), findsOneWidget);
         // The list scrolls under the khatma card; the search box has a
         // Scrollable of its own, further down the tree.
         final list = find.byType(Scrollable).first;
@@ -306,13 +389,36 @@ void main() {
           await tester.pumpAndSettle();
         }
 
-        await tester.tap(find.text(t.khatmaDays(7)));
+        await tester.tap(find.text(t.khatmaPlan));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(ChoiceChip, t.khatmaDays(7)));
         await tester.pump();
+        await tester.tap(find.byTooltip(t.oneDayMore));
+        await tester.pump();
+        await tester.scrollUntilVisible(
+          find.text(t.khatmaStart),
+          120,
+          scrollable: find
+              .descendant(
+                of: find.byType(KhatmaSheet),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.text(t.khatmaStart));
         await tester.pumpAndSettle();
-        expect(c.quranProgress.khatma?.days, 7);
-        expect(find.text(t.khatmaDayOf(1, 7)), findsOneWidget);
-        expect(find.text(t.khatmaOnTrack), findsOneWidget);
+        expect(c.quranProgress.khatma?.days, 8);
+        expect(
+          find.text('${t.khatmaTitle}: ${t.khatmaDayOf(1, 8)}'),
+          findsOneWidget,
+        );
+        // The same row now opens the plan under way.
+        await tester.tap(find.textContaining(t.khatmaDayOf(1, 8)));
+        await tester.pumpAndSettle();
+        expect(find.text(t.khatmaDailyReminder), findsOneWidget);
+        await tester.tap(find.byTooltip(t.close));
+        await tester.pumpAndSettle();
 
         await scrollTo(find.text(quran.sura(1).name(lang)));
         await tester.ensureVisible(find.text(t.juzList, skipOffstage: false));
@@ -333,6 +439,8 @@ void main() {
         await scrollTo(find.text(t.ayahMatches(1)));
 
         // The reader, down to the next-sura button and the source.
+        await tester.drag(list, const Offset(0, 3000));
+        await tester.pumpAndSettle();
         await tester.ensureVisible(
           find.text(t.startReading, skipOffstage: false),
         );
@@ -352,7 +460,19 @@ void main() {
 
         await tester.ensureVisible(find.byKey(const ValueKey('ayah-1-7')));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('ayah-1-7')));
+        // Near its top: with the tafsir it is taller than this screen.
+        await tester.tapAt(
+          tester.getTopLeft(find.byKey(const ValueKey('ayah-1-7'))) +
+              const Offset(160, 30),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.saveAyah));
+        await tester.pumpAndSettle();
+        expect(c.quranLibrary.saved, [quran.index(1, 7)]);
+        await tester.tap(find.text(t.shareAsImage));
+        await tester.pumpAndSettle();
+        expect(find.text(t.shareBrand), findsOneWidget);
+        await tester.tap(find.byTooltip(t.close).last);
         await tester.pumpAndSettle();
         await tester.tap(find.text(t.markStoppedHere));
         await tester.pumpAndSettle();
@@ -388,6 +508,101 @@ void main() {
       );
       expect(find.byKey(const ValueKey('ayah-2-255')), findsOneWidget);
       expect(find.byKey(const ValueKey('ayah-2-1')), findsNothing);
+    });
+
+    for (final lang in AppLang.values) {
+      testWidgets('continuous text: tap an ayah, change the options '
+          '(${lang.code})', (tester) async {
+        final edition = QuranEdition.forLang(lang);
+        final meaning =
+            await tester.runAsync(() => QuranEditionText.load(edition));
+        final c = await startController(tester, {
+          'umrah_app_lang': lang.code,
+          'quran_continuous_v1': true,
+        });
+        final t = lang.l10n;
+        await showScreen(
+          tester,
+          c,
+          () =>
+              QuranReader(controller: c, quran: quran, sura: 2, startAya: 255),
+          lang: lang,
+          size: const Size(320, 580),
+          inScaffold: false,
+        );
+        expect(find.byKey(const ValueKey('run-2-255')), findsOneWidget);
+        expect(find.byKey(const ValueKey('ayah-2-255')), findsNothing);
+
+        await tester.tapOnText(
+          find.textRange.ofSubstring(
+            quran.text(2, 255).split(' ').take(4).join(' '),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(quran.place(const AyahRef(2, 255), lang)),
+            findsOneWidget);
+        expect(find.text(meaning!.text(quran.index(2, 255))), findsOneWidget);
+        await tester.tap(find.byTooltip(t.close));
+        await tester.pumpAndSettle();
+
+        // Between two lines no letter is touched; the ayah still opens.
+        await tester.tapAt(
+          tester.getTopLeft(find.byKey(const ValueKey('run-2-255'))) +
+              const Offset(120, 5),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(quran.place(const AyahRef(2, 255), lang)),
+            findsOneWidget);
+        await tester.tap(find.byTooltip(t.close));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byTooltip(t.readerOptions));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.viewByAyah));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text(t.meaningOff),
+          120,
+          scrollable: find
+              .descendant(
+                of: find.byType(ReaderOptionsSheet),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.ensureVisible(find.text(t.meaningOff));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.meaningOff));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip(t.close));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('ayah-2-255')), findsOneWidget);
+        expect(find.byType(MeaningText), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('saved ayat are listed newest first and open the reader', (
+      tester,
+    ) async {
+      await tester.runAsync(Quran.load);
+      final c = await startController(tester, {
+        'quran_saved_ayat_v1': ['${quran.index(2, 255)}', '9999', 'x'],
+      });
+      expect(c.quranLibrary.saved, [quran.index(2, 255)]);
+      await c.quranLibrary.toggleSaved(quran.index(94, 5));
+      await showScreen(tester, c, () => QuranTab(controller: c));
+      await tester.tap(find.text(l10n.savedAyat));
+      await tester.pumpAndSettle();
+      final newer = find.text(quran.place(const AyahRef(94, 5), AppLang.en));
+      final older = find.text(quran.place(const AyahRef(2, 255), AppLang.en));
+      expect(
+        tester.getTopLeft(newer).dy,
+        lessThan(tester.getTopLeft(older).dy),
+      );
+      await tester.tap(older);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ayah-2-255')), findsOneWidget);
     });
 
     testWidgets('marking the last ayah completes the khatma', (tester) async {

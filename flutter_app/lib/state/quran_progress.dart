@@ -8,6 +8,9 @@ import '../models/quran.dart';
 
 /// A plan to read the whole Quran in [days] days, starting on [start].
 class Khatma {
+  static const int minDays = 3;
+  static const int maxDays = 240;
+
   final DateTime start;
   final int days;
 

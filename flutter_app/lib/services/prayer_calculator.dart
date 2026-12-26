@@ -728,8 +728,13 @@ class PrayerCalculator {
     return diff;
   }
 
+  /// Largest correction of the calculated Hijri date, in days either way.
+  static const int maxHijriAdjustment = 2;
+
   /// Kuwaiti/tabular Hijri calendar conversion for civil Gregorian date.
-  static HijriDate gregorianToHijri(DateTime date) {
+  /// [adjustment] days are added, for countries that sight the moon earlier or
+  /// later than the calculation.
+  static HijriDate gregorianToHijri(DateTime date, {int adjustment = 0}) {
     final y = date.year;
     final m = date.month;
     final d = date.day;
@@ -738,7 +743,8 @@ class PrayerCalculator {
         ((367 * (m - 2 - 12 * ((m - 14) ~/ 12))) ~/ 12) -
         ((3 * ((y + 4900 + ((m - 14) ~/ 12)) ~/ 100)) ~/ 4) +
         d -
-        32075;
+        32075 +
+        adjustment;
 
     var l = jd - 1948440 + 10632;
     final n = (l - 1) ~/ 10631;
@@ -894,9 +900,10 @@ class PrayerCalculator {
     required PrayerMethod method,
     required AsrMadhab madhab,
     List<int> adjustments = const [0, 0, 0, 0, 0],
+    int hijriAdjustment = 0,
   }) {
     final jdBase = _julianDate(date.year, date.month, date.day);
-    final hijri = gregorianToHijri(date);
+    final hijri = gregorianToHijri(date, adjustment: hijriAdjustment);
 
     // 2-pass refinement for astronomical precision (<30s accuracy)
     double fajrH = 5.0;
