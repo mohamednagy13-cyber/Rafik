@@ -488,5 +488,18 @@
   "backupRestored": "بیک اپ بحال ہو گیا",
   "backupNotValid": "یہ فائل رفیق کا بیک اپ نہیں یا خراب ہے۔ کچھ تبدیل نہیں ہوا۔",
   "backupTooNew": "یہ بیک اپ رفیق کے نئے ورژن کا ہے۔ پہلے ایپ اپ ڈیٹ کریں، پھر بحال کریں۔",
-  "backupRestoreFailed": "بیک اپ بحال نہیں ہو سکا۔ آپ کا ڈیٹا ویسا ہی ہے۔"
+  "backupRestoreFailed": "بیک اپ بحال نہیں ہو سکا۔ آپ کا ڈیٹا ویسا ہی ہے۔",
+  "guidanceTitle": "احکام اور رہنمائی",
+  "guidanceDraft": "مسودہ، ابھی کسی عالم نے نہیں دیکھا",
+  "guidanceDraftBody": "اس پر اعتماد نہ کریں۔ شائع شدہ ایپ میں یہ تب تک نہیں دکھے گا جب تک کوئی اہل عالم اس کی منظوری نہ دے۔",
+  "guidanceAvoid": "اس سے بچیں",
+  "guidanceDiffer": "علماء کا اختلاف ہے",
+  "guidanceMistake": "غلطی",
+  "guidanceInstead": "درست",
+  "guidanceSources": "حوالہ جات",
+  "guidanceAskScholar": "یہ عمومی رہنمائی ہے۔ اپنے خاص معاملے کے لیے کسی عالم یا اپنے گروپ کے رہنما سے پوچھیں۔",
+  "guidanceLinkCopied": "لنک کاپی ہو گیا",
+  "hajjTypeQuestion": "آپ کون سا حج کر رہے ہیں؟",
+  "hajjTypeCompare": "تینوں قسموں کا موازنہ",
+  "drawingReplay": "حرکت دوبارہ دیکھنے کے لیے تصویر کو چھوئیں"
 }

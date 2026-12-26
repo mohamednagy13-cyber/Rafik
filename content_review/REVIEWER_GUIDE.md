@@ -31,3 +31,12 @@
 4. Fix anything listed under "To fix by hand".
 
 `export_review_sheet.py` rebuilds a blank sheet. It will not overwrite an existing one without `--force`.
+
+## Hajj and Umrah guidance
+
+The text is in `flutter_app/assets/data/guidance.json`. Nothing in it shows in a release build until it is approved. The workbook carries its own instructions in Arabic.
+
+1. Build it: `python content_review/export_guidance_sheet.py guidance.xlsx` (`pip install openpyxl pillow`). Add `--drawings FOLDER` with screenshots `tawaf.png`, `sai.png` and `miqats.png`; the reviewer has to see them. Questions for the reviewer are in `guidance_notes.json`.
+2. A scholar fills in the first review sheet; a native reader fills in each translation's sheet.
+3. Preview: `python content_review/import_guidance_review.py returned.xlsx`. Apply: add `--write`, then run `flutter test`.
+4. Make the listed corrections by hand. A changed text needs approval again, and the next export holds only what is still open.

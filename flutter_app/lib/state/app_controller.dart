@@ -11,6 +11,8 @@ import '../l10n/card_labels.dart';
 import '../models/mosque_times.dart';
 import '../models/azan_settings.dart';
 import '../models/dua_card.dart';
+import '../models/guidance.dart';
+import '../models/hajj_step.dart';
 import '../models/quran.dart';
 import '../models/wasiyya_item.dart';
 import '../services/android_widget_reminder_service.dart';
@@ -68,6 +70,8 @@ class AppController extends ChangeNotifier {
   String _guideMode = 'umrah'; // 'umrah' or 'hajj'
   Set<String> _completedUmrahSteps = {};
   Set<String> _completedHajjSteps = {};
+  HajjType? _hajjType;
+  Guidance _guidance = const Guidance.empty();
   List<WasiyyaItem> _wasiyyaItems = [];
 
   // Offline Prayer Times & Qibla (default: Makkah al-Mukarramah)
@@ -180,6 +184,20 @@ class AppController extends ChangeNotifier {
   String get guideMode => _guideMode;
   Set<String> get completedUmrahSteps => Set.unmodifiable(_completedUmrahSteps);
   Set<String> get completedHajjSteps => Set.unmodifiable(_completedHajjSteps);
+  Guidance get guidance => _guidance;
+
+  /// The chosen kind of Hajj with its steps. Null until one is chosen, and
+  /// while that guidance is not approved for the language in use.
+  HajjPath? get hajjPath => _guidance
+      .hajjPaths(guideLang(_lang, _translationLang))
+      .where((p) => p.type == _hajjType)
+      .firstOrNull;
+
+  List<HajjGuideStep> get hajjSteps => hajjPath?.steps ?? kHajjGuideSteps;
+
+  /// Ticks on steps of another kind of Hajj are kept but not counted.
+  int get hajjStepsDone =>
+      hajjSteps.where((s) => _completedHajjSteps.contains(s.id)).length;
   List<WasiyyaItem> get wasiyyaItems => List.unmodifiable(_wasiyyaItems);
   int get pendingWasiyyaCount =>
       _wasiyyaItems.where((i) => !i.isPrayed).length;
@@ -387,6 +405,7 @@ class AppController extends ChangeNotifier {
 
   Future<void> _loadData() async {
     final labels = CardLabels.load();
+    final guidance = rootBundle.loadString('assets/data/guidance.json');
     final rawStr = await rootBundle.loadString('assets/data/duas.json');
     final decoded = jsonDecode(rawStr) as Map<String, dynamic>;
     final map = <DuaSection, List<DuaCard>>{};
@@ -398,6 +417,9 @@ class AppController extends ChangeNotifier {
     }
     _sections = map;
     await labels;
+    _guidance = Guidance.fromJson(
+      jsonDecode(await guidance) as Map<String, dynamic>,
+    );
   }
 
   Future<void> _loadPreferences() async {
@@ -432,6 +454,7 @@ class AppController extends ChangeNotifier {
           (prefs.getStringList('umrah_completed_steps_v1') ?? []).toSet();
       _completedHajjSteps =
           (prefs.getStringList('hajj_completed_steps_v1') ?? []).toSet();
+      _hajjType = HajjType.fromKey(prefs.getString('hajj_type_v1'));
 
       _wasiyyaItems = [];
       final rawWasiyya = prefs.getString('umrah_wasiyya_v1');
@@ -923,6 +946,17 @@ class AppController extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('umrah_guide_mode_v1', mode);
+    } catch (_) {}
+  }
+
+  Future<void> setHajjType(HajjType type) async {
+    if (_hajjType == type) return;
+    _hajjType = type;
+    HapticFeedback.selectionClick();
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('hajj_type_v1', type.name);
     } catch (_) {}
   }
 

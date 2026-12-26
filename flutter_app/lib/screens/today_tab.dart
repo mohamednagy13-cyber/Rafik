@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
 import '../models/dua_card.dart';
-import '../models/hajj_step.dart';
 import '../models/quran.dart';
 import '../models/umrah_step.dart';
 import '../services/prayer_calculator.dart';
@@ -152,9 +151,9 @@ class _TodayTabState extends State<TodayTab> {
 
   Widget _content(BuildContext context) {
     final umrahDone = _c.completedUmrahSteps.length;
-    final hajjDone = _c.completedHajjSteps.length;
+    final hajjDone = _c.hajjStepsDone;
     final umrahActive = umrahDone > 0 && umrahDone < kUmrahGuideSteps.length;
-    final hajjActive = hajjDone > 0 && hajjDone < kHajjGuideSteps.length;
+    final hajjActive = hajjDone > 0 && hajjDone < _c.hajjSteps.length;
     // With both under way, show the one last opened in the guide.
     final hajj = hajjActive && (!umrahActive || _c.guideMode == 'hajj');
     final onJourney = umrahActive || hajjActive;
@@ -626,13 +625,13 @@ class _GuideCard extends StatelessWidget {
     var done = 0;
     var total = 0;
     if (active && hajj) {
-      final step = kHajjGuideSteps.firstWhere(
+      final step = controller.hajjSteps.firstWhere(
         (s) => !controller.completedHajjSteps.contains(s.id),
       );
       stepId = step.id;
       title = step.title(lang);
-      done = controller.completedHajjSteps.length;
-      total = kHajjGuideSteps.length;
+      done = controller.hajjStepsDone;
+      total = controller.hajjSteps.length;
     } else if (active) {
       final step = kUmrahGuideSteps.firstWhere(
         (s) => !controller.completedUmrahSteps.contains(s.id),

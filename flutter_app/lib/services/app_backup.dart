@@ -30,6 +30,7 @@ class AppBackup {
     'umrah_guide_mode_v1': SettingType.text,
     'umrah_completed_steps_v1': SettingType.texts,
     'hajj_completed_steps_v1': SettingType.texts,
+    'hajj_type_v1': SettingType.text,
     'umrah_lap_mode': SettingType.text,
     'umrah_lap_tawaf': SettingType.integer,
     'umrah_lap_sai': SettingType.integer,

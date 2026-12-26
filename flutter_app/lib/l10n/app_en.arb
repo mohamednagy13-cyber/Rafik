@@ -1042,5 +1042,18 @@
   "backupRestored": "Backup restored",
   "backupNotValid": "This file is not a Rafik backup, or it is damaged. Nothing was changed.",
   "backupTooNew": "This backup is from a newer version of Rafik. Update the app, then restore it.",
-  "backupRestoreFailed": "The backup could not be restored. Your data is as it was."
+  "backupRestoreFailed": "The backup could not be restored. Your data is as it was.",
+  "guidanceTitle": "Rules and guidance",
+  "guidanceDraft": "Draft, not yet checked by a scholar",
+  "guidanceDraftBody": "Do not rely on this. The published app hides it until a qualified reviewer approves it.",
+  "guidanceAvoid": "Avoid",
+  "guidanceDiffer": "Scholars differ",
+  "guidanceMistake": "Mistake",
+  "guidanceInstead": "Instead",
+  "guidanceSources": "Sources",
+  "guidanceAskScholar": "This is general guidance. For your own case, ask a scholar or your group's guide.",
+  "guidanceLinkCopied": "Link copied",
+  "hajjTypeQuestion": "Which Hajj are you doing?",
+  "hajjTypeCompare": "Compare the three kinds",
+  "drawingReplay": "Touch the drawing to see the walk again"
 }

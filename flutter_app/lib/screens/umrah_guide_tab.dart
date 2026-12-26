@@ -12,6 +12,7 @@ import '../widgets/completion_sheet.dart';
 import '../widgets/pilgrim_tools_bar.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/umrah_step_illustration.dart';
+import 'guidance_screen.dart';
 import 'haram_mode_tab.dart';
 
 /// Interactive Vertical Travel Guide Timeline for Umrah (9 stops), Hajj (10 stops),
@@ -44,8 +45,14 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
 
   late final List<GlobalKey> _umrahKeys =
       List.generate(kUmrahGuideSteps.length, (_) => GlobalKey());
-  late final List<GlobalKey> _hajjKeys =
-      List.generate(kHajjGuideSteps.length, (_) => GlobalKey());
+  /// By step, as each kind of Hajj has its own list.
+  final Map<String, GlobalKey> _hajjKeys = {};
+
+  List<HajjGuideStep> get _hajjSteps => widget.controller.hajjSteps;
+
+  GlobalKey _keyOf(int idx, bool isHajj) => isHajj
+      ? _hajjKeys.putIfAbsent(_hajjSteps[idx].id, GlobalKey.new)
+      : _umrahKeys[idx];
 
   @override
   void initState() {
@@ -55,7 +62,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
 
     if (id != null) {
       final umrah = kUmrahGuideSteps.indexWhere((s) => s.id == id);
-      final hajj = kHajjGuideSteps.indexWhere((s) => s.id == id);
+      final hajj = _hajjSteps.indexWhere((s) => s.id == id);
       _umrahStepIndex = umrah >= 0 ? umrah : _firstIncompleteUmrah(c);
       _hajjStepIndex = hajj >= 0 ? hajj : _firstIncompleteHajj(c);
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -78,14 +85,14 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
 
   int _firstIncompleteHajj(AppController c) {
     final idx =
-        kHajjGuideSteps.indexWhere((s) => !c.completedHajjSteps.contains(s.id));
+        _hajjSteps.indexWhere((s) => !c.completedHajjSteps.contains(s.id));
     return idx >= 0 ? idx : 0;
   }
 
   void _scrollToStop(int idx, bool isHajj, {bool animate = true}) {
-    final keys = isHajj ? _hajjKeys : _umrahKeys;
-    if (idx < 0 || idx >= keys.length) return;
-    final ctx = keys[idx].currentContext;
+    final count = isHajj ? _hajjSteps.length : _umrahKeys.length;
+    if (idx < 0 || idx >= count) return;
+    final ctx = _keyOf(idx, isHajj).currentContext;
     if (ctx == null) return;
     Scrollable.ensureVisible(
       ctx,
@@ -110,7 +117,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
     if (!mounted) return;
 
     final ids = isHajj
-        ? kHajjGuideSteps.map((s) => s.id).toList()
+        ? _hajjSteps.map((s) => s.id).toList()
         : kUmrahGuideSteps.map((s) => s.id).toList();
     final nowDone = isHajj ? c.completedHajjSteps : c.completedUmrahSteps;
 
@@ -143,7 +150,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
   void _selectStep(int idx, bool isHajj) {
     HapticFeedback.selectionClick();
     final maxIdx =
-        (isHajj ? kHajjGuideSteps.length : kUmrahGuideSteps.length) - 1;
+        (isHajj ? _hajjSteps.length : kUmrahGuideSteps.length) - 1;
     final next = idx.clamp(0, maxIdx);
     setState(() {
       if (isHajj) {
@@ -171,7 +178,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
   void _jumpToStepFromCounter(String stepId) {
     final c = widget.controller;
     final umrahIdx = kUmrahGuideSteps.indexWhere((s) => s.id == stepId);
-    final hajjIdx = kHajjGuideSteps.indexWhere((s) => s.id == stepId);
+    final hajjIdx = _hajjSteps.indexWhere((s) => s.id == stepId);
     if (hajjIdx >= 0 && umrahIdx < 0) {
       c.setGuideMode('hajj');
       _selectStep(hajjIdx, true);
@@ -189,12 +196,12 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
     final isHajj = c.guideMode == 'hajj';
 
     final umrahDone = c.completedUmrahSteps.length;
-    final hajjDone = c.completedHajjSteps.length;
+    final hajjDone = c.hajjStepsDone;
     final totalSteps =
-        isHajj ? kHajjGuideSteps.length : kUmrahGuideSteps.length;
+        isHajj ? _hajjSteps.length : kUmrahGuideSteps.length;
     final doneCount = isHajj ? hajjDone : umrahDone;
     final activeIdx = isHajj
-        ? _hajjStepIndex.clamp(0, kHajjGuideSteps.length - 1)
+        ? _hajjStepIndex.clamp(0, _hajjSteps.length - 1)
         : _umrahStepIndex.clamp(0, kUmrahGuideSteps.length - 1);
 
     return Padding(
@@ -270,6 +277,11 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
             // 2. Offline Pilgrim Toolkit (Checklist · Way Back · Emergency)
             const PilgrimToolsBar(),
 
+            if (c.guidance.visible(context.appLang).isNotEmpty) ...[
+              const SizedBox(height: 6),
+              _guidanceEntry(context, tokens),
+            ],
+
             const SizedBox(height: 8),
 
             // 3. Slim Journey Progress Bar with the step count
@@ -308,6 +320,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (isHajj) _hajjTypeChooser(context, tokens),
                     for (var idx = 0; idx < totalSteps; idx++)
                       _buildTimelineRow(
                         context,
@@ -327,6 +340,190 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
     );
   }
 
+  Widget _guidanceEntry(BuildContext context, AppThemeTokens tokens) {
+    return Material(
+      color: tokens.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: tokens.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => GuidanceScreen(controller: widget.controller),
+          ),
+        ),
+        child: SizedBox(
+          height: 48,
+          child: Row(
+            children: [
+              const SizedBox(width: 13),
+              Icon(Icons.menu_book_rounded, size: 19, color: tokens.emerald),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  context.l10n.guidanceTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: tokens.textSecondary),
+              const SizedBox(width: 8),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Tamattu, Qiran or Ifrad. Each has its own steps; ticks are kept.
+  Widget _hajjTypeChooser(BuildContext context, AppThemeTokens tokens) {
+    final c = widget.controller;
+    final lang = guideLang(context.appLang, c.translationLang);
+    final paths = c.guidance.hajjPaths(lang);
+    if (paths.isEmpty) return const SizedBox.shrink();
+    final chosen = c.hajjPath;
+    final canCompare =
+        c.guidance.topic('hajj_types', context.appLang) != null;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(2, 2, 2, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            context.l10n.hajjTypeQuestion,
+            style: TextStyle(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w800,
+              color: tokens.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 7),
+          Row(
+            children: [
+              for (final (i, path) in paths.indexed) ...[
+                if (i > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: Semantics(
+                    selected: path == chosen,
+                    button: true,
+                    child: Material(
+                      color: path == chosen
+                          ? tokens.emeraldSurface
+                          : tokens.surface,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(
+                          color:
+                              path == chosen ? tokens.emerald : tokens.border,
+                          width: path == chosen ? 1.6 : 1,
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () async {
+                          await c.setHajjType(path.type);
+                          if (!mounted) return;
+                          setState(
+                            () => _hajjStepIndex = _firstIncompleteHajj(c),
+                          );
+                        },
+                        child: SizedBox(
+                          height: 48,
+                          child: Center(
+                            child: Text(
+                              path.name.of(lang),
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: path == chosen
+                                    ? tokens.onEmeraldSurface
+                                    : tokens.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          if (chosen != null) ...[
+            const SizedBox(height: 7),
+            Directionality(
+              textDirection: lang.direction,
+              child: Text(
+                chosen.summary.of(lang),
+                style: TextStyle(fontSize: 13, color: tokens.textSecondary),
+              ),
+            ),
+          ],
+          if (canCompare)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: tokens.emerald,
+                  minimumSize: const Size(0, 44),
+                  padding: EdgeInsets.zero,
+                ),
+                onPressed: () => openGuidanceTopic(context, c, 'hajj_types'),
+                child: Text(context.l10n.hajjTypeCompare),
+              ),
+            ),
+          if (chosen != null && !c.guidance.topic('hajj_types', lang)!.reviewedIn(lang))
+            Text(
+              context.l10n.guidanceDraft,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: tokens.danger,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// Guidance that helps at this step, one touch away.
+  Widget _stepTopics(BuildContext context, String stepId, AppThemeTokens tokens) {
+    final c = widget.controller;
+    final lang = context.appLang;
+    final topics = [
+      for (final id in kStepTopics[stepId] ?? const <String>[])
+        ?c.guidance.topic(id, lang),
+    ];
+    if (topics.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Wrap(
+        spacing: 8,
+        children: [
+          for (final topic in topics)
+            TextButton.icon(
+              style: TextButton.styleFrom(
+                foregroundColor: tokens.emerald,
+                minimumSize: const Size(0, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              onPressed: () => openGuidanceTopic(context, c, topic.id),
+              icon: Icon(guidanceIcon(topic.id), size: 18),
+              label: Text(topic.title.of(lang)),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildTimelineRow(
     BuildContext context, {
     required int idx,
@@ -336,9 +533,9 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
     required AppThemeTokens tokens,
   }) {
     final c = widget.controller;
-    final stepId = isHajj ? kHajjGuideSteps[idx].id : kUmrahGuideSteps[idx].id;
+    final stepId = isHajj ? _hajjSteps[idx].id : kUmrahGuideSteps[idx].id;
     final prevId = idx > 0
-        ? (isHajj ? kHajjGuideSteps[idx - 1].id : kUmrahGuideSteps[idx - 1].id)
+        ? (isHajj ? _hajjSteps[idx - 1].id : kUmrahGuideSteps[idx - 1].id)
         : null;
     final doneSet = isHajj ? c.completedHajjSteps : c.completedUmrahSteps;
     final isDone = doneSet.contains(stepId);
@@ -346,7 +543,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
     final isExpanded = idx == activeIdx;
     final isFirst = idx == 0;
     final isLast = idx == totalSteps - 1;
-    final key = isHajj ? _hajjKeys[idx] : _umrahKeys[idx];
+    final key = _keyOf(idx, isHajj);
 
     return Container(
       key: key,
@@ -437,7 +634,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     ? (isHajj
                         ? _buildExpandedHajjStop(
                             context,
-                            kHajjGuideSteps[idx],
+                            _hajjSteps[idx],
                             idx,
                             totalSteps,
                             tokens,
@@ -473,14 +670,14 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
   }) {
     final c = widget.controller;
     final stepLang = guideLang(context.appLang, c.translationLang);
-    final stepId = isHajj ? kHajjGuideSteps[idx].id : kUmrahGuideSteps[idx].id;
+    final stepId = isHajj ? _hajjSteps[idx].id : kUmrahGuideSteps[idx].id;
     final title = isHajj
-        ? kHajjGuideSteps[idx].title(stepLang)
+        ? _hajjSteps[idx].title(stepLang)
         : kUmrahGuideSteps[idx].title(stepLang);
     final location = isHajj
-        ? kHajjGuideSteps[idx].location(stepLang)
+        ? _hajjSteps[idx].location(stepLang)
         : kUmrahGuideSteps[idx].location(stepLang);
-    final dayBadge = isHajj ? kHajjGuideSteps[idx].dayBadge(stepLang) : null;
+    final dayBadge = isHajj ? _hajjSteps[idx].dayBadge(stepLang) : null;
 
     return Material(
       color: isDone
@@ -813,6 +1010,8 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     ),
                   ),
                 ),
+
+                _stepTopics(context, step.id, tokens),
 
                 if (activeDua != null) ...[
                   const SizedBox(height: 10),
@@ -1200,6 +1399,21 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         .toList(),
                   ),
                 ),
+                if (step.sources.isNotEmpty)
+                  Directionality(
+                    textDirection: stepLang.direction,
+                    child: Text(
+                      step.sources
+                          .map((s) => c.guidance.source(s, stepLang).title)
+                          .join('\n'),
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        height: 1.45,
+                        color: tokens.textSecondary,
+                      ),
+                    ),
+                  ),
+                _stepTopics(context, step.id, tokens),
                 if (inlineDua != null) ...[
                   const SizedBox(height: 8),
                   Container(

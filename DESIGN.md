@@ -79,6 +79,16 @@
 
 ---
 
+## Hajj & Umrah guidance (`GuidanceScreen`, `GuidanceTopicScreen`)
+
+1. Read as a page, not a stack of cards: headings in teal, one mark per line (check, forbidden, cross then check for a mistake), and the source under every line. Links to the sources close the page.
+2. Where scholars differ, a sandstone bar marks the place and the text names who holds what. The app never picks.
+3. The drawings (`RiteDrawing`) are the only illustration. They show real places, so they are never mirrored. The walk starts when the drawing is on screen, plays once, repeats on touch, and stands finished with reduced motion.
+4. Unreviewed topics carry the draft notice and are hidden in release builds.
+5. The Hajj timeline asks which Hajj; Tamattu, Qiran and Ifrad each have their own steps. Ticks survive a change.
+
+---
+
 ## Quran & Ramadan
 
 1. **Quran tab:** the only filled card is "Continue reading", which shows the next ayah's own opening words. Below it one khatma line, search (sura names, Arabic words, or the meaning), then Surahs / Juz / Saved.
