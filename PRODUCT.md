@@ -35,7 +35,7 @@ A complete, zero-network, zero-ad companion uniting daily worship (5 bundled fam
 
 - **Name:** `Rafik: Daily, Umrah & Hajj (Offline)` (short launcher label: `Rafik` / `رفيق` / `رفیق`).
 - **Voice:** Serene, trustworthy, reverent, never gamified, never hype-driven, never cluttered.
-- **Real assets on hand:** 9 authentic Makkah/Madinah step photographs (`flutter_app/assets/images/steps/`), 5 offline Muadhin Azan MP3s (`assets/audio/azan/`), 114-Surah Tanzil Uthmani Quran JSON, 211+ verified Duas & Adhkar with audio, Amiri & NotoSansArabic bundled fonts.
+- **Real assets on hand:** 9 authentic Makkah/Madinah step photographs (`flutter_app/assets/images/steps/`), 5 offline Muadhin Azan MP3s (`assets/audio/azan/`), 114-Surah Tanzil Uthmani Quran text, meanings in EN/UR/ID and the short Arabic tafsir from QuranEnc.com, 211+ verified Duas & Adhkar with audio, Amiri & NotoSansArabic bundled fonts.
 
 ## Evidence on Hand
 

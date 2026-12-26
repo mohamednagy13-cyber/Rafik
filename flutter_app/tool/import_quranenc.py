@@ -10,6 +10,7 @@ rest. Run it again before a release to pick up new versions:
 """
 
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -28,16 +29,27 @@ KEYS = [
 ]
 
 
-def fetch(url):
+def fetch(url, read=json.load):
     for attempt in range(5):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(request, timeout=60) as response:
-                return json.load(response)
+                return read(response)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
             if attempt == 4:
                 raise
             time.sleep(2**attempt)
+
+
+def page_version(key):
+    """The version on an edition's own page, for one the list leaves out."""
+    page = fetch(
+        f"https://quranenc.com/en/browse/{key}", lambda r: r.read().decode("utf-8")
+    )
+    found = set(re.findall(r'"version":"([\d.]+)","dateModified"', page))
+    if len(found) != 1:
+        sys.exit(f"{key}: no single version on its page, found {sorted(found)}")
+    return found.pop()
 
 
 def main():
@@ -47,8 +59,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     for key in KEYS:
-        # Tafsir editions may be missing from the list of translations.
-        info = listed.get(key, {})
+        # The list of translations leaves the Arabic tafsir out.
+        version = listed[key]["version"] if key in listed else page_version(key)
 
         def sura(number):
             rows = fetch(f"{API}/translation/sura/{key}/{number}")["result"]
@@ -67,8 +79,7 @@ def main():
             sys.exit(f"{key}: {len(ayat)} ayat")
         data = {
             "key": key,
-            "title": info.get("title", ""),
-            "version": info.get("version", ""),
+            "version": version,
             "source": "https://quranenc.com",
             "ayat": ayat,
         }
@@ -76,7 +87,7 @@ def main():
         path.write_text(
             json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8"
         )
-        print(f"{key} {data['version'] or 'NO VERSION FOUND'}: {path.stat().st_size:,} bytes")
+        print(f"{key} {version}: {path.stat().st_size:,} bytes")
 
 
 if __name__ == "__main__":

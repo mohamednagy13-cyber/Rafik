@@ -14,13 +14,13 @@ enum QuranEdition {
     'Noor International Center',
   ),
   junagarhi('urdu_junagarhi', AppLang.ur, 'مولانا محمد جوناگڑھی', ''),
-  kemenag(
-    'indonesian_affairs',
-    AppLang.id,
-    'Kementerian Agama RI',
-    '',
-  ),
-  muyassar('arabic_moyassar', AppLang.ar, 'التفسير الميسر', '');
+  kemenag('indonesian_affairs', AppLang.id, 'Kementerian Agama RI', ''),
+  muyassar(
+    'arabic_moyassar',
+    AppLang.ar,
+    'التفسير الميسر',
+    'مجمع الملك فهد لطباعة المصحف الشريف',
+  );
 
   const QuranEdition(this.key, this.lang, this.title, this.publisher);
 
@@ -34,7 +34,9 @@ enum QuranEdition {
 
   bool get isTafsir => this == muyassar;
 
-  String get credit => publisher.isEmpty ? title : '$title, $publisher';
+  String get credit => publisher.isEmpty
+      ? title
+      : '$title${lang == AppLang.ar ? '،' : ','} $publisher';
 
   static QuranEdition forLang(AppLang lang) =>
       values.firstWhere((e) => e.lang == lang);
@@ -101,19 +103,25 @@ class QuranEditionText {
 
   List<String>? _folded;
 
-  /// Lower case, without the long-vowel signs of names such as "Allāh", and
-  /// without footnote numbers.
+  /// Letters that nobody types: Latin ones with the signs of names such as
+  /// "Allāh", and the joined Arabic shapes left in the Urdu text.
+  static const Map<String, String> _plain = {
+    'ā': 'a', 'ī': 'i', 'ū': 'u', 'ḥ': 'h', 'ṣ': 's', 'ṡ': 's', //
+    'ḍ': 'd', 'ṭ': 't', 'ẓ': 'z', 'ż': 'z', '’': "'", '‘': "'", //
+    'ʿ': '', '\u00AD': '', //
+    '\uFEFB': 'لا', '\uFEC7': 'ظ', '\uFEC6': 'ظ', '\uFE9B': 'ث', //
+    '\uFE9A': 'ث', '\uFECE': 'غ', '\uFB57': 'پ', '\uFB8A': 'ژ', //
+    '\uFE82': 'آ', '\uFEA6': 'خ', //
+  };
+  static final RegExp _signed = RegExp('[${_plain.keys.join()}]');
+
+  /// Lower case, in plain letters, without footnote numbers.
   static String fold(String text) {
-    final out = text.toLowerCase().replaceAll(RegExp(r'\[\d+\]'), '');
-    return Quran.normalize(out)
-        .replaceAll('ā', 'a')
-        .replaceAll('ī', 'i')
-        .replaceAll('ū', 'u')
-        .replaceAll('ḥ', 'h')
-        .replaceAll('ṣ', 's')
-        .replaceAll('ḍ', 'd')
-        .replaceAll('ṭ', 't')
-        .replaceAll('’', "'");
+    final out = text
+        .toLowerCase()
+        .replaceAll(RegExp(r'\[\d+\]'), '')
+        .replaceAllMapped(_signed, (m) => _plain[m[0]]!);
+    return Quran.normalize(out);
   }
 
   /// Positions of ayat whose meaning contains [query].

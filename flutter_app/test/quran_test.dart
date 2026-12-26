@@ -46,6 +46,38 @@ void main() {
       expect(quran.sura(2).ayahCount, 286);
     });
 
+    test('has a meaning for every ayah in each edition', () {
+      // An ayah whose words are known, so that no edition is shifted.
+      const throne = {
+        QuranEdition.saheeh: 'there is no deity except Him, the Ever-Living',
+        QuranEdition.junagarhi: 'اللہ تعالیٰ ہی معبود برحق ہے',
+        QuranEdition.kemenag: 'Yang Mahahidup, Yang terus menerus mengurus',
+        QuranEdition.muyassar: 'الله الذي لا يستحق الألوهية والعبودية إلا هو',
+      };
+      for (final edition in QuranEdition.values) {
+        final text = QuranEditionText.parse(
+          edition,
+          _read('assets/data/quran/editions/${edition.key}.json'),
+        );
+        expect(text.version, matches(RegExp(r'^\d+\.\d+\.\d+$')));
+        for (var i = 0; i < Quran.ayahTotal; i++) {
+          expect(text.text(i).trim(), isNotEmpty, reason: '$edition $i');
+        }
+        final index = quran.index(2, 255);
+        expect(text.text(index), contains(throne[edition]!));
+        expect(text.search(throne[edition]!), contains(index));
+      }
+    });
+
+    test('finds a meaning typed in plain letters', () {
+      expect(
+        QuranEditionText.fold('Allāh, [All-]Ẓāhir[12]'),
+        'allah, [all-]zahir',
+      );
+      // The Urdu file joins these two letters into one character.
+      expect(QuranEditionText.fold('وا\uFEFB'), 'والا');
+    });
+
     test('is shipped unchanged, with the Tanzil notice', () {
       final file = _read('assets/data/quran/quran-uthmani.txt');
       var ayat = 0;
@@ -428,7 +460,11 @@ void main() {
 
         await tester.ensureVisible(find.byKey(const ValueKey('ayah-1-7')));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('ayah-1-7')));
+        // Near its top: with the tafsir it is taller than this screen.
+        await tester.tapAt(
+          tester.getTopLeft(find.byKey(const ValueKey('ayah-1-7'))) +
+              const Offset(160, 30),
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.text(t.saveAyah));
         await tester.pumpAndSettle();
