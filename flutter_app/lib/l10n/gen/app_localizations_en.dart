@@ -1045,19 +1045,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get khatmaTitle => 'Khatma';
 
   @override
-  String get khatmaIntro =>
-      'Read the whole Quran in the number of days you choose.';
-
-  @override
   String get khatmaStart => 'Start khatma';
 
   @override
   String khatmaToday(Object place) {
     return 'Today, read up to $place';
   }
-
-  @override
-  String get khatmaOnTrack => 'On track';
 
   @override
   String khatmaBehind(Object juz) {

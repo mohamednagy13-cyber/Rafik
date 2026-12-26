@@ -1918,12 +1918,6 @@ abstract class AppLocalizations {
   /// **'Khatma'**
   String get khatmaTitle;
 
-  /// No description provided for @khatmaIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the whole Quran in the number of days you choose.'**
-  String get khatmaIntro;
-
   /// No description provided for @khatmaStart.
   ///
   /// In en, this message translates to:
@@ -1935,12 +1929,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today, read up to {place}'**
   String khatmaToday(Object place);
-
-  /// No description provided for @khatmaOnTrack.
-  ///
-  /// In en, this message translates to:
-  /// **'On track'**
-  String get khatmaOnTrack;
 
   /// No description provided for @khatmaBehind.
   ///

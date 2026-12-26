@@ -635,7 +635,6 @@
     }
   },
   "khatmaTitle": "Khatma",
-  "khatmaIntro": "Read the whole Quran in the number of days you choose.",
   "khatmaStart": "Start khatma",
   "khatmaToday": "Today, read up to {place}",
   "@khatmaToday": {
@@ -645,7 +644,6 @@
       }
     }
   },
-  "khatmaOnTrack": "On track",
   "khatmaBehind": "{juz} juz behind",
   "@khatmaBehind": {
     "placeholders": {

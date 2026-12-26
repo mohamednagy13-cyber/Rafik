@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
@@ -428,6 +429,23 @@ class _PageRunState extends State<_PageRun> {
       TapGestureRecognizer()..onTap = () => widget.onTap(aya),
   ];
 
+  final _text = GlobalKey();
+
+  /// Where each ayah ends in the text, in order.
+  List<int> _ends = const [];
+
+  /// A touch between the lines or words, which no span catches, still opens
+  /// the nearest ayah.
+  void _tapNear(TapUpDetails details) {
+    final box = _text.currentContext?.findRenderObject();
+    if (box is! RenderParagraph) return;
+    final at = box
+        .getPositionForOffset(box.globalToLocal(details.globalPosition))
+        .offset;
+    final i = _ends.indexWhere((end) => at < end);
+    widget.onTap(i < 0 ? widget.to : widget.from + i);
+  }
+
   @override
   void dispose() {
     for (final tap in _taps) {
@@ -476,6 +494,8 @@ class _PageRunState extends State<_PageRun> {
         ],
       ));
     }
+    var end = 0;
+    _ends = [for (final s in spans) end += s.toPlainText().length];
     final last = quran.index(widget.sura, widget.to);
     final turns =
         last == Quran.ayahTotal - 1 || quran.pageOf(last + 1) != widget.page;
@@ -484,11 +504,16 @@ class _PageRunState extends State<_PageRun> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text.rich(
-            TextSpan(children: spans),
-            textDirection: TextDirection.rtl,
-            textAlign: TextAlign.justify,
-            style: AppThemes.duaTextStyle(tokens, widget.fontSize),
+          GestureDetector(
+            excludeFromSemantics: true,
+            onTapUp: _tapNear,
+            child: Text.rich(
+              TextSpan(children: spans),
+              key: _text,
+              textDirection: TextDirection.rtl,
+              textAlign: TextAlign.justify,
+              style: AppThemes.duaTextStyle(tokens, widget.fontSize),
+            ),
           ),
           if (turns) _PageTurn(page: widget.page),
         ],

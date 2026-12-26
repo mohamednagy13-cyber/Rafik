@@ -95,43 +95,29 @@ class _RamadanScreenState extends State<RamadanScreen> {
                         const BorderRadius.vertical(top: Radius.circular(24)),
                   ),
                   clipBehavior: Clip.antiAlias,
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _firstDay(month, tokens),
-                        const SizedBox(height: 14),
-                        _timetable(month, tokens),
-                        const SizedBox(height: 12),
-                        Text(
-                          '${context.l10n.ramadanLastDay}\n'
-                          '${context.l10n.ramadanKhatmaHint}',
-                          style: TextStyle(
-                            fontSize: 13,
-                            height: 1.6,
-                            color: tokens.textSecondary,
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                        sliver: SliverToBoxAdapter(
+                          child: _firstDay(month, tokens),
+                        ),
+                      ),
+                      // The columns are only times, so their names stay.
+                      PinnedHeaderSliver(child: _columnNames(tokens)),
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _timetable(month, tokens),
+                              ..._notes(tokens),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        PilgrimCard(
-                          child: SwitchListTile.adaptive(
-                            value: _c.showImsak,
-                            activeThumbColor: tokens.emerald,
-                            onChanged: _c.setShowImsak,
-                            title: Text(
-                              context.l10n.showImsakTitle,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                            subtitle: Text(
-                              context.l10n.showImsakHint,
-                              style: TextStyle(color: tokens.textSecondary),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -139,6 +125,66 @@ class _RamadanScreenState extends State<RamadanScreen> {
           ),
         );
       },
+    );
+  }
+
+  List<Widget> _notes(AppThemeTokens tokens) {
+    final l10n = context.l10n;
+    return [
+      const SizedBox(height: 4),
+      Text(
+        '${l10n.ramadanLastDay}\n${l10n.ramadanKhatmaHint}',
+        style: TextStyle(
+          fontSize: 13,
+          height: 1.6,
+          color: tokens.textSecondary,
+        ),
+      ),
+      const SizedBox(height: 12),
+      PilgrimCard(
+        child: SwitchListTile.adaptive(
+          value: _c.showImsak,
+          activeThumbColor: tokens.emerald,
+          onChanged: _c.setShowImsak,
+          title: Text(
+            l10n.showImsakTitle,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          subtitle: Text(
+            l10n.showImsakHint,
+            style: TextStyle(color: tokens.textSecondary),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  Widget _columnNames(AppThemeTokens tokens) {
+    final l10n = context.l10n;
+    Widget name(String text, {int flex = 4}) => Expanded(
+          flex: flex,
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: tokens.textSecondary,
+            ),
+          ),
+        );
+    return Container(
+      color: tokens.canvas,
+      padding: const EdgeInsets.fromLTRB(17, 10, 17, 8),
+      child: Row(
+        children: [
+          name(l10n.dayColumn, flex: 6),
+          if (_c.showImsak) name(l10n.imsak),
+          name(l10n.fajr),
+          name(l10n.iftar),
+          name(l10n.juzList, flex: 3),
+        ],
+      ),
     );
   }
 
@@ -279,37 +325,8 @@ class _RamadanScreenState extends State<RamadanScreen> {
     final monthDay = DateFormat.MMMd(context.appLang.code);
     final imsak = _c.showImsak;
 
-    Widget cell(Widget child, {int flex = 4}) => Expanded(
-          flex: flex,
-          child: Center(child: child),
-        );
-    Widget head(String text, {int flex = 4}) => cell(
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: tokens.textSecondary,
-            ),
-          ),
-          flex: flex,
-        );
-
-    final rows = <Widget>[
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
-          children: [
-            head(l10n.dayColumn, flex: 6),
-            if (imsak) head(l10n.imsak),
-            head(l10n.fajr),
-            head(l10n.iftar),
-            head(l10n.juzList, flex: 3),
-          ],
-        ),
-      ),
-    ];
+    Widget cell(Widget child) => Expanded(flex: 4, child: Center(child: child));
+    final rows = <Widget>[];
     for (var day = 1; day <= RamadanMonth.days; day++) {
       final date = month.date(day);
       final times = _c.prayerScheduleFor(date);
@@ -324,7 +341,9 @@ class _RamadanScreenState extends State<RamadanScreen> {
         key: isToday ? _todayRow : ValueKey('ramadan-$day'),
         decoration: BoxDecoration(
           color: isToday ? tokens.emeraldSurface : null,
-          border: Border(top: BorderSide(color: tokens.border)),
+          border: day == 1
+              ? null
+              : Border(top: BorderSide(color: tokens.border)),
         ),
         child: Row(
           children: [

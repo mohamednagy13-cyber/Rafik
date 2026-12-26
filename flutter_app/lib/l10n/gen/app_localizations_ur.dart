@@ -1034,18 +1034,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get khatmaTitle => 'ختمِ قرآن';
 
   @override
-  String get khatmaIntro => 'اپنی پسند کے دنوں میں پورا قرآن پڑھیں۔';
-
-  @override
   String get khatmaStart => 'ختم شروع کریں';
 
   @override
   String khatmaToday(Object place) {
     return 'آج $place تک پڑھیں';
   }
-
-  @override
-  String get khatmaOnTrack => 'منصوبے کے مطابق';
 
   @override
   String khatmaBehind(Object juz) {
