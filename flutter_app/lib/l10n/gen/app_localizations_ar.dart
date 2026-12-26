@@ -1334,7 +1334,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adjustTimesHint =>
-      'قدّم أو أخّر أي صلاة بضع دقائق لتوافق توقيت مسجدك. يتبع الأذان والتنبيهات والأداة هذه الأوقات.';
+      'قدّم أو أخّر أي صلاة بضع دقائق لتوافق توقيت مسجدك. يتبع الأذان والتنبيهات والأداة هذه الأوقات. ويُحفظ التعديل لمدينتك الحالية.';
 
   @override
   String get minutesEarlier => 'تقديم دقيقة';
@@ -1349,4 +1349,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adjustReset => 'تصفير الكل';
+
+  @override
+  String get setLocation => 'حدّد موقعك';
+
+  @override
+  String get setLocationHint => 'الأوقات المعروضة لمكة المكرمة.';
 }

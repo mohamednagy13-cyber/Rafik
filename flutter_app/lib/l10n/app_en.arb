@@ -75,7 +75,7 @@
   "useMyGps": "Use My GPS",
   "cityMethod": "City & Method",
   "privacyFirstCoordinatesStayStrictly": "Privacy-first: coordinates stay strictly on your device — never transmitted to any server.",
-  "nextPrayer": "NEXT PRAYER",
+  "nextPrayer": "Next prayer",
   "inLabel": "In",
   "qiblaCompass": "Qibla Compass",
   "nearTheKaaba": "Near the Kaaba",
@@ -854,7 +854,7 @@
     }
   },
   "adjustTimes": "Adjust times",
-  "adjustTimesHint": "Match your mosque's timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times.",
+  "adjustTimesHint": "Match your mosque's timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times. Kept for the city you are in.",
   "minutesEarlier": "1 minute earlier",
   "minutesLater": "1 minute later",
   "minutesSigned": "{n} min",
@@ -865,5 +865,7 @@
       }
     }
   },
-  "adjustReset": "Set all to zero"
+  "adjustReset": "Set all to zero",
+  "setLocation": "Set your location",
+  "setLocationHint": "These are the times for Makkah."
 }

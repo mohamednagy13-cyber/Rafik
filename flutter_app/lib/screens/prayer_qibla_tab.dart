@@ -259,7 +259,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 6,
-                        vertical: 3,
+                        vertical: 14,
                       ),
                       child: Text(
                         '${c.prayerMethod.shortLabel(context.l10n)} · ${c.asrMadhab.shortLabel(context.l10n)}',
@@ -676,7 +676,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${schedule.hijriDate.format(context.appLang)} · ${c.effectiveTimezoneLabel}',
+                          '${c.hijriToday.format(context.appLang)} · ${c.effectiveTimezoneLabel}',
                           style: TextStyle(
                             fontSize: 12,
                             color: tokens.goldStrong,

@@ -41,32 +41,42 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    widget.controller.onNavigateToDuasTab = () {
-      if (mounted && _activeTab != HomeTab.duas) {
-        setState(() => _activeTab = HomeTab.duas);
-      }
-    };
-    widget.controller.onNavigateToTab = (tab) {
-      if (!mounted) return;
-      if (tab == 'counter') {
-        widget.controller.setGuideMode('counter');
-        if (_activeTab != HomeTab.guide) {
-          setState(() => _activeTab = HomeTab.guide);
-        }
-        return;
-      }
-      final target = switch (tab) {
-        'today' => HomeTab.today,
-        'duas' => HomeTab.duas,
-        'quran' => HomeTab.quran,
-        'guide' => HomeTab.guide,
-        'qibla' => HomeTab.prayer,
-        _ => null,
-      };
-      if (target != null && _activeTab != target) {
-        setState(() => _activeTab = target);
-      }
-    };
+    widget.controller.onNavigateToDuasTab = () =>
+        _openFromOutside(HomeTab.duas);
+    widget.controller.onNavigateToTab = _openLink;
+  }
+
+  /// Opens what a notification or widget points to.
+  void _openLink(String link) {
+    final c = widget.controller;
+    switch (link) {
+      case 'counter':
+        c.setGuideMode('counter');
+        _openFromOutside(HomeTab.guide);
+      case 'adhkar_morning':
+        c.openAdhkarForNow(AdhkarTimeMode.morning);
+        _openFromOutside(HomeTab.duas);
+      case 'adhkar_evening':
+        c.openAdhkarForNow(AdhkarTimeMode.evening);
+        _openFromOutside(HomeTab.duas);
+      case 'today':
+        _openFromOutside(HomeTab.today);
+      case 'duas':
+        _openFromOutside(HomeTab.duas);
+      case 'quran':
+        _openFromOutside(HomeTab.quran);
+      case 'guide':
+        _openFromOutside(HomeTab.guide);
+      case 'qibla':
+        _openFromOutside(HomeTab.prayer);
+    }
+  }
+
+  /// Shows [tab] itself, closing a screen or sheet that would cover it.
+  void _openFromOutside(HomeTab tab) {
+    if (!mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    if (_activeTab != tab) setState(() => _activeTab = tab);
   }
 
   @override
@@ -232,34 +242,37 @@ class _HomeScreenState extends State<HomeScreen> {
         return InkWell(
           onTap: onPrayerTab ? null : _openPrayer,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    onPrayerTab
-                        ? schedule.hijriDate.format(context.appLang)
-                        : '${next.nextPrayer.label(context.l10n)} '
-                              '${PrayerCalculator.formatTime12h(next.nextTime, context.appLang)}'
-                              ' · ${remainingLabel(context.l10n, next.remaining)}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: style,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 42),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      onPrayerTab
+                          ? c.hijriToday.format(context.appLang)
+                          : '${next.nextPrayer.label(context.l10n)} '
+                                '${PrayerCalculator.formatTime12h(next.nextTime, context.appLang)}'
+                                ' · ${remainingLabel(context.l10n, next.remaining)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: style,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: MediaQuery.sizeOf(context).width * 0.32,
+                  const SizedBox(width: 10),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * 0.32,
+                    ),
+                    child: Text(
+                      c.prayerWidgetCity,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: style,
+                    ),
                   ),
-                  child: Text(
-                    c.prayerWidgetCity,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: style,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
@@ -285,7 +298,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         Text(
-          c.todayPrayerSchedule.hijriDate.format(context.appLang),
+          c.hijriToday.format(context.appLang),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -418,7 +431,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: Align(
                                     alignment: AlignmentDirectional.centerStart,
                                     child: switch (_activeTab) {
-                                      HomeTab.today => _todayTitle(tokens),
+                                      HomeTab.today => LiveClock(
+                                        builder: (_) => _todayTitle(tokens),
+                                      ),
                                       HomeTab.duas => _sectionPicker(
                                         tokens,
                                         sectionTitle,
@@ -714,6 +729,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   : null,
               onDestinationSelected: (idx) {
                 HapticFeedback.selectionClick();
+                if (HomeTab.values[idx] != HomeTab.duas) c.releaseAdhkarMode();
                 setState(() {
                   _activeTab = HomeTab.values[idx];
                   _guideStepId = null;

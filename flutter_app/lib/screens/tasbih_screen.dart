@@ -165,7 +165,10 @@ class TasbihScreen extends StatelessWidget {
     final target = counter.target;
     return Semantics(
       button: true,
-      label: '${phrase.transliteration}, ${counter.count}. ${l10n.tasbihTap}',
+      liveRegion: true,
+      label: context.appLang.isRtl ? phrase.arabic : phrase.transliteration,
+      value: '${counter.count}',
+      hint: l10n.tasbihTap,
       excludeSemantics: true,
       onTap: _count,
       child: GestureDetector(

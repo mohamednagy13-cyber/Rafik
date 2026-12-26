@@ -383,9 +383,11 @@
   "tasbihResetQuestion": "Kembalikan hitungan zikir ini hari ini ke nol?",
   "qiblaBearingShort": "{degrees}° {direction}",
   "adjustTimes": "Sesuaikan waktu",
-  "adjustTimesHint": "Cocokkan dengan jadwal masjid Anda dengan memajukan atau memundurkan salat beberapa menit. Azan, pengingat, dan widget mengikuti waktu ini.",
+  "adjustTimesHint": "Cocokkan dengan jadwal masjid Anda dengan memajukan atau memundurkan salat beberapa menit. Azan, pengingat, dan widget mengikuti waktu ini. Disimpan untuk kota Anda saat ini.",
   "minutesEarlier": "Lebih awal 1 menit",
   "minutesLater": "Lebih lambat 1 menit",
   "minutesSigned": "{n} mnt",
-  "adjustReset": "Kembalikan semua ke nol"
+  "adjustReset": "Kembalikan semua ke nol",
+  "setLocation": "Atur lokasi Anda",
+  "setLocationHint": "Ini waktu salat untuk Makkah."
 }

@@ -3,10 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/dua_card.dart';
+import 'package:umrah_duas/models/mosque_times.dart';
 import 'package:umrah_duas/models/umrah_step.dart';
 import 'package:umrah_duas/screens/home_screen.dart';
+import 'package:umrah_duas/screens/tasbih_screen.dart';
 import 'package:umrah_duas/screens/today_tab.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
+import 'package:umrah_duas/state/app_controller.dart';
 import 'package:umrah_duas/widgets/prayer_day_arc.dart';
 
 import 'support/app_host.dart';
@@ -83,18 +86,144 @@ void main() {
 
   testWidgets('adjustments are kept, limited and reset', (tester) async {
     final c = await startController(tester, {
-      'rafik_prayer_adjust_v1': ['3', '0', 'x', '-99', '0'],
+      // Makkah, and an entry that cannot be read.
+      MosqueTimes.prefsKey:
+          '[{"lat":21.42,"lng":39.83,"min":[3,0,0,-99,0]},{"lat":"x"}]',
     });
     expect(c.prayerAdjustments, [3, 0, 0, -30, 0]);
     await c.setPrayerAdjustment(4, 45);
     expect(c.prayerAdjustments[4], 30);
     final prefs = await SharedPreferences.getInstance();
-    expect(
-      prefs.getStringList('rafik_prayer_adjust_v1'),
-      ['3', '0', '0', '-30', '30'],
-    );
+    final saved = MosqueTimes.decode(prefs.getString(MosqueTimes.prefsKey));
+    expect(saved.single.minutes, [3, 0, 0, -30, 30]);
     await c.resetPrayerAdjustments();
     expect(c.prayerAdjustments, everyElement(0));
+  });
+
+  testWidgets('adjustments stay with the city they were set in', (tester) async {
+    CityPreset city(String id) => kCityPresets.firstWhere((c) => c.id == id);
+    final c = await startController(tester);
+    await c.selectCityPreset(city('london'));
+    await c.setPrayerAdjustment(4, 20);
+    await c.selectCityPreset(city('makkah'));
+    expect(c.prayerAdjustments, everyElement(0));
+    await c.setPrayerAdjustment(0, 2);
+    await c.selectCityPreset(city('london'));
+    expect(c.prayerAdjustments, [0, 0, 0, 0, 20]);
+  });
+
+  group('around midnight in a northern summer', () {
+    // London with its summer clock, Isha 30 minutes later than calculated.
+    PrayerSchedule on(DateTime day, {int fajr = 0}) => PrayerCalculator.calculate(
+      date: day,
+      lat: 51.5072,
+      lng: -0.1276,
+      utcOffsetHours: 1,
+      method: PrayerMethod.mwl,
+      madhab: AsrMadhab.shafi,
+      adjustments: [fajr, 0, 0, 0, 30],
+    );
+    PrayerSchedule at(DateTime now) => PrayerCalculator.activeSchedule(now, on);
+
+    test('an Isha after midnight is still the next prayer', () {
+      final isha = on(DateTime(2026, 7, 29)).isha;
+      expect(isha.day, 30, reason: 'the case needs an Isha past midnight');
+      final before = isha.subtract(const Duration(minutes: 5));
+      final next = at(before).nextPrayerStatus(before);
+      expect(next.nextPrayer, PrayerName.isha);
+      expect(next.remaining, const Duration(minutes: 5));
+    });
+
+    test('the adhkar follow that Isha', () {
+      final isha = on(DateTime(2026, 7, 29)).isha;
+      AdhkarTimeMode mode(DateTime t) =>
+          AppController.computeAutoAdhkarMode(t, at(t));
+      expect(mode(DateTime(2026, 7, 29, 18, 30)), AdhkarTimeMode.afterPrayer);
+      expect(
+        mode(isha.add(const Duration(minutes: 10))),
+        AdhkarTimeMode.afterPrayer,
+      );
+      expect(
+        mode(isha.add(const Duration(minutes: 30))),
+        AdhkarTimeMode.evening,
+      );
+    });
+
+    test('a Fajr before midnight starts the next day', () {
+      PrayerSchedule early(DateTime day) {
+        final s = on(day);
+        return PrayerSchedule(
+          fajr: DateTime(day.year, day.month, day.day - 1, 23, 48),
+          sunrise: s.sunrise,
+          dhuhr: s.dhuhr,
+          asr: s.asr,
+          maghrib: s.maghrib,
+          isha: s.isha,
+          middleOfNight: s.middleOfNight,
+          lastThirdOfNight: s.lastThirdOfNight,
+          qiblaBearing: s.qiblaBearing,
+          distanceToKaabaKm: s.distanceToKaabaKm,
+          hijriDate: s.hijriDate,
+        );
+      }
+
+      final now = DateTime(2026, 5, 21, 23, 50);
+      final next =
+          PrayerCalculator.activeSchedule(now, early).nextPrayerStatus(now);
+      expect(next.nextPrayer, PrayerName.dhuhr);
+      expect(next.nextTime.day, 22);
+    });
+  });
+
+  testWidgets('Today asks for a location until there is one', (tester) async {
+    final c = await startController(tester);
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        inScaffold: false);
+    final l10n = AppLang.en.l10n;
+    expect(find.text(l10n.setLocationHint), findsOneWidget);
+    expect(find.text(l10n.nearTheKaaba), findsNothing);
+    await c.selectCityPreset(kCityPresets.first);
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.setLocationHint), findsNothing);
+    expect(find.text(l10n.nearTheKaaba), findsOneWidget);
+  });
+
+  testWidgets('links from notifications open their tab, over any open screen', (
+    tester,
+  ) async {
+    final c = await startController(tester);
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        inScaffold: false);
+    int tab() => tester
+        .widget<NavigationBar>(find.byType(NavigationBar))
+        .selectedIndex;
+    for (final (link, expected) in [
+      ('qibla', HomeTab.prayer),
+      ('quran', HomeTab.quran),
+      ('duas', HomeTab.duas),
+      ('guide', HomeTab.guide),
+      ('counter', HomeTab.guide),
+      ('adhkar_evening', HomeTab.duas),
+      ('today', HomeTab.today),
+    ]) {
+      c.onNavigateToTab!(link);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tab(), expected.index, reason: link);
+      if (link == 'adhkar_evening') {
+        expect(c.effectiveAdhkarMode, AdhkarTimeMode.evening);
+      }
+    }
+    final tasbih = find.text(AppLang.en.l10n.tasbihTitle);
+    await tester.ensureVisible(tasbih);
+    await tester.pumpAndSettle();
+    await tester.tap(tasbih);
+    await tester.pumpAndSettle();
+    expect(find.byType(TasbihScreen), findsOneWidget);
+    c.onNavigateToTab!('quran');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(TasbihScreen), findsNothing);
+    expect(tab(), HomeTab.quran.index);
   });
 
   testWidgets('the adhkar button opens the adhkar for this time of day', (

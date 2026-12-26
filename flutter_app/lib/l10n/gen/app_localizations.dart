@@ -345,7 +345,7 @@ abstract class AppLocalizations {
   /// No description provided for @nextPrayer.
   ///
   /// In en, this message translates to:
-  /// **'NEXT PRAYER'**
+  /// **'Next prayer'**
   String get nextPrayer;
 
   /// No description provided for @inLabel.
@@ -2407,7 +2407,7 @@ abstract class AppLocalizations {
   /// No description provided for @adjustTimesHint.
   ///
   /// In en, this message translates to:
-  /// **'Match your mosque\'s timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times.'**
+  /// **'Match your mosque\'s timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times. Kept for the city you are in.'**
   String get adjustTimesHint;
 
   /// No description provided for @minutesEarlier.
@@ -2433,6 +2433,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set all to zero'**
   String get adjustReset;
+
+  /// No description provided for @setLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your location'**
+  String get setLocation;
+
+  /// No description provided for @setLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the times for Makkah.'**
+  String get setLocationHint;
 }
 
 class _AppLocalizationsDelegate

@@ -63,7 +63,8 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
             val text = AppLanguage.localized(context)
             val nowMs = System.currentTimeMillis()
             val today = PrayerTimeEngine.computeDay(config, dayOffset = 0, utcNowMs = nowMs)
-            val nowMinutes = PrayerTimeEngine.nowMinutesInCity(config, nowMs)
+            // Around midnight the prayers can still belong to yesterday
+            val prayers = PrayerTimeEngine.activeDay(config, nowMs)
 
             val hijriMonths = text.resources.getStringArray(R.array.hijri_months)
             val gregMonths = text.resources.getStringArray(R.array.gregorian_months)
@@ -76,11 +77,11 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
             val gregStr =
                 "${today.day} ${gregMonths[(today.month - 1).coerceIn(0, 11)]} ${today.year} · ${config.shortCity}"
 
-            val mins = today.minutes
+            val mins = prayers.minutes
             val prayerNames = text.resources.getStringArray(R.array.prayer_names)
             var nextIdx = 0 // defaults to Fajr (tomorrow) if after Isha
             for (i in mins.indices) {
-                if (nowMinutes < mins[i]) {
+                if (nowMs < prayers.epochMillis[i]) {
                     nextIdx = i
                     break
                 }

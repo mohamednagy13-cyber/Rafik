@@ -69,6 +69,9 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
       120,
       scrollable: find.byType(Scrollable).first,
     );
+    // Clear of the bottom bar, not just in the list.
+    await tester.ensureVisible(find.text(l10n.tasbihTitle));
+    await settle();
     await tester.tap(find.text(l10n.tasbihTitle));
     await settle();
     await tester.tap(find.text(l10n.tasbihTap));

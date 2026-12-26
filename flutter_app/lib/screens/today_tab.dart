@@ -135,8 +135,12 @@ class _TodayTabState extends State<TodayTab> {
 
   AppController get _c => widget.controller;
 
+  // The whole tab follows the clock: the khatma day and the tasbih count also
+  // start again at midnight.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LiveClock(builder: _content);
+
+  Widget _content(BuildContext context) {
     final umrahDone = _c.completedUmrahSteps.length;
     final hajjDone = _c.completedHajjSteps.length;
     final umrahActive = umrahDone > 0 && umrahDone < kUmrahGuideSteps.length;
@@ -156,9 +160,10 @@ class _TodayTabState extends State<TodayTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
       children: [
+        if (!_c.hasPrayerLocation) ...[_locationCard(context), gap],
         // A pilgrim mid-rite needs the next step before anything else.
         if (onJourney) ...[guide, gap],
-        LiveClock(builder: _adhkarCard),
+        _adhkarCard(context),
         gap,
         _quranCard(),
         gap,
@@ -174,6 +179,40 @@ class _TodayTabState extends State<TodayTab> {
         ),
         if (!onJourney) ...[gap, guide],
       ],
+    );
+  }
+
+  /// Until a place is known the header shows Makkah's times; say so.
+  Widget _locationCard(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final l10n = context.l10n;
+    return _TodayCard(
+      onTap: widget.onOpenPrayer,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            _IconPlate(
+              child: Icon(
+                Icons.location_on_outlined,
+                size: 24,
+                color: tokens.emerald,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.setLocation, style: _title(tokens, 17)),
+                  Text(l10n.setLocationHint, style: _caption(tokens)),
+                ],
+              ),
+            ),
+            _Chevron(color: tokens.textSecondary),
+          ],
+        ),
+      ),
     );
   }
 
@@ -386,7 +425,9 @@ class _TodayTabState extends State<TodayTab> {
       ),
       title: l10n.qibla,
       // Same limit as the compass: a bearing means little beside the Kaaba.
-      detail: schedule.distanceToKaabaKm < 15
+      detail: !_c.hasPrayerLocation
+          ? l10n.setLocation
+          : schedule.distanceToKaabaKm < 15
           ? l10n.nearTheKaaba
           : l10n.qiblaBearingShort(
               schedule.qiblaBearing.round(),

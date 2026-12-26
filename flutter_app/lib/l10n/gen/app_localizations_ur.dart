@@ -1320,7 +1320,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get adjustTimesHint =>
-      'اپنی مسجد کے اوقات کے مطابق کسی نماز کو چند منٹ آگے یا پیچھے کریں۔ اذان، یاد دہانیاں اور ویجیٹ انہی اوقات پر چلیں گے۔';
+      'اپنی مسجد کے اوقات کے مطابق کسی نماز کو چند منٹ آگے یا پیچھے کریں۔ اذان، یاد دہانیاں اور ویجیٹ انہی اوقات پر چلیں گے۔ یہ تبدیلی آپ کے موجودہ شہر کے لیے محفوظ رہتی ہے۔';
 
   @override
   String get minutesEarlier => 'ایک منٹ پہلے';
@@ -1335,4 +1335,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get adjustReset => 'سب صفر کریں';
+
+  @override
+  String get setLocation => 'اپنا مقام منتخب کریں';
+
+  @override
+  String get setLocationHint => 'یہ مکہ مکرمہ کے اوقات ہیں۔';
 }
