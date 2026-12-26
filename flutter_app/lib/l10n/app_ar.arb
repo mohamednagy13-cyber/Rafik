@@ -488,5 +488,18 @@
   "backupRestored": "تمت استعادة النسخة الاحتياطية",
   "backupNotValid": "هذا الملف ليس نسخة احتياطية من رفيق أو أنه تالف. لم يتغير شيء.",
   "backupTooNew": "هذه النسخة من إصدار أحدث من رفيق. حدّث التطبيق ثم استعدها.",
-  "backupRestoreFailed": "تعذّرت استعادة النسخة. بياناتك كما كانت."
+  "backupRestoreFailed": "تعذّرت استعادة النسخة. بياناتك كما كانت.",
+  "guidanceTitle": "أحكام وإرشادات",
+  "guidanceDraft": "مسودة لم يراجعها عالم بعد",
+  "guidanceDraftBody": "لا تعتمد عليها. لا تظهر في النسخة المنشورة حتى يعتمدها مراجع مؤهل.",
+  "guidanceAvoid": "تجنب",
+  "guidanceDiffer": "اختلف العلماء",
+  "guidanceMistake": "خطأ",
+  "guidanceInstead": "الصواب",
+  "guidanceSources": "المصادر",
+  "guidanceAskScholar": "إرشاد عام. لحالتك الخاصة اسأل عالماً أو مرشد حملتك.",
+  "guidanceLinkCopied": "نُسخ الرابط",
+  "hajjTypeQuestion": "أي حج تؤدي؟",
+  "hajjTypeCompare": "قارن بين الأنواع الثلاثة",
+  "drawingReplay": "المس الرسم لإعادة الحركة"
 }

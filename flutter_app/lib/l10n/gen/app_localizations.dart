@@ -3036,6 +3036,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The backup could not be restored. Your data is as it was.'**
   String get backupRestoreFailed;
+
+  /// No description provided for @guidanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules and guidance'**
+  String get guidanceTitle;
+
+  /// No description provided for @guidanceDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft, not yet checked by a scholar'**
+  String get guidanceDraft;
+
+  /// No description provided for @guidanceDraftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not rely on this. The published app hides it until a qualified reviewer approves it.'**
+  String get guidanceDraftBody;
+
+  /// No description provided for @guidanceAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid'**
+  String get guidanceAvoid;
+
+  /// No description provided for @guidanceDiffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholars differ'**
+  String get guidanceDiffer;
+
+  /// No description provided for @guidanceMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistake'**
+  String get guidanceMistake;
+
+  /// No description provided for @guidanceInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead'**
+  String get guidanceInstead;
+
+  /// No description provided for @guidanceSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get guidanceSources;
+
+  /// No description provided for @guidanceAskScholar.
+  ///
+  /// In en, this message translates to:
+  /// **'This is general guidance. For your own case, ask a scholar or your group\'s guide.'**
+  String get guidanceAskScholar;
+
+  /// No description provided for @guidanceLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get guidanceLinkCopied;
+
+  /// No description provided for @hajjTypeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which Hajj are you doing?'**
+  String get hajjTypeQuestion;
+
+  /// No description provided for @hajjTypeCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the three kinds'**
+  String get hajjTypeCompare;
+
+  /// No description provided for @drawingReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch the drawing to see the walk again'**
+  String get drawingReplay;
 }
 
 class _AppLocalizationsDelegate

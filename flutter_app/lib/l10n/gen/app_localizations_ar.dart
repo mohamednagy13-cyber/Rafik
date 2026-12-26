@@ -1702,4 +1702,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupRestoreFailed => 'تعذّرت استعادة النسخة. بياناتك كما كانت.';
+
+  @override
+  String get guidanceTitle => 'أحكام وإرشادات';
+
+  @override
+  String get guidanceDraft => 'مسودة لم يراجعها عالم بعد';
+
+  @override
+  String get guidanceDraftBody =>
+      'لا تعتمد عليها. لا تظهر في النسخة المنشورة حتى يعتمدها مراجع مؤهل.';
+
+  @override
+  String get guidanceAvoid => 'تجنب';
+
+  @override
+  String get guidanceDiffer => 'اختلف العلماء';
+
+  @override
+  String get guidanceMistake => 'خطأ';
+
+  @override
+  String get guidanceInstead => 'الصواب';
+
+  @override
+  String get guidanceSources => 'المصادر';
+
+  @override
+  String get guidanceAskScholar =>
+      'إرشاد عام. لحالتك الخاصة اسأل عالماً أو مرشد حملتك.';
+
+  @override
+  String get guidanceLinkCopied => 'نُسخ الرابط';
+
+  @override
+  String get hajjTypeQuestion => 'أي حج تؤدي؟';
+
+  @override
+  String get hajjTypeCompare => 'قارن بين الأنواع الثلاثة';
+
+  @override
+  String get drawingReplay => 'المس الرسم لإعادة الحركة';
 }

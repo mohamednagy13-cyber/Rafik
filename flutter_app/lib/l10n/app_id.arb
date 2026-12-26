@@ -488,5 +488,18 @@
   "backupRestored": "Cadangan dipulihkan",
   "backupNotValid": "File ini bukan cadangan Rafik atau rusak. Tidak ada yang diubah.",
   "backupTooNew": "Cadangan ini dari versi Rafik yang lebih baru. Perbarui aplikasi, lalu pulihkan.",
-  "backupRestoreFailed": "Cadangan tidak dapat dipulihkan. Data Anda tetap seperti semula."
+  "backupRestoreFailed": "Cadangan tidak dapat dipulihkan. Data Anda tetap seperti semula.",
+  "guidanceTitle": "Hukum dan panduan",
+  "guidanceDraft": "Draf, belum diperiksa ulama",
+  "guidanceDraftBody": "Jangan dijadikan pegangan. Aplikasi yang diterbitkan menyembunyikannya sampai disetujui peninjau yang ahli.",
+  "guidanceAvoid": "Hindari",
+  "guidanceDiffer": "Ulama berbeda pendapat",
+  "guidanceMistake": "Kesalahan",
+  "guidanceInstead": "Yang benar",
+  "guidanceSources": "Sumber",
+  "guidanceAskScholar": "Ini panduan umum. Untuk keadaan Anda sendiri, tanyakan kepada ulama atau pembimbing rombongan.",
+  "guidanceLinkCopied": "Tautan disalin",
+  "hajjTypeQuestion": "Haji apa yang Anda lakukan?",
+  "hajjTypeCompare": "Bandingkan ketiganya",
+  "drawingReplay": "Sentuh gambar untuk mengulang gerakan"
 }

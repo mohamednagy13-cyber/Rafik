@@ -1707,4 +1707,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupRestoreFailed =>
       'The backup could not be restored. Your data is as it was.';
+
+  @override
+  String get guidanceTitle => 'Rules and guidance';
+
+  @override
+  String get guidanceDraft => 'Draft, not yet checked by a scholar';
+
+  @override
+  String get guidanceDraftBody =>
+      'Do not rely on this. The published app hides it until a qualified reviewer approves it.';
+
+  @override
+  String get guidanceAvoid => 'Avoid';
+
+  @override
+  String get guidanceDiffer => 'Scholars differ';
+
+  @override
+  String get guidanceMistake => 'Mistake';
+
+  @override
+  String get guidanceInstead => 'Instead';
+
+  @override
+  String get guidanceSources => 'Sources';
+
+  @override
+  String get guidanceAskScholar =>
+      'This is general guidance. For your own case, ask a scholar or your group\'s guide.';
+
+  @override
+  String get guidanceLinkCopied => 'Link copied';
+
+  @override
+  String get hajjTypeQuestion => 'Which Hajj are you doing?';
+
+  @override
+  String get hajjTypeCompare => 'Compare the three kinds';
+
+  @override
+  String get drawingReplay => 'Touch the drawing to see the walk again';
 }

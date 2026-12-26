@@ -1,0 +1,2850 @@
+{
+ "sources": {
+  "moh_hajj": {
+   "title": {
+    "ar": "دليل الحج العام، وزارة الحج والعمرة",
+    "en": "General Hajj guide, Ministry of Hajj and Umrah",
+    "ur": "عمومی حج گائیڈ، وزارت حج و عمرہ",
+    "id": "Panduan Haji Umum, Kementerian Haji dan Umrah"
+   },
+   "url": "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/General-Hajj-Guide/en-hajj-guid.pdf"
+  },
+  "moh_ihram": {
+   "title": {
+    "ar": "دليل الإحرام، وزارة الحج والعمرة",
+    "en": "Ihram guide, Ministry of Hajj and Umrah",
+    "ur": "احرام گائیڈ، وزارت حج و عمرہ",
+    "id": "Panduan Ihram, Kementerian Haji dan Umrah"
+   },
+   "url": "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/Ihram-Guide/English/en-ihram-guide.pdf"
+  },
+  "saudipedia": {
+   "title": {
+    "ar": "سعوديبيديا: مواقيت الإحرام",
+    "en": "Saudipedia: miqats",
+    "ur": "سعودی پیڈیا: مواقیت",
+    "id": "Saudipedia: miqat"
+   },
+   "url": "https://saudipedia.com/en/mawaqit-al-ihram"
+  },
+  "iifa": {
+   "title": {
+    "ar": "مجمع الفقه الإسلامي الدولي، القرار 19 (7/3)",
+    "en": "International Islamic Fiqh Academy, Resolution 19 (7/3)",
+    "ur": "بین الاقوامی اسلامی فقہ اکیڈمی، قرارداد 19 (7/3)",
+    "id": "Akademi Fikih Islam Internasional, Resolusi 19 (7/3)"
+   },
+   "url": "https://iifa-aifi.org/en/32264.html"
+  },
+  "mui": {
+   "title": {
+    "ar": "مجلس العلماء الإندونيسي، فتوى الميقات 1981",
+    "en": "Indonesian Council of Ulama, miqat fatwa 1981",
+    "ur": "مجلس علماء انڈونیشیا، فتویٰ میقات 1981",
+    "id": "MUI, Fatwa Miqat Haji dan Umrah 1981"
+   },
+   "url": "https://fatwamui.com/storage/235/09.-Miqat-Haji-Dan-Umroh-II.pdf"
+  },
+  "sg": {
+   "title": {
+    "ar": "سيكرز غايدنس (حنفي): كفارات الإحرام",
+    "en": "SeekersGuidance (Hanafi): ihram expiation",
+    "ur": "سیکرز گائیڈنس (حنفی): احرام کا کفارہ",
+    "id": "SeekersGuidance (Hanafi): denda ihram"
+   },
+   "url": "https://seekersguidance.org/answers/hanafi-fiqh/what-expiation-is-required-for-accidental-violations-of-ihram-during-hajj/"
+  },
+  "jo": {
+   "title": {
+    "ar": "دائرة الإفتاء الأردنية، زيارة القبر النبوي",
+    "en": "Jordan Iftaa Department, visiting the Prophet's grave",
+    "ur": "اردن دار الافتاء، روضۂ نبوی کی زیارت",
+    "id": "Dairah Ifta Yordania, ziarah makam Nabi"
+   },
+   "url": "https://www.aliftaa.jo/research-fatwas/906/"
+  },
+  "spa": {
+   "title": {
+    "ar": "وكالة الأنباء السعودية، تصاريح الروضة، 5 ديسمبر 2025",
+    "en": "Saudi Press Agency, Rawdah permits, 5 December 2025",
+    "ur": "سعودی پریس ایجنسی، روضہ کے اجازت نامے، 5 دسمبر 2025",
+    "id": "Saudi Press Agency, izin Raudhah, 5 Desember 2025"
+   },
+   "url": "https://spa.gov.sa/en/N2459265"
+  },
+  "dai:8125": {
+   "title": {
+    "ar": "دار الإفتاء المصرية، ناسي محظورات الإحرام",
+    "en": "Dar al-Ifta Egypt, forgetting an ihram rule",
+    "ur": "دار الافتاء مصر، احرام میں بھول",
+    "id": "Dar al-Ifta Mesir, lupa larangan ihram"
+   },
+   "url": "https://www.dar-alifta.org/en/fatwa/details/8125/what-is-the-ruling-for-a-pilgrim-who-absentmindedly-wears-stitched-garments"
+  },
+  "dai:12784": {
+   "title": {
+    "ar": "دار الإفتاء المصرية، فتوى 2354",
+    "en": "Dar al-Ifta Egypt, fatwa 2354",
+    "ur": "دار الافتاء مصر، فتویٰ 2354",
+    "id": "Dar al-Ifta Mesir, fatwa 2354"
+   },
+   "url": "https://dar-alifta.org/ar/fatwa/details/12784"
+  },
+  "dai:11852": {
+   "title": {
+    "ar": "دار الإفتاء المصرية، أنواع النسك",
+    "en": "Dar al-Ifta Egypt, kinds of Hajj",
+    "ur": "دار الافتاء مصر، حج کی قسمیں",
+    "id": "Dar al-Ifta Mesir, jenis haji"
+   },
+   "url": "https://www.dar-alifta.org/ar/fatwa/details/11852"
+  },
+  "dai:6585": {
+   "title": {
+    "ar": "دار الإفتاء المصرية، إحرام الحائض",
+    "en": "Dar al-Ifta Egypt, ihram during a period",
+    "ur": "دار الافتاء مصر، حائضہ کا احرام",
+    "id": "Dar al-Ifta Mesir, ihram saat haid"
+   },
+   "url": "https://www.dar-alifta.org/en/fatwa/details/6585/what-should-a-woman-departing-for-hajj-do-if-she-gets-her-period-before-crossing"
+  }
+ },
+ "topics": [
+  {
+   "id": "hajj_types",
+   "icon": "types",
+   "title": {
+    "ar": "أنواع الحج الثلاثة",
+    "en": "The three kinds of Hajj",
+    "ur": "حج کی تین قسمیں",
+    "id": "Tiga jenis haji"
+   },
+   "intro": {
+    "ar": "التمتع والقران والإفراد، وخطوات كل منها.",
+    "en": "Tamattu, Qiran and Ifrad, and the steps of each.",
+    "ur": "تمتع، قِران اور افراد، اور ہر ایک کے مراحل۔",
+    "id": "Tamattu, qiran, dan ifrad, serta langkah masing-masing."
+   },
+   "sections": [
+    {
+     "id": "compare",
+     "title": {
+      "ar": "الأنساك الثلاثة",
+      "en": "The three kinds",
+      "ur": "حج کی تین قسمیں",
+      "id": "Tiga jenis haji"
+     },
+     "items": [
+      {
+       "id": "hajj_types_compare_1",
+       "kind": "note",
+       "text": {
+        "ar": "التمتع: عمرة أولاً ثم تتحلل، ثم تُحرم بالحج في الثامن من ذي الحجة. وعليك هدي.",
+        "en": "Tamattu: do Umrah first and leave ihram, then enter ihram again for Hajj on 8 Dhul Hijjah. A sacrifice is due.",
+        "ur": "تمتع: پہلے عمرہ کر کے احرام کھول دیں، پھر 8 ذوالحجہ کو حج کا احرام باندھیں۔ قربانی لازم ہے۔",
+        "id": "Tamattu: umrah dahulu lalu tahallul, kemudian berihram lagi untuk haji pada 8 Dzulhijjah. Wajib hadyu."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:31822"
+       ],
+       "review": {}
+      },
+      {
+       "id": "hajj_types_compare_2",
+       "kind": "note",
+       "text": {
+        "ar": "القِران: عمرة وحج بإحرام واحد لا تتحلل منه حتى يوم النحر. وعليك هدي.",
+        "en": "Qiran: Umrah and Hajj in one ihram, which you keep until the Day of Sacrifice. A sacrifice is due.",
+        "ur": "قِران: عمرہ اور حج ایک ہی احرام میں، جو یومِ نحر تک برقرار رہتا ہے۔ قربانی لازم ہے۔",
+        "id": "Qiran: umrah dan haji dalam satu ihram yang dijaga sampai Hari Nahar. Wajib hadyu."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:31822"
+       ],
+       "review": {}
+      },
+      {
+       "id": "hajj_types_compare_3",
+       "kind": "note",
+       "text": {
+        "ar": "الإفراد: حج فقط، وتبقى محرماً حتى يوم النحر. ولا هدي عليك.",
+        "en": "Ifrad: Hajj only, staying in ihram until the Day of Sacrifice. No sacrifice is due.",
+        "ur": "افراد: صرف حج، اور یومِ نحر تک احرام میں رہیں۔ قربانی لازم نہیں۔",
+        "id": "Ifrad: haji saja, tetap berihram sampai Hari Nahar. Tidak wajib hadyu."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:31822"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "choose",
+     "title": {
+      "ar": "كيف تختار؟",
+      "en": "How to choose",
+      "ur": "کیسے چنیں؟",
+      "id": "Cara memilih"
+     },
+     "items": [
+      {
+       "id": "hajj_types_choose_1",
+       "kind": "note",
+       "text": {
+        "ar": "الثلاثة صحيحة. وتقول دار الإفتاء المصرية: اختر الأيسر لك. واسأل حملتك، فأغلب الحملات ترتب برنامجها على نسك واحد.",
+        "en": "All three are valid. Egypt's Dar al-Ifta says to choose the one easiest for you. Ask your group too, because its programme may follow one kind.",
+        "ur": "تینوں درست ہیں۔ مصر کا دار الافتاء کہتا ہے کہ جو آپ کے لیے آسان ہو وہ چنیں۔ اپنے گروپ سے بھی پوچھیں، کیونکہ اس کا پروگرام کسی ایک قسم کے مطابق ہو سکتا ہے۔",
+        "id": "Ketiganya sah. Dar al-Ifta Mesir menyarankan memilih yang paling mudah bagi Anda. Tanyakan juga kepada rombongan, karena programnya mungkin mengikuti satu jenis."
+       },
+       "sources": [
+        "dai:11852"
+       ],
+       "review": {}
+      },
+      {
+       "id": "hajj_types_choose_2",
+       "kind": "differ",
+       "text": {
+        "ar": "القارن: عند الجمهور يكفيه طواف إفاضة وسعي واحد للحج والعمرة. وعند الحنفية عليه طوافان وسعيان.",
+        "en": "Qiran: most scholars say one Tawaf al-Ifadah and one Sa'i count for both Hajj and Umrah. Hanafis require two Tawafs and two Sa'is.",
+        "ur": "قِران: جمہور کے نزدیک ایک طوافِ افاضہ اور ایک سعی حج اور عمرہ دونوں کے لیے کافی ہے۔ حنفیہ کے نزدیک دو طواف اور دو سعی لازم ہیں۔",
+        "id": "Qiran: menurut mayoritas ulama, satu tawaf ifadah dan satu sa'i cukup untuk haji dan umrah. Mazhab Hanafi mewajibkan dua tawaf dan dua sa'i."
+       },
+       "sources": [
+        "iqa:111312"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "hady",
+     "title": {
+      "ar": "الهدي",
+      "en": "The sacrifice (Hady)",
+      "ur": "قربانی (ہدی)",
+      "id": "Hadyu"
+     },
+     "items": [
+      {
+       "id": "hajj_types_hady_1",
+       "kind": "do",
+       "text": {
+        "ar": "اشترِ سند الهدي من مشروع «أضاحي» الرسمي فقط، واحذر الباعة المجهولين.",
+        "en": "Buy your sacrifice voucher only through the official Adahi project, and avoid unknown sellers.",
+        "ur": "قربانی کا کوپن صرف سرکاری «اضاحی» منصوبے سے خریدیں اور نامعلوم بیچنے والوں سے بچیں۔",
+        "id": "Beli kupon hadyu hanya melalui proyek resmi Adahi, dan hindari penjual yang tidak dikenal."
+       },
+       "sources": [
+        "moh_hajj"
+       ],
+       "review": {}
+      },
+      {
+       "id": "hajj_types_hady_2",
+       "kind": "do",
+       "text": {
+        "ar": "إن لم تجد هدياً أو ثمنه: صم ثلاثة أيام في الحج وسبعة إذا رجعت إلى أهلك.",
+        "en": "If you cannot find or afford one: fast three days during Hajj and seven after you return home.",
+        "ur": "اگر قربانی میسر نہ ہو یا اس کی استطاعت نہ ہو: تین روزے حج میں اور سات گھر لوٹ کر رکھیں۔",
+        "id": "Jika tidak mendapatkannya atau tidak mampu: berpuasalah tiga hari saat haji dan tujuh hari setelah pulang."
+       },
+       "sources": [
+        "quran:2:196"
+       ],
+       "review": {}
+      }
+     ]
+    }
+   ],
+   "paths": [
+    {
+     "id": "tamattu",
+     "name": {
+      "ar": "التمتع",
+      "en": "Tamattu",
+      "ur": "تمتع",
+      "id": "Tamattu"
+     },
+     "summary": {
+      "ar": "العمرة أولاً ثم الحج، وبينهما تحلل",
+      "en": "Umrah, then Hajj, with a break from ihram between",
+      "ur": "پہلے عمرہ پھر حج، درمیان میں احرام کھلتا ہے",
+      "id": "Umrah lalu haji, dengan tahallul di antaranya"
+     },
+     "steps": [
+      {
+       "id": "hajj_umrah_first",
+       "at": "first",
+       "day": {
+        "ar": "قبل 8 ذي الحجة",
+        "en": "Before 8 Dhul Hijjah",
+        "ur": "8 ذوالحجہ سے پہلے",
+        "id": "Sebelum 8 Zulhijah"
+       },
+       "title": {
+        "ar": "العمرة أولاً، ثم التحلل",
+        "en": "Umrah first, then leave ihram",
+        "ur": "پہلے عمرہ، پھر احرام کھولنا",
+        "id": "Umrah dahulu, lalu tahallul"
+       },
+       "location": {
+        "ar": "الميقات ثم المسجد الحرام",
+        "en": "The miqat, then Masjid al-Haram",
+        "ur": "میقات، پھر مسجد الحرام",
+        "id": "Miqat, lalu Masjidil Haram"
+       },
+       "items": [
+        {
+         "id": "tamattu_umrah_first_1",
+         "kind": "do",
+         "text": {
+          "ar": "أحرم من الميقات وقل: «لبيك اللهم عمرة»، ثم طف واسعَ واحلق أو قصّر. اتبع خطوات العمرة في هذا الدليل.",
+          "en": "Enter ihram at the miqat, saying “Labbayka Allahumma Umrah”. Do Tawaf and Sa'i, then shave or trim. Follow the Umrah steps in this guide.",
+          "ur": "میقات سے «لبيك اللهم عمرة» کہہ کر احرام باندھیں۔ طواف اور سعی کریں، پھر حلق یا قصر کریں۔ اس گائیڈ میں عمرے کے مراحل دیکھیں۔",
+          "id": "Berihramlah di miqat dengan mengucapkan “Labbaika Allahumma umratan”. Lakukan tawaf dan sa'i, lalu cukur atau pendekkan rambut. Ikuti langkah umrah di panduan ini."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "tamattu_umrah_first_2",
+         "kind": "note",
+         "text": {
+          "ar": "بعدها يحل لك كل شيء حتى تُحرم بالحج.",
+          "en": "After that, nothing is forbidden until you enter ihram for Hajj.",
+          "ur": "اس کے بعد حج کا احرام باندھنے تک ہر چیز حلال ہے۔",
+          "id": "Setelah itu semuanya halal sampai Anda berihram untuk haji."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_tarwiyah",
+       "at": "replace:hajj_tarwiyah",
+       "day": {
+        "ar": "8 ذو الحجة · يوم التروية",
+        "en": "8 Dhul Hijjah · Yawm al-Tarwiyah",
+        "ur": "8 ذوالحجہ · یوم الترویہ",
+        "id": "8 Zulhijah · Hari Tarwiyah"
+       },
+       "title": {
+        "ar": "الإحرام بالحج والمبيت بمنى",
+        "en": "Enter ihram for Hajj and stay in Mina",
+        "ur": "حج کا احرام اور منیٰ میں قیام",
+        "id": "Berihram untuk haji dan bermalam di Mina"
+       },
+       "location": {
+        "ar": "مكة المكرمة ← منى",
+        "en": "Makkah to Mina",
+        "ur": "مکہ مکرمہ سے منیٰ",
+        "id": "Makkah ke Mina"
+       },
+       "items": [
+        {
+         "id": "tamattu_tarwiyah_1",
+         "kind": "do",
+         "text": {
+          "ar": "أحرم من مكان إقامتك في مكة: اغتسل والبس الإحرام وقل: «لبيك اللهم حجاً».",
+          "en": "Enter ihram where you are staying in Makkah: bathe, put on ihram and say “Labbayka Allahumma Hajjan”.",
+          "ur": "مکہ میں اپنی قیام گاہ سے احرام باندھیں: غسل کریں، احرام پہنیں اور کہیں: «لبيك اللهم حجاً»۔",
+          "id": "Berihramlah dari tempat Anda menginap di Makkah: mandi, kenakan ihram, dan ucapkan “Labbaika Allahumma hajjan”."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "tamattu_tarwiyah_2",
+         "kind": "do",
+         "text": {
+          "ar": "توجه إلى منى قبل الظهر، وصلِّ فيها الظهر والعصر والمغرب والعشاء وفجر التاسع، كل صلاة في وقتها، مع قصر الرباعية.",
+          "en": "Go to Mina before Dhuhr. Pray Dhuhr, Asr, Maghrib, Isha and the Fajr of the 9th there, each at its own time, shortening the four-rak'ah prayers.",
+          "ur": "ظہر سے پہلے منیٰ جائیں۔ وہاں ظہر، عصر، مغرب، عشاء اور 9 تاریخ کی فجر اپنے اپنے وقت پر پڑھیں، چار رکعت والی نمازیں قصر کریں۔",
+          "id": "Berangkatlah ke Mina sebelum Zuhur. Salatlah Zuhur, Asar, Magrib, Isya, dan Subuh tanggal 9 di sana pada waktunya masing-masing, dengan mengqasar salat empat rakaat."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_hady_halq",
+       "at": "replace:hajj_hady_halq",
+       "day": {
+        "ar": "10 ذو الحجة · يوم النحر",
+        "en": "10 Dhul Hijjah · Day of Sacrifice",
+        "ur": "10 ذوالحجہ · یوم النحر",
+        "id": "10 Zulhijah · Hari Nahar"
+       },
+       "title": {
+        "ar": "الهدي ثم الحلق أو التقصير",
+        "en": "Sacrifice, then shave or trim",
+        "ur": "قربانی، پھر حلق یا قصر",
+        "id": "Hadyu, lalu mencukur rambut"
+       },
+       "location": {
+        "ar": "منى",
+        "en": "Mina",
+        "ur": "منیٰ",
+        "id": "Mina"
+       },
+       "items": [
+        {
+         "id": "tamattu_hady_halq_1",
+         "kind": "do",
+         "text": {
+          "ar": "تأكد من تنفيذ سند الهدي.",
+          "en": "Make sure your sacrifice voucher has been carried out.",
+          "ur": "اطمینان کر لیں کہ آپ کی قربانی ہو چکی ہے۔",
+          "id": "Pastikan kupon hadyu Anda sudah dilaksanakan."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "tamattu_hady_halq_2",
+         "kind": "do",
+         "text": {
+          "ar": "احلق رأسك أو قصّر من جميعه، والمرأة تقص قدر أنملة.",
+          "en": "Shave your head or trim all of it. Women trim a fingertip's length.",
+          "ur": "سر منڈوائیں یا پورے سر کے بال چھوٹے کریں۔ عورتیں پور کے برابر کاٹیں۔",
+          "id": "Cukur habis atau pendekkan seluruh rambut. Perempuan memotong seruas jari."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "tamattu_hady_halq_3",
+         "kind": "note",
+         "text": {
+          "ar": "بعد الرمي والحلق البس ثيابك المعتادة. ويحل لك كل شيء إلا المعاشرة الزوجية.",
+          "en": "After the stoning and the haircut, wear your usual clothes. Everything is allowed again except marital relations.",
+          "ur": "رمی اور حلق کے بعد عام کپڑے پہن لیں۔ ازدواجی تعلق کے سوا سب کچھ جائز ہو جاتا ہے۔",
+          "id": "Setelah melontar dan bercukur, kenakan pakaian biasa. Semua kembali halal kecuali hubungan suami istri."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_ifadah",
+       "at": "replace:hajj_ifadah",
+       "day": {
+        "ar": "10 ذو الحجة · يوم النحر",
+        "en": "10 Dhul Hijjah · Day of Sacrifice",
+        "ur": "10 ذوالحجہ · یوم النحر",
+        "id": "10 Zulhijah · Hari Nahar"
+       },
+       "title": {
+        "ar": "طواف الإفاضة والسعي",
+        "en": "Tawaf al-Ifadah and Sa'i",
+        "ur": "طوافِ افاضہ اور سعی",
+        "id": "Tawaf ifadah dan sa'i"
+       },
+       "location": {
+        "ar": "المسجد الحرام بمكة المكرمة",
+        "en": "Masjid al-Haram, Makkah",
+        "ur": "مسجد الحرام، مکہ مکرمہ",
+        "id": "Masjidil Haram, Makkah"
+       },
+       "counter": "tawaf",
+       "items": [
+        {
+         "id": "tamattu_ifadah_1",
+         "kind": "do",
+         "text": {
+          "ar": "طف طواف الإفاضة سبعة أشواط، وهو ركن، ثم صلِّ ركعتين. ويجوز تأخيره إلى أيام التشريق.",
+          "en": "Do Tawaf al-Ifadah, seven circuits, then pray two rak'ahs. It is a pillar of Hajj. You may delay it to the days of Tashreeq.",
+          "ur": "طوافِ افاضہ کے سات چکر لگائیں، یہ رکن ہے، پھر دو رکعت پڑھیں۔ اسے ایامِ تشریق تک مؤخر کرنا جائز ہے۔",
+          "id": "Lakukan tawaf ifadah tujuh putaran, yang merupakan rukun haji, lalu salat dua rakaat. Boleh ditunda ke hari-hari Tasyrik."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "tamattu_ifadah_2",
+         "kind": "do",
+         "text": {
+          "ar": "ثم اسعَ سعي الحج. وهو غير سعي العمرة الذي أديته من قبل.",
+          "en": "Then do the Sa'i of Hajj. It is separate from the Sa'i you did for Umrah.",
+          "ur": "پھر حج کی سعی کریں۔ یہ عمرے کی پہلی سعی سے الگ ہے۔",
+          "id": "Lalu lakukan sa'i haji. Ini terpisah dari sa'i umrah yang sudah Anda lakukan."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "tamattu_ifadah_3",
+         "kind": "note",
+         "text": {
+          "ar": "بعد الطواف والسعي مع الرمي والحلق يحل لك كل شيء.",
+          "en": "Once Tawaf, Sa'i, the stoning and the haircut are done, nothing is forbidden any more.",
+          "ur": "طواف، سعی، رمی اور حلق مکمل ہونے کے بعد ہر چیز حلال ہو جاتی ہے۔",
+          "id": "Setelah tawaf, sa'i, melontar, dan bercukur selesai, semuanya kembali halal."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "qiran",
+     "name": {
+      "ar": "القِران",
+      "en": "Qiran",
+      "ur": "قِران",
+      "id": "Qiran"
+     },
+     "summary": {
+      "ar": "العمرة والحج بإحرام واحد",
+      "en": "Umrah and Hajj in one ihram",
+      "ur": "عمرہ اور حج ایک احرام میں",
+      "id": "Umrah dan haji dalam satu ihram"
+     },
+     "steps": [
+      {
+       "id": "hajj_miqat",
+       "at": "first",
+       "day": {
+        "ar": "قبل 8 ذي الحجة",
+        "en": "Before 8 Dhul Hijjah",
+        "ur": "8 ذوالحجہ سے پہلے",
+        "id": "Sebelum 8 Zulhijah"
+       },
+       "title": {
+        "ar": "الإحرام بالعمرة والحج معاً",
+        "en": "Enter ihram for Umrah and Hajj together",
+        "ur": "عمرے اور حج کا ایک ساتھ احرام",
+        "id": "Berihram untuk umrah dan haji sekaligus"
+       },
+       "location": {
+        "ar": "الميقات",
+        "en": "The miqat",
+        "ur": "میقات",
+        "id": "Miqat"
+       },
+       "items": [
+        {
+         "id": "qiran_miqat_1",
+         "kind": "do",
+         "text": {
+          "ar": "اغتسل والبس الإحرام، ثم انوِ وقل: «لبيك اللهم عمرة وحجاً».",
+          "en": "Bathe, put on ihram, then make your intention and say “Labbayka Allahumma Umratan wa Hajjan”.",
+          "ur": "غسل کریں، احرام پہنیں، پھر نیت کر کے کہیں: «لبيك اللهم عمرة وحجاً»۔",
+          "id": "Mandi, kenakan ihram, lalu berniat dan ucapkan “Labbaika Allahumma Umratan wa Hajjan”."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_miqat_2",
+         "kind": "note",
+         "text": {
+          "ar": "تبقى على إحرامك حتى يوم النحر.",
+          "en": "You stay in ihram until the Day of Sacrifice.",
+          "ur": "آپ یومِ نحر تک احرام میں رہیں گے۔",
+          "id": "Anda tetap berihram sampai Hari Nahar."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_qudum",
+       "at": "first",
+       "day": {
+        "ar": "قبل 8 ذي الحجة",
+        "en": "Before 8 Dhul Hijjah",
+        "ur": "8 ذوالحجہ سے پہلے",
+        "id": "Sebelum 8 Zulhijah"
+       },
+       "title": {
+        "ar": "طواف القدوم",
+        "en": "Arrival Tawaf",
+        "ur": "طوافِ قدوم",
+        "id": "Tawaf qudum"
+       },
+       "location": {
+        "ar": "المسجد الحرام بمكة المكرمة",
+        "en": "Masjid al-Haram, Makkah",
+        "ur": "مسجد الحرام، مکہ مکرمہ",
+        "id": "Masjidil Haram, Makkah"
+       },
+       "counter": "tawaf",
+       "items": [
+        {
+         "id": "qiran_qudum_1",
+         "kind": "do",
+         "text": {
+          "ar": "طف طواف القدوم سبعة أشواط عند وصولك، ثم صلِّ ركعتين.",
+          "en": "Do the arrival Tawaf, seven circuits, when you reach Makkah, then pray two rak'ahs.",
+          "ur": "مکہ پہنچ کر طوافِ قدوم کے سات چکر لگائیں، پھر دو رکعت پڑھیں۔",
+          "id": "Lakukan tawaf qudum tujuh putaran saat tiba di Makkah, lalu salat dua rakaat."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_qudum_2",
+         "kind": "note",
+         "text": {
+          "ar": "لك أن تسعى سعي الحج الآن، أو تؤخره إلى ما بعد طواف الإفاضة.",
+          "en": "You may do the Sa'i of Hajj now, or leave it until after Tawaf al-Ifadah.",
+          "ur": "آپ حج کی سعی ابھی کر سکتے ہیں یا طوافِ افاضہ کے بعد تک مؤخر کر سکتے ہیں۔",
+          "id": "Anda boleh melakukan sa'i haji sekarang, atau menundanya hingga setelah tawaf ifadah."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_qudum_3",
+         "kind": "avoid",
+         "text": {
+          "ar": "الحلق أو التقصير الآن. ابقَ محرماً حتى يوم النحر.",
+          "en": "Cutting your hair now. Stay in ihram until the Day of Sacrifice.",
+          "ur": "ابھی بال کٹوانا۔ یومِ نحر تک احرام میں رہیں۔",
+          "id": "Memotong rambut sekarang. Tetaplah berihram sampai Hari Nahar."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_qudum_4",
+         "kind": "differ",
+         "text": {
+          "ar": "عند الحنفية يؤدي القارن أولاً طواف العمرة وسعيها، ثم طواف القدوم. اتبع عالم مذهبك.",
+          "en": "In the Hanafi school, a Qiran pilgrim first does the Tawaf and Sa'i of Umrah, then the arrival Tawaf. Follow the scholar of your school.",
+          "ur": "حنفیہ کے نزدیک قارن پہلے عمرے کا طواف اور سعی کرے، پھر طوافِ قدوم۔ اپنے مسلک کے عالم کی پیروی کریں۔",
+          "id": "Menurut mazhab Hanafi, jamaah qiran lebih dahulu melakukan tawaf dan sa'i umrah, lalu tawaf qudum. Ikuti ulama mazhab Anda."
+         },
+         "sources": [
+          "iqa:111312"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_tarwiyah",
+       "at": "replace:hajj_tarwiyah",
+       "day": {
+        "ar": "8 ذو الحجة · يوم التروية",
+        "en": "8 Dhul Hijjah · Yawm al-Tarwiyah",
+        "ur": "8 ذوالحجہ · یوم الترویہ",
+        "id": "8 Zulhijah · Hari Tarwiyah"
+       },
+       "title": {
+        "ar": "التوجه إلى منى وأنت على إحرامك",
+        "en": "Go to Mina, still in ihram",
+        "ur": "احرام ہی کی حالت میں منیٰ روانگی",
+        "id": "Menuju Mina, masih berihram"
+       },
+       "location": {
+        "ar": "مكة المكرمة ← منى",
+        "en": "Makkah to Mina",
+        "ur": "مکہ مکرمہ سے منیٰ",
+        "id": "Makkah ke Mina"
+       },
+       "items": [
+        {
+         "id": "qiran_tarwiyah_1",
+         "kind": "note",
+         "text": {
+          "ar": "أنت محرم من الميقات، فلا تُحرم من جديد.",
+          "en": "You have been in ihram since the miqat, so do not enter it again.",
+          "ur": "آپ میقات سے احرام میں ہیں، اس لیے دوبارہ احرام نہ باندھیں۔",
+          "id": "Anda sudah berihram sejak miqat, jadi tidak perlu berihram lagi."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_tarwiyah_2",
+         "kind": "do",
+         "text": {
+          "ar": "توجه إلى منى قبل الظهر، وصلِّ فيها الظهر والعصر والمغرب والعشاء وفجر التاسع، كل صلاة في وقتها، مع قصر الرباعية.",
+          "en": "Go to Mina before Dhuhr. Pray Dhuhr, Asr, Maghrib, Isha and the Fajr of the 9th there, each at its own time, shortening the four-rak'ah prayers.",
+          "ur": "ظہر سے پہلے منیٰ جائیں۔ وہاں ظہر، عصر، مغرب، عشاء اور 9 تاریخ کی فجر اپنے اپنے وقت پر پڑھیں، چار رکعت والی نمازیں قصر کریں۔",
+          "id": "Berangkatlah ke Mina sebelum Zuhur. Salatlah Zuhur, Asar, Magrib, Isya, dan Subuh tanggal 9 di sana pada waktunya masing-masing, dengan mengqasar salat empat rakaat."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_hady_halq",
+       "at": "replace:hajj_hady_halq",
+       "day": {
+        "ar": "10 ذو الحجة · يوم النحر",
+        "en": "10 Dhul Hijjah · Day of Sacrifice",
+        "ur": "10 ذوالحجہ · یوم النحر",
+        "id": "10 Zulhijah · Hari Nahar"
+       },
+       "title": {
+        "ar": "الهدي ثم الحلق أو التقصير",
+        "en": "Sacrifice, then shave or trim",
+        "ur": "قربانی، پھر حلق یا قصر",
+        "id": "Hadyu, lalu mencukur rambut"
+       },
+       "location": {
+        "ar": "منى",
+        "en": "Mina",
+        "ur": "منیٰ",
+        "id": "Mina"
+       },
+       "items": [
+        {
+         "id": "qiran_hady_halq_1",
+         "kind": "do",
+         "text": {
+          "ar": "تأكد من تنفيذ سند الهدي.",
+          "en": "Make sure your sacrifice voucher has been carried out.",
+          "ur": "اطمینان کر لیں کہ آپ کی قربانی ہو چکی ہے۔",
+          "id": "Pastikan kupon hadyu Anda sudah dilaksanakan."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_hady_halq_2",
+         "kind": "do",
+         "text": {
+          "ar": "احلق رأسك أو قصّر من جميعه، والمرأة تقص قدر أنملة.",
+          "en": "Shave your head or trim all of it. Women trim a fingertip's length.",
+          "ur": "سر منڈوائیں یا پورے سر کے بال چھوٹے کریں۔ عورتیں پور کے برابر کاٹیں۔",
+          "id": "Cukur habis atau pendekkan seluruh rambut. Perempuan memotong seruas jari."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_hady_halq_3",
+         "kind": "note",
+         "text": {
+          "ar": "بعد الرمي والحلق البس ثيابك المعتادة. ويحل لك كل شيء إلا المعاشرة الزوجية.",
+          "en": "After the stoning and the haircut, wear your usual clothes. Everything is allowed again except marital relations.",
+          "ur": "رمی اور حلق کے بعد عام کپڑے پہن لیں۔ ازدواجی تعلق کے سوا سب کچھ جائز ہو جاتا ہے۔",
+          "id": "Setelah melontar dan bercukur, kenakan pakaian biasa. Semua kembali halal kecuali hubungan suami istri."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_ifadah",
+       "at": "replace:hajj_ifadah",
+       "day": {
+        "ar": "10 ذو الحجة · يوم النحر",
+        "en": "10 Dhul Hijjah · Day of Sacrifice",
+        "ur": "10 ذوالحجہ · یوم النحر",
+        "id": "10 Zulhijah · Hari Nahar"
+       },
+       "title": {
+        "ar": "طواف الإفاضة والسعي",
+        "en": "Tawaf al-Ifadah and Sa'i",
+        "ur": "طوافِ افاضہ اور سعی",
+        "id": "Tawaf ifadah dan sa'i"
+       },
+       "location": {
+        "ar": "المسجد الحرام بمكة المكرمة",
+        "en": "Masjid al-Haram, Makkah",
+        "ur": "مسجد الحرام، مکہ مکرمہ",
+        "id": "Masjidil Haram, Makkah"
+       },
+       "counter": "tawaf",
+       "items": [
+        {
+         "id": "qiran_ifadah_1",
+         "kind": "do",
+         "text": {
+          "ar": "طف طواف الإفاضة سبعة أشواط، وهو ركن، ثم صلِّ ركعتين. ويجوز تأخيره إلى أيام التشريق.",
+          "en": "Do Tawaf al-Ifadah, seven circuits, then pray two rak'ahs. It is a pillar of Hajj. You may delay it to the days of Tashreeq.",
+          "ur": "طوافِ افاضہ کے سات چکر لگائیں، یہ رکن ہے، پھر دو رکعت پڑھیں۔ اسے ایامِ تشریق تک مؤخر کرنا جائز ہے۔",
+          "id": "Lakukan tawaf ifadah tujuh putaran, yang merupakan rukun haji, lalu salat dua rakaat. Boleh ditunda ke hari-hari Tasyrik."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_ifadah_2",
+         "kind": "do",
+         "text": {
+          "ar": "اسعَ سعي الحج إن لم تكن سعيت بعد طواف القدوم.",
+          "en": "Do the Sa'i of Hajj if you did not do it after the arrival Tawaf.",
+          "ur": "اگر طوافِ قدوم کے بعد سعی نہیں کی تھی تو اب حج کی سعی کریں۔",
+          "id": "Lakukan sa'i haji jika belum melakukannya setelah tawaf qudum."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "qiran_ifadah_3",
+         "kind": "note",
+         "text": {
+          "ar": "بعد الطواف والسعي مع الرمي والحلق يحل لك كل شيء.",
+          "en": "Once Tawaf, Sa'i, the stoning and the haircut are done, nothing is forbidden any more.",
+          "ur": "طواف، سعی، رمی اور حلق مکمل ہونے کے بعد ہر چیز حلال ہو جاتی ہے۔",
+          "id": "Setelah tawaf, sa'i, melontar, dan bercukur selesai, semuanya kembali halal."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ifrad",
+     "name": {
+      "ar": "الإفراد",
+      "en": "Ifrad",
+      "ur": "افراد",
+      "id": "Ifrad"
+     },
+     "summary": {
+      "ar": "الحج فقط",
+      "en": "Hajj only",
+      "ur": "صرف حج",
+      "id": "Haji saja"
+     },
+     "steps": [
+      {
+       "id": "hajj_miqat",
+       "at": "first",
+       "day": {
+        "ar": "قبل 8 ذي الحجة",
+        "en": "Before 8 Dhul Hijjah",
+        "ur": "8 ذوالحجہ سے پہلے",
+        "id": "Sebelum 8 Zulhijah"
+       },
+       "title": {
+        "ar": "الإحرام بالحج",
+        "en": "Enter ihram for Hajj",
+        "ur": "حج کا احرام",
+        "id": "Berihram untuk haji"
+       },
+       "location": {
+        "ar": "الميقات",
+        "en": "The miqat",
+        "ur": "میقات",
+        "id": "Miqat"
+       },
+       "items": [
+        {
+         "id": "ifrad_miqat_1",
+         "kind": "do",
+         "text": {
+          "ar": "اغتسل والبس الإحرام، ثم انوِ وقل: «لبيك اللهم حجاً».",
+          "en": "Bathe, put on ihram, then make your intention and say “Labbayka Allahumma Hajjan”.",
+          "ur": "غسل کریں، احرام پہنیں، پھر نیت کر کے کہیں: «لبيك اللهم حجاً»۔",
+          "id": "Mandi, kenakan ihram, lalu berniat dan ucapkan “Labbaika Allahumma Hajjan”."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_miqat_2",
+         "kind": "note",
+         "text": {
+          "ar": "تبقى على إحرامك حتى يوم النحر.",
+          "en": "You stay in ihram until the Day of Sacrifice.",
+          "ur": "آپ یومِ نحر تک احرام میں رہیں گے۔",
+          "id": "Anda tetap berihram sampai Hari Nahar."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_qudum",
+       "at": "first",
+       "day": {
+        "ar": "قبل 8 ذي الحجة",
+        "en": "Before 8 Dhul Hijjah",
+        "ur": "8 ذوالحجہ سے پہلے",
+        "id": "Sebelum 8 Zulhijah"
+       },
+       "title": {
+        "ar": "طواف القدوم",
+        "en": "Arrival Tawaf",
+        "ur": "طوافِ قدوم",
+        "id": "Tawaf qudum"
+       },
+       "location": {
+        "ar": "المسجد الحرام بمكة المكرمة",
+        "en": "Masjid al-Haram, Makkah",
+        "ur": "مسجد الحرام، مکہ مکرمہ",
+        "id": "Masjidil Haram, Makkah"
+       },
+       "counter": "tawaf",
+       "items": [
+        {
+         "id": "ifrad_qudum_1",
+         "kind": "do",
+         "text": {
+          "ar": "طف طواف القدوم سبعة أشواط عند وصولك، ثم صلِّ ركعتين.",
+          "en": "Do the arrival Tawaf, seven circuits, when you reach Makkah, then pray two rak'ahs.",
+          "ur": "مکہ پہنچ کر طوافِ قدوم کے سات چکر لگائیں، پھر دو رکعت پڑھیں۔",
+          "id": "Lakukan tawaf qudum tujuh putaran saat tiba di Makkah, lalu salat dua rakaat."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_qudum_2",
+         "kind": "note",
+         "text": {
+          "ar": "لك أن تسعى سعي الحج الآن، أو تؤخره إلى ما بعد طواف الإفاضة.",
+          "en": "You may do the Sa'i of Hajj now, or leave it until after Tawaf al-Ifadah.",
+          "ur": "آپ حج کی سعی ابھی کر سکتے ہیں یا طوافِ افاضہ کے بعد تک مؤخر کر سکتے ہیں۔",
+          "id": "Anda boleh melakukan sa'i haji sekarang, atau menundanya hingga setelah tawaf ifadah."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_qudum_3",
+         "kind": "avoid",
+         "text": {
+          "ar": "الحلق أو التقصير الآن. ابقَ محرماً حتى يوم النحر.",
+          "en": "Cutting your hair now. Stay in ihram until the Day of Sacrifice.",
+          "ur": "ابھی بال کٹوانا۔ یومِ نحر تک احرام میں رہیں۔",
+          "id": "Memotong rambut sekarang. Tetaplah berihram sampai Hari Nahar."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_tarwiyah",
+       "at": "replace:hajj_tarwiyah",
+       "day": {
+        "ar": "8 ذو الحجة · يوم التروية",
+        "en": "8 Dhul Hijjah · Yawm al-Tarwiyah",
+        "ur": "8 ذوالحجہ · یوم الترویہ",
+        "id": "8 Zulhijah · Hari Tarwiyah"
+       },
+       "title": {
+        "ar": "التوجه إلى منى وأنت على إحرامك",
+        "en": "Go to Mina, still in ihram",
+        "ur": "احرام ہی کی حالت میں منیٰ روانگی",
+        "id": "Menuju Mina, masih berihram"
+       },
+       "location": {
+        "ar": "مكة المكرمة ← منى",
+        "en": "Makkah to Mina",
+        "ur": "مکہ مکرمہ سے منیٰ",
+        "id": "Makkah ke Mina"
+       },
+       "items": [
+        {
+         "id": "ifrad_tarwiyah_1",
+         "kind": "note",
+         "text": {
+          "ar": "أنت محرم من الميقات، فلا تُحرم من جديد.",
+          "en": "You have been in ihram since the miqat, so do not enter it again.",
+          "ur": "آپ میقات سے احرام میں ہیں، اس لیے دوبارہ احرام نہ باندھیں۔",
+          "id": "Anda sudah berihram sejak miqat, jadi tidak perlu berihram lagi."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_tarwiyah_2",
+         "kind": "do",
+         "text": {
+          "ar": "توجه إلى منى قبل الظهر، وصلِّ فيها الظهر والعصر والمغرب والعشاء وفجر التاسع، كل صلاة في وقتها، مع قصر الرباعية.",
+          "en": "Go to Mina before Dhuhr. Pray Dhuhr, Asr, Maghrib, Isha and the Fajr of the 9th there, each at its own time, shortening the four-rak'ah prayers.",
+          "ur": "ظہر سے پہلے منیٰ جائیں۔ وہاں ظہر، عصر، مغرب، عشاء اور 9 تاریخ کی فجر اپنے اپنے وقت پر پڑھیں، چار رکعت والی نمازیں قصر کریں۔",
+          "id": "Berangkatlah ke Mina sebelum Zuhur. Salatlah Zuhur, Asar, Magrib, Isya, dan Subuh tanggal 9 di sana pada waktunya masing-masing, dengan mengqasar salat empat rakaat."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_hady_halq",
+       "at": "replace:hajj_hady_halq",
+       "day": {
+        "ar": "10 ذو الحجة · يوم النحر",
+        "en": "10 Dhul Hijjah · Day of Sacrifice",
+        "ur": "10 ذوالحجہ · یوم النحر",
+        "id": "10 Zulhijah · Hari Nahar"
+       },
+       "title": {
+        "ar": "الحلق أو التقصير",
+        "en": "Shave or trim your hair",
+        "ur": "حلق یا قصر",
+        "id": "Mencukur rambut"
+       },
+       "location": {
+        "ar": "منى",
+        "en": "Mina",
+        "ur": "منیٰ",
+        "id": "Mina"
+       },
+       "items": [
+        {
+         "id": "ifrad_hady_halq_1",
+         "kind": "note",
+         "text": {
+          "ar": "لا هدي عليك. ومن أراد التطوع فله أجره.",
+          "en": "No sacrifice is due. You may offer one voluntarily.",
+          "ur": "آپ پر قربانی لازم نہیں۔ نفلی قربانی کر سکتے ہیں۔",
+          "id": "Tidak wajib hadyu. Anda boleh menyembelih secara sukarela."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_hady_halq_2",
+         "kind": "do",
+         "text": {
+          "ar": "احلق رأسك أو قصّر من جميعه، والمرأة تقص قدر أنملة.",
+          "en": "Shave your head or trim all of it. Women trim a fingertip's length.",
+          "ur": "سر منڈوائیں یا پورے سر کے بال چھوٹے کریں۔ عورتیں پور کے برابر کاٹیں۔",
+          "id": "Cukur habis atau pendekkan seluruh rambut. Perempuan memotong seruas jari."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_hady_halq_3",
+         "kind": "note",
+         "text": {
+          "ar": "بعد الرمي والحلق البس ثيابك المعتادة. ويحل لك كل شيء إلا المعاشرة الزوجية.",
+          "en": "After the stoning and the haircut, wear your usual clothes. Everything is allowed again except marital relations.",
+          "ur": "رمی اور حلق کے بعد عام کپڑے پہن لیں۔ ازدواجی تعلق کے سوا سب کچھ جائز ہو جاتا ہے۔",
+          "id": "Setelah melontar dan bercukur, kenakan pakaian biasa. Semua kembali halal kecuali hubungan suami istri."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      },
+      {
+       "id": "hajj_ifadah",
+       "at": "replace:hajj_ifadah",
+       "day": {
+        "ar": "10 ذو الحجة · يوم النحر",
+        "en": "10 Dhul Hijjah · Day of Sacrifice",
+        "ur": "10 ذوالحجہ · یوم النحر",
+        "id": "10 Zulhijah · Hari Nahar"
+       },
+       "title": {
+        "ar": "طواف الإفاضة والسعي",
+        "en": "Tawaf al-Ifadah and Sa'i",
+        "ur": "طوافِ افاضہ اور سعی",
+        "id": "Tawaf ifadah dan sa'i"
+       },
+       "location": {
+        "ar": "المسجد الحرام بمكة المكرمة",
+        "en": "Masjid al-Haram, Makkah",
+        "ur": "مسجد الحرام، مکہ مکرمہ",
+        "id": "Masjidil Haram, Makkah"
+       },
+       "counter": "tawaf",
+       "items": [
+        {
+         "id": "ifrad_ifadah_1",
+         "kind": "do",
+         "text": {
+          "ar": "طف طواف الإفاضة سبعة أشواط، وهو ركن، ثم صلِّ ركعتين. ويجوز تأخيره إلى أيام التشريق.",
+          "en": "Do Tawaf al-Ifadah, seven circuits, then pray two rak'ahs. It is a pillar of Hajj. You may delay it to the days of Tashreeq.",
+          "ur": "طوافِ افاضہ کے سات چکر لگائیں، یہ رکن ہے، پھر دو رکعت پڑھیں۔ اسے ایامِ تشریق تک مؤخر کرنا جائز ہے۔",
+          "id": "Lakukan tawaf ifadah tujuh putaran, yang merupakan rukun haji, lalu salat dua rakaat. Boleh ditunda ke hari-hari Tasyrik."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_ifadah_2",
+         "kind": "do",
+         "text": {
+          "ar": "اسعَ سعي الحج إن لم تكن سعيت بعد طواف القدوم.",
+          "en": "Do the Sa'i of Hajj if you did not do it after the arrival Tawaf.",
+          "ur": "اگر طوافِ قدوم کے بعد سعی نہیں کی تھی تو اب حج کی سعی کریں۔",
+          "id": "Lakukan sa'i haji jika belum melakukannya setelah tawaf qudum."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        },
+        {
+         "id": "ifrad_ifadah_3",
+         "kind": "note",
+         "text": {
+          "ar": "بعد الطواف والسعي مع الرمي والحلق يحل لك كل شيء.",
+          "en": "Once Tawaf, Sa'i, the stoning and the haircut are done, nothing is forbidden any more.",
+          "ur": "طواف، سعی، رمی اور حلق مکمل ہونے کے بعد ہر چیز حلال ہو جاتی ہے۔",
+          "id": "Setelah tawaf, sa'i, melontar, dan bercukur selesai, semuanya kembali halal."
+         },
+         "sources": [
+          "moh_hajj"
+         ],
+         "review": {}
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "miqat",
+   "icon": "miqat",
+   "title": {
+    "ar": "المواقيت",
+    "en": "Where to enter ihram",
+    "ur": "میقات",
+    "id": "Miqat"
+   },
+   "intro": {
+    "ar": "أين تُحرم، ومن أي طريق.",
+    "en": "Which miqat is yours, by road or by air.",
+    "ur": "احرام کہاں سے باندھیں، سڑک سے یا ہوائی جہاز سے۔",
+    "id": "Tempat berihram, lewat darat atau udara."
+   },
+   "sections": [
+    {
+     "id": "which",
+     "title": {
+      "ar": "أي المواقيت ميقاتك؟",
+      "en": "Which miqat is yours",
+      "ur": "آپ کا میقات کون سا ہے؟",
+      "id": "Miqat Anda yang mana"
+     },
+     "drawing": "miqats",
+     "caption": {
+      "id": "miqat_which_drawing",
+      "kind": "note",
+      "text": {
+       "ar": "المواقيت حول مكة والمسافة إليها بالكيلومتر. الرسم تقريبي.",
+       "en": "The miqats around Makkah, with the distance to it in km. Not to scale.",
+       "ur": "مکہ کے گرد میقات اور مکہ تک فاصلہ کلومیٹر میں۔ پیمانے کے مطابق نہیں۔",
+       "id": "Miqat di sekitar Makkah dan jaraknya dalam km. Tidak sesuai skala."
+      },
+      "sources": [
+       "moh_ihram"
+      ],
+      "review": {}
+     },
+     "items": [
+      {
+       "id": "miqat_which_1",
+       "kind": "note",
+       "text": {
+        "ar": "ذو الحليفة (أبيار علي): للقادم من المدينة. نحو 420 كم من مكة.",
+        "en": "Dhul Hulayfah (Abyar Ali): if you come from Madinah. About 420 km from Makkah.",
+        "ur": "ذوالحلیفہ (ابیار علی): مدینہ سے آنے والوں کے لیے۔ مکہ سے تقریباً 420 کلومیٹر۔",
+        "id": "Dzulhulaifah (Bir Ali): bagi yang datang dari Madinah. Sekitar 420 km dari Makkah."
+       },
+       "sources": [
+        "bukhari:1524",
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_which_2",
+       "kind": "note",
+       "text": {
+        "ar": "الجحفة: للقادم من جهة الشام ومصر والمغرب، ويُحرم الناس اليوم من رابغ القريبة منها. نحو 187 كم.",
+        "en": "Al-Juhfah: if you come from the direction of Syria, Egypt or North Africa. Pilgrims now enter ihram at nearby Rabigh. About 187 km.",
+        "ur": "جحفہ: شام، مصر اور شمالی افریقہ کی طرف سے آنے والوں کے لیے۔ آج کل لوگ قریبی مقام رابغ سے احرام باندھتے ہیں۔ تقریباً 187 کلومیٹر۔",
+        "id": "Al-Juhfah: bagi yang datang dari arah Syam, Mesir, atau Afrika Utara. Kini jamaah berihram di Rabigh yang berdekatan. Sekitar 187 km."
+       },
+       "sources": [
+        "bukhari:1524",
+        "moh_ihram",
+        "saudipedia"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_which_3",
+       "kind": "note",
+       "text": {
+        "ar": "قرن المنازل (السيل الكبير): للقادم من نجد والخليج. نحو 94 كم.",
+        "en": "Qarn al-Manazil (As-Sayl al-Kabir): if you come from Najd or the Gulf. About 94 km.",
+        "ur": "قرن المنازل (السیل الکبیر): نجد اور خلیج سے آنے والوں کے لیے۔ تقریباً 94 کلومیٹر۔",
+        "id": "Qarnul Manazil (As-Sail Al-Kabir): bagi yang datang dari Najd atau kawasan Teluk. Sekitar 94 km."
+       },
+       "sources": [
+        "bukhari:1524",
+        "moh_ihram",
+        "saudipedia"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_which_4",
+       "kind": "note",
+       "text": {
+        "ar": "ذات عرق: للقادم من العراق. نحو 92 كم.",
+        "en": "Dhat Irq: if you come from Iraq. About 92 km.",
+        "ur": "ذات عرق: عراق سے آنے والوں کے لیے۔ تقریباً 92 کلومیٹر۔",
+        "id": "Dzatu Irq: bagi yang datang dari Irak. Sekitar 92 km."
+       },
+       "sources": [
+        "bukhari:1531",
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_which_5",
+       "kind": "note",
+       "text": {
+        "ar": "يلملم: للقادم من اليمن وجنوب المملكة. نحو 115 كم.",
+        "en": "Yalamlam: if you come from Yemen or the south of Saudi Arabia. About 115 km.",
+        "ur": "یلملم: یمن اور سعودی عرب کے جنوب سے آنے والوں کے لیے۔ تقریباً 115 کلومیٹر۔",
+        "id": "Yalamlam: bagi yang datang dari Yaman atau selatan Arab Saudi. Sekitar 115 km."
+       },
+       "sources": [
+        "bukhari:1524",
+        "moh_ihram",
+        "saudipedia"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_which_6",
+       "kind": "do",
+       "text": {
+        "ar": "من مرّ بميقات غير ميقات بلده وهو يريد الحج أو العمرة أحرم منه.",
+        "en": "If your road to Hajj or Umrah passes a miqat that is not your own country's, enter ihram there.",
+        "ur": "حج یا عمرے کے لیے جاتے ہوئے اگر آپ کسی دوسرے علاقے کے میقات سے گزریں تو وہیں سے احرام باندھیں۔",
+        "id": "Jika perjalanan haji atau umrah Anda melewati miqat yang bukan miqat negeri Anda, berihramlah di sana."
+       },
+       "sources": [
+        "bukhari:1524"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "fly",
+     "title": {
+      "ar": "إذا سافرت بالطائرة",
+      "en": "If you travel by plane",
+      "ur": "اگر آپ ہوائی جہاز سے جائیں",
+      "id": "Jika naik pesawat"
+     },
+     "items": [
+      {
+       "id": "miqat_fly_1",
+       "kind": "do",
+       "text": {
+        "ar": "البس ثياب الإحرام قبل الصعود أو في الطائرة، وانوِ ولبِّ عند محاذاة الميقات. وتُعلن شركات الطيران المتجهة إلى جدة ذلك عادةً.",
+        "en": "Put on your ihram clothes before boarding or on the plane, then make your intention and say the Talbiyah when the plane is level with the miqat. Airlines flying to Jeddah usually announce it.",
+        "ur": "احرام کا لباس جہاز میں سوار ہونے سے پہلے یا جہاز میں پہن لیں، اور جب جہاز میقات کے برابر پہنچے تو نیت کریں اور تلبیہ پڑھیں۔ جدہ جانے والی ایئرلائنز عموماً اس کا اعلان کرتی ہیں۔",
+        "id": "Kenakan pakaian ihram sebelum naik atau di dalam pesawat, lalu berniat dan bertalbiyah saat pesawat sejajar dengan miqat. Maskapai tujuan Jeddah biasanya mengumumkannya."
+       },
+       "sources": [
+        "moh_ihram",
+        "iqa:33738"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_fly_2",
+       "kind": "differ",
+       "text": {
+        "ar": "الإحرام من جدة: قرر مجمع الفقه الإسلامي الدولي أن الإحرام من المواقيت يلزم القادم جواً أيضاً، وأفتى مجلس العلماء الإندونيسي بصحة الإحرام من مطار جدة. اسأل مفتي حملتك قبل السفر.",
+        "en": "Entering ihram at Jeddah: the International Islamic Fiqh Academy holds that the miqats bind air travellers too, while the Indonesian Council of Ulama (MUI) accepts Jeddah airport as a miqat. Ask your group's scholar before you fly.",
+        "ur": "جدہ سے احرام: بین الاقوامی اسلامی فقہ اکیڈمی کے نزدیک ہوائی مسافر بھی میقات کے پابند ہیں، جبکہ انڈونیشیا کی مجلس علماء (MUI) جدہ ایئرپورٹ کو میقات مانتی ہے۔ سفر سے پہلے اپنے گروپ کے عالم سے پوچھ لیں۔",
+        "id": "Berihram di Jeddah: Akademi Fikih Islam Internasional menetapkan bahwa miqat juga berlaku bagi penumpang pesawat, sedangkan MUI mengesahkan bandara Jeddah sebagai miqat. Tanyakan kepada pembimbing Anda sebelum terbang."
+       },
+       "sources": [
+        "iifa",
+        "mui"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_fly_3",
+       "kind": "do",
+       "text": {
+        "ar": "إن جاوزت الميقات بلا إحرام فارجع إليه وأحرم منه. فإن لم ترجع فعليك عند جمهور العلماء ذبيحة في مكة توزع على فقرائها.",
+        "en": "If you passed the miqat without ihram, go back and enter ihram there. If you do not, most scholars require a sacrifice in Makkah, given to its poor.",
+        "ur": "اگر آپ احرام کے بغیر میقات سے گزر گئے تو واپس جا کر وہیں سے احرام باندھیں۔ واپس نہ جانے پر جمہور علماء کے نزدیک مکہ میں قربانی لازم ہے جو وہاں کے فقراء میں تقسیم ہو۔",
+        "id": "Jika Anda melewati miqat tanpa ihram, kembalilah dan berihramlah di sana. Jika tidak, mayoritas ulama mewajibkan menyembelih dam di Makkah untuk fakir miskinnya."
+       },
+       "sources": [
+        "iqa:33738"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "near",
+     "title": {
+      "ar": "إذا كنت داخل المواقيت",
+      "en": "If you are already inside the miqats",
+      "ur": "اگر آپ میقات کے اندر ہیں",
+      "id": "Jika Anda sudah berada di dalam batas miqat"
+     },
+     "items": [
+      {
+       "id": "miqat_near_1",
+       "kind": "do",
+       "text": {
+        "ar": "في مكة: للعمرة اخرج إلى أقرب مكان خارج الحرم، مثل مسجد عائشة. وللحج أحرم من مكانك.",
+        "en": "In Makkah: for Umrah, go to the nearest place outside the Haram boundary, such as Masjid Aisha. For Hajj, enter ihram where you are staying.",
+        "ur": "مکہ میں: عمرے کے لیے حدودِ حرم سے باہر قریب ترین جگہ جائیں، جیسے مسجد عائشہ۔ حج کے لیے اپنی قیام گاہ ہی سے احرام باندھیں۔",
+        "id": "Di Makkah: untuk umrah, pergilah ke tempat terdekat di luar batas Tanah Haram, seperti Masjid Aisyah. Untuk haji, berihramlah dari tempat Anda menginap."
+       },
+       "sources": [
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "miqat_near_2",
+       "kind": "do",
+       "text": {
+        "ar": "بين الميقات ومكة: أحرم من مكانك للحج أو العمرة.",
+        "en": "Between a miqat and Makkah: enter ihram from where you are, for Hajj or Umrah.",
+        "ur": "میقات اور مکہ کے درمیان: حج ہو یا عمرہ، اپنی جگہ ہی سے احرام باندھیں۔",
+        "id": "Antara miqat dan Makkah: berihramlah dari tempat Anda, baik untuk haji maupun umrah."
+       },
+       "sources": [
+        "bukhari:1524",
+        "moh_ihram"
+       ],
+       "review": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ihram",
+   "icon": "ihram",
+   "title": {
+    "ar": "محظورات الإحرام",
+    "en": "What ihram forbids",
+    "ur": "احرام کی پابندیاں",
+    "id": "Larangan ihram"
+   },
+   "intro": {
+    "ar": "ما يُمنع، وما لا بأس به، وماذا تفعل إن أخطأت.",
+    "en": "What to avoid, what is fine, and what to do if you slip.",
+    "ur": "کیا منع ہے، کیا جائز ہے، اور غلطی ہو جائے تو کیا کریں۔",
+    "id": "Yang dilarang, yang boleh, dan yang dilakukan jika melanggar."
+   },
+   "sections": [
+    {
+     "id": "enter",
+     "title": {
+      "ar": "الدخول في الإحرام",
+      "en": "Entering ihram",
+      "ur": "احرام میں داخل ہونا",
+      "id": "Memulai ihram"
+     },
+     "items": [
+      {
+       "id": "ihram_enter_1",
+       "kind": "do",
+       "text": {
+        "ar": "اغتسل، وتطيّب في بدنك لا في ثياب الإحرام، قبل أن تنوي.",
+        "en": "Bathe, and put perfume on your body, not on the ihram clothes, before you make the intention.",
+        "ur": "نیت سے پہلے غسل کریں اور خوشبو بدن پر لگائیں، احرام کے کپڑوں پر نہیں۔",
+        "id": "Mandilah, dan pakailah wewangian di badan, bukan di kain ihram, sebelum berniat."
+       },
+       "sources": [
+        "moh_hajj",
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_enter_2",
+       "kind": "note",
+       "text": {
+        "ar": "يبدأ الإحرام بالنية والتلبية لا بمجرد اللباس. قل: «لبيك اللهم عمرة» أو «لبيك اللهم حجاً».",
+        "en": "Ihram begins with the intention and the Talbiyah, not with the clothes alone. Say “Labbayka Allahumma Umrah” or “Labbayka Allahumma Hajjan”.",
+        "ur": "احرام صرف لباس سے نہیں بلکہ نیت اور تلبیہ سے شروع ہوتا ہے۔ کہیں: «لبيك اللهم عمرة» یا «لبيك اللهم حجاً»۔",
+        "id": "Ihram dimulai dengan niat dan talbiyah, bukan sekadar pakaian. Ucapkan “Labbaika Allahumma umratan” atau “Labbaika Allahumma hajjan”."
+       },
+       "sources": [
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_enter_3",
+       "kind": "do",
+       "text": {
+        "ar": "إن خفت ألا تتم نسكك لمرض أو عذر فاشترط: «فإن حبسني حابس فمحلي حيث حبستني». فإن مُنعت تحللت ولا شيء عليك.",
+        "en": "If you fear illness or another obstacle may stop you, add: “Fa in habasani habis fa mahilli haythu habastani” (if something holds me back, I leave ihram where I am held). You may then leave ihram without a penalty.",
+        "ur": "اگر بیماری یا کسی رکاوٹ کا اندیشہ ہو تو یہ شرط لگا لیں: «فإن حبسني حابس فمحلي حيث حبستني» (اگر کوئی رکاوٹ آئی تو میں وہیں احرام کھول دوں گا)۔ پھر رکاوٹ پر آپ بغیر کسی جرمانے کے احرام کھول سکتے ہیں۔",
+        "id": "Jika khawatir terhalang oleh sakit atau uzur, tambahkan: “Fa in habasani habis fa mahilli haitsu habastani” (jika ada yang menghalangiku, tempat tahallulku adalah di mana aku terhalang). Anda lalu boleh keluar dari ihram tanpa denda."
+       },
+       "sources": [
+        "moh_ihram"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "all",
+     "title": {
+      "ar": "ممنوع على الجميع",
+      "en": "Not allowed for anyone",
+      "ur": "سب کے لیے منع",
+      "id": "Dilarang bagi semua"
+     },
+     "items": [
+      {
+       "id": "ihram_all_1",
+       "kind": "avoid",
+       "text": {
+        "ar": "حلق الشعر أو قصه، وتقليم الأظافر.",
+        "en": "Shaving or cutting hair, and cutting nails.",
+        "ur": "بال مونڈنا یا کاٹنا، اور ناخن کاٹنا۔",
+        "id": "Mencukur atau memotong rambut, dan memotong kuku."
+       },
+       "sources": [
+        "quran:2:196",
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_all_2",
+       "kind": "avoid",
+       "text": {
+        "ar": "الطيب بعد الإحرام، في البدن أو الثوب أو الطعام.",
+        "en": "Perfume after entering ihram: on the body, on clothes or in food.",
+        "ur": "احرام کے بعد خوشبو: بدن پر، کپڑوں پر یا کھانے میں۔",
+        "id": "Wewangian setelah berihram: di badan, pakaian, atau makanan."
+       },
+       "sources": [
+        "iqa:11356",
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_all_3",
+       "kind": "avoid",
+       "text": {
+        "ar": "الجماع والمباشرة بشهوة.",
+        "en": "Sexual intercourse and intimate touch.",
+        "ur": "ہم بستری اور شہوت کے ساتھ چھونا۔",
+        "id": "Hubungan suami istri dan sentuhan bersyahwat."
+       },
+       "sources": [
+        "quran:2:197",
+        "iqa:11356"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_all_4",
+       "kind": "avoid",
+       "text": {
+        "ar": "عقد الزواج.",
+        "en": "Making a marriage contract.",
+        "ur": "نکاح کرنا۔",
+        "id": "Melakukan akad nikah."
+       },
+       "sources": [
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_all_5",
+       "kind": "avoid",
+       "text": {
+        "ar": "صيد البر.",
+        "en": "Hunting land animals.",
+        "ur": "خشکی کے جانوروں کا شکار۔",
+        "id": "Berburu hewan darat."
+       },
+       "sources": [
+        "quran:5:95",
+        "moh_ihram"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "men",
+     "title": {
+      "ar": "على الرجال خاصة",
+      "en": "For men",
+      "ur": "مردوں کے لیے",
+      "id": "Khusus laki-laki"
+     },
+     "items": [
+      {
+       "id": "ihram_men_1",
+       "kind": "avoid",
+       "text": {
+        "ar": "ما فُصّل على البدن كالقميص والسراويل. وليس المقصود كل ما فيه خياطة، فالإزار المرقّع لا بأس به.",
+        "en": "Clothes shaped to the body, such as shirts and trousers. It is the shape that matters, not every stitch: a patched wrap is fine.",
+        "ur": "جسم کے مطابق سلا ہوا لباس جیسے قمیص اور شلوار۔ مراد ہر سلائی نہیں: پیوند لگی چادر میں کوئی حرج نہیں۔",
+        "id": "Pakaian yang dibentuk mengikuti badan, seperti kemeja dan celana. Yang dimaksud adalah bentuknya, bukan setiap jahitan: kain yang bertambal boleh dipakai."
+       },
+       "sources": [
+        "bukhari:1838",
+        "iqa:11356"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_men_2",
+       "kind": "avoid",
+       "text": {
+        "ar": "تغطية الرأس بعمامة أو طاقية ونحوهما.",
+        "en": "Covering the head with a cap, turban or the like.",
+        "ur": "ٹوپی، عمامہ وغیرہ سے سر ڈھانپنا۔",
+        "id": "Menutup kepala dengan peci, serban, dan sejenisnya."
+       },
+       "sources": [
+        "bukhari:1838",
+        "moh_ihram"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "women",
+     "title": {
+      "ar": "على النساء خاصة",
+      "en": "For women",
+      "ur": "عورتوں کے لیے",
+      "id": "Khusus perempuan"
+     },
+     "items": [
+      {
+       "id": "ihram_women_1",
+       "kind": "avoid",
+       "text": {
+        "ar": "النقاب والقفازان.",
+        "en": "The niqab and gloves.",
+        "ur": "نقاب اور دستانے۔",
+        "id": "Cadar (niqab) dan sarung tangan."
+       },
+       "sources": [
+        "bukhari:1838",
+        "moh_ihram"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "fine",
+     "title": {
+      "ar": "لا بأس به",
+      "en": "These are fine",
+      "ur": "ان میں کوئی حرج نہیں",
+      "id": "Ini diperbolehkan"
+     },
+     "items": [
+      {
+       "id": "ihram_fine_1",
+       "kind": "do",
+       "text": {
+        "ar": "الاستحمام، وتضميد الجروح، ولبس النعال والحزام.",
+        "en": "Washing, bandaging a wound, wearing sandals and a belt.",
+        "ur": "نہانا، زخم پر پٹی باندھنا، چپل اور بیلٹ پہننا۔",
+        "id": "Mandi, membalut luka, memakai sandal dan ikat pinggang."
+       },
+       "sources": [
+        "moh_ihram"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_fine_2",
+       "kind": "do",
+       "text": {
+        "ar": "تبديل ثياب الإحرام بأخرى يجوز لبسها في الإحرام.",
+        "en": "Changing into other clothes that ihram allows.",
+        "ur": "احرام میں جائز دوسرے کپڑے بدل لینا۔",
+        "id": "Berganti dengan pakaian lain yang boleh dipakai saat ihram."
+       },
+       "sources": [
+        "iqa:33738"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "broke",
+     "title": {
+      "ar": "إذا وقعت في محظور",
+      "en": "If you break one of these",
+      "ur": "اگر کوئی ممنوع کام ہو جائے",
+      "id": "Jika Anda melanggarnya"
+     },
+     "items": [
+      {
+       "id": "ihram_broke_1",
+       "kind": "do",
+       "text": {
+        "ar": "توقف عنه فور تذكرك أو علمك، وأزل أثره، كأن تغسل الطيب أو تكشف رأسك.",
+        "en": "Stop as soon as you remember or learn of it, and undo it: wash off the perfume, uncover your head.",
+        "ur": "یاد آتے ہی یا معلوم ہوتے ہی رک جائیں اور اس کا اثر دور کریں: خوشبو دھو لیں، سر کھول لیں۔",
+        "id": "Berhentilah begitu Anda ingat atau tahu, lalu hilangkan bekasnya: cuci wewangian itu, buka penutup kepala."
+       },
+       "sources": [
+        "iqa:11356"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_broke_2",
+       "kind": "differ",
+       "text": {
+        "ar": "النسيان أو الجهل: على المفتى به عند الشافعية وغيرهم لا فدية في اللباس والطيب، وعند الحنفية قد تلزم الكفارة ولو بلا قصد. اسأل عالماً بمذهبك.",
+        "en": "Forgetting or not knowing: in the Shafi'i school and others nothing is owed for clothing or perfume, while in the Hanafi school an expiation can be due even without intent. Ask a scholar of your school.",
+        "ur": "بھول یا لاعلمی: شافعیہ اور دیگر کے نزدیک لباس اور خوشبو پر کچھ لازم نہیں، جبکہ حنفیہ کے نزدیک بلا ارادہ بھی کفارہ لازم ہو سکتا ہے۔ اپنے مسلک کے عالم سے پوچھیں۔",
+        "id": "Lupa atau tidak tahu: menurut mazhab Syafi'i dan lainnya tidak ada denda untuk pakaian dan wewangian, sedangkan menurut mazhab Hanafi denda bisa tetap wajib meski tidak sengaja. Tanyakan kepada ulama mazhab Anda."
+       },
+       "sources": [
+        "dai:8125",
+        "iqa:11356",
+        "sg"
+       ],
+       "review": {}
+      },
+      {
+       "id": "ihram_broke_3",
+       "kind": "note",
+       "text": {
+        "ar": "من احتاج إلى حلق رأسه لمرض أو أذى فله ذلك، وعليه فدية يختارها: صيام ثلاثة أيام، أو إطعام ستة مساكين، أو ذبح شاة.",
+        "en": "If illness or discomfort forces you to shave your head, you may, and you choose one: fast three days, feed six poor people, or sacrifice a sheep.",
+        "ur": "اگر بیماری یا تکلیف کی وجہ سے سر منڈوانا پڑے تو اجازت ہے، اور فدیہ میں ایک چیز چنیں: تین دن کے روزے، چھ مسکینوں کو کھانا، یا ایک بکری کی قربانی۔",
+        "id": "Jika sakit atau gangguan memaksa Anda mencukur kepala, itu boleh, dan pilihlah satu fidyah: puasa tiga hari, memberi makan enam orang miskin, atau menyembelih seekor kambing."
+       },
+       "sources": [
+        "quran:2:196",
+        "bukhari:1814"
+       ],
+       "review": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tawaf_sai",
+   "icon": "walk",
+   "title": {
+    "ar": "الطواف والسعي بالرسم",
+    "en": "Tawaf and Sa'i, drawn",
+    "ur": "طواف اور سعی، تصویر کے ساتھ",
+    "id": "Tawaf dan sa'i bergambar"
+   },
+   "intro": {
+    "ar": "من أين تبدأ، وأي اتجاه، وكيف تعد.",
+    "en": "Where to start, which way to walk, and how to count.",
+    "ur": "کہاں سے شروع کریں، کس طرف چلیں، اور کیسے گنیں۔",
+    "id": "Mulai dari mana, ke arah mana, dan cara menghitung."
+   },
+   "sections": [
+    {
+     "id": "tawaf",
+     "title": {
+      "ar": "الطواف: سبعة أشواط",
+      "en": "Tawaf: seven circuits",
+      "ur": "طواف: سات چکر",
+      "id": "Tawaf: tujuh putaran"
+     },
+     "drawing": "tawaf",
+     "caption": {
+      "id": "tawaf_sai_tawaf_drawing",
+      "kind": "note",
+      "text": {
+       "ar": "الطواف من أعلى: ابدأ من الحجر الأسود والكعبة عن يسارك، عكس اتجاه عقارب الساعة، من خارج الحِجر.",
+       "en": "Tawaf from above: start at the Black Stone with the Kaaba on your left and walk anticlockwise, outside the Hijr.",
+       "ur": "طواف اوپر سے: حجر اسود سے شروع کریں، کعبہ بائیں ہاتھ، گھڑی کی الٹی سمت میں، حطیم کے باہر سے۔",
+       "id": "Tawaf dari atas: mulai dari Hajar Aswad dengan Ka'bah di sebelah kiri, berlawanan arah jarum jam, di luar Hijr."
+      },
+      "sources": [
+       "moh_hajj",
+       "iqa:31819",
+       "bukhari:1584"
+      ],
+      "review": {}
+     },
+     "items": [
+      {
+       "id": "tawaf_sai_tawaf_1",
+       "kind": "do",
+       "text": {
+        "ar": "ابدأ من محاذاة الحجر الأسود، والكعبة عن يسارك، وانتهِ عنده.",
+        "en": "Start level with the Black Stone, keep the Kaaba on your left, and finish there.",
+        "ur": "حجر اسود کے برابر سے شروع کریں، کعبہ کو بائیں ہاتھ رکھیں، اور وہیں ختم کریں۔",
+        "id": "Mulailah sejajar dengan Hajar Aswad, dengan Ka'bah di sebelah kiri Anda, dan akhiri di sana."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:31819"
+       ],
+       "review": {}
+      },
+      {
+       "id": "tawaf_sai_tawaf_2",
+       "kind": "do",
+       "text": {
+        "ar": "طُف من وراء الحِجر، فهو من الكعبة.",
+        "en": "Walk around the outside of the Hijr: it is part of the Kaaba.",
+        "ur": "حطیم کے باہر سے چکر لگائیں، کیونکہ وہ کعبہ کا حصہ ہے۔",
+        "id": "Berjalanlah di luar Hijr Ismail, karena ia bagian dari Ka'bah."
+       },
+       "sources": [
+        "bukhari:1584",
+        "iqa:204827"
+       ],
+       "review": {}
+      },
+      {
+       "id": "tawaf_sai_tawaf_3",
+       "kind": "do",
+       "text": {
+        "ar": "بين الركن اليماني والحجر الأسود قل: ﴿ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار﴾. وادعُ في الباقي بما شئت.",
+        "en": "Between the Yemeni Corner and the Black Stone, say “Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina adhaban-nar”. Elsewhere, make any dua you wish.",
+        "ur": "رکنِ یمانی اور حجر اسود کے درمیان پڑھیں: ﴿ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار﴾۔ باقی طواف میں جو دعا چاہیں مانگیں۔",
+        "id": "Antara Rukun Yamani dan Hajar Aswad, bacalah “Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina 'adzaban-nar”. Selebihnya, berdoalah apa saja."
+       },
+       "sources": [
+        "quran:2:201",
+        "iqa:34644"
+       ],
+       "review": {}
+      },
+      {
+       "id": "tawaf_sai_tawaf_4",
+       "kind": "note",
+       "text": {
+        "ar": "للرجال في طواف العمرة وطواف القدوم: كشف الكتف الأيمن في الطواف كله، والإسراع في الأشواط الثلاثة الأولى إن تيسر.",
+        "en": "For men, in the Tawaf of Umrah or arrival: keep the right shoulder uncovered throughout, and walk briskly in the first three circuits if there is room.",
+        "ur": "مردوں کے لیے، عمرے کے طواف اور طوافِ قدوم میں: پورے طواف میں دایاں کندھا کھلا رکھیں، اور جگہ ہو تو پہلے تین چکروں میں تیز چلیں۔",
+        "id": "Bagi laki-laki, pada tawaf umrah atau tawaf qudum: buka bahu kanan sepanjang tawaf, dan berjalanlah cepat pada tiga putaran pertama jika memungkinkan."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:31819"
+       ],
+       "review": {}
+      },
+      {
+       "id": "tawaf_sai_tawaf_5",
+       "kind": "do",
+       "text": {
+        "ar": "بعد الشوط السابع غطِّ كتفك وصلِّ ركعتين.",
+        "en": "After the seventh circuit, cover your shoulder and pray two rak'ahs.",
+        "ur": "ساتویں چکر کے بعد کندھا ڈھانپ لیں اور دو رکعت پڑھیں۔",
+        "id": "Setelah putaran ketujuh, tutup kembali bahu Anda dan salatlah dua rakaat."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:31819"
+       ],
+       "review": {}
+      },
+      {
+       "id": "tawaf_sai_tawaf_6",
+       "kind": "note",
+       "text": {
+        "ar": "إن شككت في العدد فابنِ على الأقل، فهو الأحوط. ومن العلماء من يأخذ بما يغلب على ظنه.",
+        "en": "If you lose count, go by the lower number, which is the safer course. Some scholars let you go by what you think most likely.",
+        "ur": "اگر گنتی میں شک ہو تو کم عدد مانیں، اسی میں احتیاط ہے۔ بعض علماء غالب گمان پر عمل کی اجازت دیتے ہیں۔",
+        "id": "Jika ragu jumlahnya, ambil jumlah yang lebih sedikit, karena itu lebih aman. Sebagian ulama membolehkan mengikuti dugaan terkuat."
+       },
+       "sources": [
+        "iqa:192991"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "sai",
+     "title": {
+      "ar": "السعي: سبعة أشواط",
+      "en": "Sa'i: seven laps",
+      "ur": "سعی: سات چکر",
+      "id": "Sa'i: tujuh kali"
+     },
+     "drawing": "sai",
+     "caption": {
+      "id": "tawaf_sai_sai_drawing",
+      "kind": "note",
+      "text": {
+       "ar": "السعي: كل سطر شوط. تبدأ من الصفا وينتهي السابع عند المروة. يسرع الرجال في الجزء الأخضر.",
+       "en": "Sa'i: each line is one lap. Start at Safa, and the seventh ends at Marwah. Men walk fast in the green part.",
+       "ur": "سعی: ہر لکیر ایک چکر ہے۔ صفا سے شروع کریں، ساتواں مروہ پر ختم ہوتا ہے۔ سبز حصے میں مرد تیز چلیں۔",
+       "id": "Sa'i: tiap garis adalah satu kali. Mulai dari Shafa, yang ketujuh berakhir di Marwah. Laki-laki berjalan cepat di bagian hijau."
+      },
+      "sources": [
+       "moh_hajj",
+       "quran:2:158"
+      ],
+      "review": {}
+     },
+     "items": [
+      {
+       "id": "tawaf_sai_sai_1",
+       "kind": "do",
+       "text": {
+        "ar": "ابدأ بالصفا كما بدأ به النبي ﷺ.",
+        "en": "Start at Safa, as the Prophet ﷺ did.",
+        "ur": "صفا سے شروع کریں، جیسے نبی ﷺ نے کیا۔",
+        "id": "Mulailah dari Shafa, sebagaimana Nabi ﷺ."
+       },
+       "sources": [
+        "quran:2:158",
+        "muslim:1218a"
+       ],
+       "review": {}
+      },
+      {
+       "id": "tawaf_sai_sai_2",
+       "kind": "note",
+       "text": {
+        "ar": "الذهاب من الصفا إلى المروة شوط، والرجوع شوط ثانٍ. فينتهي السابع عند المروة.",
+        "en": "Safa to Marwah is one lap, and Marwah back to Safa is the second. The seventh ends at Marwah.",
+        "ur": "صفا سے مروہ ایک چکر ہے اور مروہ سے صفا دوسرا۔ ساتواں چکر مروہ پر ختم ہوتا ہے۔",
+        "id": "Shafa ke Marwah dihitung satu, dan Marwah kembali ke Shafa dihitung dua. Yang ketujuh berakhir di Marwah."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:31819"
+       ],
+       "review": {}
+      },
+      {
+       "id": "tawaf_sai_sai_3",
+       "kind": "note",
+       "text": {
+        "ar": "يسرع الرجال بين العلمين الأخضرين فقط، في كل شوط. وتمشي النساء مشياً معتاداً.",
+        "en": "Men walk fast only between the two green markers, on every lap. Women walk at their normal pace.",
+        "ur": "مرد ہر چکر میں صرف دو سبز نشانوں کے درمیان تیز چلیں۔ عورتیں عام رفتار سے چلیں۔",
+        "id": "Laki-laki berjalan cepat hanya di antara dua tanda hijau, pada setiap putaran. Perempuan berjalan biasa."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:106596"
+       ],
+       "review": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "icon": "mistakes",
+   "title": {
+    "ar": "أخطاء شائعة",
+    "en": "Common mistakes",
+    "ur": "عام غلطیاں",
+    "id": "Kesalahan umum"
+   },
+   "intro": {
+    "ar": "الخطأ وصوابه، من الإحرام إلى الوداع.",
+    "en": "Each mistake and what to do instead, from ihram to farewell.",
+    "ur": "ہر غلطی اور اس کی اصلاح، احرام سے وداع تک۔",
+    "id": "Setiap kesalahan dan yang benar, dari ihram sampai tawaf wada."
+   },
+   "sections": [
+    {
+     "id": "ihram",
+     "title": {
+      "ar": "في الإحرام",
+      "en": "In ihram",
+      "ur": "احرام میں",
+      "id": "Saat ihram"
+     },
+     "items": [
+      {
+       "id": "mistakes_ihram_1",
+       "kind": "mistake",
+       "text": {
+        "ar": "كشف الكتف الأيمن طوال الإحرام.",
+        "en": "Keeping the right shoulder bare for the whole of ihram.",
+        "ur": "پورے احرام میں دایاں کندھا کھلا رکھنا۔",
+        "id": "Membuka bahu kanan sepanjang masa ihram."
+       },
+       "fix": {
+        "ar": "يُكشف في طواف العمرة أو القدوم فقط، ثم يُغطى.",
+        "en": "Uncover it only during the Tawaf of Umrah or arrival, then cover it.",
+        "ur": "اسے صرف عمرے کے طواف یا طوافِ قدوم میں کھولیں، پھر ڈھانپ لیں۔",
+        "id": "Buka hanya saat tawaf umrah atau tawaf qudum, lalu tutup kembali."
+       },
+       "sources": [
+        "iqa:31819"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_ihram_2",
+       "kind": "mistake",
+       "text": {
+        "ar": "الظن أن ثياب الإحرام لا يجوز تغييرها.",
+        "en": "Thinking the ihram clothes cannot be changed.",
+        "ur": "یہ سمجھنا کہ احرام کے کپڑے بدلے نہیں جا سکتے۔",
+        "id": "Mengira kain ihram tidak boleh diganti."
+       },
+       "fix": {
+        "ar": "يجوز تبديلها وغسلها.",
+        "en": "You may change them and wash them.",
+        "ur": "انہیں بدلنا اور دھونا جائز ہے۔",
+        "id": "Boleh diganti dan dicuci."
+       },
+       "sources": [
+        "iqa:33738"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "tawaf",
+     "title": {
+      "ar": "في الطواف",
+      "en": "In Tawaf",
+      "ur": "طواف میں",
+      "id": "Saat tawaf"
+     },
+     "items": [
+      {
+       "id": "mistakes_tawaf_1",
+       "kind": "mistake",
+       "text": {
+        "ar": "بدء الطواف بعد الحجر الأسود، من جهة باب الكعبة.",
+        "en": "Starting past the Black Stone, near the door of the Kaaba.",
+        "ur": "حجر اسود کے بعد، کعبہ کے دروازے کے پاس سے طواف شروع کرنا۔",
+        "id": "Memulai tawaf setelah melewati Hajar Aswad, di dekat pintu Ka'bah."
+       },
+       "fix": {
+        "ar": "ابدأ من محاذاة الحجر الأسود، وإلا لم يُحسب ذلك الشوط.",
+        "en": "Start level with the Black Stone, or that circuit does not count.",
+        "ur": "حجر اسود کے برابر سے شروع کریں، ورنہ وہ چکر شمار نہیں ہوگا۔",
+        "id": "Mulailah sejajar Hajar Aswad, jika tidak putaran itu tidak dihitung."
+       },
+       "sources": [
+        "iqa:34644"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_tawaf_2",
+       "kind": "mistake",
+       "text": {
+        "ar": "المرور من داخل الحِجر.",
+        "en": "Cutting through the Hijr.",
+        "ur": "حطیم کے اندر سے گزرنا۔",
+        "id": "Memotong jalan melalui Hijr Ismail."
+       },
+       "fix": {
+        "ar": "طُف من خارجه، فهو من الكعبة.",
+        "en": "Go around the outside of it, because it is part of the Kaaba.",
+        "ur": "اس کے باہر سے گزریں، کیونکہ وہ کعبہ کا حصہ ہے۔",
+        "id": "Lewatlah di luarnya, karena ia bagian dari Ka'bah."
+       },
+       "sources": [
+        "iqa:34644",
+        "bukhari:1584"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_tawaf_3",
+       "kind": "mistake",
+       "text": {
+        "ar": "المزاحمة لتقبيل الحجر الأسود.",
+        "en": "Pushing through the crowd to kiss the Black Stone.",
+        "ur": "حجر اسود کو بوسہ دینے کے لیے دھکم پیل کرنا۔",
+        "id": "Berdesakan untuk mencium Hajar Aswad."
+       },
+       "fix": {
+        "ar": "تقبيله سنة، وأذى الناس لا يجوز. أشر إليه من بعيد وكبّر وامضِ.",
+        "en": "Kissing it is a sunnah, and hurting people is not allowed. Point to it from afar, say Allahu akbar and move on.",
+        "ur": "اسے بوسہ دینا سنت ہے اور لوگوں کو تکلیف دینا جائز نہیں۔ دور سے اشارہ کریں، اللہ اکبر کہیں اور آگے بڑھیں۔",
+        "id": "Menciumnya sunnah, sedangkan menyakiti orang tidak boleh. Beri isyarat dari jauh, ucapkan Allahu akbar, lalu lanjutkan."
+       },
+       "sources": [
+        "iqa:34644",
+        "moh_hajj"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_tawaf_4",
+       "kind": "mistake",
+       "text": {
+        "ar": "تخصيص دعاء لكل شوط، أو رفع الصوت بالدعاء جماعة.",
+        "en": "Reading a fixed dua for each circuit, or calling out duas loudly in a group.",
+        "ur": "ہر چکر کے لیے الگ مخصوص دعا پڑھنا، یا گروپ میں بلند آواز سے دعائیں پڑھنا۔",
+        "id": "Mengkhususkan doa tertentu untuk tiap putaran, atau berdoa bersama dengan suara keras."
+       },
+       "fix": {
+        "ar": "ادعُ بما شئت بصوت خافت.",
+        "en": "Make any dua you wish, quietly.",
+        "ur": "جو دعا چاہیں آہستہ آواز میں مانگیں۔",
+        "id": "Berdoalah apa saja dengan suara pelan."
+       },
+       "sources": [
+        "iqa:34644"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_tawaf_5",
+       "kind": "mistake",
+       "text": {
+        "ar": "التمسح بكسوة الكعبة أو مقام إبراهيم طلباً للبركة.",
+        "en": "Rubbing the cloth of the Kaaba or Maqam Ibrahim to seek blessing.",
+        "ur": "برکت کے لیے غلافِ کعبہ یا مقامِ ابراہیم کو چھونا اور ملنا۔",
+        "id": "Mengusap kiswah Ka'bah atau Maqam Ibrahim untuk mencari berkah."
+       },
+       "fix": {
+        "ar": "المسنون مسح الحجر الأسود والركن اليماني فقط، اتباعاً للنبي ﷺ.",
+        "en": "The sunnah is to touch only the Black Stone and the Yemeni Corner, following the Prophet ﷺ.",
+        "ur": "سنت صرف حجر اسود اور رکنِ یمانی کو چھونا ہے، نبی ﷺ کی پیروی میں۔",
+        "id": "Yang disunnahkan hanya menyentuh Hajar Aswad dan Rukun Yamani, mengikuti Nabi ﷺ."
+       },
+       "sources": [
+        "moh_hajj",
+        "bukhari:1597"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "sai",
+     "title": {
+      "ar": "في السعي والتحلل",
+      "en": "In Sa'i and leaving ihram",
+      "ur": "سعی میں اور احرام کھولتے وقت",
+      "id": "Saat sa'i dan tahallul"
+     },
+     "items": [
+      {
+       "id": "mistakes_sai_1",
+       "kind": "mistake",
+       "text": {
+        "ar": "الإسراع في السعي كله، أو إسراع النساء بين العلمين.",
+        "en": "Rushing the whole Sa'i, or women running between the green markers.",
+        "ur": "پوری سعی میں دوڑنا، یا عورتوں کا سبز نشانوں کے درمیان دوڑنا۔",
+        "id": "Berlari sepanjang sa'i, atau perempuan berlari di antara dua tanda hijau."
+       },
+       "fix": {
+        "ar": "الإسراع للرجال بين العلمين الأخضرين فقط.",
+        "en": "Only men walk fast, and only between the two green markers.",
+        "ur": "تیز چلنا صرف مردوں کے لیے ہے، اور صرف دو سبز نشانوں کے درمیان۔",
+        "id": "Berjalan cepat hanya untuk laki-laki, dan hanya di antara dua tanda hijau."
+       },
+       "sources": [
+        "moh_hajj"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_sai_2",
+       "kind": "mistake",
+       "text": {
+        "ar": "حساب الذهاب والرجوع شوطاً واحداً.",
+        "en": "Counting Safa to Marwah and back as one lap.",
+        "ur": "صفا سے مروہ اور واپسی کو ایک چکر گننا۔",
+        "id": "Menghitung pergi dan pulang sebagai satu kali."
+       },
+       "fix": {
+        "ar": "الذهاب شوط والرجوع شوط.",
+        "en": "Going is one lap and coming back is another.",
+        "ur": "جانا ایک چکر ہے اور واپس آنا دوسرا۔",
+        "id": "Pergi dihitung satu, dan kembali dihitung satu lagi."
+       },
+       "sources": [
+        "moh_hajj"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_sai_3",
+       "kind": "mistake",
+       "text": {
+        "ar": "قص شعرات قليلة من جانب واحد، أو لبس الثياب قبل الحلق أو التقصير.",
+        "en": "Snipping a few hairs from one side, or changing clothes before cutting the hair.",
+        "ur": "ایک طرف سے چند بال کاٹنا، یا بال کٹوانے سے پہلے کپڑے بدل لینا۔",
+        "id": "Memotong beberapa helai saja di satu sisi, atau berganti baju sebelum memotong rambut."
+       },
+       "fix": {
+        "ar": "الأحوط أن تقصّر من جميع الشعر أو تحلقه أولاً، ثم تلبس ثيابك.",
+        "en": "To be safe, trim from all of the hair or shave it first, then change your clothes.",
+        "ur": "احتیاط اسی میں ہے کہ پہلے پورے سر کے بال چھوٹے کریں یا منڈوائیں، پھر کپڑے بدلیں۔",
+        "id": "Lebih aman pendekkan seluruh rambut atau cukur dahulu, baru berganti pakaian."
+       },
+       "sources": [
+        "iqa:36847"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "arafah",
+     "title": {
+      "ar": "في عرفة ومزدلفة",
+      "en": "At Arafah and Muzdalifah",
+      "ur": "عرفات اور مزدلفہ میں",
+      "id": "Di Arafah dan Muzdalifah"
+     },
+     "items": [
+      {
+       "id": "mistakes_arafah_1",
+       "kind": "mistake",
+       "text": {
+        "ar": "الوقوف خارج حدود عرفة.",
+        "en": "Staying outside the boundaries of Arafah.",
+        "ur": "عرفات کی حدود سے باہر ٹھہرنا۔",
+        "id": "Berada di luar batas Arafah."
+       },
+       "fix": {
+        "ar": "تأكد من اللوحات، فالحج عرفة، ومن فاته الوقوف فاته الحج.",
+        "en": "Check the boundary signs. Hajj is Arafah, and whoever misses the standing misses Hajj.",
+        "ur": "حدود کے بورڈ دیکھ لیں۔ حج عرفہ ہی ہے، جس کا وقوف رہ گیا اس کا حج رہ گیا۔",
+        "id": "Periksa papan batasnya. Haji adalah Arafah, dan siapa yang tidak wukuf tidak mendapatkan haji."
+       },
+       "sources": [
+        "abudawud:1949",
+        "moh_hajj"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_arafah_2",
+       "kind": "mistake",
+       "text": {
+        "ar": "صعود جبل الرحمة على أنه من المناسك.",
+        "en": "Climbing Jabal ar-Rahmah as if it were a rite.",
+        "ur": "جبلِ رحمت پر چڑھنے کو مناسک کا حصہ سمجھنا۔",
+        "id": "Mendaki Jabal Rahmah seolah-olah bagian dari manasik."
+       },
+       "fix": {
+        "ar": "عرفة كلها موقف. ابقَ في مكانك وأكثر من الدعاء مستقبلاً القبلة.",
+        "en": "All of Arafah is a place of standing. Stay where you are, face the qibla and make much dua.",
+        "ur": "پورا عرفات وقوف کی جگہ ہے۔ اپنی جگہ رہیں، قبلہ رخ ہو کر خوب دعا کریں۔",
+        "id": "Seluruh Arafah adalah tempat wukuf. Tetaplah di tempat Anda, menghadap kiblat dan perbanyak doa."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:34293"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_arafah_3",
+       "kind": "mistake",
+       "text": {
+        "ar": "الخروج من عرفة قبل غروب الشمس.",
+        "en": "Leaving Arafah before sunset.",
+        "ur": "سورج غروب ہونے سے پہلے عرفات سے نکلنا۔",
+        "id": "Meninggalkan Arafah sebelum matahari terbenam."
+       },
+       "fix": {
+        "ar": "انتظر حتى تغرب الشمس، ثم انصرف بهدوء.",
+        "en": "Wait until the sun has set, then leave calmly.",
+        "ur": "سورج غروب ہونے تک رکیں، پھر سکون سے روانہ ہوں۔",
+        "id": "Tunggu sampai matahari terbenam, lalu berangkat dengan tenang."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:34293"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "jamarat",
+     "title": {
+      "ar": "في رمي الجمرات والوداع",
+      "en": "At the Jamarat and the farewell",
+      "ur": "رمیِ جمرات اور وداع میں",
+      "id": "Saat melontar jumrah dan tawaf wada"
+     },
+     "items": [
+      {
+       "id": "mistakes_jamarat_1",
+       "kind": "mistake",
+       "text": {
+        "ar": "الظن أن الحصى لا بد أن يكون من مزدلفة، أو غسله.",
+        "en": "Thinking the pebbles must come from Muzdalifah, or washing them.",
+        "ur": "یہ سمجھنا کہ کنکریاں مزدلفہ ہی سے ہوں، یا انہیں دھونا۔",
+        "id": "Mengira kerikil harus dari Muzdalifah, atau mencucinya."
+       },
+       "fix": {
+        "ar": "التقطه من أي مكان في الحرم، بحجم حبة الحمص تقريباً، بلا غسل.",
+        "en": "Pick them up anywhere in the Haram area, about the size of a chickpea, without washing.",
+        "ur": "حرم میں کہیں سے بھی چنے کے برابر کنکریاں اٹھا لیں، دھونے کی ضرورت نہیں۔",
+        "id": "Ambil dari mana saja di Tanah Haram, kira-kira sebesar kacang arab, tanpa dicuci."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:34420"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_jamarat_2",
+       "kind": "mistake",
+       "text": {
+        "ar": "رمي الحصيات السبع دفعة واحدة، أو الرمي بالحجارة الكبيرة والأحذية.",
+        "en": "Throwing all seven pebbles at once, or throwing large stones or shoes.",
+        "ur": "ساتوں کنکریاں ایک ساتھ پھینکنا، یا بڑے پتھر اور جوتے مارنا۔",
+        "id": "Melempar tujuh kerikil sekaligus, atau melempar batu besar dan sandal."
+       },
+       "fix": {
+        "ar": "ارمِ حصاة بعد حصاة، وكبّر مع كل واحدة.",
+        "en": "Throw them one by one and say Allahu akbar with each.",
+        "ur": "ایک ایک کر کے پھینکیں اور ہر ایک کے ساتھ اللہ اکبر کہیں۔",
+        "id": "Lemparkan satu per satu sambil mengucapkan Allahu akbar setiap kali."
+       },
+       "sources": [
+        "moh_hajj",
+        "iqa:34420"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_jamarat_3",
+       "kind": "mistake",
+       "text": {
+        "ar": "توكيل غيرك في الرمي وأنت قادر عليه.",
+        "en": "Asking someone else to throw for you when you are able.",
+        "ur": "قدرت ہوتے ہوئے کسی اور سے رمی کروانا۔",
+        "id": "Mewakilkan lontar jumrah padahal mampu."
+       },
+       "fix": {
+        "ar": "ارمِ بنفسك واختر وقتاً أقل زحاماً. والتوكيل لمن عجز.",
+        "en": "Throw yourself, at a less crowded time. Delegating is for those who cannot.",
+        "ur": "خود رمی کریں اور کم بھیڑ کا وقت چنیں۔ وکیل بنانا صرف معذور کے لیے ہے۔",
+        "id": "Lontarlah sendiri pada waktu yang lebih sepi. Mewakilkan hanya bagi yang tidak mampu."
+       },
+       "sources": [
+        "iqa:34420"
+       ],
+       "review": {}
+      },
+      {
+       "id": "mistakes_jamarat_4",
+       "kind": "mistake",
+       "text": {
+        "ar": "جعل طواف الوداع قبل آخر الرمي، ثم الرجوع إلى منى.",
+        "en": "Doing the farewell Tawaf before the last stoning, then returning to Mina.",
+        "ur": "آخری رمی سے پہلے طوافِ وداع کر کے پھر منیٰ لوٹنا۔",
+        "id": "Melakukan tawaf wada sebelum lontar terakhir, lalu kembali ke Mina."
+       },
+       "fix": {
+        "ar": "اجعله آخر ما تفعله في مكة.",
+        "en": "Make it the last thing you do in Makkah.",
+        "ur": "اسے مکہ میں اپنا آخری عمل بنائیں۔",
+        "id": "Jadikan ia hal terakhir yang Anda lakukan di Makkah."
+       },
+       "sources": [
+        "iqa:36823",
+        "bukhari:1755"
+       ],
+       "review": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "women",
+   "icon": "women",
+   "title": {
+    "ar": "أحكام المرأة",
+    "en": "For women",
+    "ur": "عورتوں کے لیے",
+    "id": "Untuk perempuan"
+   },
+   "intro": {
+    "ar": "ما يخص المرأة، وماذا تفعل إذا بدأت الدورة.",
+    "en": "What differs, and what to do if your period starts.",
+    "ur": "عورتوں کے خاص احکام، اور حیض شروع ہو تو کیا کریں۔",
+    "id": "Yang berbeda, dan yang dilakukan jika haid datang."
+   },
+   "sections": [
+    {
+     "id": "general",
+     "title": {
+      "ar": "ما يخص المرأة في المناسك",
+      "en": "What differs for women",
+      "ur": "مناسک میں عورتوں کے خاص احکام",
+      "id": "Yang berbeda bagi perempuan"
+     },
+     "items": [
+      {
+       "id": "women_general_1",
+       "kind": "do",
+       "text": {
+        "ar": "البسي أي لباس ساتر فضفاض، بأي لون، دون نقاب أو قفازين.",
+        "en": "Wear any modest, loose clothes, in any colour, without a niqab or gloves.",
+        "ur": "کوئی بھی ڈھیلا باپردہ لباس پہنیں، کسی بھی رنگ کا، نقاب اور دستانوں کے بغیر۔",
+        "id": "Kenakan pakaian longgar yang menutup aurat, warna apa pun, tanpa cadar dan sarung tangan."
+       },
+       "sources": [
+        "moh_ihram",
+        "bukhari:1838"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_general_2",
+       "kind": "note",
+       "text": {
+        "ar": "يجوز أن تسدلي خمارك على وجهك أمام الرجال الأجانب.",
+        "en": "You may draw your headscarf over your face in front of men who are not your mahram.",
+        "ur": "نامحرم مردوں کے سامنے آپ اپنی اوڑھنی چہرے پر ڈال سکتی ہیں۔",
+        "id": "Anda boleh menjulurkan kerudung ke wajah di hadapan laki-laki yang bukan mahram."
+       },
+       "sources": [
+        "moh_ihram",
+        "iqa:36619"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_general_3",
+       "kind": "do",
+       "text": {
+        "ar": "لبّي بصوت تسمعينه أنتِ ومن بجانبك.",
+        "en": "Say the Talbiyah just loud enough for you and those beside you.",
+        "ur": "تلبیہ اتنی آواز میں پڑھیں کہ آپ اور ساتھ والی خواتین سن سکیں۔",
+        "id": "Ucapkan talbiyah dengan suara yang cukup didengar diri sendiri dan orang di sebelah Anda."
+       },
+       "sources": [
+        "moh_ihram",
+        "iqa:36619"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_general_4",
+       "kind": "do",
+       "text": {
+        "ar": "للتحلل قصّي من أطراف شعرك قدر أنملة. ولا تحلق المرأة.",
+        "en": "To leave ihram, trim about a fingertip's length from the ends of your hair. Women do not shave.",
+        "ur": "احرام کھولنے کے لیے بالوں کے سروں سے انگلی کے پور کے برابر کاٹیں۔ عورتیں سر نہیں منڈواتیں۔",
+        "id": "Untuk tahallul, potong ujung rambut kira-kira seruas jari. Perempuan tidak mencukur habis."
+       },
+       "sources": [
+        "abudawud:1985",
+        "iqa:36619"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_general_5",
+       "kind": "note",
+       "text": {
+        "ar": "لكِ أن تنصرفي من مزدلفة ليلاً قبل الزحام إن كنتِ ضعيفة أو مع ضعفاء.",
+        "en": "You may leave Muzdalifah at night, before the crowds, if you are weak or caring for someone who is.",
+        "ur": "اگر آپ کمزور ہیں یا کمزوروں کے ساتھ ہیں تو ہجوم سے پہلے رات ہی کو مزدلفہ سے جا سکتی ہیں۔",
+        "id": "Anda boleh meninggalkan Muzdalifah pada malam hari sebelum ramai jika lemah atau mendampingi orang yang lemah."
+       },
+       "sources": [
+        "bukhari:1680"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "period",
+     "title": {
+      "ar": "إذا بدأت الدورة الشهرية",
+      "en": "If your period starts",
+      "ur": "اگر حیض شروع ہو جائے",
+      "id": "Jika haid datang"
+     },
+     "items": [
+      {
+       "id": "women_period_1",
+       "kind": "note",
+       "text": {
+        "ar": "الحيض لا يفسد إحرامكِ ولا حجكِ. افعلي كل ما يفعله الحاج إلا الطواف.",
+        "en": "A period does not break your ihram or your Hajj. Do everything a pilgrim does except Tawaf.",
+        "ur": "حیض سے نہ احرام ٹوٹتا ہے نہ حج خراب ہوتا ہے۔ طواف کے سوا وہ سب کریں جو حاجی کرتا ہے۔",
+        "id": "Haid tidak membatalkan ihram atau haji Anda. Lakukan semua yang dilakukan jamaah haji kecuali tawaf."
+       },
+       "sources": [
+        "bukhari:1650"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_2",
+       "kind": "do",
+       "text": {
+        "ar": "عند الميقات: اغتسلي وانوي ولبّي كغيركِ، ولا تتجاوزيه بلا إحرام.",
+        "en": "At the miqat: bathe, make your intention and say the Talbiyah like everyone else. Do not pass it without ihram.",
+        "ur": "میقات پر: غسل کریں، نیت کریں اور سب کی طرح تلبیہ پڑھیں۔ احرام کے بغیر آگے نہ بڑھیں۔",
+        "id": "Di miqat: mandilah, berniat, dan bertalbiyah seperti yang lain. Jangan melewatinya tanpa ihram."
+       },
+       "sources": [
+        "dai:6585",
+        "dai:12784"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_3",
+       "kind": "do",
+       "text": {
+        "ar": "قبل طواف العمرة: ابقي محرمة وانتظري حتى تطهري، ثم اغتسلي وطوفي واسعي وقصّري. ولا شيء عليكِ.",
+        "en": "Before the Tawaf of Umrah: stay in ihram and wait until it ends. Then bathe, do Tawaf and Sa'i, and trim your hair. There is no penalty.",
+        "ur": "عمرے کے طواف سے پہلے: احرام میں رہیں اور پاک ہونے کا انتظار کریں۔ پھر غسل کر کے طواف اور سعی کریں اور بال کاٹیں۔ کوئی جرمانہ نہیں۔",
+        "id": "Sebelum tawaf umrah: tetaplah berihram dan tunggu sampai suci. Lalu mandi, tawaf, sa'i, dan potong rambut. Tidak ada denda."
+       },
+       "sources": [
+        "iqa:82012"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_4",
+       "kind": "do",
+       "text": {
+        "ar": "بعد الطواف وقبل السعي: أكملي السعي، فلا تُشترط له الطهارة.",
+        "en": "After Tawaf but before Sa'i: go on and do Sa'i. It does not require purity.",
+        "ur": "طواف کے بعد اور سعی سے پہلے: سعی مکمل کریں، اس کے لیے پاکی شرط نہیں۔",
+        "id": "Setelah tawaf dan sebelum sa'i: lanjutkan sa'i, karena sa'i tidak mensyaratkan suci."
+       },
+       "sources": [
+        "iqa:36619"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_5",
+       "kind": "do",
+       "text": {
+        "ar": "متمتعة وأدرككِ الحج قبل أن تطهري: أحرمي بالحج فتصيرين قارنة، ويبقى الهدي عليكِ.",
+        "en": "Doing Tamattu when Hajj begins before you are pure: enter ihram for Hajj. Your Hajj becomes Qiran, and the sacrifice is still due.",
+        "ur": "تمتع کر رہی ہوں اور پاک ہونے سے پہلے حج آ جائے: حج کا احرام باندھ لیں، آپ کا حج قِران ہو جائے گا اور قربانی لازم رہے گی۔",
+        "id": "Jika berhaji tamattu dan haji tiba sebelum suci: berihramlah untuk haji. Haji Anda menjadi qiran, dan hadyu tetap wajib."
+       },
+       "sources": [
+        "dai:6585",
+        "iqa:144610"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_6",
+       "kind": "do",
+       "text": {
+        "ar": "طواف الإفاضة ركن، فانتظري حتى تطهري ثم طوفي. أخبري حملتكِ مبكراً لترتيب السفر.",
+        "en": "Tawaf al-Ifadah is a pillar of Hajj, so wait until you are pure, then do it. Tell your group early so travel can be arranged.",
+        "ur": "طوافِ افاضہ حج کا رکن ہے، اس لیے پاک ہونے تک انتظار کریں، پھر طواف کریں۔ اپنے گروپ کو جلد بتائیں تاکہ سفر کا انتظام ہو سکے۔",
+        "id": "Tawaf ifadah adalah rukun haji, jadi tunggulah sampai suci lalu lakukan. Beri tahu rombongan Anda lebih awal agar perjalanan dapat diatur."
+       },
+       "sources": [
+        "bukhari:1757"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_7",
+       "kind": "differ",
+       "text": {
+        "ar": "إن تعذر الانتظار حقاً: يشترط الجمهور الطهارة. وأجازت دار الإفتاء المصرية الطواف للمضطرة مع التحفظ، واستحبت ذبيحة. ويصححه الحنفية مع وجوب ذبيحة. اسألي عالماً قبل أن تطوفي.",
+        "en": "If you truly cannot wait: most scholars require purity. Egypt's Dar al-Ifta allows Tawaf in that necessity, with protection, and recommends a sacrifice. Hanafis count it valid but require a sacrifice. Ask a scholar before you do it.",
+        "ur": "اگر واقعی انتظار ممکن نہ ہو: جمہور کے نزدیک پاکی شرط ہے۔ مصر کا دار الافتاء مجبوری میں حفاظتی انتظام کے ساتھ طواف کی اجازت دیتا ہے اور قربانی کو مستحب کہتا ہے۔ حنفیہ کے نزدیک طواف ہو جاتا ہے مگر قربانی واجب ہے۔ طواف سے پہلے عالم سے پوچھیں۔",
+        "id": "Jika benar-benar tidak bisa menunggu: mayoritas ulama mensyaratkan suci. Dar al-Ifta Mesir membolehkan tawaf dalam keadaan darurat dengan memakai pembalut, dan menganjurkan menyembelih dam. Mazhab Hanafi menganggapnya sah tetapi mewajibkan dam. Tanyakan kepada ulama sebelum melakukannya."
+       },
+       "sources": [
+        "dai:12784"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_8",
+       "kind": "note",
+       "text": {
+        "ar": "لا يجب عليكِ طواف الوداع إن كنتِ حائضاً وقد طفتِ للإفاضة.",
+        "en": "You are excused from the farewell Tawaf if you are on your period and have done Tawaf al-Ifadah.",
+        "ur": "اگر آپ طوافِ افاضہ کر چکی ہیں اور حیض آ جائے تو طوافِ وداع معاف ہے۔",
+        "id": "Anda tidak wajib tawaf wada jika sedang haid dan sudah melakukan tawaf ifadah."
+       },
+       "sources": [
+        "bukhari:1755",
+        "bukhari:1757"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_9",
+       "kind": "note",
+       "text": {
+        "ar": "يجوز استعمال دواء يؤخر الدورة بعد استشارة الطبيبة.",
+        "en": "You may take medicine to delay your period, after asking a doctor.",
+        "ur": "ڈاکٹر سے مشورے کے بعد حیض مؤخر کرنے کی دوا لینا جائز ہے۔",
+        "id": "Anda boleh minum obat penunda haid setelah berkonsultasi dengan dokter."
+       },
+       "sources": [
+        "iqa:20467"
+       ],
+       "review": {}
+      },
+      {
+       "id": "women_period_10",
+       "kind": "note",
+       "text": {
+        "ar": "أكثري من الذكر والدعاء والتلبية في هذه الأيام. والنفاس حكمه حكم الحيض.",
+        "en": "Keep up dhikr, dua and the Talbiyah on these days. Bleeding after childbirth has the same rulings.",
+        "ur": "ان دنوں میں ذکر، دعا اور تلبیہ کی کثرت کریں۔ نفاس کے احکام بھی یہی ہیں۔",
+        "id": "Perbanyak zikir, doa, dan talbiyah pada hari-hari ini. Nifas hukumnya sama dengan haid."
+       },
+       "sources": [
+        "iqa:36619",
+        "dai:12784"
+       ],
+       "review": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "madinah",
+   "icon": "madinah",
+   "title": {
+    "ar": "زيارة المدينة",
+    "en": "Visiting Madinah",
+    "ur": "مدینہ کی زیارت",
+    "id": "Ziarah Madinah"
+   },
+   "intro": {
+    "ar": "المسجد النبوي والروضة والسلام وقباء.",
+    "en": "The Prophet's Mosque, the Rawdah, the greeting and Quba.",
+    "ur": "مسجد نبوی، روضہ، سلام اور قباء۔",
+    "id": "Masjid Nabawi, Raudhah, salam, dan Quba."
+   },
+   "sections": [
+    {
+     "id": "masjid",
+     "title": {
+      "ar": "المسجد النبوي",
+      "en": "The Prophet's Mosque",
+      "ur": "مسجد نبوی",
+      "id": "Masjid Nabawi"
+     },
+     "items": [
+      {
+       "id": "madinah_masjid_1",
+       "kind": "note",
+       "text": {
+        "ar": "زيارة المدينة سنة في أي وقت، وليست من أركان الحج ولا العمرة.",
+        "en": "Visiting Madinah is recommended at any time. It is not part of Hajj or Umrah.",
+        "ur": "مدینہ کی زیارت کسی بھی وقت مستحب ہے۔ یہ حج یا عمرے کا حصہ نہیں۔",
+        "id": "Mengunjungi Madinah dianjurkan kapan saja. Itu bukan bagian dari haji atau umrah."
+       },
+       "sources": [
+        "iqa:34464",
+        "bukhari:1189"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_masjid_2",
+       "kind": "note",
+       "text": {
+        "ar": "الصلاة فيه خير من ألف صلاة فيما سواه إلا المسجد الحرام.",
+        "en": "A prayer in it is better than a thousand prayers anywhere else, except al-Masjid al-Haram.",
+        "ur": "اس میں ایک نماز مسجد حرام کے سوا باقی مساجد کی ہزار نمازوں سے بہتر ہے۔",
+        "id": "Satu salat di dalamnya lebih baik daripada seribu salat di tempat lain, kecuali Masjidil Haram."
+       },
+       "sources": [
+        "bukhari:1190"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_masjid_3",
+       "kind": "do",
+       "text": {
+        "ar": "ادخل برجلك اليمنى مع دعاء دخول المسجد، ثم صلِّ ركعتين.",
+        "en": "Enter with your right foot, saying the dua for entering a mosque, then pray two rak'ahs.",
+        "ur": "دائیں پاؤں سے مسجد میں داخل ہونے کی دعا پڑھ کر داخل ہوں، پھر دو رکعت پڑھیں۔",
+        "id": "Masuklah dengan kaki kanan sambil membaca doa masuk masjid, lalu salat dua rakaat."
+       },
+       "sources": [
+        "iqa:34464"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "rawdah",
+     "title": {
+      "ar": "الروضة الشريفة",
+      "en": "The Rawdah",
+      "ur": "روضہ شریف",
+      "id": "Raudhah"
+     },
+     "items": [
+      {
+       "id": "madinah_rawdah_1",
+       "kind": "note",
+       "text": {
+        "ar": "قال النبي ﷺ: «ما بين بيتي ومنبري روضة من رياض الجنة».",
+        "en": "The Prophet ﷺ said: “Between my house and my pulpit is a garden from the gardens of Paradise.”",
+        "ur": "نبی ﷺ نے فرمایا: «میرے گھر اور میرے منبر کے درمیان جنت کے باغوں میں سے ایک باغ ہے»۔",
+        "id": "Nabi ﷺ bersabda: “Antara rumahku dan mimbarku adalah salah satu taman surga.”"
+       },
+       "sources": [
+        "bukhari:1196"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_rawdah_2",
+       "kind": "do",
+       "text": {
+        "ar": "احجز تصريحك من تطبيق نسك قبل سفرك. الحجز المسبق مرة كل 365 يوماً، والمواعيد تختلف بين الرجال والنساء وتتغير.",
+        "en": "Book your permit in the Nusuk app before you travel. Advance booking is once every 365 days. Hours differ for men and women, and they change.",
+        "ur": "سفر سے پہلے نسک ایپ میں اجازت نامہ بُک کریں۔ پیشگی بکنگ 365 دن میں ایک بار ہے۔ مردوں اور عورتوں کے اوقات الگ ہیں اور بدلتے رہتے ہیں۔",
+        "id": "Pesan izin Anda di aplikasi Nusuk sebelum berangkat. Pemesanan di muka hanya sekali setiap 365 hari. Jadwal laki-laki dan perempuan berbeda dan dapat berubah."
+       },
+       "sources": [
+        "spa"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "salam",
+     "title": {
+      "ar": "السلام على النبي ﷺ",
+      "en": "Greeting the Prophet ﷺ",
+      "ur": "نبی ﷺ پر سلام",
+      "id": "Salam kepada Nabi ﷺ"
+     },
+     "items": [
+      {
+       "id": "madinah_salam_1",
+       "kind": "do",
+       "text": {
+        "ar": "قف بأدب وصوت خافت وقل: «السلام عليك أيها النبي ورحمة الله وبركاته». ثم سلّم على أبي بكر، ثم على عمر رضي الله عنهما.",
+        "en": "Stand respectfully and say quietly: “As-salamu alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh”. Then greet Abu Bakr, then Umar, may Allah be pleased with them.",
+        "ur": "ادب سے کھڑے ہو کر آہستہ کہیں: «السلام عليك أيها النبي ورحمة الله وبركاته»۔ پھر حضرت ابوبکر اور پھر حضرت عمر رضی اللہ عنہما کو سلام کریں۔",
+        "id": "Berdirilah dengan sopan dan ucapkan pelan: “Assalamu 'alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh”. Lalu ucapkan salam kepada Abu Bakar, kemudian Umar, semoga Allah meridai keduanya."
+       },
+       "sources": [
+        "iqa:34464"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_salam_2",
+       "kind": "avoid",
+       "text": {
+        "ar": "التمسح بالحجرة أو تقبيلها أو الطواف بها. واسأل حاجتك من الله وحده.",
+        "en": "Touching or kissing the chamber, or walking around it as in Tawaf. Ask Allah alone for what you need.",
+        "ur": "حجرے کو چھونا، چومنا یا اس کے گرد طواف کرنا۔ اپنی حاجت صرف اللہ سے مانگیں۔",
+        "id": "Mengusap, mencium, atau mengelilingi kamar Nabi. Mintalah kebutuhan Anda hanya kepada Allah."
+       },
+       "sources": [
+        "iqa:34464",
+        "iqa:36647"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_salam_3",
+       "kind": "note",
+       "text": {
+        "ar": "صلاتك وسلامك على النبي ﷺ يبلغانه حيث كنت.",
+        "en": "Your blessings on the Prophet ﷺ reach him wherever you are.",
+        "ur": "نبی ﷺ پر آپ کا درود جہاں سے بھی ہو ان تک پہنچتا ہے۔",
+        "id": "Selawat Anda kepada Nabi ﷺ sampai kepadanya di mana pun Anda berada."
+       },
+       "sources": [
+        "abudawud:2042"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_salam_4",
+       "kind": "differ",
+       "text": {
+        "ar": "زيارة النساء للقبر الشريف: استحبها الشافعية للرجال والنساء، ومن العلماء من يرى أن تسلّم المرأة من مكانها في المسجد.",
+        "en": "Women visiting the grave: the Shafi'i school recommends it for men and women. Other scholars say women give their greeting from where they are in the mosque.",
+        "ur": "عورتوں کا روضۂ اقدس پر حاضر ہونا: شافعیہ کے نزدیک مردوں اور عورتوں دونوں کے لیے مستحب ہے۔ بعض علماء کے نزدیک عورت مسجد میں اپنی جگہ سے سلام پیش کرے۔",
+        "id": "Perempuan menziarahi makam Nabi: mazhab Syafi'i menganjurkannya bagi laki-laki dan perempuan. Ulama lain berpendapat perempuan cukup mengucapkan salam dari tempatnya di masjid."
+       },
+       "sources": [
+        "jo",
+        "iqa:34464"
+       ],
+       "review": {}
+      }
+     ]
+    },
+    {
+     "id": "around",
+     "title": {
+      "ar": "أماكن أخرى للزيارة",
+      "en": "Other places to visit",
+      "ur": "زیارت کے دیگر مقامات",
+      "id": "Tempat ziarah lainnya"
+     },
+     "items": [
+      {
+       "id": "madinah_around_1",
+       "kind": "do",
+       "text": {
+        "ar": "مسجد قباء: تطهر في مكان إقامتك ثم صلِّ فيه، فالصلاة فيه كأجر عمرة. وكان النبي ﷺ يأتيه كل سبت.",
+        "en": "Masjid Quba: make wudu where you are staying, then pray there. A prayer there is like the reward of an Umrah. The Prophet ﷺ went every Saturday.",
+        "ur": "مسجد قباء: اپنی قیام گاہ سے وضو کر کے جائیں اور وہاں نماز پڑھیں، اس کا ثواب عمرے کے برابر ہے۔ نبی ﷺ ہر ہفتے کے دن وہاں جاتے تھے۔",
+        "id": "Masjid Quba: berwudulah di penginapan lalu salat di sana, pahalanya seperti umrah. Nabi ﷺ mendatanginya setiap hari Sabtu."
+       },
+       "sources": [
+        "ibnmajah:1412",
+        "bukhari:1193"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_around_2",
+       "kind": "do",
+       "text": {
+        "ar": "البقيع: سلّم على أهله وقل: «السلام عليكم دار قوم مؤمنين، وإنا إن شاء الله بكم لاحقون». وادعُ لهم.",
+        "en": "Al-Baqi: greet its people with “As-salamu alaykum dara qawmin mu'minin, wa inna in sha Allahu bikum lahiqun”, and pray for them.",
+        "ur": "جنت البقیع: اہلِ بقیع کو سلام کریں: «السلام عليكم دار قوم مؤمنين، وإنا إن شاء الله بكم لاحقون»، اور ان کے لیے دعا کریں۔",
+        "id": "Baqi: ucapkan salam “Assalamu 'alaikum dara qaumin mu'minin, wa inna insya Allahu bikum lahiqun”, dan doakan mereka."
+       },
+       "sources": [
+        "muslim:974",
+        "iqa:34464"
+       ],
+       "review": {}
+      },
+      {
+       "id": "madinah_around_3",
+       "kind": "do",
+       "text": {
+        "ar": "شهداء أحد: سلّم عليهم وادعُ لهم، ومنهم حمزة رضي الله عنه.",
+        "en": "The martyrs of Uhud: greet them and pray for them. Hamzah, may Allah be pleased with him, is among them.",
+        "ur": "شہدائے اُحد: انہیں سلام کریں اور ان کے لیے دعا کریں۔ ان میں حضرت حمزہ رضی اللہ عنہ بھی ہیں۔",
+        "id": "Syuhada Uhud: ucapkan salam dan doakan mereka. Di antaranya Hamzah, semoga Allah meridainya."
+       },
+       "sources": [
+        "iqa:34464"
+       ],
+       "review": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -69,6 +69,9 @@ class HajjGuideStep {
   final String? jamaratPillarLink; // 'sughra', 'wusta', 'aqabah'
   final bool linkToWasiyya;
 
+  /// Keys for Guidance.source, on the steps that come from guidance.json.
+  final List<String> sources;
+
   const HajjGuideStep({
     required this.id,
     required this.stepNumber,
@@ -94,6 +97,7 @@ class HajjGuideStep {
     this.counterModeLink,
     this.jamaratPillarLink,
     this.linkToWasiyya = false,
+    this.sources = const [],
   });
 
   String dayBadge(AppLang lang) => lang.pick(

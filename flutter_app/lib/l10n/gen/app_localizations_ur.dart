@@ -1688,4 +1688,45 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get backupRestoreFailed =>
       'بیک اپ بحال نہیں ہو سکا۔ آپ کا ڈیٹا ویسا ہی ہے۔';
+
+  @override
+  String get guidanceTitle => 'احکام اور رہنمائی';
+
+  @override
+  String get guidanceDraft => 'مسودہ، ابھی کسی عالم نے نہیں دیکھا';
+
+  @override
+  String get guidanceDraftBody =>
+      'اس پر اعتماد نہ کریں۔ شائع شدہ ایپ میں یہ تب تک نہیں دکھے گا جب تک کوئی اہل عالم اس کی منظوری نہ دے۔';
+
+  @override
+  String get guidanceAvoid => 'اس سے بچیں';
+
+  @override
+  String get guidanceDiffer => 'علماء کا اختلاف ہے';
+
+  @override
+  String get guidanceMistake => 'غلطی';
+
+  @override
+  String get guidanceInstead => 'درست';
+
+  @override
+  String get guidanceSources => 'حوالہ جات';
+
+  @override
+  String get guidanceAskScholar =>
+      'یہ عمومی رہنمائی ہے۔ اپنے خاص معاملے کے لیے کسی عالم یا اپنے گروپ کے رہنما سے پوچھیں۔';
+
+  @override
+  String get guidanceLinkCopied => 'لنک کاپی ہو گیا';
+
+  @override
+  String get hajjTypeQuestion => 'آپ کون سا حج کر رہے ہیں؟';
+
+  @override
+  String get hajjTypeCompare => 'تینوں قسموں کا موازنہ';
+
+  @override
+  String get drawingReplay => 'حرکت دوبارہ دیکھنے کے لیے تصویر کو چھوئیں';
 }

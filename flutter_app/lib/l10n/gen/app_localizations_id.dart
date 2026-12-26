@@ -1694,4 +1694,45 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get backupRestoreFailed =>
       'Cadangan tidak dapat dipulihkan. Data Anda tetap seperti semula.';
+
+  @override
+  String get guidanceTitle => 'Hukum dan panduan';
+
+  @override
+  String get guidanceDraft => 'Draf, belum diperiksa ulama';
+
+  @override
+  String get guidanceDraftBody =>
+      'Jangan dijadikan pegangan. Aplikasi yang diterbitkan menyembunyikannya sampai disetujui peninjau yang ahli.';
+
+  @override
+  String get guidanceAvoid => 'Hindari';
+
+  @override
+  String get guidanceDiffer => 'Ulama berbeda pendapat';
+
+  @override
+  String get guidanceMistake => 'Kesalahan';
+
+  @override
+  String get guidanceInstead => 'Yang benar';
+
+  @override
+  String get guidanceSources => 'Sumber';
+
+  @override
+  String get guidanceAskScholar =>
+      'Ini panduan umum. Untuk keadaan Anda sendiri, tanyakan kepada ulama atau pembimbing rombongan.';
+
+  @override
+  String get guidanceLinkCopied => 'Tautan disalin';
+
+  @override
+  String get hajjTypeQuestion => 'Haji apa yang Anda lakukan?';
+
+  @override
+  String get hajjTypeCompare => 'Bandingkan ketiganya';
+
+  @override
+  String get drawingReplay => 'Sentuh gambar untuk mengulang gerakan';
 }
