@@ -2068,6 +2068,246 @@ abstract class AppLocalizations {
   /// **'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).'**
   String get quranSource;
 
+  /// No description provided for @readerOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading options'**
+  String get readerOptions;
+
+  /// No description provided for @viewContinuous.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuous'**
+  String get viewContinuous;
+
+  /// No description provided for @viewByAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah by ayah'**
+  String get viewByAyah;
+
+  /// No description provided for @meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get meaning;
+
+  /// No description provided for @meaningOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic only'**
+  String get meaningOff;
+
+  /// No description provided for @meaningMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation could not be opened. The Arabic text is complete.'**
+  String get meaningMissing;
+
+  /// No description provided for @textSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSize;
+
+  /// No description provided for @editionSource.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}. From QuranEnc.com, version {version}, unchanged.'**
+  String editionSource(String title, String version);
+
+  /// No description provided for @pageN.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n}'**
+  String pageN(int n);
+
+  /// No description provided for @saveAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Save ayah'**
+  String get saveAyah;
+
+  /// No description provided for @unsaveAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get unsaveAyah;
+
+  /// No description provided for @savedAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedAyat;
+
+  /// No description provided for @savedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved ayat yet. Open a surah, tap an ayah and choose “Save ayah”.'**
+  String get savedEmpty;
+
+  /// No description provided for @shareAsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as image'**
+  String get shareAsImage;
+
+  /// No description provided for @ayahImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved: {filename}'**
+  String ayahImageSaved(String filename);
+
+  /// No description provided for @meaningMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Found in the translation: {n}'**
+  String meaningMatches(String n);
+
+  /// No description provided for @khatmaPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a khatma'**
+  String get khatmaPlan;
+
+  /// No description provided for @khatmaPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the Quran in 3 to 240 days'**
+  String get khatmaPlanHint;
+
+  /// No description provided for @khatmaPagesADay.
+  ///
+  /// In en, this message translates to:
+  /// **'{pages, plural, =1{About 1 page a day} other{About {pages} pages a day}}, finishing on {date}'**
+  String khatmaPagesADay(String date, int pages);
+
+  /// No description provided for @khatmaStartsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts again from Al-Fatiha. Your saved ayat stay.'**
+  String get khatmaStartsOver;
+
+  /// No description provided for @khatmaWithRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with Ramadan'**
+  String get khatmaWithRamadan;
+
+  /// No description provided for @oneDayLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One day less'**
+  String get oneDayLess;
+
+  /// No description provided for @oneDayMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One day more'**
+  String get oneDayMore;
+
+  /// No description provided for @ramadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get ramadan;
+
+  /// No description provided for @ramadanTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan timetable'**
+  String get ramadanTimetable;
+
+  /// No description provided for @ramadanInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Ramadan is expected tomorrow} other{Ramadan is expected in {n} days}}'**
+  String ramadanInDays(int n);
+
+  /// No description provided for @ramadanDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n} of Ramadan'**
+  String ramadanDay(int n);
+
+  /// No description provided for @suhoorEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor ends'**
+  String get suhoorEnds;
+
+  /// No description provided for @iftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar'**
+  String get iftar;
+
+  /// No description provided for @imsak.
+  ///
+  /// In en, this message translates to:
+  /// **'Imsak'**
+  String get imsak;
+
+  /// No description provided for @showImsakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show imsak'**
+  String get showImsakTitle;
+
+  /// No description provided for @showImsakHint.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes before Fajr, as a margin. The fast itself begins at Fajr.'**
+  String get showImsakHint;
+
+  /// No description provided for @ramadanBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'First day: {date}'**
+  String ramadanBegins(String date);
+
+  /// No description provided for @ramadanMoonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated in advance. If your country announces another day, move it here. The Hijri date changes everywhere in the app.'**
+  String get ramadanMoonHint;
+
+  /// No description provided for @oneDayEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'One day earlier'**
+  String get oneDayEarlier;
+
+  /// No description provided for @oneDayLater.
+  ///
+  /// In en, this message translates to:
+  /// **'One day later'**
+  String get oneDayLater;
+
+  /// No description provided for @ramadanLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'The 30th is fasted only if the new moon is not seen on the 29th.'**
+  String get ramadanLastDay;
+
+  /// No description provided for @ramadanKhatma.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a juz a day'**
+  String get ramadanKhatma;
+
+  /// No description provided for @ramadanKhatmaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a juz in the timetable to read it.'**
+  String get ramadanKhatmaHint;
+
+  /// No description provided for @dayColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get dayColumn;
+
   /// No description provided for @khatmaDays.
   ///
   /// In en, this message translates to:

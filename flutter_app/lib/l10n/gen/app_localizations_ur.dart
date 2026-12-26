@@ -1125,6 +1125,158 @@ class AppLocalizationsUr extends AppLocalizations {
       'قرآن کا متن: تنزیل پروجیکٹ (tanzil.net)، رسمِ عثمانی، بغیر تبدیلی۔ تلاوت: مشاری العفاسی (everyayah.com)۔';
 
   @override
+  String get readerOptions => 'پڑھنے کے اختیارات';
+
+  @override
+  String get viewContinuous => 'مسلسل';
+
+  @override
+  String get viewByAyah => 'آیت بہ آیت';
+
+  @override
+  String get meaning => 'معنی';
+
+  @override
+  String get meaningOff => 'صرف عربی';
+
+  @override
+  String get meaningMissing => 'ترجمہ نہیں کھل سکا۔ عربی متن مکمل ہے۔';
+
+  @override
+  String get textSize => 'حروف کا سائز';
+
+  @override
+  String editionSource(String title, String version) {
+    return '$title۔ QuranEnc.com سے، ورژن $version، بغیر تبدیلی۔';
+  }
+
+  @override
+  String pageN(int n) {
+    return 'صفحہ $n';
+  }
+
+  @override
+  String get saveAyah => 'آیت محفوظ کریں';
+
+  @override
+  String get unsaveAyah => 'محفوظات سے ہٹائیں';
+
+  @override
+  String get savedAyat => 'محفوظ';
+
+  @override
+  String get savedEmpty =>
+      'ابھی کوئی آیت محفوظ نہیں۔ کوئی سورت کھولیں، آیت کو چھوئیں اور ”آیت محفوظ کریں“ چنیں۔';
+
+  @override
+  String get shareAsImage => 'تصویر کے طور پر بھیجیں';
+
+  @override
+  String ayahImageSaved(String filename) {
+    return 'تصویر محفوظ ہو گئی: $filename';
+  }
+
+  @override
+  String meaningMatches(String n) {
+    return 'ترجمے میں ملا: $n';
+  }
+
+  @override
+  String get khatmaPlan => 'ختم قرآن کا منصوبہ بنائیں';
+
+  @override
+  String get khatmaPlanHint => '3 سے 240 دن میں قرآن مکمل کریں';
+
+  @override
+  String khatmaPagesADay(String date, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: 'روزانہ تقریباً $pages صفحات',
+      one: 'روزانہ تقریباً 1 صفحہ',
+    );
+    return '$_temp0، $date کو مکمل';
+  }
+
+  @override
+  String get khatmaStartsOver =>
+      'الفاتحہ سے دوبارہ شروع ہوگا۔ آپ کی محفوظ آیات باقی رہیں گی۔';
+
+  @override
+  String get khatmaWithRamadan => 'رمضان کے ساتھ مکمل کریں';
+
+  @override
+  String get oneDayLess => 'ایک دن کم';
+
+  @override
+  String get oneDayMore => 'ایک دن زیادہ';
+
+  @override
+  String get ramadan => 'رمضان';
+
+  @override
+  String get ramadanTimetable => 'رمضان کا نقشۂ اوقات';
+
+  @override
+  String ramadanInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'رمضان $n دن میں متوقع ہے',
+      one: 'رمضان کل متوقع ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanDay(int n) {
+    return '$n رمضان';
+  }
+
+  @override
+  String get suhoorEnds => 'سحری ختم';
+
+  @override
+  String get iftar => 'افطار';
+
+  @override
+  String get imsak => 'امساک';
+
+  @override
+  String get showImsakTitle => 'امساک کا وقت دکھائیں';
+
+  @override
+  String get showImsakHint =>
+      'احتیاطاً فجر سے 10 منٹ پہلے۔ روزہ فجر سے شروع ہوتا ہے۔';
+
+  @override
+  String ramadanBegins(String date) {
+    return 'پہلا دن: $date';
+  }
+
+  @override
+  String get ramadanMoonHint =>
+      'یہ پہلے سے حساب شدہ ہے۔ اگر آپ کا ملک کسی اور دن کا اعلان کرے تو یہاں بدل لیں۔ پوری ایپ میں ہجری تاریخ بدل جائے گی۔';
+
+  @override
+  String get oneDayEarlier => 'ایک دن پہلے';
+
+  @override
+  String get oneDayLater => 'ایک دن بعد';
+
+  @override
+  String get ramadanLastDay => '30واں روزہ تبھی ہے جب 29 کو چاند نظر نہ آئے۔';
+
+  @override
+  String get ramadanKhatma => 'روزانہ ایک پارہ پڑھیں';
+
+  @override
+  String get ramadanKhatmaHint => 'پڑھنے کے لیے جدول میں پارہ چھوئیں۔';
+
+  @override
+  String get dayColumn => 'دن';
+
+  @override
   String khatmaDays(int count) {
     return '$count دن';
   }

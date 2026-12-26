@@ -1133,6 +1133,159 @@ class AppLocalizationsId extends AppLocalizations {
       'Teks Al-Quran: Tanzil Project (tanzil.net), rasm Utsmani, tanpa perubahan. Tilawah: Mishary Alafasy (everyayah.com).';
 
   @override
+  String get readerOptions => 'Opsi bacaan';
+
+  @override
+  String get viewContinuous => 'Bersambung';
+
+  @override
+  String get viewByAyah => 'Per ayat';
+
+  @override
+  String get meaning => 'Makna';
+
+  @override
+  String get meaningOff => 'Arab saja';
+
+  @override
+  String get meaningMissing =>
+      'Terjemahan tidak dapat dibuka. Teks Arab tetap lengkap.';
+
+  @override
+  String get textSize => 'Ukuran huruf';
+
+  @override
+  String editionSource(String title, String version) {
+    return '$title. Dari QuranEnc.com, versi $version, tanpa perubahan.';
+  }
+
+  @override
+  String pageN(int n) {
+    return 'Halaman $n';
+  }
+
+  @override
+  String get saveAyah => 'Simpan ayat';
+
+  @override
+  String get unsaveAyah => 'Hapus dari simpanan';
+
+  @override
+  String get savedAyat => 'Tersimpan';
+
+  @override
+  String get savedEmpty =>
+      'Belum ada ayat tersimpan. Buka surah, sentuh ayat, lalu pilih “Simpan ayat”.';
+
+  @override
+  String get shareAsImage => 'Bagikan sebagai gambar';
+
+  @override
+  String ayahImageSaved(String filename) {
+    return 'Gambar tersimpan: $filename';
+  }
+
+  @override
+  String meaningMatches(String n) {
+    return 'Ditemukan di terjemahan: $n';
+  }
+
+  @override
+  String get khatmaPlan => 'Rencanakan khatam';
+
+  @override
+  String get khatmaPlanHint => 'Khatamkan Al-Quran dalam 3 sampai 240 hari';
+
+  @override
+  String khatmaPagesADay(String date, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages halaman',
+    );
+    return 'Sekitar $_temp0 sehari, selesai pada $date';
+  }
+
+  @override
+  String get khatmaStartsOver =>
+      'Mulai lagi dari Al-Fatihah. Ayat tersimpan tetap ada.';
+
+  @override
+  String get khatmaWithRamadan => 'Selesai bersama Ramadan';
+
+  @override
+  String get oneDayLess => 'Kurangi satu hari';
+
+  @override
+  String get oneDayMore => 'Tambah satu hari';
+
+  @override
+  String get ramadan => 'Ramadan';
+
+  @override
+  String get ramadanTimetable => 'Jadwal Ramadan';
+
+  @override
+  String ramadanInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ramadan diperkirakan $n hari lagi',
+      one: 'Ramadan diperkirakan besok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanDay(int n) {
+    return 'Ramadan hari ke-$n';
+  }
+
+  @override
+  String get suhoorEnds => 'Sahur berakhir';
+
+  @override
+  String get iftar => 'Buka puasa';
+
+  @override
+  String get imsak => 'Imsak';
+
+  @override
+  String get showImsakTitle => 'Tampilkan imsak';
+
+  @override
+  String get showImsakHint =>
+      '10 menit sebelum Subuh, sebagai kehati-hatian. Puasa dimulai saat Subuh.';
+
+  @override
+  String ramadanBegins(String date) {
+    return 'Hari pertama: $date';
+  }
+
+  @override
+  String get ramadanMoonHint =>
+      'Dihitung lebih awal. Jika negara Anda mengumumkan hari lain, geser di sini. Tanggal Hijriah berubah di seluruh aplikasi.';
+
+  @override
+  String get oneDayEarlier => 'Sehari lebih awal';
+
+  @override
+  String get oneDayLater => 'Sehari lebih lambat';
+
+  @override
+  String get ramadanLastDay =>
+      'Hari ke-30 berpuasa hanya jika hilal tidak terlihat pada tanggal 29.';
+
+  @override
+  String get ramadanKhatma => 'Baca satu juz sehari';
+
+  @override
+  String get ramadanKhatmaHint => 'Sentuh juz di jadwal untuk membacanya.';
+
+  @override
+  String get dayColumn => 'Hari';
+
+  @override
   String khatmaDays(int count) {
     return '$count hari';
   }

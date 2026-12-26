@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+
+import '../l10n/app_lang.dart';
+import '../models/quran_edition.dart';
+import '../state/app_controller.dart';
+import '../theme/app_themes.dart';
+import 'pilgrim_sheet.dart';
+
+/// View, translation and text size of the Quran reader.
+class ReaderOptionsSheet extends StatelessWidget {
+  final AppController controller;
+
+  const ReaderOptionsSheet({super.key, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    final library = controller.quranLibrary;
+    return ListenableBuilder(
+      listenable: Listenable.merge([controller, library]),
+      builder: (context, _) {
+        final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+        final l10n = context.l10n;
+        final lang = context.appLang;
+        final edition = library.editionFor(lang);
+
+        Widget heading(String text) => Padding(
+              padding: const EdgeInsets.fromLTRB(4, 14, 4, 8),
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: tokens.textSecondary,
+                ),
+              ),
+            );
+
+        Widget choice(String title, String? detail, QuranEdition? value) {
+          final selected = edition == value;
+          return PilgrimCard(
+            child: ListTile(
+              selected: selected,
+              selectedColor: tokens.emerald,
+              title: Text(
+                title,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: detail == null
+                  ? null
+                  : Text(detail, style: TextStyle(color: tokens.textSecondary)),
+              trailing:
+                  selected ? Icon(Icons.check_rounded, color: tokens.emerald) : null,
+              onTap: () => library.setEdition(value),
+            ),
+          );
+        }
+
+        return PilgrimSheet(
+          title: l10n.readerOptions,
+          icon: Icons.menu_book_rounded,
+          children: [
+            SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(value: true, label: Text(l10n.viewContinuous)),
+                ButtonSegment(value: false, label: Text(l10n.viewByAyah)),
+              ],
+              selected: {library.continuousFor(lang)},
+              showSelectedIcon: false,
+              style: segmentStyle(tokens),
+              onSelectionChanged: (s) => library.setContinuous(s.first),
+            ),
+            heading(l10n.textSize),
+            Row(
+              children: [
+                Text('ا', style: AppThemes.duaTextStyle(tokens, 18)),
+                Expanded(
+                  child: Slider(
+                    min: 18,
+                    max: 34,
+                    divisions: 16,
+                    label: '${controller.duaFontSize.round()}',
+                    semanticFormatterCallback: (v) =>
+                        '${l10n.textSize} ${v.round()}',
+                    value: controller.duaFontSize,
+                    activeColor: tokens.emerald,
+                    onChanged: controller.setFontSize,
+                  ),
+                ),
+                Text('ا', style: AppThemes.duaTextStyle(tokens, 32)),
+              ],
+            ),
+            heading(l10n.meaning),
+            // The reader's own language first.
+            for (final e in [
+              QuranEdition.forLang(lang),
+              ...QuranEdition.values.where((e) => e.lang != lang),
+            ])
+              choice(e.lang.nativeName, e.credit, e),
+            choice(l10n.meaningOff, null, null),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// The app's two- and three-way switches: the chosen part filled.
+ButtonStyle segmentStyle(AppThemeTokens tokens) => SegmentedButton.styleFrom(
+      backgroundColor: tokens.surface,
+      foregroundColor: tokens.textPrimary,
+      selectedBackgroundColor: tokens.emerald,
+      selectedForegroundColor: tokens.brightness == Brightness.dark
+          ? tokens.canvas
+          : Colors.white,
+      side: BorderSide(color: tokens.border),
+    );

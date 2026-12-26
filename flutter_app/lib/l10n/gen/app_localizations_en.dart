@@ -1137,6 +1137,160 @@ class AppLocalizationsEn extends AppLocalizations {
       'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).';
 
   @override
+  String get readerOptions => 'Reading options';
+
+  @override
+  String get viewContinuous => 'Continuous';
+
+  @override
+  String get viewByAyah => 'Ayah by ayah';
+
+  @override
+  String get meaning => 'Meaning';
+
+  @override
+  String get meaningOff => 'Arabic only';
+
+  @override
+  String get meaningMissing =>
+      'The translation could not be opened. The Arabic text is complete.';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String editionSource(String title, String version) {
+    return '$title. From QuranEnc.com, version $version, unchanged.';
+  }
+
+  @override
+  String pageN(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get saveAyah => 'Save ayah';
+
+  @override
+  String get unsaveAyah => 'Remove from saved';
+
+  @override
+  String get savedAyat => 'Saved';
+
+  @override
+  String get savedEmpty =>
+      'No saved ayat yet. Open a surah, tap an ayah and choose “Save ayah”.';
+
+  @override
+  String get shareAsImage => 'Share as image';
+
+  @override
+  String ayahImageSaved(String filename) {
+    return 'Image saved: $filename';
+  }
+
+  @override
+  String meaningMatches(String n) {
+    return 'Found in the translation: $n';
+  }
+
+  @override
+  String get khatmaPlan => 'Plan a khatma';
+
+  @override
+  String get khatmaPlanHint => 'Finish the Quran in 3 to 240 days';
+
+  @override
+  String khatmaPagesADay(String date, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: 'About $pages pages a day',
+      one: 'About 1 page a day',
+    );
+    return '$_temp0, finishing on $date';
+  }
+
+  @override
+  String get khatmaStartsOver =>
+      'Starts again from Al-Fatiha. Your saved ayat stay.';
+
+  @override
+  String get khatmaWithRamadan => 'Finish with Ramadan';
+
+  @override
+  String get oneDayLess => 'One day less';
+
+  @override
+  String get oneDayMore => 'One day more';
+
+  @override
+  String get ramadan => 'Ramadan';
+
+  @override
+  String get ramadanTimetable => 'Ramadan timetable';
+
+  @override
+  String ramadanInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ramadan is expected in $n days',
+      one: 'Ramadan is expected tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanDay(int n) {
+    return 'Day $n of Ramadan';
+  }
+
+  @override
+  String get suhoorEnds => 'Suhoor ends';
+
+  @override
+  String get iftar => 'Iftar';
+
+  @override
+  String get imsak => 'Imsak';
+
+  @override
+  String get showImsakTitle => 'Show imsak';
+
+  @override
+  String get showImsakHint =>
+      '10 minutes before Fajr, as a margin. The fast itself begins at Fajr.';
+
+  @override
+  String ramadanBegins(String date) {
+    return 'First day: $date';
+  }
+
+  @override
+  String get ramadanMoonHint =>
+      'Calculated in advance. If your country announces another day, move it here. The Hijri date changes everywhere in the app.';
+
+  @override
+  String get oneDayEarlier => 'One day earlier';
+
+  @override
+  String get oneDayLater => 'One day later';
+
+  @override
+  String get ramadanLastDay =>
+      'The 30th is fasted only if the new moon is not seen on the 29th.';
+
+  @override
+  String get ramadanKhatma => 'Read a juz a day';
+
+  @override
+  String get ramadanKhatmaHint => 'Tap a juz in the timetable to read it.';
+
+  @override
+  String get dayColumn => 'Day';
+
+  @override
   String khatmaDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

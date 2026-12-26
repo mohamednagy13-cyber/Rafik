@@ -51,6 +51,9 @@ class AyahRef {
 /// assets/data/quran with its copyright notice. Nothing here edits a letter.
 class Quran {
   static const int ayahTotal = 6236;
+
+  /// Pages of the Madinah mushaf.
+  static const int pageTotal = 604;
   static const String sourceUrl = 'https://tanzil.net';
 
   final List<QuranSura> suras;
@@ -58,9 +61,10 @@ class Quran {
   final List<String> _plain;
   final List<int> _juzStarts;
   final Set<int> _sajdas;
+  final List<int> _pageStarts;
 
   Quran._(this.suras, this._uthmani, this._plain, this._juzStarts,
-      this._sajdas);
+      this._sajdas, this._pageStarts);
 
   static Quran? _loaded;
 
@@ -112,12 +116,15 @@ class Quran {
         ),
     ];
     final quran = Quran._(suras, _verses(uthmani), _verses(simpleClean), [],
-        <int>{});
+        <int>{}, []);
     for (final j in meta['juzs'] as List<dynamic>) {
       quran._juzStarts.add(quran.index(j[0] as int, j[1] as int));
     }
     for (final s in meta['sajdas'] as List<dynamic>) {
       quran._sajdas.add(quran.index(s[0] as int, s[1] as int));
+    }
+    for (final p in meta['pages'] as List<dynamic>) {
+      quran._pageStarts.add(quran.index(p[0] as int, p[1] as int));
     }
     return quran;
   }
@@ -159,6 +166,41 @@ class Quran {
 
   /// First ayah of [juz] (1 to 30), as a position among all ayat.
   int juzStart(int juz) => _juzStarts[juz - 1];
+
+  /// Page of the Madinah mushaf (1 to 604) on which the ayah at [index] starts.
+  int pageOf(int index) {
+    var low = 0, high = _pageStarts.length - 1;
+    while (low < high) {
+      final mid = (low + high + 1) ~/ 2;
+      if (_pageStarts[mid] <= index) {
+        low = mid;
+      } else {
+        high = mid - 1;
+      }
+    }
+    return low + 1;
+  }
+
+  /// First ayah of [page] (1 to 604), as a position among all ayat.
+  int pageStart(int page) => _pageStarts[page - 1];
+
+  /// The ayat of [sura] from [from] to [to] in runs that end where the mushaf
+  /// turns a page.
+  List<({int from, int to, int page})> pageRuns(int sura, int from, int to) {
+    final runs = <({int from, int to, int page})>[];
+    var aya = from;
+    while (aya <= to) {
+      final page = pageOf(index(sura, aya));
+      var last = to;
+      if (page < pageTotal) {
+        final next = ref(pageStart(page + 1));
+        if (next.sura == sura && next.aya <= to) last = next.aya - 1;
+      }
+      runs.add((from: aya, to: last, page: page));
+      aya = last + 1;
+    }
+    return runs;
+  }
 
   /// How far [count] ayat from the start reach, in juz (0 to 30). Juz are
   /// close in length but not in ayat, so this is fairer than an ayah count.

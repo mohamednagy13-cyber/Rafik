@@ -16,6 +16,8 @@ import '../services/android_widget_reminder_service.dart';
 import '../services/audio_service.dart';
 import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
+import '../services/ramadan.dart';
+import 'quran_library.dart';
 import 'quran_progress.dart';
 import 'tasbih_counter.dart';
 import '../theme/app_themes.dart';
@@ -25,6 +27,9 @@ class AppController extends ChangeNotifier {
 
   /// Quran bookmark and khatma plan.
   final QuranProgress quranProgress = QuranProgress();
+
+  /// The reader's view, translation and saved ayat.
+  final QuranLibrary quranLibrary = QuranLibrary();
 
   /// Free tasbih, counted by the day.
   final TasbihCounter tasbih = TasbihCounter();
@@ -229,16 +234,24 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  PrayerSchedule get todayPrayerSchedule {
-    final nowCity = selectedCityNow;
+  PrayerSchedule get todayPrayerSchedule => prayerScheduleFor(selectedCityNow);
+
+  /// The chosen city's times on [date].
+  PrayerSchedule prayerScheduleFor(DateTime date) {
     return PrayerCalculator.calculate(
-      date: DateTime(nowCity.year, nowCity.month, nowCity.day),
+      date: DateTime(date.year, date.month, date.day),
       lat: _prayerLat,
       lng: _prayerLng,
-      utcOffsetHours: effectiveUtcOffsetHours,
+      // On the phone's own clock, summer time may start before [date].
+      utcOffsetHours: _prayerUtcOffsetHours ??
+          DateTime(date.year, date.month, date.day, 12)
+                  .timeZoneOffset
+                  .inMinutes /
+              60.0,
       method: _prayerMethod,
       madhab: _asrMadhab,
       adjustments: _prayerAdjustments,
+      hijriAdjustment: _hijriAdjustment,
     );
   }
   int get tasbihCount => _tasbihCount;
@@ -308,6 +321,7 @@ class AppController extends ChangeNotifier {
     await _loadData();
     await _loadPreferences();
     await quranProgress.load();
+    await quranLibrary.load();
     await tasbih.load();
     quranProgress.addListener(_onQuranProgressChanged);
     _totalAudioCount = _collectAllQuranAudioItems().length;
@@ -425,6 +439,11 @@ class AppController extends ChangeNotifier {
             ),
         ];
       }
+      _hijriAdjustment = (prefs.getInt('rafik_hijri_adjust_v1') ?? 0).clamp(
+        -PrayerCalculator.maxHijriAdjustment,
+        PrayerCalculator.maxHijriAdjustment,
+      );
+      _showImsak = prefs.getBool('rafik_show_imsak_v1') ?? false;
       _hasManualCitySelection =
           prefs.getBool('umrah_prayer_manual_city') ?? false;
 
@@ -1104,6 +1123,46 @@ class AppController extends ChangeNotifier {
   }
 
   /// Short place name for the prayer widget, in the app's language.
+  int _hijriAdjustment = 0;
+  bool _showImsak = false;
+
+  /// Days added to the calculated Hijri date to match the country's own.
+  int get hijriAdjustment => _hijriAdjustment;
+
+  /// Whether the Ramadan timetable adds imsak, 10 minutes before Fajr.
+  bool get showImsak => _showImsak;
+
+  /// The Ramadan the city is in, or the next one.
+  RamadanMonth get ramadan => RamadanMonth.around(
+        selectedCityNow,
+        hijriAdjustment: _hijriAdjustment,
+      );
+
+  Future<void> setHijriAdjustment(int days) async {
+    _hijriAdjustment = days.clamp(
+      -PrayerCalculator.maxHijriAdjustment,
+      PrayerCalculator.maxHijriAdjustment,
+    );
+    HapticFeedback.selectionClick();
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('rafik_hijri_adjust_v1', _hijriAdjustment);
+    } catch (_) {}
+    // Isha moves with Ramadan (Umm al-Qura), so the alarms do too.
+    await _updatePrayerWidget();
+    await _syncAzanReminders();
+  }
+
+  Future<void> setShowImsak(bool show) async {
+    _showImsak = show;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('rafik_show_imsak_v1', show);
+    } catch (_) {}
+  }
+
   String get prayerWidgetCity {
     for (final city in kCityPresets) {
       if (city.id == _prayerCityId) {
@@ -1128,6 +1187,7 @@ class AppController extends ChangeNotifier {
         methodKey: _prayerMethod.key,
         madhabKey: _asrMadhab.key,
         adjustments: _prayerAdjustments,
+        hijriAdjustment: _hijriAdjustment,
       );
 
   Future<void> _syncNativeLanguage() async {
@@ -2025,6 +2085,7 @@ class AppController extends ChangeNotifier {
     unawaited(_setWakelock(false));
     unawaited(_audioService.dispose());
     quranProgress.dispose();
+    quranLibrary.dispose();
     tasbih.dispose();
     super.dispose();
   }

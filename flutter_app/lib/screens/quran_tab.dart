@@ -4,13 +4,19 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
 import '../models/quran.dart';
+import '../models/quran_edition.dart';
 import '../state/app_controller.dart';
 import '../state/quran_progress.dart';
 import '../theme/app_themes.dart';
+import '../widgets/edition_builder.dart';
+import '../widgets/khatma_sheet.dart';
 import '../widgets/pilgrim_sheet.dart';
+import '../widgets/reader_options_sheet.dart';
 import 'quran_reader.dart';
 
-/// Surah and juz lists, search, and the khatma plan.
+enum _QuranList { suras, juz, saved }
+
+/// Where to continue, the khatma, search, and the surah, juz and saved lists.
 class QuranTab extends StatefulWidget {
   final AppController controller;
 
@@ -22,9 +28,8 @@ class QuranTab extends StatefulWidget {
 
 class _QuranTabState extends State<QuranTab> {
   late final Future<Quran> _quran = Quran.load();
-  bool _byJuz = false;
+  _QuranList _list = _QuranList.suras;
   String _query = '';
-  int _planDays = 30;
 
   QuranProgress get _progress => widget.controller.quranProgress;
 
@@ -56,7 +61,7 @@ class _QuranTabState extends State<QuranTab> {
           );
         }
         return ListenableBuilder(
-          listenable: _progress,
+          listenable: Listenable.merge([_progress, widget.controller.quranLibrary]),
           builder: (context, _) => _content(quran),
         );
       },
@@ -64,11 +69,27 @@ class _QuranTabState extends State<QuranTab> {
   }
 
   Widget _content(Quran quran) {
+    // Loaded only once there is something to search for.
+    return EditionBuilder(
+      edition: _query.trim().isEmpty
+          ? null
+          : widget.controller.quranLibrary.editionFor(context.appLang),
+      builder: (context, meaning, _) => _lists(quran, meaning),
+    );
+  }
+
+  Widget _lists(Quran quran, QuranEditionText? meaning) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
     final query = _query.trim();
     final rows = <Widget>[
-      _khatmaCard(quran, tokens),
+      _ContinueCard(
+        quran: quran,
+        progress: _progress,
+        onOpen: (ref) => _open(quran, ref.sura, ref.aya),
+      ),
+      const SizedBox(height: 10),
+      _KhatmaRow(controller: widget.controller, quran: quran),
       const SizedBox(height: 12),
       TextField(
         onChanged: (v) => setState(() => _query = v),
@@ -92,39 +113,53 @@ class _QuranTabState extends State<QuranTab> {
     ];
 
     if (query.isEmpty) {
-      rows.add(SegmentedButton<bool>(
+      rows.add(SegmentedButton<_QuranList>(
         segments: [
-          ButtonSegment(value: false, label: Text(l10n.suraList)),
-          ButtonSegment(value: true, label: Text(l10n.juzList)),
+          ButtonSegment(value: _QuranList.suras, label: Text(l10n.suraList)),
+          ButtonSegment(value: _QuranList.juz, label: Text(l10n.juzList)),
+          ButtonSegment(value: _QuranList.saved, label: Text(l10n.savedAyat)),
         ],
-        selected: {_byJuz},
+        selected: {_list},
         showSelectedIcon: false,
-        // The theme's default drew the chosen label in the fill colour.
-        style: SegmentedButton.styleFrom(
-          backgroundColor: tokens.surface,
-          foregroundColor: tokens.textPrimary,
-          selectedBackgroundColor: tokens.emerald,
-          selectedForegroundColor: Colors.white,
-          side: BorderSide(color: tokens.border),
-        ),
-        onSelectionChanged: (s) => setState(() => _byJuz = s.first),
+        style: segmentStyle(tokens),
+        onSelectionChanged: (s) => setState(() => _list = s.first),
       ));
       rows.add(const SizedBox(height: 8));
-      if (_byJuz) {
-        for (var juz = 1; juz <= 30; juz++) {
-          final start = quran.ref(quran.juzStart(juz));
-          rows.add(_tile(
-            tokens,
-            number: juz,
-            title: l10n.juzN(juz),
-            subtitle: _place(quran, start),
-            onTap: () => _open(quran, start.sura, start.aya),
-          ));
-        }
-      } else {
-        for (final sura in quran.suras) {
-          rows.add(_suraTile(quran, sura, tokens));
-        }
+      switch (_list) {
+        case _QuranList.suras:
+          for (final sura in quran.suras) {
+            rows.add(_suraTile(quran, sura, tokens));
+          }
+        case _QuranList.juz:
+          for (var juz = 1; juz <= 30; juz++) {
+            final start = quran.ref(quran.juzStart(juz));
+            rows.add(_tile(
+              tokens,
+              number: juz,
+              title: l10n.juzN(juz),
+              subtitle: _place(quran, start),
+              onTap: () => _open(quran, start.sura, start.aya),
+            ));
+          }
+        case _QuranList.saved:
+          final saved = widget.controller.quranLibrary.saved;
+          if (saved.isEmpty) {
+            rows.add(Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+              child: Text(
+                l10n.savedEmpty,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.5,
+                  height: 1.6,
+                  color: tokens.textSecondary,
+                ),
+              ),
+            ));
+          }
+          for (final i in saved) {
+            rows.add(_ayahTile(quran, i, tokens));
+          }
       }
     } else {
       final q = Quran.normalize(query).toLowerCase();
@@ -140,39 +175,23 @@ class _QuranTabState extends State<QuranTab> {
       }
       final ayat = quran.search(query);
       if (ayat.isNotEmpty) {
-        rows.add(Padding(
-          padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
-          child: Text(
-            // The search stops at 50.
-            l10n.ayahMatches(ayat.length >= 50 ? '50+' : ayat.length),
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              color: tokens.goldStrong,
-            ),
-          ),
+        // The search stops at 50.
+        rows.add(_found(
+          tokens,
+          l10n.ayahMatches(ayat.length >= 50 ? '50+' : ayat.length),
         ));
         for (final i in ayat) {
-          final ref = quran.ref(i);
-          rows.add(PilgrimCard(
-            child: ListTile(
-              onTap: () => _open(quran, ref.sura, ref.aya),
-              title: Text(
-                _place(quran, ref),
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.textSecondary,
-                ),
-              ),
-              subtitle: Text(
-                quran.text(ref.sura, ref.aya),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textDirection: TextDirection.rtl,
-                style: AppThemes.duaTextStyle(tokens, 17),
-              ),
-            ),
-          ));
+          rows.add(_ayahTile(quran, i, tokens));
+        }
+      }
+      final hits = meaning?.search(query) ?? const <int>[];
+      if (meaning != null && hits.isNotEmpty) {
+        rows.add(_found(
+          tokens,
+          l10n.meaningMatches(hits.length >= 50 ? '50+' : '${hits.length}'),
+        ));
+        for (final i in hits) {
+          rows.add(_ayahTile(quran, i, tokens, meaning: meaning));
         }
       }
     }
@@ -180,6 +199,60 @@ class _QuranTabState extends State<QuranTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
       children: rows,
+    );
+  }
+
+  Widget _found(AppThemeTokens tokens, String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: tokens.goldStrong,
+          ),
+        ),
+      );
+
+  /// An ayah in the saved list or among the search results, with its Arabic
+  /// text or, when that is where the words were found, its [meaning].
+  Widget _ayahTile(
+    Quran quran,
+    int index,
+    AppThemeTokens tokens, {
+    QuranEditionText? meaning,
+  }) {
+    final ref = quran.ref(index);
+    return PilgrimCard(
+      child: ListTile(
+        onTap: () => _open(quran, ref.sura, ref.aya),
+        title: Text(
+          _place(quran, ref),
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
+            color: tokens.textSecondary,
+          ),
+        ),
+        subtitle: meaning == null
+            ? Text(
+                quran.forDisplay(ref.sura, ref.aya).text,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textDirection: TextDirection.rtl,
+                style: AppThemes.duaTextStyle(tokens, 19),
+              )
+            : Text(
+                meaning.text(index),
+                maxLines: 4,
+                overflow: TextOverflow.ellipsis,
+                textDirection: meaning.edition.lang.direction,
+                style: TextStyle(
+                  fontSize: 14.5,
+                  height: 1.6,
+                  color: tokens.textPrimary,
+                ),
+              ),
+      ),
     );
   }
 
@@ -249,289 +322,189 @@ class _QuranTabState extends State<QuranTab> {
       ),
     );
   }
+}
 
-  Widget _khatmaCard(Quran quran, AppThemeTokens tokens) {
+/// The way back into the Quran. It shows the opening words of the next ayah,
+/// so the reader recognises the place by its text.
+class _ContinueCard extends StatelessWidget {
+  final Quran quran;
+  final QuranProgress progress;
+  final void Function(AyahRef ref) onOpen;
+
+  const _ContinueCard({
+    required this.quran,
+    required this.progress,
+    required this.onOpen,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
-    final khatma = _progress.khatma;
-    final read = _progress.readCount;
-    final next = _progress.nextToRead(quran);
-    final heading = Row(
-      children: [
-        Icon(Icons.auto_stories_rounded, color: tokens.goldStrong),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            l10n.khatmaTitle,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: tokens.textPrimary,
-            ),
-          ),
-        ),
-        if (khatma != null)
-          IconButton(
-            tooltip: l10n.khatmaStop,
-            icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
-            onPressed: () async {
-              final stop = await confirmAction(
-                context,
-                message: l10n.khatmaStopQuestion,
-                action: l10n.khatmaStop,
-              );
-              if (stop) await _progress.stopKhatma();
-            },
-          ),
-      ],
-    );
-    final readLine = Text(
-      [
-        l10n.juzN(quran.juzOf(math.max(0, read - 1))),
-        l10n.khatmaProgress((100 * quran.juzProgress(read) / 30).floor()),
-        if (_progress.completedKhatmas > 0)
-          l10n.khatmaCompleted(_progress.completedKhatmas),
-      ].join(' · '),
-      style: TextStyle(fontSize: 12.5, color: tokens.textSecondary),
-    );
-    final continueButton = FilledButton.icon(
-      style: FilledButton.styleFrom(
-        backgroundColor: tokens.emerald,
-        foregroundColor: Colors.white,
-      ),
-      onPressed: () => _open(quran, next.sura, next.aya),
-      icon: const Icon(Icons.menu_book_rounded),
-      label: Text(
-        _progress.bookmark == null ? l10n.startReading : l10n.continueReading,
-      ),
-    );
-
-    final children = <Widget>[heading, const SizedBox(height: 6)];
-    if (khatma == null) {
-      children.addAll([
-        Text(
-          l10n.khatmaIntro,
-          style: TextStyle(fontSize: 13, color: tokens.textSecondary),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final days in const [30, 20, 15, 10, 7])
-              ChoiceChip(
-                label: Text(l10n.khatmaDays(days)),
-                selected: _planDays == days,
-                selectedColor: tokens.emeraldSurface,
-                onSelected: (_) => setState(() => _planDays = days),
-              ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: tokens.emerald,
-                foregroundColor: Colors.white,
-              ),
-              onPressed: () => _progress.startKhatma(_planDays),
-              icon: const Icon(Icons.flag_rounded),
-              label: Text(l10n.khatmaStart),
-            ),
-            if (_progress.bookmark != null)
-              OutlinedButton.icon(
-                onPressed: () => _open(quran, next.sura, next.aya),
-                icon: const Icon(Icons.menu_book_rounded),
-                label: Text(l10n.continueReading),
-              ),
-          ],
-        ),
-        if (_progress.bookmark != null) ...[
-          const SizedBox(height: 8),
-          readLine,
-        ],
-      ]);
-    } else {
-      final day = khatma.dayNumber(DateTime.now()).clamp(1, khatma.days);
-      final target = khatma.targetCount(quran, day);
-      final end = quran.ref(math.max(0, target - 1));
-      // Only past days count as behind: today's portion is still open.
-      final behind = 30 * (day - 1) / khatma.days - quran.juzProgress(read);
-      final onTrack = behind < 0.05;
-      children.addAll([
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.khatmaDayOf(day, khatma.days),
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: tokens.textPrimary,
-                ),
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              decoration: BoxDecoration(
-                color: onTrack ? tokens.emeraldSurface : tokens.surfaceElevated,
-                borderRadius: BorderRadius.circular(99),
-              ),
-              child: Text(
-                onTrack
-                    ? l10n.khatmaOnTrack
-                    : l10n.khatmaBehind(behind.toStringAsFixed(1)),
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: onTrack ? tokens.emerald : tokens.goldStrong,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(99),
-          child: LinearProgressIndicator(
-            value: quran.juzProgress(read) / 30,
-            minHeight: 8,
-            backgroundColor: tokens.surfaceElevated,
-            color: tokens.emerald,
-          ),
-        ),
-        const SizedBox(height: 6),
-        readLine,
-        const SizedBox(height: 6),
-        Text(
-          read >= target
-              ? l10n.khatmaTodayDone
-              : l10n.khatmaToday(_place(quran, end)),
-          style: TextStyle(
-            fontSize: 13.5,
-            fontWeight: FontWeight.w700,
-            color: tokens.goldStrong,
-          ),
-        ),
-        const SizedBox(height: 8),
-        continueButton,
-        const SizedBox(height: 6),
-        _khatmaReminderRow(tokens),
-      ]);
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children,
-      ),
-    );
-  }
-
-  Widget _khatmaReminderRow(AppThemeTokens tokens) {
-    final c = widget.controller;
-    final l10n = context.l10n;
-    final lang = context.appLang;
-
-    return ListenableBuilder(
-      listenable: c,
-      builder: (context, _) {
-        final h = c.khatmaReminderHour;
-        final m = c.khatmaReminderMinute;
-        final isPm = h >= 12;
-        var h12 = h % 12;
-        if (h12 == 0) h12 = 12;
-        final timeLabel =
-            '$h12:${m.toString().padLeft(2, '0')} ${lang == AppLang.ar ? (isPm ? 'م' : 'ص') : (isPm ? 'PM' : 'AM')}';
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-          decoration: BoxDecoration(
-            color: tokens.surfaceElevated,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: tokens.border),
-          ),
-          child: Row(
+    final next = progress.nextToRead(quran);
+    return Material(
+      color: tokens.headerBg,
+      clipBehavior: Clip.antiAlias,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: () => onOpen(next),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(
-                Icons.notifications_active_outlined,
-                size: 16,
-                color: c.khatmaReminderEnabled
-                    ? tokens.emerald
-                    : tokens.textSecondary,
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  l10n.khatmaDailyReminder,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: tokens.textPrimary,
-                  ),
+              Text(
+                progress.bookmark == null
+                    ? l10n.startReading
+                    : l10n.continueReading,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.onHeaderMuted,
                 ),
               ),
-              if (c.khatmaReminderEnabled) ...[
-                const SizedBox(width: 4),
-                InkWell(
-                  borderRadius: BorderRadius.circular(8),
-                  onTap: () async {
-                    final picked = await showTimePicker(
-                      context: context,
-                      initialTime: TimeOfDay(
-                        hour: c.khatmaReminderHour,
-                        minute: c.khatmaReminderMinute,
-                      ),
-                    );
-                    if (picked != null) {
-                      await c.setKhatmaReminder(
-                        hour: picked.hour,
-                        minute: picked.minute,
-                      );
-                    }
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 7,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: tokens.surface,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: tokens.border),
-                    ),
+              Text(
+                quran.forDisplay(next.sura, next.aya).text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textDirection: TextDirection.rtl,
+                style: AppThemes.duaTextStyle(tokens, 25)
+                    .copyWith(color: tokens.onHeader),
+              ),
+              Row(
+                children: [
+                  Expanded(
                     child: Text(
-                      timeLabel,
+                      quran.place(next, context.appLang),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: tokens.emerald,
+                        color: tokens.onHeader,
                       ),
                     ),
                   ),
-                ),
-              ],
-              Transform.scale(
-                scale: 0.85,
-                child: Switch.adaptive(
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  value: c.khatmaReminderEnabled,
-                  activeThumbColor: tokens.emerald,
-                  onChanged: (v) => c.setKhatmaReminder(enabled: v),
-                ),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.pageN(quran.pageOf(quran.index(next.sura, next.aya))),
+                    style: TextStyle(fontSize: 13.5, color: tokens.onHeaderMuted),
+                  ),
+                ],
               ),
             ],
           ),
-        );
-      },
+        ),
+      ),
+    );
+  }
+}
+
+/// One line until a khatma is started, then today's portion.
+class _KhatmaRow extends StatelessWidget {
+  final AppController controller;
+  final Quran quran;
+
+  const _KhatmaRow({required this.controller, required this.quran});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final l10n = context.l10n;
+    final progress = controller.quranProgress;
+    final khatma = progress.khatma;
+    final secondary = TextStyle(
+      fontSize: 13,
+      height: 1.45,
+      color: tokens.textSecondary,
+    );
+
+    var title = l10n.khatmaPlan;
+    Widget detail = Text(
+      progress.completedKhatmas > 0
+          ? l10n.khatmaCompleted(progress.completedKhatmas)
+          : l10n.khatmaPlanHint,
+      style: secondary,
+    );
+    if (khatma != null) {
+      final read = progress.readCount;
+      final day = khatma.dayNumber(DateTime.now()).clamp(1, khatma.days);
+      final target = khatma.targetCount(quran, day);
+      // Only past days count as behind: today's portion is still open.
+      final behind = 30 * (day - 1) / khatma.days - quran.juzProgress(read);
+      title = '${l10n.khatmaTitle}: ${l10n.khatmaDayOf(day, khatma.days)}';
+      detail = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(99),
+            child: LinearProgressIndicator(
+              value: quran.juzProgress(read) / 30,
+              minHeight: 6,
+              backgroundColor: tokens.surfaceElevated,
+              color: tokens.gold,
+              semanticsLabel: l10n.khatmaTitle,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            [
+              read >= target
+                  ? l10n.khatmaTodayDone
+                  : l10n.khatmaToday(quran.place(
+                      quran.ref(math.max(0, target - 1)),
+                      context.appLang,
+                    )),
+              if (behind >= 0.05) l10n.khatmaBehind(behind.toStringAsFixed(1)),
+            ].join('\n'),
+            style: secondary,
+          ),
+        ],
+      );
+    }
+
+    return Material(
+      color: tokens.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: tokens.border),
+      ),
+      child: InkWell(
+        onTap: () => showPilgrimSheet(
+          context,
+          KhatmaSheet(controller: controller, quran: quran),
+        ),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: tokens.textPrimary,
+                      ),
+                    ),
+                    detail,
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                context.appLang.isRtl
+                    ? Icons.chevron_left_rounded
+                    : Icons.chevron_right_rounded,
+                color: tokens.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

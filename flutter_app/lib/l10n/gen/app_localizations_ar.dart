@@ -1129,6 +1129,163 @@ class AppLocalizationsAr extends AppLocalizations {
       'نص القرآن: مشروع تنزيل (tanzil.net) بالرسم العثماني دون تغيير. التلاوة: مشاري العفاسي (everyayah.com).';
 
   @override
+  String get readerOptions => 'خيارات القراءة';
+
+  @override
+  String get viewContinuous => 'متصل';
+
+  @override
+  String get viewByAyah => 'آية آية';
+
+  @override
+  String get meaning => 'المعنى';
+
+  @override
+  String get meaningOff => 'النص العربي فقط';
+
+  @override
+  String get meaningMissing => 'تعذر فتح التفسير. النص القرآني كامل.';
+
+  @override
+  String get textSize => 'حجم الخط';
+
+  @override
+  String editionSource(String title, String version) {
+    return '$title. من موسوعة القرآن الكريم QuranEnc.com، الإصدار $version، دون تغيير.';
+  }
+
+  @override
+  String pageN(int n) {
+    return 'صفحة $n';
+  }
+
+  @override
+  String get saveAyah => 'احفظ الآية';
+
+  @override
+  String get unsaveAyah => 'أزل من المحفوظات';
+
+  @override
+  String get savedAyat => 'المحفوظة';
+
+  @override
+  String get savedEmpty =>
+      'لا توجد آيات محفوظة بعد. افتح سورة والمس آية ثم اختر «احفظ الآية».';
+
+  @override
+  String get shareAsImage => 'شارك كصورة';
+
+  @override
+  String ayahImageSaved(String filename) {
+    return 'حُفظت الصورة: $filename';
+  }
+
+  @override
+  String meaningMatches(String n) {
+    return 'في التفسير: $n';
+  }
+
+  @override
+  String get khatmaPlan => 'خطط لختمة';
+
+  @override
+  String get khatmaPlanHint => 'اختم القرآن في 3 إلى 240 يوماً';
+
+  @override
+  String khatmaPagesADay(String date, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: 'نحو $pages صفحة',
+      few: 'نحو $pages صفحات',
+      two: 'نحو صفحتين',
+      one: 'نحو صفحة واحدة',
+    );
+    return '$_temp0 في اليوم، وتنتهي في $date';
+  }
+
+  @override
+  String get khatmaStartsOver =>
+      'تبدأ من الفاتحة من جديد. وتبقى آياتك المحفوظة.';
+
+  @override
+  String get khatmaWithRamadan => 'اختم مع نهاية رمضان';
+
+  @override
+  String get oneDayLess => 'أقل بيوم';
+
+  @override
+  String get oneDayMore => 'أكثر بيوم';
+
+  @override
+  String get ramadan => 'رمضان';
+
+  @override
+  String get ramadanTimetable => 'إمساكية رمضان';
+
+  @override
+  String ramadanInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'رمضان متوقع بعد $n يوماً',
+      few: 'رمضان متوقع بعد $n أيام',
+      two: 'رمضان متوقع بعد يومين',
+      one: 'رمضان متوقع غداً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanDay(int n) {
+    return '$n رمضان';
+  }
+
+  @override
+  String get suhoorEnds => 'ينتهي السحور';
+
+  @override
+  String get iftar => 'الإفطار';
+
+  @override
+  String get imsak => 'الإمساك';
+
+  @override
+  String get showImsakTitle => 'أظهر وقت الإمساك';
+
+  @override
+  String get showImsakHint =>
+      'قبل الفجر بعشر دقائق احتياطاً. ويبدأ الصيام عند الفجر.';
+
+  @override
+  String ramadanBegins(String date) {
+    return 'أول يوم: $date';
+  }
+
+  @override
+  String get ramadanMoonHint =>
+      'محسوب مسبقاً. إذا أعلن بلدك يوماً آخر فعدّله هنا، ويتغير التاريخ الهجري في التطبيق كله.';
+
+  @override
+  String get oneDayEarlier => 'قبل بيوم';
+
+  @override
+  String get oneDayLater => 'بعد بيوم';
+
+  @override
+  String get ramadanLastDay =>
+      'يُصام اليوم الثلاثون إذا لم يُرَ الهلال ليلة الثلاثين.';
+
+  @override
+  String get ramadanKhatma => 'اقرأ جزءاً كل يوم';
+
+  @override
+  String get ramadanKhatmaHint => 'المس الجزء في الجدول لقراءته.';
+
+  @override
+  String get dayColumn => 'اليوم';
+
+  @override
   String khatmaDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -76,6 +76,8 @@ object PrayerTimeEngine {
         val madhab: String,
         /** Minutes the user added to [Fajr, Dhuhr, Asr, Maghrib, Isha]. */
         val adjustments: List<Int> = List(5) { 0 },
+        /** Days the user added to the calculated Hijri date. */
+        val hijriAdjustment: Int = 0,
     )
 
     data class DaySchedule(
@@ -105,7 +107,17 @@ object PrayerTimeEngine {
         val method = prefs.getString("method", "ummAlQura") ?: "ummAlQura"
         val madhab = prefs.getString("madhab", "shafi") ?: "shafi"
         val adjustments = List(5) { i -> prefs.getInt("adjust_$i", 0) }
-        return LocationConfig(lat, lng, tz, cityLabel, shortCity, method, madhab, adjustments)
+        val hijriAdjustment = prefs.getInt("hijri_adjust", 0)
+        return LocationConfig(
+            lat, lng, tz, cityLabel, shortCity, method, madhab, adjustments, hijriAdjustment,
+        )
+    }
+
+    fun saveHijriAdjustment(context: Context, days: Int) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putInt("hijri_adjust", days)
+            .apply()
     }
 
     fun saveConfig(
@@ -156,7 +168,7 @@ object PrayerTimeEngine {
         val year = cityCal.get(Calendar.YEAR)
         val month = cityCal.get(Calendar.MONTH) + 1
         val day = cityCal.get(Calendar.DAY_OF_MONTH)
-        val (hYear, hMonth, hDay) = gregorianToHijri(year, month, day)
+        val (hYear, hMonth, hDay) = gregorianToHijri(year, month, day, config.hijriAdjustment)
 
         val mins = computeMinutes(
             year, month, day,
@@ -201,11 +213,11 @@ object PrayerTimeEngine {
         return r
     }
 
-    fun gregorianToHijri(y: Int, m: Int, d: Int): Triple<Int, Int, Int> {
+    fun gregorianToHijri(y: Int, m: Int, d: Int, adjustment: Int = 0): Triple<Int, Int, Int> {
         val jd = ((1461 * (y + 4800 + ((m - 14) / 12))) / 4) +
             ((367 * (m - 2 - 12 * ((m - 14) / 12))) / 12) -
             ((3 * ((y + 4900 + ((m - 14) / 12)) / 100)) / 4) +
-            d - 32075
+            d - 32075 + adjustment
         var l = jd - 1948440 + 10632
         val n = (l - 1) / 10631
         l = l - 10631 * n + 354
