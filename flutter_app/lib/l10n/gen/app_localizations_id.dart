@@ -1532,4 +1532,81 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sebhaPearl => 'Mutiara';
+
+  @override
+  String get findDoor => 'Pintu terdekat';
+
+  @override
+  String get placesToVisit => 'Tempat ziarah';
+
+  @override
+  String get cityMakkah => 'Makkah';
+
+  @override
+  String get cityMadinah => 'Madinah';
+
+  @override
+  String get haramName => 'Masjidil Haram';
+
+  @override
+  String get nabawiName => 'Masjid Nabawi';
+
+  @override
+  String gateNumber(Object number) {
+    return 'Pintu $number';
+  }
+
+  @override
+  String get womenEntrance => 'Pintu masuk wanita';
+
+  @override
+  String get allDoors => 'Semua pintu';
+
+  @override
+  String get otherDoorsNearby => 'Juga di dekat Anda';
+
+  @override
+  String get rawdahTitle => 'Raudhah';
+
+  @override
+  String get rawdahHint =>
+      'Masuk perlu izin dari aplikasi Nusuk. Waktu dan pintu untuk pria dan wanita terpisah.';
+
+  @override
+  String get farFromMosque => 'Anda belum berada di dekat masjid ini.';
+
+  @override
+  String get noDoorData => 'Posisi pintu masjid ini belum ada di aplikasi.';
+
+  @override
+  String get weakGpsHint => 'Sinyal GPS lemah di sini. Periksa nomor di pintu.';
+
+  @override
+  String get doorsHint =>
+      'Berfungsi tanpa internet. Lokasi Anda tetap di ponsel ini.';
+
+  @override
+  String get openInMaps => 'Buka di Peta';
+
+  @override
+  String get mapLinkCopied => 'Tautan peta disalin';
+
+  @override
+  String get placesHint => 'Periksa akses dan jam kunjungan sebelum pergi.';
+
+  @override
+  String get todayDoorDetail => 'Pintu dan Raudhah';
+
+  @override
+  String get todayPlacesDetail => 'Makkah dan Madinah';
+
+  @override
+  String get mapDataCredit =>
+      'Data peta © kontributor OpenStreetMap, Overture Maps Foundation';
+
+  @override
+  String get walkingDirections => 'Rute jalan kaki di Peta';
+
+  @override
+  String get courtyardGate => 'Gerbang pelataran';
 }

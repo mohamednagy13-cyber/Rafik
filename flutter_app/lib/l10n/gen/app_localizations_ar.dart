@@ -1542,4 +1542,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sebhaPearl => 'لؤلؤ';
+
+  @override
+  String get findDoor => 'أقرب باب';
+
+  @override
+  String get placesToVisit => 'مزارات للزيارة';
+
+  @override
+  String get cityMakkah => 'مكة المكرمة';
+
+  @override
+  String get cityMadinah => 'المدينة المنورة';
+
+  @override
+  String get haramName => 'المسجد الحرام';
+
+  @override
+  String get nabawiName => 'المسجد النبوي';
+
+  @override
+  String gateNumber(Object number) {
+    return 'باب $number';
+  }
+
+  @override
+  String get womenEntrance => 'مدخل النساء';
+
+  @override
+  String get allDoors => 'كل الأبواب';
+
+  @override
+  String get otherDoorsNearby => 'قريبة منك أيضاً';
+
+  @override
+  String get rawdahTitle => 'الروضة الشريفة';
+
+  @override
+  String get rawdahHint =>
+      'الدخول بتصريح من تطبيق نسك، وللرجال والنساء أوقات ومداخل مستقلة.';
+
+  @override
+  String get farFromMosque => 'لست قريباً من هذا المسجد بعد.';
+
+  @override
+  String get noDoorData => 'مواقع أبواب هذا المسجد لم تُضف إلى التطبيق بعد.';
+
+  @override
+  String get weakGpsHint => 'إشارة تحديد الموقع ضعيفة هنا. تأكد من رقم الباب.';
+
+  @override
+  String get doorsHint => 'يعمل بدون إنترنت، وموقعك لا يغادر هاتفك.';
+
+  @override
+  String get openInMaps => 'افتح في الخرائط';
+
+  @override
+  String get mapLinkCopied => 'تم نسخ رابط الخريطة';
+
+  @override
+  String get placesHint => 'تأكد من أوقات الزيارة وإمكانية الوصول قبل الذهاب.';
+
+  @override
+  String get todayDoorDetail => 'الأبواب والروضة';
+
+  @override
+  String get todayPlacesDetail => 'مكة والمدينة';
+
+  @override
+  String get mapDataCredit =>
+      'بيانات الخرائط © مساهمو OpenStreetMap ومؤسسة Overture Maps';
+
+  @override
+  String get walkingDirections => 'اتجاهات المشي في الخرائط';
+
+  @override
+  String get courtyardGate => 'باب الساحة';
 }

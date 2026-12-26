@@ -979,5 +979,36 @@
   "sebhaCarnelian": "Carnelian",
   "sebhaEmerald": "Emerald",
   "sebhaOnyx": "Onyx",
-  "sebhaPearl": "Pearl"
+  "sebhaPearl": "Pearl",
+  "findDoor": "Nearest door",
+  "placesToVisit": "Places to visit",
+  "cityMakkah": "Makkah",
+  "cityMadinah": "Madinah",
+  "haramName": "Masjid al-Haram",
+  "nabawiName": "The Prophet's Mosque",
+  "gateNumber": "Gate {number}",
+  "@gateNumber": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "womenEntrance": "Women's entrance",
+  "allDoors": "All doors",
+  "otherDoorsNearby": "Also near you",
+  "rawdahTitle": "Al-Rawdah",
+  "rawdahHint": "Entry needs a Nusuk permit. Men and women have separate times and entrances.",
+  "farFromMosque": "You are not near this mosque yet.",
+  "noDoorData": "Door positions for this mosque are not in the app yet.",
+  "weakGpsHint": "GPS is weak here. Check the number on the door.",
+  "doorsHint": "Works without internet. Your location stays on this phone.",
+  "openInMaps": "Open in Maps",
+  "mapLinkCopied": "Map link copied",
+  "placesHint": "Check access and visiting times before you go.",
+  "todayDoorDetail": "Gates and Rawdah",
+  "todayPlacesDetail": "Makkah and Madinah",
+  "mapDataCredit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
+  "walkingDirections": "Walking directions in Maps",
+  "courtyardGate": "Courtyard gate"
 }

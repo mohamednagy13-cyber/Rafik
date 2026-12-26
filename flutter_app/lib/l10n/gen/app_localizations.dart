@@ -80,8 +80,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -89,9 +88,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2745,6 +2742,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pearl'**
   String get sebhaPearl;
+
+  /// No description provided for @findDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest door'**
+  String get findDoor;
+
+  /// No description provided for @placesToVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Places to visit'**
+  String get placesToVisit;
+
+  /// No description provided for @cityMakkah.
+  ///
+  /// In en, this message translates to:
+  /// **'Makkah'**
+  String get cityMakkah;
+
+  /// No description provided for @cityMadinah.
+  ///
+  /// In en, this message translates to:
+  /// **'Madinah'**
+  String get cityMadinah;
+
+  /// No description provided for @haramName.
+  ///
+  /// In en, this message translates to:
+  /// **'Masjid al-Haram'**
+  String get haramName;
+
+  /// No description provided for @nabawiName.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet\'s Mosque'**
+  String get nabawiName;
+
+  /// No description provided for @gateNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate {number}'**
+  String gateNumber(Object number);
+
+  /// No description provided for @womenEntrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Women\'s entrance'**
+  String get womenEntrance;
+
+  /// No description provided for @allDoors.
+  ///
+  /// In en, this message translates to:
+  /// **'All doors'**
+  String get allDoors;
+
+  /// No description provided for @otherDoorsNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Also near you'**
+  String get otherDoorsNearby;
+
+  /// No description provided for @rawdahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Rawdah'**
+  String get rawdahTitle;
+
+  /// No description provided for @rawdahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry needs a Nusuk permit. Men and women have separate times and entrances.'**
+  String get rawdahHint;
+
+  /// No description provided for @farFromMosque.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not near this mosque yet.'**
+  String get farFromMosque;
+
+  /// No description provided for @noDoorData.
+  ///
+  /// In en, this message translates to:
+  /// **'Door positions for this mosque are not in the app yet.'**
+  String get noDoorData;
+
+  /// No description provided for @weakGpsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS is weak here. Check the number on the door.'**
+  String get weakGpsHint;
+
+  /// No description provided for @doorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Works without internet. Your location stays on this phone.'**
+  String get doorsHint;
+
+  /// No description provided for @openInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps'**
+  String get openInMaps;
+
+  /// No description provided for @mapLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Map link copied'**
+  String get mapLinkCopied;
+
+  /// No description provided for @placesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check access and visiting times before you go.'**
+  String get placesHint;
+
+  /// No description provided for @todayDoorDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Gates and Rawdah'**
+  String get todayDoorDetail;
+
+  /// No description provided for @todayPlacesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Makkah and Madinah'**
+  String get todayPlacesDetail;
+
+  /// No description provided for @mapDataCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Map data © OpenStreetMap contributors, Overture Maps Foundation'**
+  String get mapDataCredit;
+
+  /// No description provided for @walkingDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking directions in Maps'**
+  String get walkingDirections;
+
+  /// No description provided for @courtyardGate.
+  ///
+  /// In en, this message translates to:
+  /// **'Courtyard gate'**
+  String get courtyardGate;
 }
 
 class _AppLocalizationsDelegate

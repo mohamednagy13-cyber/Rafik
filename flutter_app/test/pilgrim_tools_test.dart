@@ -163,6 +163,14 @@ void main() {
         matching: find.byType(Transform)).first);
     // Pointing down: the cosine of the rotation is -1.
     expect(arrow.transform.entry(0, 0), closeTo(-1, 0.01));
+
+    // For the streets, the phone's maps app knows the way.
+    await tester.tap(find.text(l10n.walkingDirections));
+    await tester.pumpAndSettle();
+    expect(
+        copied.single,
+        'https://www.google.com/maps/dir/?api=1'
+        '&destination=21.420000,39.826200&travelmode=walking');
   });
 
   testWidgets('way back asks before saving a weak reading', (tester) async {

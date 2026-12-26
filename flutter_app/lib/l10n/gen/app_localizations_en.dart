@@ -1544,4 +1544,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sebhaPearl => 'Pearl';
+
+  @override
+  String get findDoor => 'Nearest door';
+
+  @override
+  String get placesToVisit => 'Places to visit';
+
+  @override
+  String get cityMakkah => 'Makkah';
+
+  @override
+  String get cityMadinah => 'Madinah';
+
+  @override
+  String get haramName => 'Masjid al-Haram';
+
+  @override
+  String get nabawiName => 'The Prophet\'s Mosque';
+
+  @override
+  String gateNumber(Object number) {
+    return 'Gate $number';
+  }
+
+  @override
+  String get womenEntrance => 'Women\'s entrance';
+
+  @override
+  String get allDoors => 'All doors';
+
+  @override
+  String get otherDoorsNearby => 'Also near you';
+
+  @override
+  String get rawdahTitle => 'Al-Rawdah';
+
+  @override
+  String get rawdahHint =>
+      'Entry needs a Nusuk permit. Men and women have separate times and entrances.';
+
+  @override
+  String get farFromMosque => 'You are not near this mosque yet.';
+
+  @override
+  String get noDoorData =>
+      'Door positions for this mosque are not in the app yet.';
+
+  @override
+  String get weakGpsHint => 'GPS is weak here. Check the number on the door.';
+
+  @override
+  String get doorsHint =>
+      'Works without internet. Your location stays on this phone.';
+
+  @override
+  String get openInMaps => 'Open in Maps';
+
+  @override
+  String get mapLinkCopied => 'Map link copied';
+
+  @override
+  String get placesHint => 'Check access and visiting times before you go.';
+
+  @override
+  String get todayDoorDetail => 'Gates and Rawdah';
+
+  @override
+  String get todayPlacesDetail => 'Makkah and Madinah';
+
+  @override
+  String get mapDataCredit =>
+      'Map data © OpenStreetMap contributors, Overture Maps Foundation';
+
+  @override
+  String get walkingDirections => 'Walking directions in Maps';
+
+  @override
+  String get courtyardGate => 'Courtyard gate';
 }
