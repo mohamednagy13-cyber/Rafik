@@ -136,8 +136,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
         ClipRRect(
           borderRadius: BorderRadius.circular(20),
           child: MosqueScene(
-            schedule: schedule,
-            now: cityNow,
+            prayer: nextInfo.nextPrayer,
             ground: tokens.headerBg,
             groundHeight: 26,
             child: Padding(

@@ -95,8 +95,8 @@ class TodayHeader extends StatelessWidget {
                           remainingLabel(l10n, next.remaining),
                           style: TextStyle(
                             fontSize: 13.5,
-                            fontWeight: FontWeight.w600,
-                            color: tokens.onHeaderMuted,
+                            fontWeight: FontWeight.w700,
+                            color: tokens.onHeader,
                           ),
                         ),
                         const SizedBox(height: 4),

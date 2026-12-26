@@ -768,7 +768,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-/// The header's plain teal, or on Today the mosque under the current sky.
+/// The header's plain teal, or on Today the mosque under the next prayer's sky.
 class _HeaderBackdrop extends StatelessWidget {
   final AppController controller;
   final bool scene;
@@ -786,8 +786,10 @@ class _HeaderBackdrop extends StatelessWidget {
     if (!scene) return ColoredBox(color: ground, child: child);
     return LiveClock(
       builder: (context) => MosqueScene(
-        schedule: controller.todayPrayerSchedule,
-        now: controller.selectedCityNow,
+        prayer: controller.todayPrayerSchedule
+            .nextPrayerStatus(controller.selectedCityNow)
+            .nextPrayer,
+        showSun: false,
         ground: ground,
         groundHeight: TodayHeader.groundHeight(context),
         child: child,
