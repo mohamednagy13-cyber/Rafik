@@ -1599,4 +1599,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get walkingDirections => 'نقشے میں پیدل راستہ';
+
+  @override
+  String get courtyardGate => 'صحن کا دروازہ';
 }

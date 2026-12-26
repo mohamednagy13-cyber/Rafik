@@ -23,12 +23,16 @@ and how far it is. All of it offline, with the location staying on the phone.
   how "the Umrah door is one door" is read.
 - More than 2 km from the mosque no door is named; the arrow points to the mosque.
 - Above 30 m of GPS uncertainty the screen says to check the number on the door.
-- Positions are from OpenStreetMap through Overture Maps (2026-12-16.0). No
-  coordinate is guessed: a mosque without verified door positions says so.
+- Door positions are from OpenStreetMap (`flutter_app/tool/import_doors.py`),
+  place positions from OpenStreetMap through Overture Maps (2026-12-16.0). No
+  coordinate is guessed.
+- The map still tags Al-Fath, Umrah and Al-Quds with their old numbers. The app
+  shows 45, 62 (both per SPA, 28 April 2025) and 55 (the map's earlier name).
 - Place notes are historical and short, with no rulings or promised rewards.
 
 ## Open
 
-- Door positions for Masjid al-Haram (`kHaramDoors` is empty).
+- Whether the door numbers match the signs on site. Secondary sources say new
+  signs went up in part of Masjid al-Haram in February 2026.
 - A religious reviewer for the place notes.
 - A field test at both mosques: GPS indoors and under the courtyard umbrellas.

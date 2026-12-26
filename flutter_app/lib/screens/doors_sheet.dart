@@ -52,6 +52,19 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
       ? context.l10n.gateNumber(door.number!)
       : context.l10n.womenEntrance;
 
+  /// The door's name, else what kind of entrance its number stands for.
+  String? _doorDetail(Door door) {
+    final l10n = context.l10n;
+    final name = door.name?.of(context.appLang);
+    if (name != null) {
+      return door.women ? '$name · ${l10n.womenEntrance}' : name;
+    }
+    final number = int.tryParse(door.number?.split(',').first ?? '');
+    final courtyard =
+        _city == HolyCity.madinah && number != null && number >= 300;
+    return courtyard ? l10n.courtyardGate : null;
+  }
+
   Widget _note(String text) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     return Text(
@@ -94,6 +107,18 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _doorPlate(tokens, nearest.door),
+            if (_doorDetail(nearest.door) case final detail?) ...[
+              const SizedBox(height: 8),
+              Text(
+                detail,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.textPrimary,
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             DirectionArrow(
               fix: fix!,
@@ -164,13 +189,26 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
                 size: 20, color: tokens.goldStrong),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                _doorName(d.door),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.textPrimary,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _doorName(d.door),
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.textPrimary,
+                    ),
+                  ),
+                  if (_doorDetail(d.door) case final detail?)
+                    Text(
+                      detail,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: tokens.textSecondary,
+                      ),
+                    ),
+                ],
               ),
             ),
             Text(

@@ -1619,4 +1619,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walkingDirections => 'Walking directions in Maps';
+
+  @override
+  String get courtyardGate => 'Courtyard gate';
 }

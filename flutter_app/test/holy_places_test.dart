@@ -78,20 +78,44 @@ void main() {
       expect(ranked.first.meters, lessThan(20));
     });
 
-    test('the Madinah doors are all around the Prophet\'s Mosque', () {
-      expect(kNabawiDoors.length, greaterThan(50));
+    void checkDoors(List<Door> doors, (double, double) mosque, int within) {
       final numbers = [
-        for (final d in kNabawiDoors)
+        for (final d in doors)
           if (d.number != null) d.number!,
       ];
-      expect(numbers.toSet().length, numbers.length);
-      expect(numbers, containsAll(['301', '330', '369']));
-      for (final door in kNabawiDoors) {
+      expect(numbers.toSet().length, numbers.length, reason: 'one entry each');
+      for (final door in doors) {
+        expect(door.openings, isNotEmpty, reason: door.number);
         for (final (lat, lng) in door.openings) {
-          expect(metersBetween(lat, lng, 24.4686, 39.6112), lessThan(600),
+          expect(metersBetween(lat, lng, mosque.$1, mosque.$2),
+              lessThan(within),
               reason: door.number);
         }
       }
+    }
+
+    Door numbered(List<Door> doors, String number) =>
+        doors.singleWhere((d) => d.number == number);
+
+    test('Masjid al-Haram: the main gates carry their current numbers', () {
+      checkDoors(kHaramDoors, kMataf, 450);
+      expect(numbered(kHaramDoors, '1').name!.en, 'King Abdulaziz Gate');
+      expect(numbered(kHaramDoors, '45').name!.en, 'Al-Fath Gate');
+      expect(numbered(kHaramDoors, '62').name!.en, 'Umrah Gate');
+      expect(numbered(kHaramDoors, '79').name!.en, 'King Fahd Gate');
+      expect(numbered(kHaramDoors, '100').name!.en, 'King Abdullah Gate');
+      // The map's numbers from before the renumbering must not show.
+      expect(kHaramDoors.map((d) => d.number), isNot(contains('30')));
+      expect(numbered(kHaramDoors, '62').openings, hasLength(1));
+    });
+
+    test('the Prophet\'s Mosque: its own doors and the courtyard gates', () {
+      checkDoors(kNabawiDoors, kNabawi, 600);
+      expect(numbered(kNabawiDoors, '5').name!.en, 'Quba Gate');
+      expect(numbered(kNabawiDoors, '41').name!.en, 'Al-Baqi Gate');
+      expect(numbered(kNabawiDoors, '24, 25, 26').women, isTrue);
+      expect(numbered(kNabawiDoors, '39').women, isTrue);
+      expect(numbered(kNabawiDoors, '330').women, isFalse);
     });
 
     test('the city is the one the pilgrim is nearer to', () {
@@ -114,6 +138,22 @@ void main() {
       expect(find.text(l10n.rawdahTitle), findsOneWidget);
       final rawdah = metersBetween(24.47105, 39.60985, kRawdah.$1, kRawdah.$2);
       expect(find.text(l10n.metersAway(rawdah.round())), findsOneWidget);
+    });
+
+    testWidgets('by the Umrah gate it names that one door', (tester) async {
+      phone(tester);
+      await tester.pumpWidget(host(DoorsSheet(
+        location: () => fixes.stream,
+        compass: () => compass,
+      )));
+      final (lat, lng) =
+          kHaramDoors.firstWhere((d) => d.number == '62').openings.first;
+      fixes.add(LocationFix(lat, lng, 8));
+      await tester.pumpAndSettle();
+      final l10n = AppLang.en.l10n;
+      expect(find.text(l10n.gateNumber('62')), findsOneWidget);
+      expect(find.text('Umrah Gate'), findsOneWidget);
+      expect(find.text(l10n.rawdahTitle), findsNothing);
     });
 
     testWidgets('the arrow follows the compass', (tester) async {
@@ -244,8 +284,21 @@ void main() {
     final l10n = AppLang.en.l10n;
     await tester.tap(find.widgetWithText(FilterChip, l10n.womenEntrance));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Gate '), findsNothing);
-    expect(find.text(l10n.womenEntrance), findsWidgets);
+    expect(find.text(l10n.gateNumber('330')), findsNothing);
+    final nearest = rankDoors(
+      [
+        for (final d in kNabawiDoors)
+          if (d.women) d,
+      ],
+      24.47105,
+      39.60985,
+    ).first.door;
+    expect(
+      find.text(nearest.number == null
+          ? l10n.womenEntrance
+          : l10n.gateNumber(nearest.number!)),
+      findsWidgets,
+    );
   });
 
   // The test font is wider than any real one, so this errs on the safe side.

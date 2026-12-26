@@ -1606,4 +1606,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get walkingDirections => 'Rute jalan kaki di Peta';
+
+  @override
+  String get courtyardGate => 'Gerbang pelataran';
 }

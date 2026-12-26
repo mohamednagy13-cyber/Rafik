@@ -1615,4 +1615,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get walkingDirections => 'اتجاهات المشي في الخرائط';
+
+  @override
+  String get courtyardGate => 'باب الساحة';
 }

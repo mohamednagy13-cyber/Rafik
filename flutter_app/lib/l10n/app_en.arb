@@ -1009,5 +1009,6 @@
   "todayDoorDetail": "Gates and Rawdah",
   "todayPlacesDetail": "Makkah and Madinah",
   "mapDataCredit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
-  "walkingDirections": "Walking directions in Maps"
+  "walkingDirections": "Walking directions in Maps",
+  "courtyardGate": "Courtyard gate"
 }

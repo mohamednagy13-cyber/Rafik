@@ -2880,6 +2880,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Walking directions in Maps'**
   String get walkingDirections;
+
+  /// No description provided for @courtyardGate.
+  ///
+  /// In en, this message translates to:
+  /// **'Courtyard gate'**
+  String get courtyardGate;
 }
 
 class _AppLocalizationsDelegate

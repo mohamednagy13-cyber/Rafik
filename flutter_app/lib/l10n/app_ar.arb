@@ -462,5 +462,6 @@
   "todayDoorDetail": "الأبواب والروضة",
   "todayPlacesDetail": "مكة والمدينة",
   "mapDataCredit": "بيانات الخرائط © مساهمو OpenStreetMap ومؤسسة Overture Maps",
-  "walkingDirections": "اتجاهات المشي في الخرائط"
+  "walkingDirections": "اتجاهات المشي في الخرائط",
+  "courtyardGate": "باب الساحة"
 }

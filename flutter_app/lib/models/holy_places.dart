@@ -22,12 +22,20 @@ class LocalText {
 
 /// One door as a pilgrim names it, however many openings it has.
 class Door {
-  /// The number written on the door; women's entrances have none here.
+  /// The number written on the door; some women's entrances have none here.
   final String? number;
+
+  /// The name, for the doors known by one.
+  final LocalText? name;
   final bool women;
   final List<(double, double)> openings;
 
-  const Door({this.number, this.women = false, required this.openings});
+  const Door({
+    this.number,
+    this.name,
+    this.women = false,
+    required this.openings,
+  });
 }
 
 /// A door and the opening of it nearest to the pilgrim.

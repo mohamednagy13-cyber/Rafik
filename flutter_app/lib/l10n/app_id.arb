@@ -462,5 +462,6 @@
   "todayDoorDetail": "Pintu dan Raudhah",
   "todayPlacesDetail": "Makkah dan Madinah",
   "mapDataCredit": "Data peta © kontributor OpenStreetMap, Overture Maps Foundation",
-  "walkingDirections": "Rute jalan kaki di Peta"
+  "walkingDirections": "Rute jalan kaki di Peta",
+  "courtyardGate": "Gerbang pelataran"
 }
