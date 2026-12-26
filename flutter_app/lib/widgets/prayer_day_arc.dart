@@ -116,6 +116,9 @@ class _ArcPainter extends CustomPainter {
   final bool night;
   final AppThemeTokens tokens;
 
+  /// Pale sandstone, light enough for the honey and coral skies.
+  static const _passed = Color(0xFFFFE2AE);
+
   const _ArcPainter({
     required this.position,
     required this.nextIndex,
@@ -148,7 +151,7 @@ class _ArcPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 2
-      ..color = tokens.onHeader.withValues(alpha: 0.4);
+      ..color = tokens.onHeader.withValues(alpha: 0.45);
     canvas.drawPath(path, stroke);
 
     final passed = Path()..moveTo(at(0).dx, at(0).dy);
@@ -160,7 +163,7 @@ class _ArcPainter extends CustomPainter {
       passed,
       stroke
         ..strokeWidth = 2.5
-        ..color = tokens.gold,
+        ..color = _passed,
     );
 
     for (var i = 0; i < 5; i++) {
@@ -187,7 +190,7 @@ class _ArcPainter extends CustomPainter {
         canvas.drawCircle(
           center,
           3,
-          Paint()..color = t <= position ? tokens.gold : tokens.onHeader,
+          Paint()..color = t <= position ? _passed : tokens.onHeader,
         );
       }
     }

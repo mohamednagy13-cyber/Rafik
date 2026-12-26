@@ -74,24 +74,15 @@ void main() {
       }
     });
 
-    test('the sky is night before Fajr and after Isha, day at Dhuhr', () {
-      final s = _makkah();
-      SkyColors sky(DateTime t) => SkyColors.at(s, t);
-      expect(sky(DateTime(2026, 12, 26, 2)).stars, 1);
-      expect(sky(s.dhuhr).stars, 0);
-      expect(sky(s.maghrib).bottom, SkyColors.sunset.bottom);
-      expect(sky(s.isha).stars, 1);
-    });
-
-    test('white text stays readable on every sky', () {
-      final s = _makkah();
-      for (var m = 0; m < 24 * 60; m += 10) {
-        final sky = SkyColors.at(
-          s,
-          DateTime(2026, 12, 26).add(Duration(minutes: m)),
-        );
-        for (final c in [sky.top, sky.bottom]) {
-          expect(1.05 / (c.computeLuminance() + 0.05), greaterThan(4.5));
+    test('white text stays readable on every prayer sky', () {
+      for (final prayer in PrayerName.values) {
+        final sky = PrayerSky.of(prayer);
+        for (final c in [sky.top, sky.middle]) {
+          expect(
+            1.05 / (c.computeLuminance() + 0.05),
+            greaterThan(4.5),
+            reason: prayer.name,
+          );
         }
       }
     });
@@ -196,6 +187,24 @@ void main() {
       expect(next.nextPrayer, PrayerName.dhuhr);
       expect(next.nextTime.day, 22);
     });
+  });
+
+  testWidgets('the scene is the one of the prayer shown', (tester) async {
+    final c = await startController(tester);
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        inScaffold: false);
+    PrayerName scene() =>
+        tester.widget<MosqueScene>(find.byType(MosqueScene)).prayer;
+    PrayerName next() =>
+        c.todayPrayerSchedule.nextPrayerStatus(c.selectedCityNow).nextPrayer;
+    expect(scene(), next());
+    // Half a day away the next prayer is another one.
+    await c.selectCityPreset(kCityPresets.firstWhere((p) => p.id == 'new_york'));
+    await tester.pumpAndSettle();
+    expect(scene(), next());
+    c.onNavigateToTab!('qibla');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(scene(), next());
   });
 
   testWidgets('Today asks for a location until there is one', (tester) async {

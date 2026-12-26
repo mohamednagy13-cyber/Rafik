@@ -53,7 +53,7 @@
    - Primary row: section picker pill on Duas, tab title elsewhere, then the circular controls: translation cycle (Duas and Guide only, where it changes something), Light/Basalt Night toggle, Settings.
    - Live context strip (tap to open Prayer & Qibla): next prayer with its countdown in `FontFeature.tabularFigures()`, and the city. On the Prayer tab itself, where the countdown is already on the page, it shows the Hijri date and the city.
    - On Today the header also holds the **prayer day arc** (`PrayerDayArc`): five prayers on one arc, passed ones filled, the next one ringed, the sun (the moon at night) at the current time.
-   - Behind it, and behind the next prayer card, stands the **mosque scene** (`MosqueScene`): drawn, not a photo, with a sky that moves through night, dawn, day, afternoon and sunset with the day's own prayer times. Every sky keeps white text above 4.5:1, and the ground is the header teal so it joins the sheet below.
+   - Behind it, and behind the next prayer card, stands the **mosque scene** (`MosqueScene`), drawn, not a photo. Each prayer has its own sky (`PrayerSky`), and the scene is always that of the prayer named in front of it: Fajr dawn in lavender and peach, Dhuhr clear blue with white clouds, Asr honey light, Maghrib violet to gold sunset, Isha a starry night with lamps lit. The upper half keeps white text above 4.5:1; the light gathers low, behind the mosque. The ground is the header teal, so it joins the sheet below.
 2. **Curved Marble / Basalt Sheet:**
    - Rises smoothly with `24px` top corner radius (`tokens.canvas`), housing all 5 single-viewport tabs without nesting redundant outer chrome.
 3. **Bespoke 5-Tab Bottom Navigation Bar (`RafikNavIcon`):**
