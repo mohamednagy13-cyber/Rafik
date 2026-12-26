@@ -70,7 +70,9 @@ class TasbihCounter extends ChangeNotifier {
       _shape = SebhaShape.fromName(prefs.getString(_shapeKey));
       _color = SebhaColor.fromName(prefs.getString(_colorKey));
       final target = prefs.getInt(_targetKey);
-      if (target != null && targets.contains(target)) _target = target;
+      _target = targets.contains(target) ? target! : targets.first;
+      _day = '';
+      _counts = {};
       final raw = prefs.getString(_countsKey);
       if (raw != null) {
         final json = jsonDecode(raw);

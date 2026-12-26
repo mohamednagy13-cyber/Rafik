@@ -64,9 +64,18 @@
      4. **Guide (Umrah, Hajj & Integrated 7-Lap Counter):** Holy Mosque / Al-Masjid al-Haram — Kaaba with sandstone Kiswah band framed by twin Haram minarets & sanctuary arch (`RafikNavIconKind.holyMosque`). Houses the 3-way pill switcher (`Umrah · Hajj · Counter`, where the integrated Counter segment uses the 7-bead Tasbih ring `RafikNavIconKind.counter`).
      5. **Prayer & Qibla:** Architectural Qibla Mihrab Compass (`RafikNavIconKind.qibla`)
 
-4. **Today (`TodayTab`):** one screen for "what now". Order: the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, Quran reading or khatma, then Tasbih and Qibla tiles. No streaks, scores or targets missed.
+4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency, the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, Quran reading or khatma, then Tasbih and Qibla tiles. No streaks, scores or targets missed.
 5. **Prayer & Qibla order:** next prayer, today's times, compass, location, adhkar shortcut. Each prayer can be moved by up to 30 minutes to match the local mosque; azan alarms and widgets follow the same change.
 6. **Tasbih (`TasbihScreen`, `Sebha`):** a sebha hangs around the count, and the whole area is the tap target. Each count draws one bead across the gap at the bottom; the imam bead and tassel arrive when a round is complete. Three bead shapes and six materials, chosen from the palette button. Beads stand still when the phone asks for reduced motion. Counts are per phrase and per day, with a target of 33, 100 or none.
+
+---
+
+## "I'm lost" card (`LostCardScreen`)
+
+1. The reader is a stranger, in the sun, who may only read Arabic. So the card is Arabic and right to left in every app language, dark ink on white in every theme, with nothing on it smaller than 17 px but the pilgrim's own controls.
+2. The headline is the only Amiri text. Hotel first, then who to call, then who the pilgrim is, then 911 and 1966. Anything that calls is a filled teal block with the number in view.
+3. Only the pilgrim's own lines (what the card says, fill in, edit, close) are translated.
+4. It is useful before it is filled in, and never asks for a room number.
 
 ---
 

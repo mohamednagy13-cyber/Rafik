@@ -80,12 +80,13 @@ class QuranProgress extends ChangeNotifier {
       final mark = prefs.getInt(_bookmarkKey);
       _bookmark =
           mark != null && mark >= 0 && mark < Quran.ayahTotal ? mark : null;
+      _khatma = null;
       final raw = prefs.getString(_khatmaKey);
       if (raw != null) {
         try {
           _khatma = Khatma.fromJson(jsonDecode(raw));
         } on FormatException {
-          _khatma = null;
+          // Damaged: no plan.
         }
       }
       _completed = prefs.getInt(_completedKey) ?? 0;

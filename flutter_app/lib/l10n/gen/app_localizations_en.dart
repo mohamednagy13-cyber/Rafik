@@ -1622,4 +1622,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get courtyardGate => 'Courtyard gate';
+
+  @override
+  String get lostCard => 'I\'m lost';
+
+  @override
+  String get lostCardHint => 'Arabic card with your hotel and contacts';
+
+  @override
+  String get lostCardMeaning => 'It says: I have lost my way. Please help me.';
+
+  @override
+  String get lostCardEmpty =>
+      'Add your hotel and a contact, so a helper knows where to take you and whom to call.';
+
+  @override
+  String get lostCardFill => 'Fill in the card';
+
+  @override
+  String get lostCardEdit => 'Edit the card';
+
+  @override
+  String get lostCardEditHint =>
+      'The people who help you will read this. If you can, copy the hotel\'s name and address in Arabic from its own card. Leave out your room number.';
+
+  @override
+  String get lostCardHotel => 'Hotel name';
+
+  @override
+  String get lostCardAddress => 'Hotel address or nearest landmark';
+
+  @override
+  String get lostCardHotelPhone => 'Hotel phone';
+
+  @override
+  String get lostCardGroup => 'Group or campaign name';
+
+  @override
+  String get lostCardName => 'Your name';
+
+  @override
+  String get lostCardMapHint =>
+      'To add a map button to the card, save your hotel in Way back while you are at its entrance.';
+
+  @override
+  String get lostCardShow => 'Show the card';
+
+  @override
+  String get backupTitle => 'Backup file';
+
+  @override
+  String get backupHint =>
+      'Moving to a new phone? Save your contacts, hotel, khatma, saved duas and settings to a file, then restore it there. The file can be read by anyone who has it, so keep it private.';
+
+  @override
+  String get backupSave => 'Save backup';
+
+  @override
+  String get backupRestore => 'Restore';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupSaveFailed =>
+      'The backup was not saved. Choose another folder and try again.';
+
+  @override
+  String backupRestoreQuestion(String date) {
+    return 'Restore the backup from $date? It replaces your contacts, progress and settings on this phone.';
+  }
+
+  @override
+  String get backupRestored => 'Backup restored';
+
+  @override
+  String get backupNotValid =>
+      'This file is not a Rafik backup, or it is damaged. Nothing was changed.';
+
+  @override
+  String get backupTooNew =>
+      'This backup is from a newer version of Rafik. Update the app, then restore it.';
+
+  @override
+  String get backupRestoreFailed =>
+      'The backup could not be restored. Your data is as it was.';
 }

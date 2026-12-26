@@ -248,6 +248,11 @@ void main() {
       }
     }
     final tasbih = find.text(AppLang.en.l10n.tasbihTitle);
+    await tester.scrollUntilVisible(
+      tasbih,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(tasbih);
     await tester.pumpAndSettle();
     await tester.tap(tasbih);
@@ -283,7 +288,7 @@ void main() {
       'umrah_completed_steps_v1': ['miqat', 'talbiyah'],
     });
     await showScreen(tester, c, () => HomeScreen(controller: c),
-        inScaffold: false);
+        inScaffold: false, size: const Size(360, 1000));
     final title = kUmrahGuideSteps[2].title(AppLang.en);
     final step = find.text(title);
     expect(step, findsOneWidget);

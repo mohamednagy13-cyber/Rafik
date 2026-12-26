@@ -370,6 +370,21 @@ class AppController extends ChangeNotifier {
     });
   }
 
+  /// Reads everything again after a backup was restored, and brings the
+  /// widgets, azan and reminders in line with it.
+  Future<void> reloadFromStorage() async {
+    stopAllPlayback(silentStatus: true);
+    await _loadPreferences();
+    await quranProgress.load();
+    await quranLibrary.load();
+    await tasbih.load();
+    notifyListeners();
+    unawaited(_syncNativeLanguage());
+    unawaited(AndroidWidgetReminderService.setWidgetFontSize(_duaFontSize));
+    unawaited(_syncAzanReminders());
+    unawaited(_scheduleReminders());
+  }
+
   Future<void> _loadData() async {
     final labels = CardLabels.load();
     final rawStr = await rootBundle.loadString('assets/data/duas.json');
@@ -418,6 +433,7 @@ class AppController extends ChangeNotifier {
       _completedHajjSteps =
           (prefs.getStringList('hajj_completed_steps_v1') ?? []).toSet();
 
+      _wasiyyaItems = [];
       final rawWasiyya = prefs.getString('umrah_wasiyya_v1');
       if (rawWasiyya != null && rawWasiyya.isNotEmpty) {
         final decoded = jsonDecode(rawWasiyya) as List<dynamic>;
@@ -464,9 +480,9 @@ class AppController extends ChangeNotifier {
 
       _azanEnabled = prefs.getBool('rafik_azan_enabled_v1') ?? false;
       final savedPrayers = prefs.getStringList('rafik_azan_prayers_v1');
-      if (savedPrayers != null && savedPrayers.length == 5) {
-        _azanPrayers = savedPrayers.map((s) => s != '0').toList();
-      }
+      _azanPrayers = savedPrayers != null && savedPrayers.length == 5
+          ? savedPrayers.map((s) => s != '0').toList()
+          : List.filled(5, true);
       _prePrayerMinutes =
           (prefs.getInt('rafik_pre_prayer_min_v1') ?? 0).clamp(0, 60);
       _muadhin = MuadhinVoice.fromId(prefs.getString('rafik_muadhin_v1'));
@@ -1225,16 +1241,19 @@ class AppController extends ChangeNotifier {
       await prefs.setInt('umrah_rem_evening_m', _eveningReminderMinute);
       await prefs.setBool('umrah_rem_friday_on', _fridayReminderEnabled);
     } catch (_) {}
-    await AndroidWidgetReminderService.scheduleReminders(
-      morningEnabled: _morningReminderEnabled,
-      morningHour: _morningReminderHour,
-      morningMinute: _morningReminderMinute,
-      eveningEnabled: _eveningReminderEnabled,
-      eveningHour: _eveningReminderHour,
-      eveningMinute: _eveningReminderMinute,
-      fridayEnabled: _fridayReminderEnabled,
-    );
+    await _scheduleReminders();
   }
+
+  Future<void> _scheduleReminders() =>
+      AndroidWidgetReminderService.scheduleReminders(
+        morningEnabled: _morningReminderEnabled,
+        morningHour: _morningReminderHour,
+        morningMinute: _morningReminderMinute,
+        eveningEnabled: _eveningReminderEnabled,
+        eveningHour: _eveningReminderHour,
+        eveningMinute: _eveningReminderMinute,
+        fridayEnabled: _fridayReminderEnabled,
+      );
 
   Future<void> setMorningReminder({bool? enabled, int? hour, int? minute}) async {
     if (enabled != null) _morningReminderEnabled = enabled;
