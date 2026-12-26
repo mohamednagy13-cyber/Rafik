@@ -39,15 +39,8 @@ class _QuranTabState extends State<QuranTab> {
     ));
   }
 
-  /// The ayah after the bookmark, or Al-Fatiha when nothing is read yet.
-  AyahRef _nextToRead(Quran quran) {
-    final mark = _progress.bookmark;
-    if (mark == null) return const AyahRef(1, 1);
-    return quran.ref(math.min(mark + 1, Quran.ayahTotal - 1));
-  }
-
   String _place(Quran quran, AyahRef ref) =>
-      '${quran.sura(ref.sura).name(context.appLang)} ${ref.sura}:${ref.aya}';
+      quran.place(ref, context.appLang);
 
   @override
   Widget build(BuildContext context) {
@@ -261,7 +254,7 @@ class _QuranTabState extends State<QuranTab> {
     final l10n = context.l10n;
     final khatma = _progress.khatma;
     final read = _progress.readCount;
-    final next = _nextToRead(quran);
+    final next = _progress.nextToRead(quran);
     final heading = Row(
       children: [
         Icon(Icons.auto_stories_rounded, color: tokens.goldStrong),

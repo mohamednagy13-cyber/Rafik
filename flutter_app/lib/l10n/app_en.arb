@@ -46,7 +46,14 @@
   "umrah": "Umrah",
   "counter": "Counter",
   "qibla": "Qibla",
-  "chooseDuaSection201": "Choose Dua Section (201)",
+  "chooseDuaSection": "Choose Dua Section ({count})",
+  "@chooseDuaSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "search": "Search",
   "saved": "Saved ({favoritesCount})",
   "@saved": {
@@ -68,7 +75,7 @@
   "useMyGps": "Use My GPS",
   "cityMethod": "City & Method",
   "privacyFirstCoordinatesStayStrictly": "Privacy-first: coordinates stay strictly on your device — never transmitted to any server.",
-  "nextPrayer": "NEXT PRAYER",
+  "nextPrayer": "Next prayer",
   "inLabel": "In",
   "qiblaCompass": "Qibla Compass",
   "nearTheKaaba": "Near the Kaaba",
@@ -111,28 +118,6 @@
   "calculationMethod": "Calculation Method",
   "asrJuristic": "Asr Juristic:",
   "searchCityMakkahCairoJakarta": "Search city (Makkah, Cairo, Jakarta...)",
-  "umrah2": "Umrah ({umrahDone}/{kUmrahGuideSteps})",
-  "@umrah2": {
-    "placeholders": {
-      "umrahDone": {
-        "type": "Object"
-      },
-      "kUmrahGuideSteps": {
-        "type": "Object"
-      }
-    }
-  },
-  "hajj": "Hajj ({hajjDone}/{kHajjGuideSteps})",
-  "@hajj": {
-    "placeholders": {
-      "hajjDone": {
-        "type": "Object"
-      },
-      "kHajjGuideSteps": {
-        "type": "Object"
-      }
-    }
-  },
   "stepOf": "Step {stepNumber} of {totalSteps}",
   "@stepOf": {
     "placeholders": {
@@ -369,7 +354,14 @@
   "maghrib": "Maghrib",
   "isha": "Isha",
   "zikrUmrahDuas": "Rafik: Daily, Umrah & Hajj",
-  "searchAll201Duas": "Search all 201 Duas...",
+  "searchAllDuas": "Search all {count} Duas...",
+  "@searchAllDuas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsTheme": "Settings & Theme",
   "language": "Language",
   "appearance": "Appearance",
@@ -765,12 +757,127 @@
   },
   "shareAppBtn": "Share Rafik with Others",
   "shareAppSubtitle": "Share this free, ad-free offline companion with family & friends.",
-  "shareAppMessage": "Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, 201 Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app",
+  "shareAppMessage": "Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, {count} Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app",
+  "@shareAppMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shareAppCopied": "App invitation & links copied to clipboard ✓",
   "sectionAfterPrayerAdhkar": "After-Prayer Adhkar",
   "afterPrayerPill": "After Prayer",
   "afterPrayerSwitched": "After-Prayer Adhkar (Khatimat al-Salah) selected",
   "guideNextStop": "Next Stop",
   "guidePrevStop": "Previous",
-  "guideDoneNext": "Done · Next Stop"
+  "guideDoneNext": "Done · Next Stop",
+  "navToday": "Today",
+  "navPilgrimage": "Pilgrimage",
+  "navPrayer": "Prayer",
+  "umrahHajjTitle": "Umrah & Hajj",
+  "prayerQiblaTitle": "Prayer & Qibla",
+  "hajjLabel": "Hajj",
+  "stepsDone": "{done} of {total} done",
+  "@stepsDone": {
+    "placeholders": {
+      "done": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "inHoursMinutes": "in {h} h {m} min",
+  "@inHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "Object"
+      },
+      "m": {
+        "type": "Object"
+      }
+    }
+  },
+  "inMinutes": "in {m} min",
+  "@inMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "Object"
+      }
+    }
+  },
+  "forRightNow": "For right now",
+  "adhkarCount": "{n} adhkar",
+  "@adhkarCount": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "startAdhkar": "Start",
+  "guidePromoTitle": "Umrah and Hajj, step by step",
+  "guidePromoBody": "Each stop with its dua, offline",
+  "yourNextStep": "Your next step",
+  "tasbihTitle": "Tasbih",
+  "tasbihToday": "Today: {n}",
+  "@tasbihToday": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "tasbihTap": "Tap anywhere here to count",
+  "tasbihTarget": "Round of",
+  "tasbihNoTarget": "No limit",
+  "tasbihRounds": "Rounds: {n}",
+  "@tasbihRounds": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "tasbihResetQuestion": "Set this phrase's count for today back to zero?",
+  "qiblaBearingShort": "{degrees}° {direction}",
+  "@qiblaBearingShort": {
+    "placeholders": {
+      "degrees": {
+        "type": "Object"
+      },
+      "direction": {
+        "type": "Object"
+      }
+    }
+  },
+  "adjustTimes": "Adjust times",
+  "adjustTimesHint": "Match your mosque's timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times. Kept for the city you are in.",
+  "minutesEarlier": "1 minute earlier",
+  "minutesLater": "1 minute later",
+  "minutesSigned": "{n} min",
+  "@minutesSigned": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "adjustReset": "Set all to zero",
+  "setLocation": "Set your location",
+  "setLocationHint": "These are the times for Makkah.",
+  "sebhaCustomize": "Sebha style",
+  "sebhaShape": "Bead shape",
+  "sebhaColor": "Color",
+  "sebhaRound": "Round",
+  "sebhaOval": "Oval",
+  "sebhaFaceted": "Faceted",
+  "sebhaWood": "Olive wood",
+  "sebhaAmber": "Amber",
+  "sebhaCarnelian": "Carnelian",
+  "sebhaEmerald": "Emerald",
+  "sebhaOnyx": "Onyx",
+  "sebhaPearl": "Pearl"
 }

@@ -136,16 +136,11 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
             val config = PrayerTimeEngine.loadConfig(context)
             val nowMs = System.currentTimeMillis()
-            val today = PrayerTimeEngine.computeDay(config, dayOffset = 0, utcNowMs = nowMs)
-            val tomorrow = PrayerTimeEngine.computeDay(config, dayOffset = 1, utcNowMs = nowMs)
+            val days = PrayerTimeEngine.daysAround(config, nowMs)
 
             for (i in 0..4) {
                 val prayerOn = azanPrefs.getBoolean("prayer_$i", true)
-                val nextAzanMs = if (today.epochMillis[i] > nowMs + 10_000L) {
-                    today.epochMillis[i]
-                } else {
-                    tomorrow.epochMillis[i]
-                }
+                val nextAzanMs = PrayerTimeEngine.nextTime(days, i, 0L, nowMs)
 
                 // 1. Azan alarm
                 if (azanEnabled && prayerOn) {
@@ -162,13 +157,8 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
                 // 2. Pre-prayer alert
                 if (preMinutes > 0 && prayerOn && (azanEnabled || preMinutes > 0)) {
-                    val preOffsetMs = preMinutes * 60_000L
-                    val todayPreMs = today.epochMillis[i] - preOffsetMs
-                    val nextPreMs = if (todayPreMs > nowMs + 10_000L) {
-                        todayPreMs
-                    } else {
-                        tomorrow.epochMillis[i] - preOffsetMs
-                    }
+                    val nextPreMs =
+                        PrayerTimeEngine.nextTime(days, i, preMinutes * 60_000L, nowMs)
                     scheduleAlarm(
                         context,
                         reqCode = REQ_PRE_BASE + i,

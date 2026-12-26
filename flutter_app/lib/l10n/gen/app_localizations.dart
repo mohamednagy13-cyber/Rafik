@@ -252,11 +252,11 @@ abstract class AppLocalizations {
   /// **'Qibla'**
   String get qibla;
 
-  /// No description provided for @chooseDuaSection201.
+  /// No description provided for @chooseDuaSection.
   ///
   /// In en, this message translates to:
-  /// **'Choose Dua Section (201)'**
-  String get chooseDuaSection201;
+  /// **'Choose Dua Section ({count})'**
+  String chooseDuaSection(int count);
 
   /// No description provided for @search.
   ///
@@ -345,7 +345,7 @@ abstract class AppLocalizations {
   /// No description provided for @nextPrayer.
   ///
   /// In en, this message translates to:
-  /// **'NEXT PRAYER'**
+  /// **'Next prayer'**
   String get nextPrayer;
 
   /// No description provided for @inLabel.
@@ -473,18 +473,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search city (Makkah, Cairo, Jakarta...)'**
   String get searchCityMakkahCairoJakarta;
-
-  /// No description provided for @umrah2.
-  ///
-  /// In en, this message translates to:
-  /// **'Umrah ({umrahDone}/{kUmrahGuideSteps})'**
-  String umrah2(Object umrahDone, Object kUmrahGuideSteps);
-
-  /// No description provided for @hajj.
-  ///
-  /// In en, this message translates to:
-  /// **'Hajj ({hajjDone}/{kHajjGuideSteps})'**
-  String hajj(Object hajjDone, Object kHajjGuideSteps);
 
   /// No description provided for @stepOf.
   ///
@@ -1072,11 +1060,11 @@ abstract class AppLocalizations {
   /// **'Rafik: Daily, Umrah & Hajj'**
   String get zikrUmrahDuas;
 
-  /// No description provided for @searchAll201Duas.
+  /// No description provided for @searchAllDuas.
   ///
   /// In en, this message translates to:
-  /// **'Search all 201 Duas...'**
-  String get searchAll201Duas;
+  /// **'Search all {count} Duas...'**
+  String searchAllDuas(int count);
 
   /// No description provided for @settingsTheme.
   ///
@@ -2227,8 +2215,8 @@ abstract class AppLocalizations {
   /// No description provided for @shareAppMessage.
   ///
   /// In en, this message translates to:
-  /// **'Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, 201 Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app'**
-  String get shareAppMessage;
+  /// **'Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, {count} Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app'**
+  String shareAppMessage(int count);
 
   /// No description provided for @shareAppCopied.
   ///
@@ -2271,6 +2259,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done · Next Stop'**
   String get guideDoneNext;
+
+  /// No description provided for @navToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get navToday;
+
+  /// No description provided for @navPilgrimage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilgrimage'**
+  String get navPilgrimage;
+
+  /// No description provided for @navPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get navPrayer;
+
+  /// No description provided for @umrahHajjTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Umrah & Hajj'**
+  String get umrahHajjTitle;
+
+  /// No description provided for @prayerQiblaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer & Qibla'**
+  String get prayerQiblaTitle;
+
+  /// No description provided for @hajjLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj'**
+  String get hajjLabel;
+
+  /// No description provided for @stepsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String stepsDone(Object done, Object total);
+
+  /// No description provided for @inHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'in {h} h {m} min'**
+  String inHoursMinutes(Object h, Object m);
+
+  /// No description provided for @inMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'in {m} min'**
+  String inMinutes(Object m);
+
+  /// No description provided for @forRightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'For right now'**
+  String get forRightNow;
+
+  /// No description provided for @adhkarCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} adhkar'**
+  String adhkarCount(Object n);
+
+  /// No description provided for @startAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startAdhkar;
+
+  /// No description provided for @guidePromoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Umrah and Hajj, step by step'**
+  String get guidePromoTitle;
+
+  /// No description provided for @guidePromoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each stop with its dua, offline'**
+  String get guidePromoBody;
+
+  /// No description provided for @yourNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next step'**
+  String get yourNextStep;
+
+  /// No description provided for @tasbihTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih'**
+  String get tasbihTitle;
+
+  /// No description provided for @tasbihToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {n}'**
+  String tasbihToday(Object n);
+
+  /// No description provided for @tasbihTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere here to count'**
+  String get tasbihTap;
+
+  /// No description provided for @tasbihTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Round of'**
+  String get tasbihTarget;
+
+  /// No description provided for @tasbihNoTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get tasbihNoTarget;
+
+  /// No description provided for @tasbihRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds: {n}'**
+  String tasbihRounds(Object n);
+
+  /// No description provided for @tasbihResetQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this phrase\'s count for today back to zero?'**
+  String get tasbihResetQuestion;
+
+  /// No description provided for @qiblaBearingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}° {direction}'**
+  String qiblaBearingShort(Object degrees, Object direction);
+
+  /// No description provided for @adjustTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust times'**
+  String get adjustTimes;
+
+  /// No description provided for @adjustTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Match your mosque\'s timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times. Kept for the city you are in.'**
+  String get adjustTimesHint;
+
+  /// No description provided for @minutesEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'1 minute earlier'**
+  String get minutesEarlier;
+
+  /// No description provided for @minutesLater.
+  ///
+  /// In en, this message translates to:
+  /// **'1 minute later'**
+  String get minutesLater;
+
+  /// No description provided for @minutesSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String minutesSigned(Object n);
+
+  /// No description provided for @adjustReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Set all to zero'**
+  String get adjustReset;
+
+  /// No description provided for @setLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your location'**
+  String get setLocation;
+
+  /// No description provided for @setLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the times for Makkah.'**
+  String get setLocationHint;
+
+  /// No description provided for @sebhaCustomize.
+  ///
+  /// In en, this message translates to:
+  /// **'Sebha style'**
+  String get sebhaCustomize;
+
+  /// No description provided for @sebhaShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Bead shape'**
+  String get sebhaShape;
+
+  /// No description provided for @sebhaColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get sebhaColor;
+
+  /// No description provided for @sebhaRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get sebhaRound;
+
+  /// No description provided for @sebhaOval.
+  ///
+  /// In en, this message translates to:
+  /// **'Oval'**
+  String get sebhaOval;
+
+  /// No description provided for @sebhaFaceted.
+  ///
+  /// In en, this message translates to:
+  /// **'Faceted'**
+  String get sebhaFaceted;
+
+  /// No description provided for @sebhaWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive wood'**
+  String get sebhaWood;
+
+  /// No description provided for @sebhaAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get sebhaAmber;
+
+  /// No description provided for @sebhaCarnelian.
+  ///
+  /// In en, this message translates to:
+  /// **'Carnelian'**
+  String get sebhaCarnelian;
+
+  /// No description provided for @sebhaEmerald.
+  ///
+  /// In en, this message translates to:
+  /// **'Emerald'**
+  String get sebhaEmerald;
+
+  /// No description provided for @sebhaOnyx.
+  ///
+  /// In en, this message translates to:
+  /// **'Onyx'**
+  String get sebhaOnyx;
+
+  /// No description provided for @sebhaPearl.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl'**
+  String get sebhaPearl;
 }
 
 class _AppLocalizationsDelegate

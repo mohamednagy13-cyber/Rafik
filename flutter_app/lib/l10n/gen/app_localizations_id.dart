@@ -90,7 +90,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get qibla => 'Kiblat';
 
   @override
-  String get chooseDuaSection201 => 'Pilih Kategori Doa (201)';
+  String chooseDuaSection(int count) {
+    return 'Pilih Kategori Doa ($count)';
+  }
 
   @override
   String get search => 'Cari';
@@ -218,16 +220,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get searchCityMakkahCairoJakarta =>
       'Cari kota (Makkah, Kairo, Jakarta...)';
-
-  @override
-  String umrah2(Object umrahDone, Object kUmrahGuideSteps) {
-    return 'Umrah ($umrahDone/$kUmrahGuideSteps)';
-  }
-
-  @override
-  String hajj(Object hajjDone, Object kHajjGuideSteps) {
-    return 'Haji ($hajjDone/$kHajjGuideSteps)';
-  }
 
   @override
   String stepOf(Object stepNumber, Object totalSteps) {
@@ -570,7 +562,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get zikrUmrahDuas => 'Rafik · Harian, Umrah & Haji';
 
   @override
-  String get searchAll201Duas => 'Cari di 201 doa...';
+  String searchAllDuas(int count) {
+    return 'Cari di $count doa...';
+  }
 
   @override
   String get settingsTheme => 'Pengaturan & Tema';
@@ -1221,8 +1215,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Bagikan aplikasi gratis, bebas iklan, dan offline ini ke keluarga & teman.';
 
   @override
-  String get shareAppMessage =>
-      'Coba Rafik: Harian, Umrah & Haji (100% gratis & offline) — Al-Qur\'an, Khatam, Azan, 201 Doa & Panduan Umrah/Haji:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+  String shareAppMessage(int count) {
+    return 'Coba Rafik: Harian, Umrah & Haji (100% gratis & offline) — Al-Qur\'an, Khatam, Azan, $count Doa & Panduan Umrah/Haji:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+  }
 
   @override
   String get shareAppCopied => 'Pesan & tautan aplikasi disalin ✓';
@@ -1244,4 +1239,151 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideDoneNext => 'Selesai · Lanjut';
+
+  @override
+  String get navToday => 'Hari ini';
+
+  @override
+  String get navPilgrimage => 'Manasik';
+
+  @override
+  String get navPrayer => 'Salat';
+
+  @override
+  String get umrahHajjTitle => 'Umrah & Haji';
+
+  @override
+  String get prayerQiblaTitle => 'Salat & Kiblat';
+
+  @override
+  String get hajjLabel => 'Haji';
+
+  @override
+  String stepsDone(Object done, Object total) {
+    return '$done dari $total selesai';
+  }
+
+  @override
+  String inHoursMinutes(Object h, Object m) {
+    return 'dalam $h j $m mnt';
+  }
+
+  @override
+  String inMinutes(Object m) {
+    return 'dalam $m mnt';
+  }
+
+  @override
+  String get forRightNow => 'Untuk saat ini';
+
+  @override
+  String adhkarCount(Object n) {
+    return '$n zikir';
+  }
+
+  @override
+  String get startAdhkar => 'Mulai';
+
+  @override
+  String get guidePromoTitle => 'Umrah dan Haji, langkah demi langkah';
+
+  @override
+  String get guidePromoBody => 'Tiap tahap dengan doanya, tanpa internet';
+
+  @override
+  String get yourNextStep => 'Langkah Anda berikutnya';
+
+  @override
+  String get tasbihTitle => 'Tasbih';
+
+  @override
+  String tasbihToday(Object n) {
+    return 'Hari ini: $n';
+  }
+
+  @override
+  String get tasbihTap => 'Ketuk di sini untuk menghitung';
+
+  @override
+  String get tasbihTarget => 'Putaran';
+
+  @override
+  String get tasbihNoTarget => 'Tanpa batas';
+
+  @override
+  String tasbihRounds(Object n) {
+    return 'Putaran: $n';
+  }
+
+  @override
+  String get tasbihResetQuestion =>
+      'Kembalikan hitungan zikir ini hari ini ke nol?';
+
+  @override
+  String qiblaBearingShort(Object degrees, Object direction) {
+    return '$degrees° $direction';
+  }
+
+  @override
+  String get adjustTimes => 'Sesuaikan waktu';
+
+  @override
+  String get adjustTimesHint =>
+      'Cocokkan dengan jadwal masjid Anda dengan memajukan atau memundurkan salat beberapa menit. Azan, pengingat, dan widget mengikuti waktu ini. Disimpan untuk kota Anda saat ini.';
+
+  @override
+  String get minutesEarlier => 'Lebih awal 1 menit';
+
+  @override
+  String get minutesLater => 'Lebih lambat 1 menit';
+
+  @override
+  String minutesSigned(Object n) {
+    return '$n mnt';
+  }
+
+  @override
+  String get adjustReset => 'Kembalikan semua ke nol';
+
+  @override
+  String get setLocation => 'Atur lokasi Anda';
+
+  @override
+  String get setLocationHint => 'Ini waktu salat untuk Makkah.';
+
+  @override
+  String get sebhaCustomize => 'Gaya tasbih';
+
+  @override
+  String get sebhaShape => 'Bentuk butir';
+
+  @override
+  String get sebhaColor => 'Warna';
+
+  @override
+  String get sebhaRound => 'Bulat';
+
+  @override
+  String get sebhaOval => 'Oval';
+
+  @override
+  String get sebhaFaceted => 'Berfaset';
+
+  @override
+  String get sebhaWood => 'Kayu zaitun';
+
+  @override
+  String get sebhaAmber => 'Ambar';
+
+  @override
+  String get sebhaCarnelian => 'Akik merah';
+
+  @override
+  String get sebhaEmerald => 'Zamrud';
+
+  @override
+  String get sebhaOnyx => 'Oniks';
+
+  @override
+  String get sebhaPearl => 'Mutiara';
 }

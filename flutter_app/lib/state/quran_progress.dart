@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,6 +63,13 @@ class QuranProgress extends ChangeNotifier {
 
   /// Ayat read so far, from the start of the Quran to the bookmark.
   int get readCount => (_bookmark ?? -1) + 1;
+
+  /// The ayah after the bookmark, or Al-Fatiha when nothing is read yet.
+  AyahRef nextToRead(Quran quran) {
+    final mark = _bookmark;
+    if (mark == null) return const AyahRef(1, 1);
+    return quran.ref(math.min(mark + 1, Quran.ayahTotal - 1));
+  }
 
   Future<void> load() async {
     try {

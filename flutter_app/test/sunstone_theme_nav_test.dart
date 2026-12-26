@@ -9,7 +9,7 @@ import 'support/app_host.dart';
 
 void main() {
   testWidgets(
-      'Al-Mataf Sunstone Light & Dark themes, 4 bespoke nav icons (Holy Mosque on Guide), and integrated Counter inside Guide render cleanly at 320dp',
+      'Al-Mataf Sunstone Light & Dark themes, 5 bespoke nav icons (Holy Mosque on Guide), and integrated Counter inside Guide render cleanly at 320dp',
       (tester) async {
     final c = await startController(tester, {'umrah_app_lang': 'en'});
     await showScreen(
@@ -21,7 +21,7 @@ void main() {
       inScaffold: false,
     );
 
-    // Verify 4 bespoke bottom bar icons (Counter removed from bottom bar
+    // Verify 5 bespoke bottom bar icons (Counter removed from bottom bar
     // and integrated directly inside the Umrah & Hajj Guide tab).
     final navBarIcons = tester
         .widgetList<RafikNavIcon>(
@@ -33,8 +33,9 @@ void main() {
         .map((w) => w.kind)
         .toList();
     expect(navBarIcons, [
-      RafikNavIconKind.duas,
+      RafikNavIconKind.today,
       RafikNavIconKind.quran,
+      RafikNavIconKind.duas,
       RafikNavIconKind.holyMosque,
       RafikNavIconKind.qibla,
     ]);

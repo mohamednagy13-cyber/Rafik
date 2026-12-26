@@ -8,6 +8,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../l10n/app_lang.dart';
 import '../l10n/app_strings.dart';
 import '../l10n/card_labels.dart';
+import '../models/mosque_times.dart';
 import '../models/azan_settings.dart';
 import '../models/dua_card.dart';
 import '../models/quran.dart';
@@ -17,6 +18,7 @@ import '../services/audio_service.dart';
 import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
 import 'quran_progress.dart';
+import 'tasbih_counter.dart';
 import '../theme/app_themes.dart';
 
 class AppController extends ChangeNotifier {
@@ -24,6 +26,9 @@ class AppController extends ChangeNotifier {
 
   /// Quran bookmark and khatma plan.
   final QuranProgress quranProgress = QuranProgress();
+
+  /// Free tasbih, counted by the day.
+  final TasbihCounter tasbih = TasbihCounter();
 
   Map<DuaSection, List<DuaCard>> _sections = {};
   bool _isLoaded = false;
@@ -69,6 +74,7 @@ class AppController extends ChangeNotifier {
   double? _prayerUtcOffsetHours = 3.0; // null => device local UTC offset (GPS)
   PrayerMethod _prayerMethod = PrayerMethod.ummAlQura;
   AsrMadhab _asrMadhab = AsrMadhab.shafi;
+  List<MosqueTimes> _mosqueTimes = const [];
   bool _isLocating = false;
   bool _hasManualCitySelection = false;
   bool _hasAttemptedAutoGps = false;
@@ -95,6 +101,7 @@ class AppController extends ChangeNotifier {
 
   // Adhkar Morning / Evening override (null = auto clock)
   AdhkarTimeMode? _adhkarOverride;
+  bool _adhkarHeld = false; // the override came from openAdhkarForNow
   Timer? _clockTimer;
 
   // Tasbih & Playback state
@@ -184,6 +191,17 @@ class AppController extends ChangeNotifier {
   bool get isLocating => _isLocating;
   PrayerMethod get prayerMethod => _prayerMethod;
   AsrMadhab get asrMadhab => _asrMadhab;
+
+  /// Minutes added to Fajr, Dhuhr, Asr, Maghrib and Isha.
+  /// The minutes added to the five prayers where the user is now.
+  List<int> get prayerAdjustments =>
+      MosqueTimes.near(_mosqueTimes, _prayerLat, _prayerLng)?.minutes ??
+      MosqueTimes.none;
+
+  /// False until the user picks a city or the phone finds its position. Until
+  /// then the times are those of Makkah.
+  bool get hasPrayerLocation =>
+      _hasManualCitySelection || _prayerCityId != 'makkah';
   double get effectiveUtcOffsetHours =>
       _prayerUtcOffsetHours ?? (DateTime.now().timeZoneOffset.inMinutes / 60.0);
   String get effectiveTimezoneLabel =>
@@ -221,17 +239,22 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  PrayerSchedule get todayPrayerSchedule {
-    final nowCity = selectedCityNow;
-    return PrayerCalculator.calculate(
-      date: DateTime(nowCity.year, nowCity.month, nowCity.day),
+  PrayerSchedule get todayPrayerSchedule => PrayerCalculator.activeSchedule(
+    selectedCityNow,
+    (day) => PrayerCalculator.calculate(
+      date: day,
       lat: _prayerLat,
       lng: _prayerLng,
       utcOffsetHours: effectiveUtcOffsetHours,
       method: _prayerMethod,
       madhab: _asrMadhab,
-    );
-  }
+      adjustments: prayerAdjustments,
+    ),
+  );
+
+  /// The Hijri date of the calendar day in the chosen city.
+  HijriDate get hijriToday => PrayerCalculator.gregorianToHijri(selectedCityNow);
+
   int get tasbihCount => _tasbihCount;
   int get currentRep => _currentRep;
   int get totalReps => _totalReps;
@@ -268,20 +291,16 @@ class AppController extends ChangeNotifier {
     DateTime now,
     PrayerSchedule schedule,
   ) {
-    final nowMin = now.hour * 60 + now.minute;
-    int toMin(DateTime dt) => dt.hour * 60 + dt.minute;
-    final fajr = toMin(schedule.fajr);
-    final dhuhr = toMin(schedule.dhuhr);
-    final asr = toMin(schedule.asr);
-    final maghrib = toMin(schedule.maghrib);
-    final isha = toMin(schedule.isha);
-
-    for (final p in [fajr, dhuhr, asr, maghrib, isha]) {
-      final diff = nowMin - p;
-      if (diff >= 0 && diff < 25) return AdhkarTimeMode.afterPrayer;
+    for (final (_, time) in schedule.fivePrayers) {
+      if (!now.isBefore(time) &&
+          now.isBefore(time.add(PrayerCalculator.afterPrayerWindow))) {
+        return AdhkarTimeMode.afterPrayer;
+      }
     }
-    if (nowMin >= fajr && nowMin < dhuhr) return AdhkarTimeMode.morning;
-    if (nowMin >= isha || nowMin < fajr) return AdhkarTimeMode.evening;
+    if (now.isBefore(schedule.fajr) || !now.isBefore(schedule.isha)) {
+      return AdhkarTimeMode.evening;
+    }
+    if (now.isBefore(schedule.dhuhr)) return AdhkarTimeMode.morning;
     return AdhkarTimeMode.afterPrayer;
   }
 
@@ -299,6 +318,7 @@ class AppController extends ChangeNotifier {
     await _loadData();
     await _loadPreferences();
     await quranProgress.load();
+    await tasbih.load();
     quranProgress.addListener(_onQuranProgressChanged);
     _totalAudioCount = _collectAllQuranAudioItems().length;
     _statusMessage = _isMuted ? strings.mutedStatus : strings.readyStatus;
@@ -405,6 +425,7 @@ class AppController extends ChangeNotifier {
           PrayerMethodMeta.fromKey(prefs.getString('umrah_prayer_method'));
       _asrMadhab =
           AsrMadhabMeta.fromKey(prefs.getString('umrah_asr_madhab'));
+      _mosqueTimes = MosqueTimes.decode(prefs.getString(MosqueTimes.prefsKey));
       _hasManualCitySelection =
           prefs.getBool('umrah_prayer_manual_city') ?? false;
 
@@ -478,6 +499,32 @@ class AppController extends ChangeNotifier {
         .replaceAll('ة', 'ه')
         .replaceAll('ى', 'ي')
         .toLowerCase();
+  }
+
+  /// Every dua and dhikr in the app, whatever the time of day.
+  int get totalDuaCount =>
+      _sections.values.fold(0, (sum, list) => sum + list.length);
+
+  int adhkarCount(AdhkarTimeMode mode) => _filterAdhkarForMode(
+        _sections[DuaSection.adhkar] ?? const [],
+        mode,
+      ).length;
+
+  /// Opens the adhkar for this time of day, or [mode], dropping an earlier
+  /// manual choice. The list then stays as it is while it is being read, even
+  /// if a prayer comes in; [releaseAdhkarMode] lets it follow the day again.
+  void openAdhkarForNow([AdhkarTimeMode? mode]) {
+    _adhkarOverride = mode ?? autoAdhkarMode;
+    _adhkarHeld = true;
+    switchSection(DuaSection.adhkar);
+  }
+
+  /// Called when the reader leaves the adhkar opened by [openAdhkarForNow].
+  void releaseAdhkarMode() {
+    if (!_adhkarHeld) return;
+    _adhkarHeld = false;
+    _adhkarOverride = null;
+    notifyListeners();
   }
 
   int sectionCount(DuaSection section) {
@@ -616,6 +663,7 @@ class AppController extends ChangeNotifier {
   void setAdhkarTimeMode(AdhkarTimeMode mode) {
     stopAllPlayback(silentStatus: true);
     _adhkarOverride = mode;
+    _adhkarHeld = false;
     _currentIndex = 0;
     _tasbihCount = 0;
     _statusMessage = switch (mode) {
@@ -969,6 +1017,10 @@ class AppController extends ChangeNotifier {
       );
       await prefs.setString('umrah_prayer_method', _prayerMethod.key);
       await prefs.setString('umrah_asr_madhab', _asrMadhab.key);
+      await prefs.setString(
+        MosqueTimes.prefsKey,
+        MosqueTimes.encode(_mosqueTimes),
+      );
       await prefs.setBool('umrah_prayer_manual_city', _hasManualCitySelection);
     } catch (_) {}
     unawaited(
@@ -1044,6 +1096,26 @@ class AppController extends ChangeNotifier {
     await _savePrayerPrefs();
   }
 
+  /// Moves one of the five prayers (0 Fajr … 4 Isha) to match a local mosque.
+  Future<void> setPrayerAdjustment(int prayer, int minutes) async {
+    final value = minutes.clamp(
+      -PrayerCalculator.maxAdjustment,
+      PrayerCalculator.maxAdjustment,
+    );
+    if (prayerAdjustments[prayer] == value) return;
+    await _setAdjustments([...prayerAdjustments]..[prayer] = value);
+  }
+
+  Future<void> resetPrayerAdjustments() => _setAdjustments(MosqueTimes.none);
+
+  Future<void> _setAdjustments(List<int> minutes) async {
+    _mosqueTimes =
+        MosqueTimes.put(_mosqueTimes, _prayerLat, _prayerLng, minutes);
+    HapticFeedback.selectionClick();
+    notifyListeners();
+    await _savePrayerPrefs();
+  }
+
   /// Short place name for the prayer widget, in the app's language.
   String get prayerWidgetCity {
     for (final city in kCityPresets) {
@@ -1068,6 +1140,7 @@ class AppController extends ChangeNotifier {
         cityLabel: prayerWidgetCity,
         methodKey: _prayerMethod.key,
         madhabKey: _asrMadhab.key,
+        adjustments: prayerAdjustments,
       );
 
   Future<void> _syncNativeLanguage() async {
@@ -1523,6 +1596,7 @@ class AppController extends ChangeNotifier {
     _searchQuery = '';
     _currentSection = DuaSection.adhkar;
     _currentSubFilter = 'all';
+    _adhkarHeld = false;
     _adhkarOverride = switch (handoff.mode) {
       'afterPrayer' => AdhkarTimeMode.afterPrayer,
       'evening' => AdhkarTimeMode.evening,
@@ -1965,6 +2039,7 @@ class AppController extends ChangeNotifier {
     unawaited(_setWakelock(false));
     unawaited(_audioService.dispose());
     quranProgress.dispose();
+    tasbih.dispose();
     super.dispose();
   }
 }

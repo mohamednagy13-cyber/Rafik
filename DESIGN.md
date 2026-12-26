@@ -50,16 +50,31 @@
 
 1. **Sanctuary Top Header (`HomeScreen`):**
    - Full-bleed `tokens.headerBg` behind Android transparent status bar (`Brightness.light` status bar icons in both Light and Dark modes).
-   - Primary row: Section picker pill (Tab 0) or Tab Title (Tabs 1–4) + 3 circular controls (`Translation cycle`, `Light/Basalt Night toggle`, `Settings`).
-   - Live Context Strip (tappable to jump to Prayer & Qibla): Offline next-prayer countdown using `FontFeature.tabularFigures()`, warm sandstone Muadhin pill, and a sleek `3.5px` sandstone Khatma progress bar whenever a Khatma plan is active.
+   - Primary row: section picker pill on Duas, tab title elsewhere, then the circular controls: translation cycle (Duas and Guide only, where it changes something), Light/Basalt Night toggle, Settings.
+   - Live context strip (tap to open Prayer & Qibla): next prayer with its countdown in `FontFeature.tabularFigures()`, and the city. On the Prayer tab itself, where the countdown is already on the page, it shows the Hijri date and the city.
+   - On Today the header also holds the **prayer day arc** (`PrayerDayArc`): five prayers on one arc, passed ones filled, the next one ringed, the sun (the moon at night) at the current time.
+   - Behind it, and behind the next prayer card, stands the **mosque scene** (`MosqueScene`), drawn, not a photo. Each prayer has its own sky (`PrayerSky`), and the scene is always that of the prayer named in front of it: Fajr dawn in lavender and peach, Dhuhr clear blue with white clouds, Asr honey light, Maghrib violet to gold sunset, Isha a starry night with lamps lit. The upper half keeps white text above 4.5:1; the light gathers low, behind the mosque. The ground is the header teal, so it joins the sheet below.
 2. **Curved Marble / Basalt Sheet:**
    - Rises smoothly with `24px` top corner radius (`tokens.canvas`), housing all 5 single-viewport tabs without nesting redundant outer chrome.
-3. **Bespoke 4-Tab Bottom Navigation Bar (`RafikNavIcon`):**
+3. **Bespoke 5-Tab Bottom Navigation Bar (`RafikNavIcon`):**
    - Custom-painted 24×24 vector icons (`flutter_app/lib/widgets/rafik_nav_icons.dart`) with `1.65px` stroked inactive states and two-tone Haram-teal + warm sandstone active states inside a `16px`-radius celadon/deep-teal M3 indicator pill:
-     1. **Duas:** Cupped Supplication Hands (`RafikNavIconKind.duas`)
+     1. **Today:** Sun rising over the horizon (`RafikNavIconKind.today`). The app opens here.
      2. **Quran:** Open Mushaf on Wooden Rahl Stand (`RafikNavIconKind.quran`)
-     3. **Guide (Umrah, Hajj & Integrated 7-Lap Counter):** Holy Mosque / Al-Masjid al-Haram — Kaaba with sandstone Kiswah band framed by twin Haram minarets & sanctuary arch (`RafikNavIconKind.holyMosque`). Houses the 3-way pill switcher (`Umrah · Hajj · Counter`, where the integrated Counter segment uses the 7-bead Tasbih ring `RafikNavIconKind.counter`).
-     4. **Prayer & Qibla:** Architectural Qibla Mihrab Compass (`RafikNavIconKind.qibla`)
+     3. **Duas:** Cupped Supplication Hands (`RafikNavIconKind.duas`)
+     4. **Guide (Umrah, Hajj & Integrated 7-Lap Counter):** Holy Mosque / Al-Masjid al-Haram — Kaaba with sandstone Kiswah band framed by twin Haram minarets & sanctuary arch (`RafikNavIconKind.holyMosque`). Houses the 3-way pill switcher (`Umrah · Hajj · Counter`, where the integrated Counter segment uses the 7-bead Tasbih ring `RafikNavIconKind.counter`).
+     5. **Prayer & Qibla:** Architectural Qibla Mihrab Compass (`RafikNavIconKind.qibla`)
+
+4. **Today (`TodayTab`):** one screen for "what now". Order: the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, Quran reading or khatma, then Tasbih and Qibla tiles. No streaks, scores or targets missed.
+5. **Prayer & Qibla order:** next prayer, today's times, compass, location, adhkar shortcut. Each prayer can be moved by up to 30 minutes to match the local mosque; azan alarms and widgets follow the same change.
+6. **Tasbih (`TasbihScreen`, `Sebha`):** a sebha hangs around the count, and the whole area is the tap target. Each count draws one bead across the gap at the bottom; the imam bead and tassel arrive when a round is complete. Three bead shapes and six materials, chosen from the palette button. Beads stand still when the phone asks for reduced motion. Counts are per phrase and per day, with a target of 33, 100 or none.
+
+---
+
+## App Icon
+
+- The mark is the Kaaba with its sandstone band inside an open ring, with a sandstone point in the ring's gap: a companion on the way round. Source: `flutter_app/design/rafik_mark.svg`.
+- Ground is always Haram teal `#165E52`. No lettering, so it works in all four languages.
+- Android adaptive icons inset the foreground by 16%; web maskable icons use the mark at 86%.
 
 ---
 

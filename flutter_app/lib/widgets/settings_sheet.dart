@@ -513,12 +513,12 @@ class SettingsSheet extends StatelessWidget {
                             final messenger = ScaffoldMessenger.of(context);
                             final shared =
                                 await AndroidWidgetReminderService.shareText(
-                              text: l10n.shareAppMessage,
+                              text: l10n.shareAppMessage(controller.totalDuaCount),
                               subject: l10n.zikrUmrahDuas,
                             );
                             if (!shared) {
                               await Clipboard.setData(
-                                ClipboardData(text: l10n.shareAppMessage),
+                                ClipboardData(text: l10n.shareAppMessage(controller.totalDuaCount)),
                               );
                               messenger.showSnackBar(
                                 SnackBar(content: Text(l10n.shareAppCopied)),

@@ -3,21 +3,26 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
 import '../models/dua_card.dart';
-import '../models/quran.dart';
 import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/dua_reading_card.dart';
+import '../widgets/live_clock.dart';
+import '../widgets/mosque_scene.dart';
 import '../widgets/playback_dock.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/settings_sheet.dart';
 import 'prayer_qibla_tab.dart';
 import 'quran_tab.dart';
+import 'today_tab.dart';
 import 'umrah_guide_tab.dart';
 import 'wasiyya_tab.dart';
 
-/// Calm, clutter-free 4-tab mobile experience.
-/// Tabs: Duas · Quran · Umrah & Hajj Guide (with integrated 7-Lap Counter) · Prayer & Qibla
+/// The bottom bar, in order.
+enum HomeTab { today, quran, duas, guide, prayer }
+
+/// Calm, clutter-free 5-tab mobile experience.
+/// Tabs: Today · Quran · Duas · Umrah & Hajj Guide (with integrated 7-Lap Counter) · Prayer & Qibla
 class HomeScreen extends StatefulWidget {
   final AppController controller;
 
@@ -28,11 +33,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Tabs: 0 Duas, 1 Quran, 2 Umrah & Hajj Guide (includes integrated Counter), 3 Prayer & Qibla.
-  static const _quranTab = 1;
-  static const _guideTab = 2;
-  static const _qiblaTab = 3;
-  int _activeTab = 0;
+  HomeTab _activeTab = HomeTab.today;
   String? _guideStepId; // set when a flow opens the guide at a specific step
   bool _isSearchOpen = false;
   final TextEditingController _searchCtrl = TextEditingController();
@@ -41,31 +42,42 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    widget.controller.onNavigateToDuasTab = () {
-      if (mounted && _activeTab != 0) {
-        setState(() => _activeTab = 0);
-      }
-    };
-    widget.controller.onNavigateToTab = (tab) {
-      if (!mounted) return;
-      if (tab == 'counter') {
-        widget.controller.setGuideMode('counter');
-        if (_activeTab != _guideTab) {
-          setState(() => _activeTab = _guideTab);
-        }
-        return;
-      }
-      final idx = switch (tab) {
-        'duas' => 0,
-        'quran' => _quranTab,
-        'guide' => _guideTab,
-        'qibla' => _qiblaTab,
-        _ => null,
-      };
-      if (idx != null && _activeTab != idx) {
-        setState(() => _activeTab = idx);
-      }
-    };
+    widget.controller.onNavigateToDuasTab = () =>
+        _openFromOutside(HomeTab.duas);
+    widget.controller.onNavigateToTab = _openLink;
+  }
+
+  /// Opens what a notification or widget points to.
+  void _openLink(String link) {
+    final c = widget.controller;
+    switch (link) {
+      case 'counter':
+        c.setGuideMode('counter');
+        _openFromOutside(HomeTab.guide);
+      case 'adhkar_morning':
+        c.openAdhkarForNow(AdhkarTimeMode.morning);
+        _openFromOutside(HomeTab.duas);
+      case 'adhkar_evening':
+        c.openAdhkarForNow(AdhkarTimeMode.evening);
+        _openFromOutside(HomeTab.duas);
+      case 'today':
+        _openFromOutside(HomeTab.today);
+      case 'duas':
+        _openFromOutside(HomeTab.duas);
+      case 'quran':
+        _openFromOutside(HomeTab.quran);
+      case 'guide':
+        _openFromOutside(HomeTab.guide);
+      case 'qibla':
+        _openFromOutside(HomeTab.prayer);
+    }
+  }
+
+  /// Shows [tab] itself, closing a screen or sheet that would cover it.
+  void _openFromOutside(HomeTab tab) {
+    if (!mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    if (_activeTab != tab) setState(() => _activeTab = tab);
   }
 
   @override
@@ -87,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onOpenSearch: () {
           Navigator.of(context).pop();
           setState(() {
-            _activeTab = 0;
+            _activeTab = HomeTab.duas;
             _isSearchOpen = true;
           });
           Future.microtask(() => _searchFocus.requestFocus());
@@ -200,101 +212,138 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Compact live prayer + Khatma context strip inside the Sanctuary Header.
-  Widget _buildSanctuaryContextStrip(
-    BuildContext context,
-    AppController c,
-    AppThemeTokens tokens,
-  ) {
-    final schedule = c.todayPrayerSchedule;
-    final nextInfo = schedule.nextPrayerStatus(c.selectedCityNow);
-    final nextLabel = nextInfo.nextPrayer.label(context.l10n);
-    final nextTime = PrayerCalculator.formatTime12h(
-      nextInfo.nextTime,
-      context.appLang,
-    );
-    final remaining = PrayerCalculator.formatCountdown(nextInfo.remaining);
-    final khatma = c.quranProgress.khatma;
-    final khatmaFraction = khatma != null
-        ? (c.quranProgress.readCount / Quran.ayahTotal).clamp(0.0, 1.0)
-        : null;
+  void _openPrayer() {
+    HapticFeedback.selectionClick();
+    setState(() => _activeTab = HomeTab.prayer);
+  }
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 2, 18, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(10),
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() => _activeTab = _qiblaTab);
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
+  void _openGuide({required bool hajj, String? stepId}) {
+    widget.controller.setGuideMode(hajj ? 'hajj' : 'umrah');
+    setState(() {
+      _guideStepId = stepId;
+      _activeTab = HomeTab.guide;
+    });
+  }
+
+  /// One line under the title: the next prayer and the city. The prayer tab
+  /// shows the next prayer itself, so there the line gives the Hijri date.
+  Widget _buildSanctuaryContextStrip(AppThemeTokens tokens) {
+    return LiveClock(
+      builder: (context) {
+        final c = widget.controller;
+        final schedule = c.todayPrayerSchedule;
+        final next = schedule.nextPrayerStatus(c.selectedCityNow);
+        final onPrayerTab = _activeTab == HomeTab.prayer;
+        final style = TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: tokens.onHeaderMuted,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        );
+        return InkWell(
+          onTap: onPrayerTab ? null : _openPrayer,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 42),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.notifications_active_outlined,
-                    size: 14,
-                    color: tokens.gold,
-                  ),
-                  const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      '$nextLabel · $nextTime (${context.l10n.inLabel} $remaining)',
+                      onPrayerTab
+                          ? c.hijriToday.format(context.appLang)
+                          : '${next.nextPrayer.label(context.l10n)} '
+                                '${PrayerCalculator.formatTime12h(next.nextTime, context.appLang)}'
+                                ' · ${remainingLabel(context.l10n, next.remaining)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: tokens.onHeaderMuted,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+                      style: style,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 112),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: tokens.gold,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                      child: Text(
-                        c.muadhin.label(context.l10n),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                          color: tokens.onGold,
-                        ),
-                      ),
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * 0.32,
+                    ),
+                    child: Text(
+                      c.prayerWidgetCity,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: style,
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          if (khatmaFraction != null) ...[
-            const SizedBox(height: 5),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(99),
-              child: LinearProgressIndicator(
-                value: khatmaFraction,
-                minHeight: 3.5,
-                backgroundColor: tokens.onHeader.withValues(alpha: 0.16),
-                valueColor: AlwaysStoppedAnimation<Color>(tokens.gold),
-              ),
-            ),
-          ],
-        ],
+        );
+      },
+    );
+  }
+
+  /// City and Hijri date, the title of the Today tab.
+  Widget _todayTitle(AppThemeTokens tokens) {
+    final c = widget.controller;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          c.prayerWidgetCity,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 17,
+            height: 1.3,
+            fontWeight: FontWeight.w800,
+            color: tokens.onHeader,
+          ),
+        ),
+        Text(
+          c.hijriToday.format(context.appLang),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 13,
+            height: 1.35,
+            fontWeight: FontWeight.w600,
+            color: tokens.onHeaderMuted,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _title(AppThemeTokens tokens, String text) => Text(
+    text,
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
+    style: TextStyle(
+      fontSize: 18.5,
+      fontWeight: FontWeight.w800,
+      color: tokens.onHeader,
+    ),
+  );
+
+  /// A bottom-bar tab with its custom architectural icon.
+  NavigationDestination _destination(
+    AppThemeTokens tokens,
+    RafikNavIconKind kind,
+    String label,
+  ) {
+    return NavigationDestination(
+      icon: RafikNavIcon(
+        kind: kind,
+        selected: false,
+        color: tokens.textSecondary,
+        accentColor: tokens.gold,
       ),
+      selectedIcon: RafikNavIcon(
+        kind: kind,
+        selected: true,
+        color: tokens.emerald,
+        accentColor: tokens.gold,
+      ),
+      label: label,
     );
   }
 
@@ -339,8 +388,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final sectionTitle = c.isFavoritesMode
         ? (context.l10n.favorites)
         : t.sectionLabel(activeSec, adhkarMode: c.effectiveAdhkarMode);
-    final sectionCount =
-        c.isFavoritesMode ? c.favoritesCount : c.sectionCount(activeSec);
+    final sectionCount = c.isFavoritesMode
+        ? c.favoritesCount
+        : c.sectionCount(activeSec);
     final isDark = tokens.brightness == Brightness.dark;
     final langCode = c.translationLang == TranslationLang.off
         ? (context.l10n.off)
@@ -349,11 +399,11 @@ class _HomeScreenState extends State<HomeScreen> {
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.arrowRight): () {
-          if (_activeTab != 0) return;
+          if (_activeTab != HomeTab.duas) return;
           c.nextCard(autoPlay: true);
         },
         const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
-          if (_activeTab != 0) return;
+          if (_activeTab != HomeTab.duas) return;
           c.prevCard(autoPlay: false);
         },
       },
@@ -367,8 +417,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 children: [
                   // 1. Al-Mataf Sunstone Sanctuary Top Header
-                  Container(
-                    color: tokens.headerBg,
+                  _HeaderBackdrop(
+                    controller: c,
+                    scene: _activeTab == HomeTab.today,
                     child: SafeArea(
                       bottom: false,
                       child: Column(
@@ -381,58 +432,57 @@ class _HomeScreenState extends State<HomeScreen> {
                                 Expanded(
                                   child: Align(
                                     alignment: AlignmentDirectional.centerStart,
-                                    child: _activeTab != 0
-                                        ? Padding(
-                                            padding:
-                                                const EdgeInsetsDirectional.only(
-                                              start: 2,
-                                            ),
-                                            child: Text(
-                                              [
-                                                context.l10n.duas,
-                                                context.l10n.quran,
-                                                context.l10n.umrah,
-                                                context.l10n.qibla,
-                                              ][_activeTab],
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: TextStyle(
-                                                fontSize: 18.5,
-                                                fontWeight: FontWeight.w800,
-                                                letterSpacing: -0.2,
-                                                color: tokens.onHeader,
-                                              ),
-                                            ),
-                                          )
-                                        : _sectionPicker(
-                                            tokens,
-                                            sectionTitle,
-                                            sectionCount,
-                                          ),
+                                    child: switch (_activeTab) {
+                                      HomeTab.today => LiveClock(
+                                        builder: (_) => _todayTitle(tokens),
+                                      ),
+                                      HomeTab.duas => _sectionPicker(
+                                        tokens,
+                                        sectionTitle,
+                                        sectionCount,
+                                      ),
+                                      HomeTab.quran => _title(
+                                        tokens,
+                                        context.l10n.quran,
+                                      ),
+                                      HomeTab.guide => _title(
+                                        tokens,
+                                        context.l10n.umrahHajjTitle,
+                                      ),
+                                      HomeTab.prayer => _title(
+                                        tokens,
+                                        context.l10n.prayerQiblaTitle,
+                                      ),
+                                    },
                                   ),
                                 ),
                                 const SizedBox(width: 8),
 
-                                // 1-Tap Translation Language Cycle Pill
-                                Tooltip(
-                                  message: context.l10n.translation,
-                                  child: _TopCircleBtn(
-                                    tokens: tokens,
-                                    onTap: c.cycleTranslationLang,
-                                    child: Text(
-                                      langCode,
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w800,
-                                        color: c.translationLang ==
-                                                TranslationLang.off
-                                            ? tokens.onHeader
-                                            : tokens.gold,
+                                // 1-Tap Translation Language Cycle Pill, where there is a
+                                // translation to switch
+                                if (_activeTab == HomeTab.duas ||
+                                    _activeTab == HomeTab.guide) ...[
+                                  Tooltip(
+                                    message: context.l10n.translation,
+                                    child: _TopCircleBtn(
+                                      tokens: tokens,
+                                      onTap: c.cycleTranslationLang,
+                                      child: Text(
+                                        langCode,
+                                        style: TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w800,
+                                          color:
+                                              c.translationLang ==
+                                                  TranslationLang.off
+                                              ? tokens.onHeader
+                                              : tokens.gold,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(width: 7),
+                                  const SizedBox(width: 7),
+                                ],
 
                                 // 1-Tap Light / Basalt Night Toggle
                                 Tooltip(
@@ -467,7 +517,13 @@ class _HomeScreenState extends State<HomeScreen> {
                               ],
                             ),
                           ),
-                          _buildSanctuaryContextStrip(context, c, tokens),
+                          if (_activeTab == HomeTab.today)
+                            TodayHeader(
+                              controller: c,
+                              onOpenPrayer: _openPrayer,
+                            )
+                          else
+                            _buildSanctuaryContextStrip(tokens),
                         ],
                       ),
                     ),
@@ -487,7 +543,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           const SizedBox(height: 8),
                           // Optional Collapsible Search Bar
-                          if (_activeTab == 0 && _isSearchOpen)
+                          if (_activeTab == HomeTab.duas && _isSearchOpen)
                             Padding(
                               padding: const EdgeInsets.fromLTRB(18, 0, 18, 6),
                               child: SizedBox(
@@ -498,7 +554,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   onChanged: c.setSearchQuery,
                                   style: const TextStyle(fontSize: 13.5),
                                   decoration: InputDecoration(
-                                    hintText: t.searchHint,
+                                    hintText: t.searchHint(c.totalDuaCount),
                                     prefixIcon: Icon(
                                       Icons.search_rounded,
                                       size: 18,
@@ -536,7 +592,19 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
 
                           // Active Tab Single-Viewport Content
-                          if (_activeTab == 0) ...[
+                          if (_activeTab == HomeTab.today) ...[
+                            Expanded(
+                              child: TodayTab(
+                                controller: c,
+                                onOpenAdhkar: () {
+                                  c.openAdhkarForNow();
+                                  setState(() => _activeTab = HomeTab.duas);
+                                },
+                                onOpenGuide: _openGuide,
+                                onOpenPrayer: _openPrayer,
+                              ),
+                            ),
+                          ] else if (_activeTab == HomeTab.duas) ...[
                             if (activeSec == DuaSection.adhkar &&
                                 !c.isFavoritesMode &&
                                 c.searchQuery.isEmpty)
@@ -555,7 +623,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       _AdhkarChip(
                                         label:
                                             context.l10n.sectionMorningAdhkar,
-                                        selected: c.effectiveAdhkarMode ==
+                                        selected:
+                                            c.effectiveAdhkarMode ==
                                             AdhkarTimeMode.morning,
                                         tokens: tokens,
                                         onTap: () => c.setAdhkarTimeMode(
@@ -565,7 +634,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       const SizedBox(width: 6),
                                       _AdhkarChip(
                                         label: t.afterPrayerPill,
-                                        selected: c.effectiveAdhkarMode ==
+                                        selected:
+                                            c.effectiveAdhkarMode ==
                                             AdhkarTimeMode.afterPrayer,
                                         tokens: tokens,
                                         onTap: () => c.setAdhkarTimeMode(
@@ -576,7 +646,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       _AdhkarChip(
                                         label:
                                             context.l10n.sectionEveningAdhkar,
-                                        selected: c.effectiveAdhkarMode ==
+                                        selected:
+                                            c.effectiveAdhkarMode ==
                                             AdhkarTimeMode.evening,
                                         tokens: tokens,
                                         onTap: () => c.setAdhkarTimeMode(
@@ -600,9 +671,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                             PlaybackDock(controller: c),
-                          ] else if (_activeTab == _quranTab) ...[
+                          ] else if (_activeTab == HomeTab.quran) ...[
                             Expanded(child: QuranTab(controller: c)),
-                          ] else if (_activeTab == _guideTab) ...[
+                          ] else if (_activeTab == HomeTab.guide) ...[
                             Expanded(
                               child: UmrahGuideTab(
                                 controller: c,
@@ -617,7 +688,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 onOpenAdhkar: (mode) {
                                   c.setAdhkarTimeMode(mode);
                                   c.switchSection(DuaSection.adhkar);
-                                  setState(() => _activeTab = 0);
+                                  setState(() => _activeTab = HomeTab.duas);
                                 },
                               ),
                             ),
@@ -631,7 +702,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // 3. Bottom navigation (4 spacious tabs with custom architectural vector icons)
+          // 3. Bottom navigation (5 tabs with custom architectural vector icons)
           bottomNavigationBar: Container(
             decoration: BoxDecoration(
               color: tokens.surface,
@@ -641,14 +712,12 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 64,
               backgroundColor: tokens.surface,
               indicatorColor: tokens.emeraldSurface,
-              selectedIndex: _activeTab,
+              selectedIndex: _activeTab.index,
               labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
               labelTextStyle: MediaQuery.sizeOf(context).width < 360
                   ? WidgetStateProperty.resolveWith(
-                      (states) => Theme.of(context)
-                          .textTheme
-                          .labelMedium
-                          ?.copyWith(
+                      (states) =>
+                          Theme.of(context).textTheme.labelMedium?.copyWith(
                             fontSize: 11,
                             fontWeight: states.contains(WidgetState.selected)
                                 ? FontWeight.w800
@@ -662,76 +731,68 @@ class _HomeScreenState extends State<HomeScreen> {
                   : null,
               onDestinationSelected: (idx) {
                 HapticFeedback.selectionClick();
+                if (HomeTab.values[idx] != HomeTab.duas) c.releaseAdhkarMode();
                 setState(() {
-                  _activeTab = idx;
+                  _activeTab = HomeTab.values[idx];
                   _guideStepId = null;
                 });
               },
               destinations: [
-                NavigationDestination(
-                  icon: RafikNavIcon(
-                    kind: RafikNavIconKind.duas,
-                    selected: false,
-                    color: tokens.textSecondary,
-                    accentColor: tokens.gold,
-                  ),
-                  selectedIcon: RafikNavIcon(
-                    kind: RafikNavIconKind.duas,
-                    selected: true,
-                    color: tokens.emerald,
-                    accentColor: tokens.gold,
-                  ),
-                  label: context.l10n.duas,
+                _destination(
+                  tokens,
+                  RafikNavIconKind.today,
+                  context.l10n.navToday,
                 ),
-                NavigationDestination(
-                  icon: RafikNavIcon(
-                    kind: RafikNavIconKind.quran,
-                    selected: false,
-                    color: tokens.textSecondary,
-                    accentColor: tokens.gold,
-                  ),
-                  selectedIcon: RafikNavIcon(
-                    kind: RafikNavIconKind.quran,
-                    selected: true,
-                    color: tokens.emerald,
-                    accentColor: tokens.gold,
-                  ),
-                  label: context.l10n.quran,
+                _destination(
+                  tokens,
+                  RafikNavIconKind.quran,
+                  context.l10n.quran,
                 ),
-                NavigationDestination(
-                  icon: RafikNavIcon(
-                    kind: RafikNavIconKind.holyMosque,
-                    selected: false,
-                    color: tokens.textSecondary,
-                    accentColor: tokens.gold,
-                  ),
-                  selectedIcon: RafikNavIcon(
-                    kind: RafikNavIconKind.holyMosque,
-                    selected: true,
-                    color: tokens.emerald,
-                    accentColor: tokens.gold,
-                  ),
-                  label: context.l10n.umrah,
+                _destination(tokens, RafikNavIconKind.duas, context.l10n.duas),
+                _destination(
+                  tokens,
+                  RafikNavIconKind.holyMosque,
+                  context.l10n.navPilgrimage,
                 ),
-                NavigationDestination(
-                  icon: RafikNavIcon(
-                    kind: RafikNavIconKind.qibla,
-                    selected: false,
-                    color: tokens.textSecondary,
-                    accentColor: tokens.gold,
-                  ),
-                  selectedIcon: RafikNavIcon(
-                    kind: RafikNavIconKind.qibla,
-                    selected: true,
-                    color: tokens.emerald,
-                    accentColor: tokens.gold,
-                  ),
-                  label: context.l10n.qibla,
+                _destination(
+                  tokens,
+                  RafikNavIconKind.qibla,
+                  context.l10n.navPrayer,
                 ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The header's plain teal, or on Today the mosque under the next prayer's sky.
+class _HeaderBackdrop extends StatelessWidget {
+  final AppController controller;
+  final bool scene;
+  final Widget child;
+
+  const _HeaderBackdrop({
+    required this.controller,
+    required this.scene,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final ground = Theme.of(context).extension<AppThemeTokens>()!.headerBg;
+    if (!scene) return ColoredBox(color: ground, child: child);
+    return LiveClock(
+      builder: (context) => MosqueScene(
+        prayer: controller.todayPrayerSchedule
+            .nextPrayerStatus(controller.selectedCityNow)
+            .nextPrayer,
+        showSun: false,
+        ground: ground,
+        groundHeight: TodayHeader.groundHeight(context),
+        child: child,
       ),
     );
   }
@@ -849,7 +910,7 @@ class _SakinaCategorySheet extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             Text(
-              context.l10n.chooseDuaSection201,
+              context.l10n.chooseDuaSection(controller.totalDuaCount),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 16,
@@ -870,7 +931,8 @@ class _SakinaCategorySheet extends StatelessWidget {
               ),
               itemBuilder: (context, idx) {
                 final sec = DuaSection.values[idx];
-                final selected = !controller.isFavoritesMode &&
+                final selected =
+                    !controller.isFavoritesMode &&
                     controller.currentSection == sec;
                 final label = t.sectionLabel(
                   sec,

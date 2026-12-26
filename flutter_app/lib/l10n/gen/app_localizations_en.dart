@@ -90,7 +90,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qibla => 'Qibla';
 
   @override
-  String get chooseDuaSection201 => 'Choose Dua Section (201)';
+  String chooseDuaSection(int count) {
+    return 'Choose Dua Section ($count)';
+  }
 
   @override
   String get search => 'Search';
@@ -144,7 +146,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Privacy-first: coordinates stay strictly on your device — never transmitted to any server.';
 
   @override
-  String get nextPrayer => 'NEXT PRAYER';
+  String get nextPrayer => 'Next prayer';
 
   @override
   String get inLabel => 'In';
@@ -218,16 +220,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchCityMakkahCairoJakarta =>
       'Search city (Makkah, Cairo, Jakarta...)';
-
-  @override
-  String umrah2(Object umrahDone, Object kUmrahGuideSteps) {
-    return 'Umrah ($umrahDone/$kUmrahGuideSteps)';
-  }
-
-  @override
-  String hajj(Object hajjDone, Object kHajjGuideSteps) {
-    return 'Hajj ($hajjDone/$kHajjGuideSteps)';
-  }
 
   @override
   String stepOf(Object stepNumber, Object totalSteps) {
@@ -575,7 +567,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zikrUmrahDuas => 'Rafik: Daily, Umrah & Hajj';
 
   @override
-  String get searchAll201Duas => 'Search all 201 Duas...';
+  String searchAllDuas(int count) {
+    return 'Search all $count Duas...';
+  }
 
   @override
   String get settingsTheme => 'Settings & Theme';
@@ -1231,8 +1225,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Share this free, ad-free offline companion with family & friends.';
 
   @override
-  String get shareAppMessage =>
-      'Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, 201 Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+  String shareAppMessage(int count) {
+    return 'Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, $count Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+  }
 
   @override
   String get shareAppCopied => 'App invitation & links copied to clipboard ✓';
@@ -1255,4 +1250,151 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideDoneNext => 'Done · Next Stop';
+
+  @override
+  String get navToday => 'Today';
+
+  @override
+  String get navPilgrimage => 'Pilgrimage';
+
+  @override
+  String get navPrayer => 'Prayer';
+
+  @override
+  String get umrahHajjTitle => 'Umrah & Hajj';
+
+  @override
+  String get prayerQiblaTitle => 'Prayer & Qibla';
+
+  @override
+  String get hajjLabel => 'Hajj';
+
+  @override
+  String stepsDone(Object done, Object total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String inHoursMinutes(Object h, Object m) {
+    return 'in $h h $m min';
+  }
+
+  @override
+  String inMinutes(Object m) {
+    return 'in $m min';
+  }
+
+  @override
+  String get forRightNow => 'For right now';
+
+  @override
+  String adhkarCount(Object n) {
+    return '$n adhkar';
+  }
+
+  @override
+  String get startAdhkar => 'Start';
+
+  @override
+  String get guidePromoTitle => 'Umrah and Hajj, step by step';
+
+  @override
+  String get guidePromoBody => 'Each stop with its dua, offline';
+
+  @override
+  String get yourNextStep => 'Your next step';
+
+  @override
+  String get tasbihTitle => 'Tasbih';
+
+  @override
+  String tasbihToday(Object n) {
+    return 'Today: $n';
+  }
+
+  @override
+  String get tasbihTap => 'Tap anywhere here to count';
+
+  @override
+  String get tasbihTarget => 'Round of';
+
+  @override
+  String get tasbihNoTarget => 'No limit';
+
+  @override
+  String tasbihRounds(Object n) {
+    return 'Rounds: $n';
+  }
+
+  @override
+  String get tasbihResetQuestion =>
+      'Set this phrase\'s count for today back to zero?';
+
+  @override
+  String qiblaBearingShort(Object degrees, Object direction) {
+    return '$degrees° $direction';
+  }
+
+  @override
+  String get adjustTimes => 'Adjust times';
+
+  @override
+  String get adjustTimesHint =>
+      'Match your mosque\'s timetable by moving a prayer a few minutes earlier or later. The azan, reminders and widget follow these times. Kept for the city you are in.';
+
+  @override
+  String get minutesEarlier => '1 minute earlier';
+
+  @override
+  String get minutesLater => '1 minute later';
+
+  @override
+  String minutesSigned(Object n) {
+    return '$n min';
+  }
+
+  @override
+  String get adjustReset => 'Set all to zero';
+
+  @override
+  String get setLocation => 'Set your location';
+
+  @override
+  String get setLocationHint => 'These are the times for Makkah.';
+
+  @override
+  String get sebhaCustomize => 'Sebha style';
+
+  @override
+  String get sebhaShape => 'Bead shape';
+
+  @override
+  String get sebhaColor => 'Color';
+
+  @override
+  String get sebhaRound => 'Round';
+
+  @override
+  String get sebhaOval => 'Oval';
+
+  @override
+  String get sebhaFaceted => 'Faceted';
+
+  @override
+  String get sebhaWood => 'Olive wood';
+
+  @override
+  String get sebhaAmber => 'Amber';
+
+  @override
+  String get sebhaCarnelian => 'Carnelian';
+
+  @override
+  String get sebhaEmerald => 'Emerald';
+
+  @override
+  String get sebhaOnyx => 'Onyx';
+
+  @override
+  String get sebhaPearl => 'Pearl';
 }

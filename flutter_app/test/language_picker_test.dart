@@ -25,7 +25,7 @@ void main() {
     }
     await tester.tap(find.text(AppLang.id.nativeName));
     await tester.pumpAndSettle();
-    expect(find.text(AppLang.id.l10n.umrahRites), findsOneWidget);
+    expect(find.text(AppLang.id.l10n.forRightNow), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('umrah_app_lang'), 'id');
   });
@@ -36,7 +36,7 @@ void main() {
     await start(tester);
     await tester.tap(find.text(AppLang.ar.nativeName));
     await tester.pumpAndSettle();
-    expect(find.text(AppLang.ar.l10n.umrahRites), findsOneWidget);
+    expect(find.text(AppLang.ar.l10n.forRightNow), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('umrah_app_lang'), 'ar');
   });
@@ -46,6 +46,6 @@ void main() {
     await start(tester);
     expect(find.text(AppLang.ur.nativeName), findsNothing);
     expect(find.byType(Scaffold), findsWidgets);
-    expect(find.text(AppLang.en.l10n.umrahRites), findsOneWidget);
+    expect(find.text(AppLang.en.l10n.forRightNow), findsOneWidget);
   });
 }

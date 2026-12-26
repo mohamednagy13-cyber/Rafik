@@ -5,7 +5,7 @@ import 'package:umrah_duas/main.dart';
 
 void main() {
   testWidgets(
-      'Sakina Minimal renders clean 4-tab layout, physical Left=Back / Right=Next arrows, 8-category sheet, EN/UR/ID translations for Duas & Illustrated Umrah Steps, Counter, and Qibla',
+      'Sakina Minimal renders clean 5-tab layout, physical Left=Back / Right=Next arrows, 8-category sheet, EN/UR/ID translations for Duas & Illustrated Umrah Steps, Counter, and Qibla',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'umrah_app_lang': 'ar'});
 
@@ -15,6 +15,11 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
+
+    // 0. The app opens on Today
+    expect(find.text('الآن'), findsOneWidget);
+    await tester.tap(find.text('الأدعية').last);
+    await tester.pumpAndSettle();
 
     // 1. Clean Duas tab & physical Left(Back) / Right(Next) arrow check
     expect(find.text('مناسك العمرة'), findsOneWidget);
@@ -54,16 +59,16 @@ void main() {
     // 3. Open clean 8-category bottom sheet & verify all sections accessible
     await tester.tap(find.text('مناسك العمرة'));
     await tester.pumpAndSettle();
-    expect(find.text('اختر قسم الأدعية (201 دعاء)'), findsOneWidget);
+    expect(find.text('اختر قسم الأدعية (211 دعاء)'), findsOneWidget);
     expect(find.text('القرآن الكريم'), findsOneWidget);
     expect(find.text('الأمة والمتوفى'), findsOneWidget);
     await tester.tap(find.text('مناسك العمرة').last);
     await tester.pumpAndSettle();
 
     // 4. Switch to Illustrated Umrah Guide tab (currently ID translation active -> step translates too!)
-    await tester.tap(find.text('العمرة'));
+    await tester.tap(find.text('المناسك'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('رحلة العمرة'), findsOneWidget);
+    expect(find.text('تم 0 من 9'), findsOneWidget);
     expect(find.text('Ihram di Miqat'), findsOneWidget); // Step title translated to Indonesian!
     expect(find.textContaining('نِيَّةُ الإِحْرَامِ عِنْدَ المِيقَاتِ'), findsOneWidget);
     expect(find.text('استماع للدعاء'), findsOneWidget);
@@ -79,10 +84,19 @@ void main() {
     expect(find.text('1 / 7'), findsOneWidget);
 
     // 6. Switch to Qibla & Prayer tab
-    await tester.tap(find.text('القبلة'));
+    await tester.tap(find.text('الصلاة'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('بوصلة القبلة'), findsOneWidget);
-    expect(find.text('مكة المكرمة · السعودية'), findsOneWidget);
+    expect(find.text('مواقيت الصلاة اليوم'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('بوصلة القبلة'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.scrollUntilVisible(
+      find.text('مكة المكرمة · السعودية'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
   });
 }

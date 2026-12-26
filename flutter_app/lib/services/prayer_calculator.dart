@@ -592,21 +592,24 @@ class PrayerSchedule {
         PrayerName.isha: isha,
       };
 
-  /// Returns (nextPrayer, nextTime, previousTime, progress 0..1) relative to [cityNow].
+  /// The five prayers in order. Sunrise is a time to know, not a prayer.
+  List<(PrayerName, DateTime)> get fivePrayers => [
+        (PrayerName.fajr, fajr),
+        (PrayerName.dhuhr, dhuhr),
+        (PrayerName.asr, asr),
+        (PrayerName.maghrib, maghrib),
+        (PrayerName.isha, isha),
+      ];
+
+  /// Returns (nextPrayer, nextTime, previousTime, progress 0..1) relative to
+  /// [cityNow]. Skips sunrise, like the home-screen widget.
   ({
     PrayerName nextPrayer,
     DateTime nextTime,
     Duration remaining,
     double progress,
   }) nextPrayerStatus(DateTime cityNow) {
-    final ordered = [
-      (PrayerName.fajr, fajr),
-      (PrayerName.sunrise, sunrise),
-      (PrayerName.dhuhr, dhuhr),
-      (PrayerName.asr, asr),
-      (PrayerName.maghrib, maghrib),
-      (PrayerName.isha, isha),
-    ];
+    final ordered = fivePrayers;
 
     for (var i = 0; i < ordered.length; i++) {
       if (cityNow.isBefore(ordered[i].$2)) {
@@ -851,7 +854,38 @@ class PrayerCalculator {
         .add(Duration(minutes: totalMinutes));
   }
 
+  /// How long the after-prayer adhkar show after each prayer.
+  static const Duration afterPrayerWindow = Duration(minutes: 25);
+
+  /// The prayer day that [cityNow] belongs to. It is the calendar day, except
+  /// that in northern summers Isha can fall after midnight and Fajr just before
+  /// it: yesterday lasts until its Isha is over, and tomorrow starts at its Fajr.
+  /// [on] gives the schedule of a calendar day. Android follows the same rule.
+  static PrayerSchedule activeSchedule(
+    DateTime cityNow,
+    PrayerSchedule Function(DateTime day) on,
+  ) {
+    DateTime day(int offset) =>
+        DateTime(cityNow.year, cityNow.month, cityNow.day + offset);
+    if (cityNow.hour < 4) {
+      final yesterday = on(day(-1));
+      if (cityNow.isBefore(yesterday.isha.add(afterPrayerWindow))) {
+        return yesterday;
+      }
+    } else if (cityNow.hour >= 20) {
+      final tomorrow = on(day(1));
+      if (!cityNow.isBefore(tomorrow.fajr)) return tomorrow;
+    }
+    return on(day(0));
+  }
+
+  /// The furthest a prayer can be moved, in minutes either way.
+  static const int maxAdjustment = 30;
+
   /// Calculates full daily prayer schedule for [date] at ([lat], [lng]) in [utcOffsetHours].
+  ///
+  /// [adjustments] moves Fajr, Dhuhr, Asr, Maghrib and Isha by whole minutes.
+  /// Sunrise, midnight and the last third stay as calculated.
   static PrayerSchedule calculate({
     required DateTime date,
     required double lat,
@@ -859,6 +893,7 @@ class PrayerCalculator {
     required double utcOffsetHours,
     required PrayerMethod method,
     required AsrMadhab madhab,
+    List<int> adjustments = const [0, 0, 0, 0, 0],
   }) {
     final jdBase = _julianDate(date.year, date.month, date.day);
     final hijri = gregorianToHijri(date);
@@ -946,13 +981,16 @@ class PrayerCalculator {
     final lastThirdOfNight =
         nextFajrDt.subtract(Duration(seconds: nightSecs ~/ 3));
 
+    DateTime moved(DateTime time, int prayer) =>
+        time.add(Duration(minutes: adjustments[prayer]));
+
     return PrayerSchedule(
-      fajr: fajrDt,
+      fajr: moved(fajrDt, 0),
       sunrise: sunriseDt,
-      dhuhr: dhuhrDt,
-      asr: asrDt,
-      maghrib: maghribDt,
-      isha: ishaDt,
+      dhuhr: moved(dhuhrDt, 1),
+      asr: moved(asrDt, 2),
+      maghrib: moved(maghribDt, 3),
+      isha: moved(ishaDt, 4),
       middleOfNight: middleOfNight,
       lastThirdOfNight: lastThirdOfNight,
       qiblaBearing: calculateQiblaBearing(lat, lng),

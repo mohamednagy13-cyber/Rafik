@@ -56,9 +56,9 @@ class DuaReadingCard extends StatelessWidget {
                       ? null
                       : [
                           BoxShadow(
-                            color: const Color(0xFF0F191C).withValues(
-                              alpha: 0.045,
-                            ),
+                            color: const Color(
+                              0xFF0F191C,
+                            ).withValues(alpha: 0.045),
                             blurRadius: 18,
                             offset: const Offset(0, 6),
                           ),
@@ -71,38 +71,53 @@ class DuaReadingCard extends StatelessWidget {
                     // Quiet Top Meta Row: Warm Sandstone Badge + Save & Share
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: tokens.gold.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(99),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (card.hasQuranAudio) ...[
-                                Icon(
-                                  Icons.graphic_eq_rounded,
-                                  size: 13,
-                                  color: tokens.goldStrong,
-                                ),
-                                const SizedBox(width: 4),
-                              ],
-                              Text(
-                                CardLabels.badge(card.badge, context.appLang),
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: tokens.goldStrong,
-                                ),
+                        // Takes the free width, so a long badge such as
+                        // "After-Prayer Adhkar" shortens instead of pushing
+                        // Save and Share off the card.
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 4,
                               ),
-                            ],
+                              decoration: BoxDecoration(
+                                color: tokens.gold.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(99),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (card.hasQuranAudio) ...[
+                                    Icon(
+                                      Icons.graphic_eq_rounded,
+                                      size: 13,
+                                      color: tokens.goldStrong,
+                                    ),
+                                    const SizedBox(width: 4),
+                                  ],
+                                  Flexible(
+                                    child: Text(
+                                      CardLabels.badge(
+                                        card.badge,
+                                        context.appLang,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                        color: tokens.goldStrong,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         if (!card.isEmptyPlaceholder) ...[
                           _QuietPill(
                             label: isFav
@@ -147,8 +162,10 @@ class DuaReadingCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               child: ConstrainedBox(
                                 constraints: BoxConstraints(
-                                  minHeight: (constraints.maxHeight - 20)
-                                      .clamp(0.0, double.infinity),
+                                  minHeight: (constraints.maxHeight - 20).clamp(
+                                    0.0,
+                                    double.infinity,
+                                  ),
                                 ),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -157,7 +174,9 @@ class DuaReadingCard extends StatelessWidget {
                                   children: [
                                     Text(
                                       CardLabels.title(
-                                          card.title, context.appLang),
+                                        card.title,
+                                        context.appLang,
+                                      ),
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         fontSize: 14,
@@ -171,13 +190,14 @@ class DuaReadingCard extends StatelessWidget {
                                       child: SelectableText(
                                         card.dua,
                                         textAlign: TextAlign.center,
-                                        style: AppThemes.duaTextStyle(
-                                          tokens,
-                                          controller.duaFontSize,
-                                        ).copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          height: 2.0,
-                                        ),
+                                        style:
+                                            AppThemes.duaTextStyle(
+                                              tokens,
+                                              controller.duaFontSize,
+                                            ).copyWith(
+                                              fontWeight: FontWeight.w700,
+                                              height: 2.0,
+                                            ),
                                       ),
                                     ),
 
@@ -203,13 +223,15 @@ class DuaReadingCard extends StatelessWidget {
                                             TranslationLang.off &&
                                         (card
                                                 .translationFor(
-                                                    controller.translationLang)
+                                                  controller.translationLang,
+                                                )
                                                 ?.isNotEmpty ??
                                             false)) ...[
                                       const SizedBox(height: 14),
                                       Directionality(
-                                        textDirection:
-                                            controller.translationLang.direction,
+                                        textDirection: controller
+                                            .translationLang
+                                            .direction,
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 14,
@@ -217,24 +239,26 @@ class DuaReadingCard extends StatelessWidget {
                                           ),
                                           decoration: BoxDecoration(
                                             color: tokens.surfaceElevated,
-                                            borderRadius:
-                                                BorderRadius.circular(16),
+                                            borderRadius: BorderRadius.circular(
+                                              16,
+                                            ),
                                           ),
                                           child: SelectableText(
                                             card.translationFor(
-                                                controller.translationLang)!,
+                                              controller.translationLang,
+                                            )!,
                                             textAlign: TextAlign.center,
                                             style: TextStyle(
                                               fontSize:
                                                   controller.translationLang ==
-                                                          TranslationLang.ur
-                                                      ? 16.0
-                                                      : 14.0,
+                                                      TranslationLang.ur
+                                                  ? 16.0
+                                                  : 14.0,
                                               height:
                                                   controller.translationLang ==
-                                                          TranslationLang.ur
-                                                      ? 1.85
-                                                      : 1.6,
+                                                      TranslationLang.ur
+                                                  ? 1.85
+                                                  : 1.6,
                                               color: tokens.textSecondary,
                                               fontWeight: FontWeight.w500,
                                             ),
@@ -243,7 +267,8 @@ class DuaReadingCard extends StatelessWidget {
                                       ),
                                     ],
 
-                                    if (card.sourceLine(context.l10n) != null) ...[
+                                    if (card.sourceLine(context.l10n) !=
+                                        null) ...[
                                       const SizedBox(height: 12),
                                       Text(
                                         card.sourceLine(context.l10n)!,
@@ -315,7 +340,10 @@ class DuaReadingCard extends StatelessWidget {
                 );
               },
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8,
+                  horizontal: 12,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -336,8 +364,9 @@ class DuaReadingCard extends StatelessWidget {
                           value: progress,
                           minHeight: 4,
                           backgroundColor: tokens.surfaceElevated,
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(tokens.emerald),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            tokens.emerald,
+                          ),
                         ),
                       ),
                     ),
