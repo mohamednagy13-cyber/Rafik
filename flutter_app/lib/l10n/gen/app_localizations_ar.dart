@@ -1618,4 +1618,88 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get courtyardGate => 'باب الساحة';
+
+  @override
+  String get lostCard => 'ضللت الطريق';
+
+  @override
+  String get lostCardHint => 'اعرض بطاقة فيها فندقك وأرقام من معك';
+
+  @override
+  String get lostCardMeaning => 'اعرض هذه البطاقة على من حولك.';
+
+  @override
+  String get lostCardEmpty =>
+      'أضف فندقك وجهة اتصال ليعرف من يساعدك إلى أين يوصلك وبمن يتصل.';
+
+  @override
+  String get lostCardFill => 'املأ البطاقة';
+
+  @override
+  String get lostCardEdit => 'تعديل البطاقة';
+
+  @override
+  String get lostCardEditHint =>
+      'سيقرأ هذه البيانات من يساعدك. انقل اسم الفندق وعنوانه من بطاقة الفندق، ولا تكتب رقم غرفتك.';
+
+  @override
+  String get lostCardHotel => 'اسم الفندق';
+
+  @override
+  String get lostCardAddress => 'عنوان الفندق أو أقرب معلم';
+
+  @override
+  String get lostCardHotelPhone => 'هاتف الفندق';
+
+  @override
+  String get lostCardGroup => 'اسم الحملة أو المجموعة';
+
+  @override
+  String get lostCardName => 'اسمك';
+
+  @override
+  String get lostCardMapHint =>
+      'لإضافة زر الخريطة إلى البطاقة، احفظ فندقك في «طريق العودة» وأنت عند مدخله.';
+
+  @override
+  String get lostCardShow => 'عرض البطاقة';
+
+  @override
+  String get backupTitle => 'نسخة احتياطية';
+
+  @override
+  String get backupHint =>
+      'هل ستنتقل إلى هاتف جديد؟ احفظ جهاتك وفندقك وختمتك وأدعيتك المفضلة وإعداداتك في ملف ثم استعده هناك. يستطيع من لديه الملف قراءته، فاحتفظ به لنفسك.';
+
+  @override
+  String get backupSave => 'حفظ نسخة';
+
+  @override
+  String get backupRestore => 'استعادة';
+
+  @override
+  String get backupSaved => 'تم حفظ النسخة الاحتياطية';
+
+  @override
+  String get backupSaveFailed =>
+      'لم تُحفظ النسخة. اختر مجلداً آخر وأعد المحاولة.';
+
+  @override
+  String backupRestoreQuestion(String date) {
+    return 'هل تستعيد نسخة $date؟ ستحل محل جهاتك وتقدمك وإعداداتك في هذا الهاتف.';
+  }
+
+  @override
+  String get backupRestored => 'تمت استعادة النسخة الاحتياطية';
+
+  @override
+  String get backupNotValid =>
+      'هذا الملف ليس نسخة احتياطية من رفيق أو أنه تالف. لم يتغير شيء.';
+
+  @override
+  String get backupTooNew =>
+      'هذه النسخة من إصدار أحدث من رفيق. حدّث التطبيق ثم استعدها.';
+
+  @override
+  String get backupRestoreFailed => 'تعذّرت استعادة النسخة. بياناتك كما كانت.';
 }

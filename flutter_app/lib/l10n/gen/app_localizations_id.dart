@@ -1609,4 +1609,89 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get courtyardGate => 'Gerbang pelataran';
+
+  @override
+  String get lostCard => 'Saya tersesat';
+
+  @override
+  String get lostCardHint => 'Kartu berbahasa Arab: hotel dan kontak Anda';
+
+  @override
+  String get lostCardMeaning => 'Artinya: Saya tersesat. Mohon bantu saya.';
+
+  @override
+  String get lostCardEmpty =>
+      'Tambahkan hotel dan kontak agar penolong tahu ke mana mengantar Anda dan siapa yang harus dihubungi.';
+
+  @override
+  String get lostCardFill => 'Isi kartu';
+
+  @override
+  String get lostCardEdit => 'Ubah kartu';
+
+  @override
+  String get lostCardEditHint =>
+      'Data ini akan dibaca oleh orang yang menolong Anda. Jika bisa, salin nama dan alamat hotel dalam bahasa Arab dari kartu hotel. Jangan tulis nomor kamar.';
+
+  @override
+  String get lostCardHotel => 'Nama hotel';
+
+  @override
+  String get lostCardAddress => 'Alamat hotel atau patokan terdekat';
+
+  @override
+  String get lostCardHotelPhone => 'Telepon hotel';
+
+  @override
+  String get lostCardGroup => 'Nama rombongan atau travel';
+
+  @override
+  String get lostCardName => 'Nama Anda';
+
+  @override
+  String get lostCardMapHint =>
+      'Untuk menambah tombol peta di kartu, simpan hotel di Jalan Pulang saat Anda di pintu masuknya.';
+
+  @override
+  String get lostCardShow => 'Tampilkan kartu';
+
+  @override
+  String get backupTitle => 'File cadangan';
+
+  @override
+  String get backupHint =>
+      'Pindah ke ponsel baru? Simpan kontak, hotel, khatam, doa tersimpan, dan pengaturan ke file, lalu pulihkan di sana. Siapa pun yang memegang file ini dapat membacanya, jadi jaga kerahasiaannya.';
+
+  @override
+  String get backupSave => 'Simpan cadangan';
+
+  @override
+  String get backupRestore => 'Pulihkan';
+
+  @override
+  String get backupSaved => 'Cadangan tersimpan';
+
+  @override
+  String get backupSaveFailed =>
+      'Cadangan tidak tersimpan. Pilih folder lain lalu coba lagi.';
+
+  @override
+  String backupRestoreQuestion(String date) {
+    return 'Pulihkan cadangan tanggal $date? Kontak, kemajuan, dan pengaturan di ponsel ini akan diganti.';
+  }
+
+  @override
+  String get backupRestored => 'Cadangan dipulihkan';
+
+  @override
+  String get backupNotValid =>
+      'File ini bukan cadangan Rafik atau rusak. Tidak ada yang diubah.';
+
+  @override
+  String get backupTooNew =>
+      'Cadangan ini dari versi Rafik yang lebih baru. Perbarui aplikasi, lalu pulihkan.';
+
+  @override
+  String get backupRestoreFailed =>
+      'Cadangan tidak dapat dipulihkan. Data Anda tetap seperti semula.';
 }

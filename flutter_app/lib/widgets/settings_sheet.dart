@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 import '../l10n/app_lang.dart';
 import '../models/dua_card.dart';
 import '../services/android_widget_reminder_service.dart';
+import '../services/backup_files.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import 'azan_settings_card.dart';
+import 'backup_card.dart';
 
 class SettingsSheet extends StatelessWidget {
   final AppController controller;
@@ -462,7 +464,13 @@ class SettingsSheet extends StatelessWidget {
 
                   const SizedBox(height: 16),
 
-                  // 6. Share Rafik with Others
+                  // 6. Backup file
+                  if (BackupFiles.isSupported) ...[
+                    BackupCard(controller: controller),
+                    const SizedBox(height: 16),
+                  ],
+
+                  // 7. Share Rafik with Others
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(

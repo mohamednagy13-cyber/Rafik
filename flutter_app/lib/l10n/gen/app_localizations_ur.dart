@@ -1602,4 +1602,90 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get courtyardGate => 'صحن کا دروازہ';
+
+  @override
+  String get lostCard => 'راستہ بھول گئے؟';
+
+  @override
+  String get lostCardHint => 'عربی کارڈ جس میں آپ کا ہوٹل اور رابطے ہیں';
+
+  @override
+  String get lostCardMeaning =>
+      'اس میں لکھا ہے: مجھے راستہ نہیں مل رہا، براہِ کرم میری مدد کریں۔';
+
+  @override
+  String get lostCardEmpty =>
+      'اپنا ہوٹل اور ایک رابطہ شامل کریں تاکہ مدد کرنے والا جان سکے کہ آپ کو کہاں پہنچانا ہے اور کس کو کال کرنی ہے۔';
+
+  @override
+  String get lostCardFill => 'کارڈ مکمل کریں';
+
+  @override
+  String get lostCardEdit => 'کارڈ میں ترمیم کریں';
+
+  @override
+  String get lostCardEditHint =>
+      'یہ معلومات آپ کی مدد کرنے والے پڑھیں گے۔ ہو سکے تو ہوٹل کا نام اور پتہ اس کے اپنے کارڈ سے عربی میں لکھیں۔ کمرہ نمبر نہ لکھیں۔';
+
+  @override
+  String get lostCardHotel => 'ہوٹل کا نام';
+
+  @override
+  String get lostCardAddress => 'ہوٹل کا پتہ یا قریبی مشہور جگہ';
+
+  @override
+  String get lostCardHotelPhone => 'ہوٹل کا فون';
+
+  @override
+  String get lostCardGroup => 'گروپ یا کاروان کا نام';
+
+  @override
+  String get lostCardName => 'آپ کا نام';
+
+  @override
+  String get lostCardMapHint =>
+      'کارڈ پر نقشے کا بٹن لانے کے لیے ہوٹل کے دروازے پر کھڑے ہو کر اسے ”واپسی کا راستہ“ میں محفوظ کریں۔';
+
+  @override
+  String get lostCardShow => 'کارڈ دکھائیں';
+
+  @override
+  String get backupTitle => 'بیک اپ فائل';
+
+  @override
+  String get backupHint =>
+      'نیا فون لے رہے ہیں؟ اپنے رابطے، ہوٹل، ختم، محفوظ دعائیں اور ترتیبات فائل میں محفوظ کریں اور وہاں بحال کریں۔ جس کے پاس فائل ہو وہ اسے پڑھ سکتا ہے، اس لیے اسے اپنے پاس رکھیں۔';
+
+  @override
+  String get backupSave => 'بیک اپ محفوظ کریں';
+
+  @override
+  String get backupRestore => 'بحال کریں';
+
+  @override
+  String get backupSaved => 'بیک اپ محفوظ ہو گیا';
+
+  @override
+  String get backupSaveFailed =>
+      'بیک اپ محفوظ نہیں ہوا۔ کوئی اور فولڈر چن کر دوبارہ کوشش کریں۔';
+
+  @override
+  String backupRestoreQuestion(String date) {
+    return 'کیا $date کا بیک اپ بحال کریں؟ یہ اس فون میں موجود آپ کے رابطوں، پیش رفت اور ترتیبات کی جگہ لے لے گا۔';
+  }
+
+  @override
+  String get backupRestored => 'بیک اپ بحال ہو گیا';
+
+  @override
+  String get backupNotValid =>
+      'یہ فائل رفیق کا بیک اپ نہیں یا خراب ہے۔ کچھ تبدیل نہیں ہوا۔';
+
+  @override
+  String get backupTooNew =>
+      'یہ بیک اپ رفیق کے نئے ورژن کا ہے۔ پہلے ایپ اپ ڈیٹ کریں، پھر بحال کریں۔';
+
+  @override
+  String get backupRestoreFailed =>
+      'بیک اپ بحال نہیں ہو سکا۔ آپ کا ڈیٹا ویسا ہی ہے۔';
 }

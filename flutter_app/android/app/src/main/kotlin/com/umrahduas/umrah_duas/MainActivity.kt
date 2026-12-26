@@ -9,16 +9,23 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.MediaStore
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayOutputStream
 
 class MainActivity : FlutterActivity() {
     private val channelName = "com.umrahduas/native_android"
     private val notifPermRequestCode = 9001
+    private val saveFileRequestCode = 9002
+    private val openFileRequestCode = 9003
+    private val maxTextFileBytes = 5 * 1024 * 1024
+    private var pendingFileResult: MethodChannel.Result? = null
+    private var pendingFileText: String? = null
     private var nativeChannel: MethodChannel? = null
     private var pendingWidgetHandoff: Map<String, Any>? = null
     private var pendingOpenTab: String? = null
@@ -159,6 +166,30 @@ class MainActivity : FlutterActivity() {
                     result.success(png != null && shareImage(png, filename))
                 }
 
+                // true once written, false when the user cancels.
+                "saveTextFile" -> {
+                    val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "application/json"
+                        putExtra(
+                            Intent.EXTRA_TITLE,
+                            call.argument<String>("filename") ?: "rafik-backup.json",
+                        )
+                    }
+                    pickFile(intent, saveFileRequestCode, call.argument<String>("text"), result)
+                }
+
+                // The text of the chosen file, or null when the user cancels.
+                "openTextFile" -> {
+                    // Any type: many apps hand out a .json file as plain data,
+                    // and it would be greyed out.
+                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                    }
+                    pickFile(intent, openFileRequestCode, null, result)
+                }
+
                 "updateHomeWidget" -> {
                     DuaHomeWidgetProvider.refreshAllWidgets(applicationContext)
                     result.success(true)
@@ -297,6 +328,84 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    private fun pickFile(
+        intent: Intent,
+        requestCode: Int,
+        text: String?,
+        result: MethodChannel.Result,
+    ) {
+        if (pendingFileResult != null) {
+            result.error("busy", "A file is already being chosen", null)
+            return
+        }
+        pendingFileResult = result
+        pendingFileText = text
+        try {
+            startActivityForResult(intent, requestCode)
+        } catch (e: ActivityNotFoundException) {
+            pendingFileResult = null
+            pendingFileText = null
+            result.error("no_picker", e.message, null)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != saveFileRequestCode && requestCode != openFileRequestCode) return
+        // Both are null if Android closed the app while the picker was open.
+        val result = pendingFileResult
+        val text = pendingFileText
+        pendingFileResult = null
+        pendingFileText = null
+        val uri = if (resultCode == RESULT_OK) data?.data else null
+        val saving = requestCode == saveFileRequestCode
+        if (uri == null) {
+            result?.success(if (saving) false else null)
+            return
+        }
+        // Drive and other online folders can be slow.
+        Thread {
+            val outcome = runCatching {
+                if (saving) writeText(uri, text) else readText(uri)
+            }
+            runOnUiThread {
+                outcome.fold(
+                    { result?.success(it) },
+                    { result?.error("file_failed", it.message, null) },
+                )
+            }
+        }.start()
+    }
+
+    private fun writeText(uri: Uri, text: String?): Boolean {
+        try {
+            val bytes = checkNotNull(text) { "Nothing to save" }.toByteArray()
+            val out = checkNotNull(contentResolver.openOutputStream(uri, "wt")) { "Cannot write" }
+            out.use { it.write(bytes) }
+            return true
+        } catch (e: Exception) {
+            // The picker has already made the file. Left empty or half
+            // written, it would pass for a backup.
+            runCatching { DocumentsContract.deleteDocument(contentResolver, uri) }
+            throw e
+        }
+    }
+
+    private fun readText(uri: Uri): String {
+        val input = checkNotNull(contentResolver.openInputStream(uri)) { "Cannot read" }
+        val out = ByteArrayOutputStream()
+        input.use {
+            val buffer = ByteArray(16 * 1024)
+            while (true) {
+                val count = it.read(buffer)
+                if (count < 0) break
+                out.write(buffer, 0, count)
+                check(out.size() <= maxTextFileBytes) { "Too large for a backup" }
+            }
+        }
+        return out.toString("UTF-8")
     }
 
     /**

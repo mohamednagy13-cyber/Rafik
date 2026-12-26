@@ -2886,6 +2886,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Courtyard gate'**
   String get courtyardGate;
+
+  /// No description provided for @lostCard.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m lost'**
+  String get lostCard;
+
+  /// No description provided for @lostCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic card with your hotel and contacts'**
+  String get lostCardHint;
+
+  /// No description provided for @lostCardMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'It says: I have lost my way. Please help me.'**
+  String get lostCardMeaning;
+
+  /// No description provided for @lostCardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your hotel and a contact, so a helper knows where to take you and whom to call.'**
+  String get lostCardEmpty;
+
+  /// No description provided for @lostCardFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the card'**
+  String get lostCardFill;
+
+  /// No description provided for @lostCardEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the card'**
+  String get lostCardEdit;
+
+  /// No description provided for @lostCardEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The people who help you will read this. If you can, copy the hotel\'s name and address in Arabic from its own card. Leave out your room number.'**
+  String get lostCardEditHint;
+
+  /// No description provided for @lostCardHotel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel name'**
+  String get lostCardHotel;
+
+  /// No description provided for @lostCardAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel address or nearest landmark'**
+  String get lostCardAddress;
+
+  /// No description provided for @lostCardHotelPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel phone'**
+  String get lostCardHotelPhone;
+
+  /// No description provided for @lostCardGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group or campaign name'**
+  String get lostCardGroup;
+
+  /// No description provided for @lostCardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get lostCardName;
+
+  /// No description provided for @lostCardMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To add a map button to the card, save your hotel in Way back while you are at its entrance.'**
+  String get lostCardMapHint;
+
+  /// No description provided for @lostCardShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the card'**
+  String get lostCardShow;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup file'**
+  String get backupTitle;
+
+  /// No description provided for @backupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving to a new phone? Save your contacts, hotel, khatma, saved duas and settings to a file, then restore it there. The file can be read by anyone who has it, so keep it private.'**
+  String get backupHint;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save backup'**
+  String get backupSave;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestore;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was not saved. Choose another folder and try again.'**
+  String get backupSaveFailed;
+
+  /// No description provided for @backupRestoreQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the backup from {date}? It replaces your contacts, progress and settings on this phone.'**
+  String backupRestoreQuestion(String date);
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestored;
+
+  /// No description provided for @backupNotValid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Rafik backup, or it is damaged. Nothing was changed.'**
+  String get backupNotValid;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from a newer version of Rafik. Update the app, then restore it.'**
+  String get backupTooNew;
+
+  /// No description provided for @backupRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be restored. Your data is as it was.'**
+  String get backupRestoreFailed;
 }
 
 class _AppLocalizationsDelegate

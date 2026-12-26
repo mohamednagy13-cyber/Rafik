@@ -1010,5 +1010,37 @@
   "todayPlacesDetail": "Makkah and Madinah",
   "mapDataCredit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
   "walkingDirections": "Walking directions in Maps",
-  "courtyardGate": "Courtyard gate"
+  "courtyardGate": "Courtyard gate",
+  "lostCard": "I'm lost",
+  "lostCardHint": "Arabic card with your hotel and contacts",
+  "lostCardMeaning": "It says: I have lost my way. Please help me.",
+  "lostCardEmpty": "Add your hotel and a contact, so a helper knows where to take you and whom to call.",
+  "lostCardFill": "Fill in the card",
+  "lostCardEdit": "Edit the card",
+  "lostCardEditHint": "The people who help you will read this. If you can, copy the hotel's name and address in Arabic from its own card. Leave out your room number.",
+  "lostCardHotel": "Hotel name",
+  "lostCardAddress": "Hotel address or nearest landmark",
+  "lostCardHotelPhone": "Hotel phone",
+  "lostCardGroup": "Group or campaign name",
+  "lostCardName": "Your name",
+  "lostCardMapHint": "To add a map button to the card, save your hotel in Way back while you are at its entrance.",
+  "lostCardShow": "Show the card",
+  "backupTitle": "Backup file",
+  "backupHint": "Moving to a new phone? Save your contacts, hotel, khatma, saved duas and settings to a file, then restore it there. The file can be read by anyone who has it, so keep it private.",
+  "backupSave": "Save backup",
+  "backupRestore": "Restore",
+  "backupSaved": "Backup saved",
+  "backupSaveFailed": "The backup was not saved. Choose another folder and try again.",
+  "backupRestoreQuestion": "Restore the backup from {date}? It replaces your contacts, progress and settings on this phone.",
+  "@backupRestoreQuestion": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestored": "Backup restored",
+  "backupNotValid": "This file is not a Rafik backup, or it is damaged. Nothing was changed.",
+  "backupTooNew": "This backup is from a newer version of Rafik. Update the app, then restore it.",
+  "backupRestoreFailed": "The backup could not be restored. Your data is as it was."
 }

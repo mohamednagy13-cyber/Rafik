@@ -11,6 +11,7 @@ import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/live_clock.dart';
+import '../widgets/lost_card_button.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/pilgrim_tools_bar.dart';
 import '../widgets/prayer_day_arc.dart';
@@ -170,6 +171,8 @@ class _TodayTabState extends State<TodayTab> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
       children: [
         // Lost or in trouble, nobody should have to scroll or search.
+        const LostCardButton(),
+        const SizedBox(height: 8),
         const PilgrimToolsBar(),
         gap,
         if (!_c.hasPrayerLocation) ...[_locationCard(context), gap],
