@@ -57,7 +57,7 @@ class UmrahTopBar extends StatelessWidget {
             const SizedBox(width: 6),
             _HeaderIconButton(
               icon: isSearchOpen ? Icons.close_rounded : Icons.search_rounded,
-              tooltip: t.searchHint,
+              tooltip: t.searchHint(controller.totalDuaCount),
               isActive: isSearchOpen || controller.searchQuery.isNotEmpty,
               tokens: tokens,
               onPressed: onToggleSearch,

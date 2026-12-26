@@ -171,6 +171,7 @@ class MainActivity : FlutterActivity() {
                             .getString(R.string.default_city)
                     val methodKey = call.argument<String>("methodKey") ?: "ummAlQura"
                     val madhabKey = call.argument<String>("madhabKey") ?: "shafi"
+                    val adjustments = call.argument<List<Int>>("adjustments") ?: emptyList()
 
                     PrayerTimesWidgetProvider.saveLocationAndRefresh(
                         applicationContext,
@@ -181,6 +182,7 @@ class MainActivity : FlutterActivity() {
                         cityLabel,
                         methodKey,
                         madhabKey,
+                        adjustments,
                     )
                     result.success(true)
                 }

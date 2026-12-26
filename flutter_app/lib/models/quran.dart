@@ -124,6 +124,10 @@ class Quran {
 
   QuranSura sura(int number) => suras[number - 1];
 
+  /// A place to show the reader, such as "Al-Baqara 2:142".
+  String place(AyahRef ref, AppLang lang) =>
+      '${sura(ref.sura).name(lang)} ${ref.sura}:${ref.aya}';
+
   int index(int sura, int aya) => suras[sura - 1].start + aya - 1;
 
   AyahRef ref(int index) {

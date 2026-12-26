@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 /// Designed on a crisp 24x24 optical grid with clean stroked outlines when
 /// unselected and two-tone Haram-teal + warm sandstone fills when selected.
 enum RafikNavIconKind {
+  /// Sun rising over the horizon for Today.
+  today,
+
   /// Cupped praying hands for Duas & Adhkar.
   duas,
 
@@ -76,6 +79,9 @@ class _RafikNavIconPainter extends CustomPainter {
     canvas.scale(s, s);
 
     switch (kind) {
+      case RafikNavIconKind.today:
+        _paintToday(canvas);
+        break;
       case RafikNavIconKind.duas:
         _paintDuas(canvas);
         break;
@@ -106,6 +112,33 @@ class _RafikNavIconPainter extends CustomPainter {
   Paint _fill(Color c) => Paint()
     ..color = c
     ..style = PaintingStyle.fill;
+
+  /// Sun rising over the horizon (Today)
+  void _paintToday(Canvas canvas) {
+    final line = _stroke(color, width: selected ? 1.8 : 1.65);
+    const sun = Rect.fromLTWH(7.4, 11.4, 9.2, 9.2);
+    canvas.drawArc(
+      sun,
+      math.pi,
+      math.pi,
+      false,
+      selected ? _fill(accentColor) : line,
+    );
+    if (selected) canvas.drawArc(sun, math.pi, math.pi, false, line);
+    canvas.drawLine(const Offset(2.8, 16.0), const Offset(21.2, 16.0), line);
+    canvas.drawLine(const Offset(7.0, 19.6), const Offset(17.0, 19.6), line);
+
+    // Five rays, one for each prayer.
+    for (var i = 0; i < 5; i++) {
+      final angle = math.pi + math.pi * (i + 0.5) / 5;
+      final direction = Offset(math.cos(angle), math.sin(angle));
+      canvas.drawLine(
+        sun.center + direction * 7.4,
+        sun.center + direction * 9.6,
+        line,
+      );
+    }
+  }
 
   /// 1. Cupped Supplication Hands (Duas)
   void _paintDuas(Canvas canvas) {

@@ -27,6 +27,7 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
             cityLabel: String,
             methodKey: String,
             madhabKey: String,
+            adjustments: List<Int>,
         ) {
             PrayerTimeEngine.saveConfig(
                 context,
@@ -37,6 +38,7 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
                 cityLabel,
                 methodKey,
                 madhabKey,
+                adjustments,
             )
             refreshAllWidgets(context)
             PrayerAlarmReceiver.reschedulePrayers(context)

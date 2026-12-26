@@ -90,7 +90,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get qibla => 'قبلہ';
 
   @override
-  String get chooseDuaSection201 => 'دعاؤں کا حصہ منتخب کریں (201)';
+  String chooseDuaSection(int count) {
+    return 'دعاؤں کا حصہ منتخب کریں ($count)';
+  }
 
   @override
   String get search => 'تلاش';
@@ -217,16 +219,6 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get searchCityMakkahCairoJakarta =>
       'شہر تلاش کریں (مکہ، قاہرہ، جکارتہ...)';
-
-  @override
-  String umrah2(Object umrahDone, Object kUmrahGuideSteps) {
-    return 'عمرہ ($umrahDone/$kUmrahGuideSteps)';
-  }
-
-  @override
-  String hajj(Object hajjDone, Object kHajjGuideSteps) {
-    return 'حج ($hajjDone/$kHajjGuideSteps)';
-  }
 
   @override
   String stepOf(Object stepNumber, Object totalSteps) {
@@ -566,7 +558,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get zikrUmrahDuas => 'رفیق · روزانہ، عمرہ اور حج';
 
   @override
-  String get searchAll201Duas => 'تمام 201 دعاؤں میں تلاش کریں...';
+  String searchAllDuas(int count) {
+    return 'تمام $count دعاؤں میں تلاش کریں...';
+  }
 
   @override
   String get settingsTheme => 'سیٹنگز اور تھیم';
@@ -1213,8 +1207,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'نیکی کی دعوت دیں — مفت اور اشتہارات سے پاک آف لائن ایپ شیئر کریں۔';
 
   @override
-  String get shareAppMessage =>
-      '«رفیق: روزانہ، عمرہ اور حج» (مفت اور آف لائن) — قرآن و ختم پلان، اذان، 201 دعائیں اور عمرہ و حج گائیڈ:\nاینڈرائیڈ: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nویب: https://umrah-duas-companion.web.app';
+  String shareAppMessage(int count) {
+    return '«رفیق: روزانہ، عمرہ اور حج» (مفت اور آف لائن) — قرآن و ختم پلان، اذان، $count دعائیں اور عمرہ و حج گائیڈ:\nاینڈرائیڈ: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nویب: https://umrah-duas-companion.web.app';
+  }
 
   @override
   String get shareAppCopied => 'ایپ کا پیغام اور لنکس کاپی ہو گئے ✓';
@@ -1236,4 +1231,108 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get guideDoneNext => 'مکمل · اگلا مرحلہ';
+
+  @override
+  String get navToday => 'آج';
+
+  @override
+  String get navPilgrimage => 'حج و عمرہ';
+
+  @override
+  String get navPrayer => 'نماز';
+
+  @override
+  String get umrahHajjTitle => 'عمرہ و حج';
+
+  @override
+  String get prayerQiblaTitle => 'نماز اور قبلہ';
+
+  @override
+  String get hajjLabel => 'حج';
+
+  @override
+  String stepsDone(Object done, Object total) {
+    return '$total میں سے $done مکمل';
+  }
+
+  @override
+  String inHoursMinutes(Object h, Object m) {
+    return '$h گھنٹے $m منٹ میں';
+  }
+
+  @override
+  String inMinutes(Object m) {
+    return '$m منٹ میں';
+  }
+
+  @override
+  String get forRightNow => 'اس وقت کے لیے';
+
+  @override
+  String adhkarCount(Object n) {
+    return '$n اذکار';
+  }
+
+  @override
+  String get startAdhkar => 'شروع کریں';
+
+  @override
+  String get guidePromoTitle => 'عمرہ و حج، قدم بہ قدم';
+
+  @override
+  String get guidePromoBody => 'ہر مرحلہ اپنی دعا کے ساتھ، بغیر انٹرنیٹ';
+
+  @override
+  String get yourNextStep => 'آپ کا اگلا قدم';
+
+  @override
+  String get tasbihTitle => 'تسبیح';
+
+  @override
+  String tasbihToday(Object n) {
+    return 'آج: $n';
+  }
+
+  @override
+  String get tasbihTap => 'گننے کے لیے یہاں چھوئیں';
+
+  @override
+  String get tasbihTarget => 'دور کی تعداد';
+
+  @override
+  String get tasbihNoTarget => 'بلا حد';
+
+  @override
+  String tasbihRounds(Object n) {
+    return 'دور: $n';
+  }
+
+  @override
+  String get tasbihResetQuestion => 'کیا آج کے لیے اس ذکر کی گنتی صفر کر دیں؟';
+
+  @override
+  String qiblaBearingShort(Object degrees, Object direction) {
+    return '$degrees° $direction';
+  }
+
+  @override
+  String get adjustTimes => 'اوقات درست کریں';
+
+  @override
+  String get adjustTimesHint =>
+      'اپنی مسجد کے اوقات کے مطابق کسی نماز کو چند منٹ آگے یا پیچھے کریں۔ اذان، یاد دہانیاں اور ویجیٹ انہی اوقات پر چلیں گے۔';
+
+  @override
+  String get minutesEarlier => 'ایک منٹ پہلے';
+
+  @override
+  String get minutesLater => 'ایک منٹ بعد';
+
+  @override
+  String minutesSigned(Object n) {
+    return '$n منٹ';
+  }
+
+  @override
+  String get adjustReset => 'سب صفر کریں';
 }

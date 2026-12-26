@@ -592,21 +592,24 @@ class PrayerSchedule {
         PrayerName.isha: isha,
       };
 
-  /// Returns (nextPrayer, nextTime, previousTime, progress 0..1) relative to [cityNow].
+  /// The five prayers in order. Sunrise is a time to know, not a prayer.
+  List<(PrayerName, DateTime)> get fivePrayers => [
+        (PrayerName.fajr, fajr),
+        (PrayerName.dhuhr, dhuhr),
+        (PrayerName.asr, asr),
+        (PrayerName.maghrib, maghrib),
+        (PrayerName.isha, isha),
+      ];
+
+  /// Returns (nextPrayer, nextTime, previousTime, progress 0..1) relative to
+  /// [cityNow]. Skips sunrise, like the home-screen widget.
   ({
     PrayerName nextPrayer,
     DateTime nextTime,
     Duration remaining,
     double progress,
   }) nextPrayerStatus(DateTime cityNow) {
-    final ordered = [
-      (PrayerName.fajr, fajr),
-      (PrayerName.sunrise, sunrise),
-      (PrayerName.dhuhr, dhuhr),
-      (PrayerName.asr, asr),
-      (PrayerName.maghrib, maghrib),
-      (PrayerName.isha, isha),
-    ];
+    final ordered = fivePrayers;
 
     for (var i = 0; i < ordered.length; i++) {
       if (cityNow.isBefore(ordered[i].$2)) {
@@ -851,7 +854,13 @@ class PrayerCalculator {
         .add(Duration(minutes: totalMinutes));
   }
 
+  /// The furthest a prayer can be moved, in minutes either way.
+  static const int maxAdjustment = 30;
+
   /// Calculates full daily prayer schedule for [date] at ([lat], [lng]) in [utcOffsetHours].
+  ///
+  /// [adjustments] moves Fajr, Dhuhr, Asr, Maghrib and Isha by whole minutes.
+  /// Sunrise, midnight and the last third stay as calculated.
   static PrayerSchedule calculate({
     required DateTime date,
     required double lat,
@@ -859,6 +868,7 @@ class PrayerCalculator {
     required double utcOffsetHours,
     required PrayerMethod method,
     required AsrMadhab madhab,
+    List<int> adjustments = const [0, 0, 0, 0, 0],
   }) {
     final jdBase = _julianDate(date.year, date.month, date.day);
     final hijri = gregorianToHijri(date);
@@ -946,13 +956,16 @@ class PrayerCalculator {
     final lastThirdOfNight =
         nextFajrDt.subtract(Duration(seconds: nightSecs ~/ 3));
 
+    DateTime moved(DateTime time, int prayer) =>
+        time.add(Duration(minutes: adjustments[prayer]));
+
     return PrayerSchedule(
-      fajr: fajrDt,
+      fajr: moved(fajrDt, 0),
       sunrise: sunriseDt,
-      dhuhr: dhuhrDt,
-      asr: asrDt,
-      maghrib: maghribDt,
-      isha: ishaDt,
+      dhuhr: moved(dhuhrDt, 1),
+      asr: moved(asrDt, 2),
+      maghrib: moved(maghribDt, 3),
+      isha: moved(ishaDt, 4),
       middleOfNight: middleOfNight,
       lastThirdOfNight: lastThirdOfNight,
       qiblaBearing: calculateQiblaBearing(lat, lng),

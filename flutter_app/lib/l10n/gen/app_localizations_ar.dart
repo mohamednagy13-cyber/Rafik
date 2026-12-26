@@ -90,7 +90,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qibla => 'القبلة';
 
   @override
-  String get chooseDuaSection201 => 'اختر قسم الأدعية (201 دعاء)';
+  String chooseDuaSection(int count) {
+    return 'اختر قسم الأدعية ($count دعاء)';
+  }
 
   @override
   String get search => 'بحث';
@@ -218,16 +220,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get searchCityMakkahCairoJakarta =>
       'ابحث عن مدينة (مكة، القاهرة، جاكرتا...)';
-
-  @override
-  String umrah2(Object umrahDone, Object kUmrahGuideSteps) {
-    return 'رحلة العمرة ($umrahDone/$kUmrahGuideSteps)';
-  }
-
-  @override
-  String hajj(Object hajjDone, Object kHajjGuideSteps) {
-    return 'دليل الحج ($hajjDone/$kHajjGuideSteps)';
-  }
 
   @override
   String stepOf(Object stepNumber, Object totalSteps) {
@@ -568,7 +560,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get zikrUmrahDuas => 'رفيق · يومي وعمرة وحج';
 
   @override
-  String get searchAll201Duas => 'ابحث في جميع الأدعية (201 دعاء)...';
+  String searchAllDuas(int count) {
+    return 'ابحث في جميع الأدعية ($count دعاء)...';
+  }
 
   @override
   String get settingsTheme => 'الإعدادات والمظهر';
@@ -1227,8 +1221,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'الدال على الخير كفاعله — شارك التطبيق المجاني بدون إعلانات.';
 
   @override
-  String get shareAppMessage =>
-      'جرّب تطبيق «رفيق: يومي وعمرة وحج» (مجاني وبدون إنترنت أو إعلانات) — المصحف والختمة، الأذان، الأذكار، ودليل العمرة والحج:\nأندرويد: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nالويب: https://umrah-duas-companion.web.app';
+  String shareAppMessage(int count) {
+    return 'جرّب تطبيق «رفيق: يومي وعمرة وحج» (مجاني وبدون إنترنت أو إعلانات) — المصحف والختمة، الأذان، $count من الأدعية والأذكار، ودليل العمرة والحج:\nأندرويد: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nالويب: https://umrah-duas-companion.web.app';
+  }
 
   @override
   String get shareAppCopied => 'تم نسخ رسالة وروابط مشاركة التطبيق ✓';
@@ -1250,4 +1245,108 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideDoneNext => 'تمت · المحطة التالية';
+
+  @override
+  String get navToday => 'اليوم';
+
+  @override
+  String get navPilgrimage => 'المناسك';
+
+  @override
+  String get navPrayer => 'الصلاة';
+
+  @override
+  String get umrahHajjTitle => 'العمرة والحج';
+
+  @override
+  String get prayerQiblaTitle => 'الصلاة والقبلة';
+
+  @override
+  String get hajjLabel => 'الحج';
+
+  @override
+  String stepsDone(Object done, Object total) {
+    return 'تم $done من $total';
+  }
+
+  @override
+  String inHoursMinutes(Object h, Object m) {
+    return 'بعد $h س $m د';
+  }
+
+  @override
+  String inMinutes(Object m) {
+    return 'بعد $m د';
+  }
+
+  @override
+  String get forRightNow => 'الآن';
+
+  @override
+  String adhkarCount(Object n) {
+    return 'عدد الأذكار: $n';
+  }
+
+  @override
+  String get startAdhkar => 'ابدأ';
+
+  @override
+  String get guidePromoTitle => 'العمرة والحج خطوة بخطوة';
+
+  @override
+  String get guidePromoBody => 'كل محطة مع دعائها، بلا إنترنت';
+
+  @override
+  String get yourNextStep => 'خطوتك التالية';
+
+  @override
+  String get tasbihTitle => 'المسبحة';
+
+  @override
+  String tasbihToday(Object n) {
+    return 'اليوم: $n';
+  }
+
+  @override
+  String get tasbihTap => 'المس هنا للعد';
+
+  @override
+  String get tasbihTarget => 'عدد الجولة';
+
+  @override
+  String get tasbihNoTarget => 'بلا حد';
+
+  @override
+  String tasbihRounds(Object n) {
+    return 'الجولات: $n';
+  }
+
+  @override
+  String get tasbihResetQuestion => 'هل تريد تصفير عدّ هذا الذكر لليوم؟';
+
+  @override
+  String qiblaBearingShort(Object degrees, Object direction) {
+    return '$degrees° $direction';
+  }
+
+  @override
+  String get adjustTimes => 'ضبط الأوقات';
+
+  @override
+  String get adjustTimesHint =>
+      'قدّم أو أخّر أي صلاة بضع دقائق لتوافق توقيت مسجدك. يتبع الأذان والتنبيهات والأداة هذه الأوقات.';
+
+  @override
+  String get minutesEarlier => 'تقديم دقيقة';
+
+  @override
+  String get minutesLater => 'تأخير دقيقة';
+
+  @override
+  String minutesSigned(Object n) {
+    return '$n د';
+  }
+
+  @override
+  String get adjustReset => 'تصفير الكل';
 }

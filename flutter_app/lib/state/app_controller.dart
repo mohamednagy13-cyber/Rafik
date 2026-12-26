@@ -17,6 +17,7 @@ import '../services/audio_service.dart';
 import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
 import 'quran_progress.dart';
+import 'tasbih_counter.dart';
 import '../theme/app_themes.dart';
 
 class AppController extends ChangeNotifier {
@@ -24,6 +25,9 @@ class AppController extends ChangeNotifier {
 
   /// Quran bookmark and khatma plan.
   final QuranProgress quranProgress = QuranProgress();
+
+  /// Free tasbih, counted by the day.
+  final TasbihCounter tasbih = TasbihCounter();
 
   Map<DuaSection, List<DuaCard>> _sections = {};
   bool _isLoaded = false;
@@ -69,6 +73,7 @@ class AppController extends ChangeNotifier {
   double? _prayerUtcOffsetHours = 3.0; // null => device local UTC offset (GPS)
   PrayerMethod _prayerMethod = PrayerMethod.ummAlQura;
   AsrMadhab _asrMadhab = AsrMadhab.shafi;
+  List<int> _prayerAdjustments = const [0, 0, 0, 0, 0];
   bool _isLocating = false;
   bool _hasManualCitySelection = false;
   bool _hasAttemptedAutoGps = false;
@@ -184,6 +189,9 @@ class AppController extends ChangeNotifier {
   bool get isLocating => _isLocating;
   PrayerMethod get prayerMethod => _prayerMethod;
   AsrMadhab get asrMadhab => _asrMadhab;
+
+  /// Minutes added to Fajr, Dhuhr, Asr, Maghrib and Isha.
+  List<int> get prayerAdjustments => List.unmodifiable(_prayerAdjustments);
   double get effectiveUtcOffsetHours =>
       _prayerUtcOffsetHours ?? (DateTime.now().timeZoneOffset.inMinutes / 60.0);
   String get effectiveTimezoneLabel =>
@@ -230,6 +238,7 @@ class AppController extends ChangeNotifier {
       utcOffsetHours: effectiveUtcOffsetHours,
       method: _prayerMethod,
       madhab: _asrMadhab,
+      adjustments: _prayerAdjustments,
     );
   }
   int get tasbihCount => _tasbihCount;
@@ -299,6 +308,7 @@ class AppController extends ChangeNotifier {
     await _loadData();
     await _loadPreferences();
     await quranProgress.load();
+    await tasbih.load();
     quranProgress.addListener(_onQuranProgressChanged);
     _totalAudioCount = _collectAllQuranAudioItems().length;
     _statusMessage = _isMuted ? strings.mutedStatus : strings.readyStatus;
@@ -405,6 +415,16 @@ class AppController extends ChangeNotifier {
           PrayerMethodMeta.fromKey(prefs.getString('umrah_prayer_method'));
       _asrMadhab =
           AsrMadhabMeta.fromKey(prefs.getString('umrah_asr_madhab'));
+      final savedAdjust = prefs.getStringList('rafik_prayer_adjust_v1');
+      if (savedAdjust != null && savedAdjust.length == 5) {
+        _prayerAdjustments = [
+          for (final m in savedAdjust)
+            (int.tryParse(m) ?? 0).clamp(
+              -PrayerCalculator.maxAdjustment,
+              PrayerCalculator.maxAdjustment,
+            ),
+        ];
+      }
       _hasManualCitySelection =
           prefs.getBool('umrah_prayer_manual_city') ?? false;
 
@@ -478,6 +498,21 @@ class AppController extends ChangeNotifier {
         .replaceAll('ة', 'ه')
         .replaceAll('ى', 'ي')
         .toLowerCase();
+  }
+
+  /// Every dua and dhikr in the app, whatever the time of day.
+  int get totalDuaCount =>
+      _sections.values.fold(0, (sum, list) => sum + list.length);
+
+  int adhkarCount(AdhkarTimeMode mode) => _filterAdhkarForMode(
+        _sections[DuaSection.adhkar] ?? const [],
+        mode,
+      ).length;
+
+  /// Opens the adhkar for this time of day, dropping an earlier manual choice.
+  void openAdhkarForNow() {
+    _adhkarOverride = null;
+    switchSection(DuaSection.adhkar);
   }
 
   int sectionCount(DuaSection section) {
@@ -969,6 +1004,10 @@ class AppController extends ChangeNotifier {
       );
       await prefs.setString('umrah_prayer_method', _prayerMethod.key);
       await prefs.setString('umrah_asr_madhab', _asrMadhab.key);
+      await prefs.setStringList(
+        'rafik_prayer_adjust_v1',
+        [for (final m in _prayerAdjustments) '$m'],
+      );
       await prefs.setBool('umrah_prayer_manual_city', _hasManualCitySelection);
     } catch (_) {}
     unawaited(
@@ -1044,6 +1083,26 @@ class AppController extends ChangeNotifier {
     await _savePrayerPrefs();
   }
 
+  /// Moves one of the five prayers (0 Fajr … 4 Isha) to match a local mosque.
+  Future<void> setPrayerAdjustment(int prayer, int minutes) async {
+    final value = minutes.clamp(
+      -PrayerCalculator.maxAdjustment,
+      PrayerCalculator.maxAdjustment,
+    );
+    if (_prayerAdjustments[prayer] == value) return;
+    _prayerAdjustments = [..._prayerAdjustments]..[prayer] = value;
+    HapticFeedback.selectionClick();
+    notifyListeners();
+    await _savePrayerPrefs();
+  }
+
+  Future<void> resetPrayerAdjustments() async {
+    _prayerAdjustments = const [0, 0, 0, 0, 0];
+    HapticFeedback.selectionClick();
+    notifyListeners();
+    await _savePrayerPrefs();
+  }
+
   /// Short place name for the prayer widget, in the app's language.
   String get prayerWidgetCity {
     for (final city in kCityPresets) {
@@ -1068,6 +1127,7 @@ class AppController extends ChangeNotifier {
         cityLabel: prayerWidgetCity,
         methodKey: _prayerMethod.key,
         madhabKey: _asrMadhab.key,
+        adjustments: _prayerAdjustments,
       );
 
   Future<void> _syncNativeLanguage() async {
@@ -1965,6 +2025,7 @@ class AppController extends ChangeNotifier {
     unawaited(_setWakelock(false));
     unawaited(_audioService.dispose());
     quranProgress.dispose();
+    tasbih.dispose();
     super.dispose();
   }
 }

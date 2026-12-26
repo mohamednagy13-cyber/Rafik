@@ -74,6 +74,8 @@ object PrayerTimeEngine {
         val shortCity: String,
         val method: String,
         val madhab: String,
+        /** Minutes the user added to [Fajr, Dhuhr, Asr, Maghrib, Isha]. */
+        val adjustments: List<Int> = List(5) { 0 },
     )
 
     data class DaySchedule(
@@ -102,7 +104,8 @@ object PrayerTimeEngine {
         val shortCity = cityLabel.substringBefore("·").trim()
         val method = prefs.getString("method", "ummAlQura") ?: "ummAlQura"
         val madhab = prefs.getString("madhab", "shafi") ?: "shafi"
-        return LocationConfig(lat, lng, tz, cityLabel, shortCity, method, madhab)
+        val adjustments = List(5) { i -> prefs.getInt("adjust_$i", 0) }
+        return LocationConfig(lat, lng, tz, cityLabel, shortCity, method, madhab, adjustments)
     }
 
     fun saveConfig(
@@ -114,6 +117,7 @@ object PrayerTimeEngine {
         cityLabel: String,
         methodKey: String,
         madhabKey: String,
+        adjustments: List<Int>,
     ) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit()
@@ -124,6 +128,9 @@ object PrayerTimeEngine {
             .putString("city_label", cityLabel)
             .putString("method", methodKey)
             .putString("madhab", madhabKey)
+            .apply {
+                for (i in 0 until 5) putInt("adjust_$i", adjustments.getOrElse(i) { 0 })
+            }
             .apply()
     }
 
@@ -156,6 +163,7 @@ object PrayerTimeEngine {
             config.lat, config.lng, config.tzHours,
             config.method, config.madhab, hMonth,
         )
+        for (i in mins.indices) mins[i] += config.adjustments[i]
 
         // Start of day (00:00) in target city's timezone, converted back to UTC epoch millis
         val dayStartCity = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {

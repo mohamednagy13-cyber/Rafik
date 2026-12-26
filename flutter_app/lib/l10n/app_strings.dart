@@ -8,7 +8,7 @@ class AppStrings {
   const AppStrings(this.l10n);
 
   String get appTitle => l10n.zikrUmrahDuas;
-  String get searchHint => l10n.searchAll201Duas;
+  String searchHint(int count) => l10n.searchAllDuas(count);
   String get favorites => l10n.favorites;
   String get settingsTitle => l10n.settingsTheme;
   String get languageLabel => l10n.language;

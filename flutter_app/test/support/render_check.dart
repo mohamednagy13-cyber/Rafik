@@ -62,6 +62,22 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
     }
 
     final l10n = lang.l10n;
+    // Opens on Today; a tasbih count and the way back.
+    expect(find.text(l10n.forRightNow), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text(l10n.tasbihTitle),
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text(l10n.tasbihTitle));
+    await settle();
+    await tester.tap(find.text(l10n.tasbihTap));
+    await settle();
+    expect(find.text(l10n.tasbihToday(1)), findsOneWidget);
+    await closeSheet();
+
+    await tester.tap(find.text(l10n.duas).last);
+    await settle();
     expect(find.text(l10n.umrahRites), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.text(l10n.umrahRites))),
@@ -71,7 +87,7 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
     // Category, share and settings sheets.
     await tester.tap(find.text(l10n.umrahRites));
     await settle();
-    expect(find.text(l10n.chooseDuaSection201), findsOneWidget);
+    expect(find.text(l10n.chooseDuaSection(211)), findsOneWidget);
     await closeSheet();
 
     await tester.tap(find.byIcon(Icons.ios_share_rounded));
@@ -87,9 +103,9 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
     await closeSheet();
 
     // Guide (Umrah then Hajj), counter and prayer tabs.
-    await tester.tap(find.text(l10n.umrah).last);
+    await tester.tap(find.text(l10n.navPilgrimage).last);
     await settle();
-    await tester.tap(find.textContaining(l10n.hajj('0', '10')));
+    await tester.tap(find.text(l10n.hajjLabel));
     await settle();
     expect(find.text(kHajjGuideSteps.first.title(lang)), findsWidgets);
 
@@ -112,8 +128,18 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
     await settle();
     expect(find.text(l10n.khatmaTitle), findsOneWidget);
 
-    await tester.tap(find.text(l10n.qibla).last);
+    await tester.tap(find.text(l10n.navPrayer).last);
     await settle();
+    expect(find.text(l10n.todaySPrayerTimes), findsOneWidget);
+    await tester.tap(find.text(l10n.adjustTimes));
+    await settle();
+    expect(find.text(l10n.adjustTimesHint), findsOneWidget);
+    await closeSheet();
+    await tester.scrollUntilVisible(
+      find.text(l10n.qiblaCompass),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text(l10n.qiblaCompass), findsOneWidget);
   });
 }

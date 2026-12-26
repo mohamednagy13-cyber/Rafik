@@ -1,0 +1,210 @@
+import 'package:flutter/material.dart';
+
+import '../l10n/app_lang.dart';
+import '../services/prayer_calculator.dart';
+import '../theme/app_themes.dart';
+
+/// The day as one arc: the five prayers in order, the part already passed in
+/// sandstone, and the sun where the day is now. Runs right to left in Arabic
+/// and Urdu.
+class PrayerDayArc extends StatelessWidget {
+  final PrayerSchedule schedule;
+  final DateTime now;
+
+  const PrayerDayArc({super.key, required this.schedule, required this.now});
+
+  /// Where [now] falls along the arc, 0 to 1. The prayers sit evenly spaced at
+  /// 0.1, 0.3, 0.5, 0.7 and 0.9, so close ones such as Maghrib and Isha stay
+  /// readable; between two prayers the position follows the clock.
+  static double positionOf(PrayerSchedule schedule, DateTime now) {
+    final next = schedule.nextPrayerStatus(now);
+    if (now.isBefore(schedule.fajr)) return 0.1 * next.progress;
+    if (!now.isBefore(schedule.isha)) return 0.9 + 0.1 * next.progress;
+    final i = schedule.fivePrayers.indexWhere((p) => p.$1 == next.nextPrayer);
+    return 0.1 + 0.2 * (i - 1 + next.progress);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final lang = context.appLang;
+    final next = schedule.nextPrayerStatus(now).nextPrayer;
+
+    return Column(
+      children: [
+        SizedBox(
+          height: 44,
+          width: double.infinity,
+          child: CustomPaint(
+            painter: _ArcPainter(
+              position: positionOf(schedule, now),
+              nextIndex: schedule.fivePrayers.indexWhere((p) => p.$1 == next),
+              rtl: Directionality.of(context) == TextDirection.rtl,
+              tokens: tokens,
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            for (final (prayer, time) in schedule.fivePrayers)
+              Expanded(
+                child: Semantics(
+                  label:
+                      '${prayer.label(context.l10n)}, '
+                      '${PrayerCalculator.formatTime12h(time, lang)}',
+                  excludeSemantics: true,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        children: [
+                          Text(
+                            prayer.label(context.l10n),
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.35,
+                              fontWeight: prayer == next
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
+                              color: prayer == next
+                                  ? tokens.onHeader
+                                  : tokens.onHeaderMuted,
+                            ),
+                          ),
+                          Text(
+                            // The hero above says morning or evening.
+                            PrayerCalculator.formatTime12h(
+                              time,
+                              lang,
+                            ).split(' ').first,
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.35,
+                              fontWeight: prayer == next
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                              color: prayer == next
+                                  ? tokens.onHeader
+                                  : tokens.onHeaderMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _ArcPainter extends CustomPainter {
+  final double position;
+  final int nextIndex;
+  final bool rtl;
+  final AppThemeTokens tokens;
+
+  const _ArcPainter({
+    required this.position,
+    required this.nextIndex,
+    required this.rtl,
+    required this.tokens,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (rtl) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
+    // Highest at Dhuhr, in the middle.
+    Offset at(double t) {
+      final fromNoon = 2 * t - 1;
+      return Offset(
+        t * size.width,
+        10 + (size.height - 16) * fromNoon * fromNoon,
+      );
+    }
+
+    final path = Path()..moveTo(at(0).dx, at(0).dy);
+    for (var i = 1; i <= 60; i++) {
+      final p = at(i / 60);
+      path.lineTo(p.dx, p.dy);
+    }
+    final stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 2
+      ..color = tokens.onHeader.withValues(alpha: 0.22);
+    canvas.drawPath(path, stroke);
+
+    final passed = Path()..moveTo(at(0).dx, at(0).dy);
+    for (var i = 1; i <= 60; i++) {
+      final p = at(position * i / 60);
+      passed.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(
+      passed,
+      stroke
+        ..strokeWidth = 2.5
+        ..color = tokens.gold,
+    );
+
+    for (var i = 0; i < 5; i++) {
+      final t = 0.1 + 0.2 * i;
+      final center = at(t);
+      // The sun covers a prayer it is about to reach.
+      if ((t - position).abs() < 0.045) continue;
+      final isNext = i == nextIndex;
+      canvas.drawCircle(
+        center,
+        isNext ? 6 : 4,
+        Paint()..color = tokens.headerBg,
+      );
+      if (isNext) {
+        canvas.drawCircle(
+          center,
+          5,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2
+            ..color = tokens.onHeader,
+        );
+      } else {
+        canvas.drawCircle(
+          center,
+          3,
+          Paint()
+            ..color = t <= position
+                ? tokens.gold
+                : tokens.onHeaderMuted.withValues(alpha: 0.7),
+        );
+      }
+    }
+
+    // The sun, with a clear ring so it reads over a prayer point.
+    final sun = at(position);
+    canvas.drawCircle(sun, 9, Paint()..color = tokens.headerBg);
+    canvas.drawCircle(
+      sun,
+      9,
+      Paint()..color = tokens.onHeader.withValues(alpha: 0.2),
+    );
+    canvas.drawCircle(sun, 5.5, Paint()..color = tokens.gold);
+  }
+
+  @override
+  bool shouldRepaint(covariant _ArcPainter old) =>
+      old.position != position ||
+      old.nextIndex != nextIndex ||
+      old.rtl != rtl ||
+      old.tokens != tokens;
+}

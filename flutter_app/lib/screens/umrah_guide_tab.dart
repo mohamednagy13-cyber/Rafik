@@ -214,8 +214,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                 Expanded(
                   child: _GuideSegmentBtn(
                     icon: Icons.mosque_rounded,
-                    label:
-                        context.l10n.umrah2(umrahDone, kUmrahGuideSteps.length),
+                    label: context.l10n.umrah,
                     selected: !isHajj && !isCounter,
                     tokens: tokens,
                     onTap: () {
@@ -228,8 +227,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                 Expanded(
                   child: _GuideSegmentBtn(
                     icon: Icons.landscape_rounded,
-                    label:
-                        context.l10n.hajj(hajjDone, kHajjGuideSteps.length),
+                    label: context.l10n.hajjLabel,
                     selected: isHajj,
                     tokens: tokens,
                     onTap: () {
@@ -274,15 +272,31 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
 
             const SizedBox(height: 8),
 
-            // 3. Slim Journey Progress Bar
-            ClipRRect(
-              borderRadius: BorderRadius.circular(99),
-              child: LinearProgressIndicator(
-                value: totalSteps == 0 ? 0 : doneCount / totalSteps,
-                minHeight: 5,
-                backgroundColor: tokens.surfaceElevated,
-                valueColor: AlwaysStoppedAnimation<Color>(tokens.emerald),
-              ),
+            // 3. Slim Journey Progress Bar with the step count
+            Row(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      value: totalSteps == 0 ? 0 : doneCount / totalSteps,
+                      minHeight: 5,
+                      backgroundColor: tokens.surfaceElevated,
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(tokens.emerald),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  context.l10n.stepsDone(doneCount, totalSteps),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: tokens.textSecondary,
+                  ),
+                ),
+              ],
             ),
 
             const SizedBox(height: 8),

@@ -190,6 +190,7 @@ class AndroidWidgetReminderService {
     required String cityLabel,
     required String methodKey,
     required String madhabKey,
+    required List<int> adjustments,
   }) async {
     if (!isSupported) return false;
     try {
@@ -201,6 +202,7 @@ class AndroidWidgetReminderService {
         'cityLabel': cityLabel,
         'methodKey': methodKey,
         'madhabKey': madhabKey,
+        'adjustments': adjustments,
       });
       return true;
     } catch (_) {
