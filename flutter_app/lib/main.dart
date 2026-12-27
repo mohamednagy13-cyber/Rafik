@@ -24,7 +24,11 @@ class _AppScrollBehavior extends MaterialScrollBehavior {
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
-    for (final name in ['digitalkhatt-font', 'digitalkhatt-text']) {
+    for (final name in [
+      'digitalkhatt-font',
+      'digitalkhatt-indopak-font',
+      'digitalkhatt-text',
+    ]) {
       yield LicenseEntryWithLineBreaks(
         ['DigitalKhatt'],
         await rootBundle.loadString('assets/licenses/$name.txt'),

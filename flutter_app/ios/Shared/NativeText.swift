@@ -20,7 +20,6 @@ struct NativeText {
     )
   }()
 
-  /// Arabic first, then in the order of the rows of card_labels.json.
   static var languages: [String] { file.languages }
 
   /// Arabic until the app says otherwise, which is also the app's default.

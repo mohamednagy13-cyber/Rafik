@@ -31,11 +31,29 @@ class RecitersSheet extends StatefulWidget {
 class _RecitersSheetState extends State<RecitersSheet> {
   Recitations get _r => widget.controller.recitations;
   String? _problem;
+  final _cards = {for (final r in Reciter.values) r: GlobalKey()};
 
   @override
   void initState() {
     super.initState();
     if (!kIsWeb) _r.refresh(widget.quran);
+  }
+
+  /// The save buttons of the last reciter close above the new one, which can
+  /// push it out of view. This brings it back.
+  void _choose(Reciter reciter) {
+    widget.controller.stopAllPlayback(silentStatus: true);
+    setState(() => _problem = null);
+    _r.choose(reciter);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final card = _cards[reciter]!.currentContext;
+      if (card == null || !card.mounted) return;
+      Scrollable.ensureVisible(
+        card,
+        duration: const Duration(milliseconds: 200),
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+      );
+    });
   }
 
   Future<void> _save(Iterable<int> suras) async {
@@ -93,6 +111,7 @@ class _RecitersSheetState extends State<RecitersSheet> {
           final saved = _r.saved(r);
           final count = saved.suras.length;
           return PilgrimCard(
+            key: _cards[r],
             child: ListTile(
               selected: selected,
               selectedColor: tokens.emerald,
@@ -127,11 +146,7 @@ class _RecitersSheetState extends State<RecitersSheet> {
                       onPressed: () => _delete(r),
                     )
                   : null,
-              onTap: () {
-                widget.controller.stopAllPlayback(silentStatus: true);
-                setState(() => _problem = null);
-                _r.choose(r);
-              },
+              onTap: () => _choose(r),
             ),
           );
         }

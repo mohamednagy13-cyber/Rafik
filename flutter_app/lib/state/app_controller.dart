@@ -8,6 +8,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../l10n/app_lang.dart';
 import '../l10n/app_strings.dart';
 import '../l10n/card_labels.dart';
+import '../l10n/translations.dart';
 import '../models/mosque_times.dart';
 import '../models/azan_settings.dart';
 import '../models/dua_about.dart';
@@ -416,6 +417,8 @@ class AppController extends ChangeNotifier {
   Future<void> init() async {
     await _loadData();
     await _loadPreferences();
+    await Translations.load(_lang);
+    if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
     await recitations.load();
@@ -461,6 +464,8 @@ class AppController extends ChangeNotifier {
   Future<void> reloadFromStorage() async {
     stopAllPlayback(silentStatus: true);
     await _loadPreferences();
+    await Translations.load(_lang);
+    if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
     await recitations.load();
@@ -871,13 +876,6 @@ class AppController extends ChangeNotifier {
     } catch (_) {}
   }
 
-  static TranslationLang _matchingTranslation(AppLang lang) => switch (lang) {
-        AppLang.ar => TranslationLang.off,
-        AppLang.en => TranslationLang.en,
-        AppLang.ur => TranslationLang.ur,
-        AppLang.id => TranslationLang.id,
-      };
-
   /// True on first launch, until the user picks a language.
   bool get needsLanguageChoice => _needsLanguageChoice;
 
@@ -893,10 +891,11 @@ class AppController extends ChangeNotifier {
 
   Future<void> setLanguage(AppLang lang) async {
     if (_lang == lang) return;
+    if (Translations.uses(lang)) await Translations.load(lang);
     // The dua translation follows the interface language, unless the user has
     // picked a different one.
-    final previous = _matchingTranslation(_lang);
-    final wanted = _matchingTranslation(lang);
+    final previous = TranslationLang.matching(_lang);
+    final wanted = TranslationLang.matching(lang);
     _lang = lang;
     if (wanted != TranslationLang.off &&
         (_translationLang == TranslationLang.off ||
@@ -917,6 +916,8 @@ class AppController extends ChangeNotifier {
 
   Future<void> setTranslationLang(TranslationLang lang) async {
     if (_translationLang == lang) return;
+    final from = lang.appLang;
+    if (from != null && Translations.uses(from)) await Translations.load(from);
     _translationLang = lang;
     HapticFeedback.selectionClick();
     notifyListeners();
@@ -924,17 +925,6 @@ class AppController extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('umrah_trans_lang_v1', lang.code);
     } catch (_) {}
-  }
-
-  Future<void> cycleTranslationLang() async {
-    const order = [
-      TranslationLang.off,
-      TranslationLang.en,
-      TranslationLang.ur,
-      TranslationLang.id,
-    ];
-    final next = order[(order.indexOf(_translationLang) + 1) % order.length];
-    await setTranslationLang(next);
   }
 
   Future<void> setShowTransliteration(bool show) async {
@@ -1331,12 +1321,7 @@ class AppController extends ChangeNotifier {
   String get prayerWidgetCity {
     for (final city in kCityPresets) {
       if (city.id == _prayerCityId) {
-        return _lang.pick(
-          ar: city.nameAr,
-          en: city.nameEn,
-          ur: city.nameUr,
-          id: city.nameId,
-        );
+        return city.name(_lang);
       }
     }
     return prayerLocationLabel;

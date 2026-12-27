@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/main.dart';
+import 'package:umrah_duas/models/dua_card.dart';
 
 void main() {
   testWidgets(
-      'Sakina Minimal renders clean 5-tab layout, physical Left=Back / Right=Next arrows, section list, EN/UR/ID translations for Duas & Illustrated Umrah Steps, Counter, and Qibla',
+      'Sakina Minimal renders clean 5-tab layout, physical Left=Back / Right=Next arrows, section list, translations for Duas & Illustrated Umrah Steps, Counter, and Qibla',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'umrah_app_lang': 'ar'});
 
@@ -54,17 +55,32 @@ void main() {
     await tester.pump();
     expect(find.text('1 من 12'), findsOneWidget);
 
-    // 2. Tap top language cycle button (ع -> EN -> اردو -> ID)
-    await tester.tap(find.text('ع'));
-    await tester.pumpAndSettle();
+    // 2. The top language button offers every translation
+    Future<void> translateTo(Finder button, TranslationLang lang) async {
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final name = find.text(lang.appLang!.nativeName);
+      await tester.ensureVisible(name);
+      await tester.pumpAndSettle();
+      await tester.tap(name);
+      // The translations of some languages load from a file.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await translateTo(
+        find.byIcon(Icons.translate_rounded), TranslationLang.en);
     expect(find.textContaining('Here I am, O Allah, for Umrah'), findsOneWidget);
 
-    await tester.tap(find.text('EN'));
-    await tester.pumpAndSettle();
+    await translateTo(find.text('EN'), TranslationLang.ur);
     expect(find.textContaining('حاضر ہوں اے اللہ عمرہ کے لیے'), findsOneWidget);
 
-    await tester.tap(find.text('اردو'));
-    await tester.pumpAndSettle();
+    await translateTo(find.text('اردو'), TranslationLang.tr);
+    expect(find.textContaining('Buyur Allah\'ım'), findsOneWidget);
+
+    await translateTo(find.text('TR'), TranslationLang.id);
     expect(find.textContaining('Aku memenuhi panggilan-Mu ya Allah'), findsOneWidget);
 
     // 3. Back to the Duas home, which lists every section

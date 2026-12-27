@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tawaf">তাওয়াফ</string>
+    <string name="sai">সাঈ</string>
+    <string name="count_rite">%1$s গুনুন</string>
+    <string name="rite_progress">%1$s %2$s/7</string>
+    <string name="of_seven">/ 7</string>
+    <string name="laps_spoken">%1$s, 7-এর মধ্যে %2$s</string>
+    <string name="tap_after_lap">প্রতি চক্করের পর চাপুন</string>
+    <string name="safa_to_marwah">সাফা থেকে মারওয়া</string>
+    <string name="marwah_to_safa">মারওয়া থেকে সাফা</string>
+    <string name="undo">ফিরিয়ে নিন</string>
+    <string name="rite_complete">%1$s সম্পন্ন</string>
+    <string name="may_allah_accept">আল্লাহ আপনার পক্ষ থেকে কবুল করুন।</string>
+    <string name="start_sai">সাঈ শুরু করুন</string>
+    <string name="start_again">নতুন গণনা</string>
+    <string name="in_hours_minutes">%1$s ঘ. %2$s মি. পর</string>
+    <string name="in_minutes">%1$s মি. পর</string>
+    <string name="open_phone_app">এখানে ফোনের শহর ও ভাষা ব্যবহার করতে ফোনে Rafik খুলুন।</string>
+    <string name="laps_channel">চক্কর গণনা</string>
+</resources>

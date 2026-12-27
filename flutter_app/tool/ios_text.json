@@ -3,12 +3,22 @@
     "en": "Open Rafik to keep the azan going",
     "ar": "افتح رفيق ليستمر الأذان",
     "ur": "اذان جاری رکھنے کے لیے رفیق کھولیں",
-    "id": "Buka Rafik agar azan terus berbunyi"
+    "id": "Buka Rafik agar azan terus berbunyi",
+    "tr": "Ezanın sürmesi için Rafik'i açın",
+    "fr": "Ouvrez Rafik pour que l'adhan continue",
+    "bn": "আযান চালু রাখতে Rafik খুলুন",
+    "hi": "अज़ान जारी रखने के लिए Rafik खोलें",
+    "ms": "Buka Rafik supaya azan berterusan"
   },
   "azan_ending_body": {
     "en": "iPhone only lets an app set alerts a few days ahead. The last one is tomorrow.",
     "ar": "لا يسمح الآيفون بضبط التنبيهات إلا لأيام قليلة مقدمًا، وآخر تنبيه غدًا.",
     "ur": "آئی فون صرف چند دن پہلے تک الرٹ لگانے دیتا ہے۔ آخری الرٹ کل ہے۔",
-    "id": "iPhone hanya mengizinkan pengingat beberapa hari ke depan. Yang terakhir besok."
+    "id": "iPhone hanya mengizinkan pengingat beberapa hari ke depan. Yang terakhir besok.",
+    "tr": "iPhone, uygulamaların yalnızca birkaç gün ilerisi için bildirim kurmasına izin verir. Sonuncusu yarın.",
+    "fr": "L'iPhone ne laisse une application programmer des alertes que quelques jours à l'avance. La dernière est demain.",
+    "bn": "iPhone অ্যাপকে শুধু কয়েক দিন আগে পর্যন্ত বিজ্ঞপ্তি ঠিক করতে দেয়। শেষটি আগামীকাল।",
+    "hi": "iPhone ऐप को केवल कुछ दिन आगे तक के अलर्ट लगाने देता है। आख़िरी अलर्ट कल है।",
+    "ms": "iPhone hanya membenarkan aplikasi menetapkan makluman beberapa hari lebih awal. Yang terakhir ialah esok."
   }
 }

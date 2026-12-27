@@ -79,6 +79,11 @@ class _LostCardScreenState extends State<LostCardScreen> {
       AppLang.en => 'الإنجليزية',
       AppLang.ur => 'الأردية',
       AppLang.id => 'الإندونيسية',
+      AppLang.tr => 'التركية',
+      AppLang.fr => 'الفرنسية',
+      AppLang.bn => 'البنغالية',
+      AppLang.hi => 'الهندية',
+      AppLang.ms => 'الملايوية',
     };
     final ar = AppLang.ar.l10n;
 

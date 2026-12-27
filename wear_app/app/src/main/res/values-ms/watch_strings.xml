@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tawaf">Tawaf</string>
+    <string name="sai">Saie</string>
+    <string name="count_rite">Kira %1$s</string>
+    <string name="rite_progress">%1$s %2$s/7</string>
+    <string name="of_seven">daripada 7</string>
+    <string name="laps_spoken">%1$s, %2$s daripada 7</string>
+    <string name="tap_after_lap">Ketik selepas setiap pusingan</string>
+    <string name="safa_to_marwah">Safa ke Marwah</string>
+    <string name="marwah_to_safa">Marwah ke Safa</string>
+    <string name="undo">Buat asal</string>
+    <string name="rite_complete">%1$s selesai</string>
+    <string name="may_allah_accept">Semoga Allah menerimanya daripada anda.</string>
+    <string name="start_sai">Mula Saie</string>
+    <string name="start_again">Kiraan baharu</string>
+    <string name="in_hours_minutes">dalam %1$s jam %2$s min</string>
+    <string name="in_minutes">dalam %1$s min</string>
+    <string name="open_phone_app">Buka Rafik pada telefon anda untuk menggunakan bandar dan bahasanya di sini.</string>
+    <string name="laps_channel">Pengira pusingan</string>
+</resources>

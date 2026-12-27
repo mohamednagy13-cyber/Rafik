@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rafik</string>
+    <string name="prayer_widget_label">নামাজের সময় ও হিজরি তারিখ</string>
+    <string name="adhkar_widget_label">সকাল ও সন্ধ্যার যিকির</string>
+    <string name="app_widget_description">আপনার হোম স্ক্রিনে সকাল ও সন্ধ্যার যিকির, এক ট্যাপে একটানা অডিওসহ</string>
+    <string name="prayer_widget_description">আজকের অফলাইন নামাজের সময়, হিজরি ও ইংরেজি তারিখ এবং পরবর্তী নামাজসহ</string>
+    <string name="default_city">মক্কা</string>
+    <string name="badge_morning">۞ সকালের যিকির ☀️</string>
+    <string name="badge_evening">۞ সন্ধ্যার যিকির 🌙</string>
+    <string name="widget_repeat_progress">পুনরাবৃত্তি %1$s / %2$s</string>
+    <string name="widget_repeat_total">পুনরাবৃত্তি ×%1$s</string>
+    <string name="widget_play_all">▶ সব চালান</string>
+    <string name="widget_stop">⏹ থামান (%1$s/%2$s)</string>
+    <string name="widget_previous">আগেরটি</string>
+    <string name="widget_next">পরেরটি</string>
+    <string name="prayer_hijri_date">%1$s %2$s %3$s হি.</string>
+    <string name="prayer_next">পরবর্তী: %1$s</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+    <string name="morning_title">সকালের যিকির ☀️</string>
+    <string name="after_prayer_title">নামাজের পরের যিকির 🕌</string>
+    <string name="evening_title">সন্ধ্যার যিকির 🌙</string>
+    <string name="widget_pill_morning">☀️ সকাল</string>
+    <string name="widget_pill_after_prayer">🕌 নামাজের পর</string>
+    <string name="widget_pill_evening">🌙 সন্ধ্যা</string>
+    <string name="autoplay_channel_name">যিকির চালানো</string>
+    <string name="autoplay_channel_description">উইজেট থেকে সকাল ও সন্ধ্যার যিকির একটানা চালানো</string>
+    <string name="autoplay_repeat">" • পুনরাবৃত্তি %1$s/%2$s"</string>
+    <string name="autoplay_next">পরেরটি ›</string>
+    <string name="autoplay_stop">⏹ থামান</string>
+    <string name="reminder_channel_name">যিকির ও দোয়ার রিমাইন্ডার</string>
+    <string name="reminder_channel_description">সকাল-সন্ধ্যার যিকির ও জুমার জন্য অফলাইন রিমাইন্ডার</string>
+    <string name="reminder_morning_body">আল্লাহর যিকির দিয়ে দিন শুরু করুন — এখনই সকালের যিকির খুলুন।</string>
+    <string name="reminder_evening_body">সন্ধ্যার যিকির ও অন্তরের প্রশান্তি ধরে রাখুন — এখনই সন্ধ্যার যিকির খুলুন।</string>
+    <string name="reminder_friday_title">জুমা মোবারক — সূরা আল-কাহফ ও নবী ﷺ-এর উপর দরূদ</string>
+    <string name="reminder_friday_body">নবী ﷺ-এর উপর বেশি বেশি দরূদ পড়ুন এবং দোয়া কবুলের সময়ে দোয়া করুন।</string>
+    <string name="reminder_test_title">Rafik রিমাইন্ডার ✓</string>
+    <string name="reminder_test_body">নোটিফিকেশন অফলাইনে কাজ করছে — আল্লাহ আপনার ইবাদত কবুল করুন।</string>
+    <string name="azan_channel_name">আযান ও নামাজের ডাক</string>
+    <string name="azan_channel_description">নামাজের সময়ে পূর্ণ অফলাইন আযান</string>
+    <string name="azan_notif_title">%1$s নামাজের সময়</string>
+    <string name="azan_test_title">আযানের শব্দ পরীক্ষা</string>
+    <string name="azan_notif_body">মুয়াযযিন: %1$s</string>
+    <string name="azan_stop_action">⏹ আযান থামান</string>
+    <string name="muadhin_makkah">মক্কা · শায়খ আলী মোল্লা</string>
+    <string name="muadhin_madinah">মদিনা · শায়খ ইসাম বুখারি</string>
+    <string name="muadhin_alafasy">শায়খ মিশারি আল-আফাসি</string>
+    <string name="muadhin_abdulbasit">শায়খ আব্দুল বাসিত</string>
+    <string name="muadhin_rifat">শায়খ মুহাম্মাদ রিফাত</string>
+    <string name="pre_prayer_channel_name">নামাজের আগের রিমাইন্ডার</string>
+    <string name="pre_prayer_channel_description">পরবর্তী নামাজের সময়ের আগে সতর্কতা</string>
+    <string name="pre_prayer_notif_title">%1$s নামাজের সময় কাছে এসেছে</string>
+    <string name="pre_prayer_notif_body">%2$s নামাজের %1$d মিনিট বাকি — ওযুর প্রস্তুতি নিন।</string>
+    <string name="khatma_channel_name">প্রতিদিনের খতম রিমাইন্ডার</string>
+    <string name="khatma_channel_description">আপনার খতমের অগ্রগতি অনুযায়ী প্রতিদিনের কুরআন পড়ার লক্ষ্য</string>
+    <string name="khatma_notif_title">কুরআন খতম · দিন %1$d / %2$d</string>
+    <string name="khatma_notif_body_full">আজকের লক্ষ্য: %1$s পর্যন্ত পড়ুন (%2$s বাকি)।</string>
+    <string name="khatma_notif_body_target">আজকের লক্ষ্য: %1$s পর্যন্ত পড়ুন।</string>
+    <string name="khatma_notif_body_generic">প্রতিদিনের কুরআন তিলাওয়াত চালিয়ে যান — পড়া চালিয়ে যেতে ট্যাপ করুন।</string>
+    <string-array name="prayer_names">
+        <item>ফজর</item>
+        <item>যোহর</item>
+        <item>আসর</item>
+        <item>মাগরিব</item>
+        <item>এশা</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>মুহাররম</item>
+        <item>সফর</item>
+        <item>রবিউল আউয়াল</item>
+        <item>রবিউস সানি</item>
+        <item>জুমাদাল উলা</item>
+        <item>জুমাদাস সানিয়া</item>
+        <item>রজব</item>
+        <item>শাবান</item>
+        <item>রমজান</item>
+        <item>শাওয়াল</item>
+        <item>যিলকদ</item>
+        <item>যিলহজ্জ</item>
+    </string-array>
+    <string-array name="gregorian_months">
+        <item>জানুয়ারি</item>
+        <item>ফেব্রুয়ারি</item>
+        <item>মার্চ</item>
+        <item>এপ্রিল</item>
+        <item>মে</item>
+        <item>জুন</item>
+        <item>জুলাই</item>
+        <item>আগস্ট</item>
+        <item>সেপ্টেম্বর</item>
+        <item>অক্টোবর</item>
+        <item>নভেম্বর</item>
+        <item>ডিসেম্বর</item>
+    </string-array>
+    <string name="fasting_channel_name">রোজার রিমাইন্ডার</string>
+    <string name="fasting_channel_description">মুস্তাহাব রোজার আগের সন্ধ্যায়</string>
+    <string name="fasting_title_arafah">আগামীকাল আরাফার দিন</string>
+    <string name="fasting_title_ashura">আগামীকাল আশুরা</string>
+    <string name="fasting_title_tasua">আগামীকাল তাসুআ</string>
+    <string name="fasting_title_shawwal">শাওয়ালের ছয় রোজা আগামীকাল থেকে শুরু হতে পারে</string>
+    <string name="fasting_title_white">আগামীকাল আইয়ামে বীজের একটি দিন</string>
+    <string name="fasting_title_monday">আগামীকাল সোমবার, রোজা মুস্তাহাব</string>
+    <string name="fasting_title_thursday">আগামীকাল বৃহস্পতিবার, রোজা মুস্তাহাব</string>
+    <string name="fasting_body">রোজা রাখতে চাইলে ফজরের আগে সাহরির প্রস্তুতি নিন।</string>
+    <string name="fasting_body_arafah">হজে না থাকলে এবং রোজা রাখতে চাইলে ফজরের আগে সাহরির প্রস্তুতি নিন।</string>
+</resources>

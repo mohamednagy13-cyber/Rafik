@@ -112,7 +112,7 @@
 2. **Reader:** three views. Arabic opens as mushaf pages; the other languages open ayah by ayah with the meaning; the third is continuous text at a size the reader chooses. Touching anywhere in the text opens the nearest ayah's sheet: meaning and notes, play, save, share as image, copy, "I read up to here".
 3. **Mushaf pages:** the 604 pages of the 1441H Madinah print, line for line, in the DigitalKhatt New Madina font. Pages turn right to left in every language. The width sets the letter size and every line fills it: wider or narrower letter forms first, then the gaps between words. No boxes, buttons or meanings on the page; saved ayat and the bookmark are a disc behind the ayah sign (emerald and gold), the ayah being recited is a tint. Source: `flutter_app/tool/import_mushaf.py`.
 4. **Reciters:** one list behind the headphones button; saving a surah or the whole Quran sits under the chosen reciter. Which recordings have permission is noted in `flutter_app/lib/models/reciter.dart`.
-5. **Text is never altered.** The ayah-by-ayah text is Tanzil's, the mushaf pages' is DigitalKhatt's; meanings and tafsir are QuranEnc.com's (`flutter_app/tool/import_quranenc.py`). Always show the publisher and version, and keep the footnote numbers in the text.
+5. **Text is never altered.** The ayah-by-ayah text is Tanzil's, or in the IndoPak script DigitalKhatt's (`flutter_app/tool/import_indopak.py`), and the mushaf pages' is DigitalKhatt's; meanings and tafsir are QuranEnc.com's (`import_quranenc.py`), the Malay one Tanzil's (`import_tanzil_translation.py`). Always show the publisher and version, and keep the footnote numbers in the text.
 6. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
 
 ## Watch (`wear_app`)
@@ -135,13 +135,13 @@
 ## App Icon
 
 - The mark is the Kaaba with its sandstone band inside an open ring, with a sandstone point in the ring's gap: a companion on the way round. Source: `flutter_app/design/rafik_mark.svg`.
-- Ground is always Haram teal `#165E52`. No lettering, so it works in all four languages.
+- Ground is always Haram teal `#165E52`. No lettering, so it works in every language.
 - Android adaptive icons inset the foreground by 16%; web maskable icons use the mark at 86%.
 
 ---
 
 ## Typography & Multilingual Discipline
 
-- **UI Face:** `NotoSansArabic` across Arabic (`ar`), Urdu (`ur`), English (`en`), and Indonesian (`id`) with full RTL/LTR mirroring and `FontFeature.tabularFigures()` for live prayer countdowns and lap counters.
+- **UI Face:** `NotoSansArabic` across Arabic (`ar`), Urdu (`ur`), English (`en`), Indonesian (`id`), Turkish (`tr`), French (`fr`) and Malay (`ms`) with full RTL/LTR mirroring and `FontFeature.tabularFigures()` for live prayer countdowns and lap counters. Hindi (`hi`) and Bengali (`bn`) use the phone's own font.
 - **Sacred Recitation Face:** `Amiri` (`height: 2.05`, dynamic `18–34 px` synced to the Android Adhkar home widget).
-- **Narrow Screen Guarantee:** Every header row, pill, timeline stop, and bottom bar label adapts cleanly down to `320dp` phone widths across all 4 locales.
+- **Narrow Screen Guarantee:** Every header row, pill, timeline stop, and bottom bar label adapts cleanly down to `320dp` phone widths across all locales.

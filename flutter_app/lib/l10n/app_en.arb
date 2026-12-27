@@ -83,7 +83,6 @@
   "tapAfterEachLap": "Tap after each lap",
   "undo2": "Undo",
   "favorites": "Favorites",
-  "off": "OFF",
   "translation": "Translation",
   "nightMode": "Night Mode",
   "duas": "Duas",
@@ -271,7 +270,8 @@
   "lap": "+ Lap",
   "duaTranslationTransliteration": "Dua Translation & Transliteration",
   "translit": "Translit",
-  "quranSourcesSaheehInternationalEn": "Quran sources: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)",
+  "quranTranslationSource": "Quran translation: {source}",
+  "@quranTranslationSource": {"placeholders": {"source": {"type": "String"}}},
   "autoSystem": "Auto System",
   "adhkarRemindersAndroidWidget": "Adhkar Reminders & Widget",
   "n100OfflineOnDeviceReminders": "100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafik.",
@@ -814,14 +814,21 @@
   "mushafSource": "Pages: Madinah mushaf, 1441 AH print. Text and font: DigitalKhatt.",
   "viewContinuous": "Continuous",
   "viewByAyah": "Ayah by ayah",
+  "quranScript": "Script",
+  "scriptUthmani": "Uthmani",
+  "scriptIndopak": "IndoPak",
+  "indopakSource": "IndoPak text and font: DigitalKhatt.",
   "meaning": "Meaning",
   "meaningOff": "Arabic only",
   "meaningMissing": "The translation could not be opened. The Arabic text is complete.",
   "textSize": "Text size",
-  "editionSource": "{title}. From QuranEnc.com, version {version}, unchanged.",
+  "editionSource": "{title}. From {site}, version {version}, unchanged.",
   "@editionSource": {
     "placeholders": {
       "title": {
+        "type": "String"
+      },
+      "site": {
         "type": "String"
       },
       "version": {

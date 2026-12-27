@@ -25,6 +25,10 @@ KEYS = [
     "english_saheeh",
     "urdu_junagarhi",
     "indonesian_affairs",
+    "turkish_shahin",
+    "french_rashid",
+    "bengali_rwwad",
+    "hindi_omari",
     "arabic_moyassar",
 ]
 

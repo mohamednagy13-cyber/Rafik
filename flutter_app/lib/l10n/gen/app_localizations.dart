@@ -6,8 +6,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
 import 'app_localizations_id.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_tr.dart';
 import 'app_localizations_ur.dart';
 
 // ignore_for_file: type=lint
@@ -80,8 +85,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -89,16 +93,19 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('bn'),
     Locale('en'),
+    Locale('fr'),
+    Locale('hi'),
     Locale('id'),
+    Locale('ms'),
+    Locale('tr'),
     Locale('ur'),
   ];
 
@@ -347,12 +354,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favorites'**
   String get favorites;
-
-  /// No description provided for @off.
-  ///
-  /// In en, this message translates to:
-  /// **'OFF'**
-  String get off;
 
   /// No description provided for @translation.
   ///
@@ -840,11 +841,11 @@ abstract class AppLocalizations {
   /// **'Translit'**
   String get translit;
 
-  /// No description provided for @quranSourcesSaheehInternationalEn.
+  /// No description provided for @quranTranslationSource.
   ///
   /// In en, this message translates to:
-  /// **'Quran sources: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)'**
-  String get quranSourcesSaheehInternationalEn;
+  /// **'Quran translation: {source}'**
+  String quranTranslationSource(String source);
 
   /// No description provided for @autoSystem.
   ///
@@ -2308,6 +2309,30 @@ abstract class AppLocalizations {
   /// **'Ayah by ayah'**
   String get viewByAyah;
 
+  /// No description provided for @quranScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get quranScript;
+
+  /// No description provided for @scriptUthmani.
+  ///
+  /// In en, this message translates to:
+  /// **'Uthmani'**
+  String get scriptUthmani;
+
+  /// No description provided for @scriptIndopak.
+  ///
+  /// In en, this message translates to:
+  /// **'IndoPak'**
+  String get scriptIndopak;
+
+  /// No description provided for @indopakSource.
+  ///
+  /// In en, this message translates to:
+  /// **'IndoPak text and font: DigitalKhatt.'**
+  String get indopakSource;
+
   /// No description provided for @meaning.
   ///
   /// In en, this message translates to:
@@ -2335,8 +2360,8 @@ abstract class AppLocalizations {
   /// No description provided for @editionSource.
   ///
   /// In en, this message translates to:
-  /// **'{title}. From QuranEnc.com, version {version}, unchanged.'**
-  String editionSource(String title, String version);
+  /// **'{title}. From {site}, version {version}, unchanged.'**
+  String editionSource(String title, String site, String version);
 
   /// No description provided for @pageN.
   ///
@@ -2655,6 +2680,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.'**
   String get azanIphoneNote;
+
   /// No description provided for @trackerTitle.
   ///
   /// In en, this message translates to:
@@ -3896,8 +3922,17 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'id', 'ur'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'en',
+    'fr',
+    'hi',
+    'id',
+    'ms',
+    'tr',
+    'ur',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3908,10 +3943,20 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
     case 'en':
       return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
     case 'id':
       return AppLocalizationsId();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'tr':
+      return AppLocalizationsTr();
     case 'ur':
       return AppLocalizationsUr();
   }

@@ -153,9 +153,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favorites => 'المفضلة';
 
   @override
-  String get off => 'ع';
-
-  @override
   String get translation => 'تبديل لغة الترجمة';
 
   @override
@@ -438,8 +435,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translit => 'نطق لاتيني';
 
   @override
-  String get quranSourcesSaheehInternationalEn =>
-      'مصادر ترجمة القرآن: Saheeh International (EN) • جالندھری (UR) • Kemenag RI (ID)';
+  String quranTranslationSource(String source) {
+    return 'ترجمة القرآن: $source';
+  }
 
   @override
   String get autoSystem => 'تلقائي (النظام)';
@@ -1287,6 +1285,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewByAyah => 'آية آية';
 
   @override
+  String get quranScript => 'الرسم';
+
+  @override
+  String get scriptUthmani => 'عثماني';
+
+  @override
+  String get scriptIndopak => 'هندي باكستاني';
+
+  @override
+  String get indopakSource => 'نص الرسم الهندي الباكستاني وخطه: DigitalKhatt.';
+
+  @override
   String get meaning => 'المعنى';
 
   @override
@@ -1299,8 +1309,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get textSize => 'حجم الخط';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. من موسوعة القرآن الكريم QuranEnc.com، الإصدار $version، دون تغيير.';
+  String editionSource(String title, String site, String version) {
+    return '$title. من $site، الإصدار $version، دون تغيير.';
   }
 
   @override
@@ -1514,6 +1524,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get azanIphoneNote =>
       'على الآيفون يُسمَع أول الأذان مع التنبيه، لأن آبل تحدد صوت التنبيهات بـ30 ثانية. اضغط على التنبيه لسماع الأذان كاملًا، وافتح رفيق كل بضعة أيام لتستمر التنبيهات.';
+
+  @override
   String get trackerTitle => 'صلواتي';
 
   @override

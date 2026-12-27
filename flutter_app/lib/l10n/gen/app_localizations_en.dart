@@ -156,9 +156,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favorites => 'Favorites';
 
   @override
-  String get off => 'OFF';
-
-  @override
   String get translation => 'Translation';
 
   @override
@@ -443,8 +440,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translit => 'Translit';
 
   @override
-  String get quranSourcesSaheehInternationalEn =>
-      'Quran sources: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)';
+  String quranTranslationSource(String source) {
+    return 'Quran translation: $source';
+  }
 
   @override
   String get autoSystem => 'Auto System';
@@ -1294,6 +1292,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewByAyah => 'Ayah by ayah';
 
   @override
+  String get quranScript => 'Script';
+
+  @override
+  String get scriptUthmani => 'Uthmani';
+
+  @override
+  String get scriptIndopak => 'IndoPak';
+
+  @override
+  String get indopakSource => 'IndoPak text and font: DigitalKhatt.';
+
+  @override
   String get meaning => 'Meaning';
 
   @override
@@ -1307,8 +1317,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get textSize => 'Text size';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. From QuranEnc.com, version $version, unchanged.';
+  String editionSource(String title, String site, String version) {
+    return '$title. From $site, version $version, unchanged.';
   }
 
   @override
@@ -1514,6 +1524,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get azanIphoneNote =>
       'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.';
+
+  @override
   String get trackerTitle => 'My prayers';
 
   @override

@@ -46,6 +46,7 @@ flutter:
     - assets/data/daily_duas.json
     - assets/data/dua_notes.json
     - assets/data/guidance.json
+    - assets/data/lang/
     - assets/data/quran/
     - assets/data/quran/editions/
     - assets/licenses/
@@ -62,6 +63,9 @@ flutter:
     - family: NewMadina
       fonts:
         - asset: assets/fonts/DigitalKhattNewMadina.ttf
+    - family: DigitalKhattIndoPak
+      fonts:
+        - asset: assets/fonts/DigitalKhattIndoPak.ttf
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/NotoSansArabic-Regular.ttf

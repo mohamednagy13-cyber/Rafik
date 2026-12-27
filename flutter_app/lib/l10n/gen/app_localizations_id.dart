@@ -155,9 +155,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get favorites => 'Favorit';
 
   @override
-  String get off => 'MATI';
-
-  @override
   String get translation => 'Terjemahan';
 
   @override
@@ -440,8 +437,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get translit => 'Latin';
 
   @override
-  String get quranSourcesSaheehInternationalEn =>
-      'Sumber terjemahan Quran: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)';
+  String quranTranslationSource(String source) {
+    return 'Terjemahan Al-Qur\'an: $source';
+  }
 
   @override
   String get autoSystem => 'Ikuti Sistem';
@@ -1289,6 +1287,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewByAyah => 'Per ayat';
 
   @override
+  String get quranScript => 'Rasm';
+
+  @override
+  String get scriptUthmani => 'Utsmani';
+
+  @override
+  String get scriptIndopak => 'IndoPak';
+
+  @override
+  String get indopakSource => 'Teks dan font IndoPak: DigitalKhatt.';
+
+  @override
   String get meaning => 'Makna';
 
   @override
@@ -1302,8 +1312,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get textSize => 'Ukuran huruf';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. Dari QuranEnc.com, versi $version, tanpa perubahan.';
+  String editionSource(String title, String site, String version) {
+    return '$title. Dari $site, versi $version, tanpa perubahan.';
   }
 
   @override
@@ -1502,6 +1512,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get azanIphoneNote =>
       'Di iPhone, pengingat memutar awal azan karena Apple membatasi suara pengingat hingga 30 detik. Ketuk pengingat untuk mendengar azan lengkap. Buka Rafik setiap beberapa hari agar pengingat terus berjalan.';
+
+  @override
   String get trackerTitle => 'Salat saya';
 
   @override

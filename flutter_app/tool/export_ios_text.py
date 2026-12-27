@@ -41,8 +41,11 @@ def read(code):
 
 def main():
     kotlin = (MAIN / 'kotlin/com/umrahduas/umrah_duas/AppLanguage.kt').read_text('utf-8')
-    listed = re.search(r'supported = listOf\(([^)]*)\)', kotlin).group(1)
-    languages = re.findall(r'"([^"]+)"', listed)
+    # Arabic, then the lists in the order in which "supported" adds them up.
+    languages = ['ar']
+    for name in ('labelColumns', 'fileLanguages'):
+        listed = re.search(name + r' = listOf\(([^)]*)\)', kotlin).group(1)
+        languages += re.findall(r'"([^"]+)"', listed)
     only_ios = json.loads((APP / 'tool/ios_text.json').read_text('utf-8'))
     english = read('en')
     text = {}

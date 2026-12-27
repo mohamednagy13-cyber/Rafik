@@ -15,6 +15,19 @@ enum QuranEdition {
   ),
   junagarhi('urdu_junagarhi', AppLang.ur, 'مولانا محمد جوناگڑھی', ''),
   kemenag('indonesian_affairs', AppLang.id, 'Kementerian Agama RI', ''),
+  // Known in Turkey as the Diyanet Vakfı translation.
+  ozek('turkish_shahin', AppLang.tr, 'Dr. Ali Özek ve Diğer İlim İnsanları', ''),
+  maach('french_rashid', AppLang.fr, 'Rachid Maach', ''),
+  rowwad('bengali_rwwad', AppLang.bn, 'রুওয়াদ অনুবাদ সেন্টার', ''),
+  omari('hindi_omari', AppLang.hi, 'अज़ीज़ुल हक़ उमरी', ''),
+  basmeih(
+    'malay_basmeih',
+    AppLang.ms,
+    'Abdullah Muhammad Basmeih',
+    '',
+    site: 'tanzil.net',
+    url: 'https://tanzil.net/trans/',
+  ),
   muyassar(
     'arabic_moyassar',
     AppLang.ar,
@@ -22,15 +35,26 @@ enum QuranEdition {
     'مجمع الملك فهد لطباعة المصحف الشريف',
   );
 
-  const QuranEdition(this.key, this.lang, this.title, this.publisher);
+  const QuranEdition(
+    this.key,
+    this.lang,
+    this.title,
+    this.publisher, {
+    this.site = 'QuranEnc.com',
+    this.url = 'https://quranenc.com',
+  });
 
-  /// The edition's name on QuranEnc.com, and its file name here.
+  /// Its file name here and, for most, its name on QuranEnc.com.
   final String key;
   final AppLang lang;
   final String title;
 
   /// Named beside the title where the two differ.
   final String publisher;
+
+  /// Where the text was published, to be named wherever it is shown.
+  final String site;
+  final String url;
 
   bool get isTafsir => this == muyassar;
 
@@ -49,11 +73,9 @@ enum QuranEdition {
   }
 }
 
-/// An edition's text from QuranEnc.com, shipped unchanged in
-/// assets/data/quran/editions by tool/import_quranenc.py.
+/// An edition's text, shipped unchanged in assets/data/quran/editions by
+/// tool/import_quranenc.py or tool/import_tanzil_translation.py.
 class QuranEditionText {
-  static const String sourceUrl = 'https://quranenc.com';
-
   final QuranEdition edition;
   final String version;
   final List<String> _texts;
@@ -103,12 +125,20 @@ class QuranEditionText {
 
   List<String>? _folded;
 
-  /// Letters that nobody types: Latin ones with the signs of names such as
-  /// "Allāh", and the joined Arabic shapes left in the Urdu text.
+  /// Letters that not everybody types: Latin ones with the signs of names such
+  /// as "Allāh", accents, the dots below Hindi and Bengali letters, and the
+  /// joined Arabic shapes left in the Urdu text.
   static const Map<String, String> _plain = {
     'ā': 'a', 'ī': 'i', 'ū': 'u', 'ḥ': 'h', 'ṣ': 's', 'ṡ': 's', //
     'ḍ': 'd', 'ṭ': 't', 'ẓ': 'z', 'ż': 'z', '’': "'", '‘': "'", //
     'ʿ': '', '\u00AD': '', //
+    'à': 'a', 'â': 'a', 'ç': 'c', 'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e', //
+    'î': 'i', 'ï': 'i', 'ô': 'o', 'ö': 'o', 'û': 'u', 'ù': 'u', 'ü': 'u', //
+    // "İ" in lower case is an i and a dot of its own.
+    'ş': 's', 'ğ': 'g', 'ı': 'i', '\u0307': '', //
+    '\u093C': '', '\u0958': 'क', '\u0959': 'ख', '\u095A': 'ग', //
+    '\u095B': 'ज', '\u095C': 'ड', '\u095D': 'ढ', '\u095E': 'फ', //
+    '\u09BC': '', '\u09DC': 'ড', '\u09DD': 'ঢ', '\u09DF': 'য', //
     '\uFEFB': 'لا', '\uFEC7': 'ظ', '\uFEC6': 'ظ', '\uFE9B': 'ث', //
     '\uFE9A': 'ث', '\uFECE': 'غ', '\uFB57': 'پ', '\uFB8A': 'ژ', //
     '\uFE82': 'آ', '\uFEA6': 'خ', //
@@ -119,7 +149,7 @@ class QuranEditionText {
   static String fold(String text) {
     final out = text
         .toLowerCase()
-        .replaceAll(RegExp(r'\[\d+\]'), '')
+        .replaceAll(RegExp(r'\[[\d০-৯]+\]'), '')
         .replaceAllMapped(_signed, (m) => _plain[m[0]]!);
     return Quran.normalize(out);
   }

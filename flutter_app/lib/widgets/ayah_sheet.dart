@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../l10n/app_lang.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
+import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import 'edition_builder.dart';
@@ -100,7 +101,7 @@ class _AyahSheet extends StatelessWidget {
     final index = quran.index(ayah.sura, ayah.aya);
     final library = controller.quranLibrary;
     final edition = library.editionFor(lang);
-    final arabic = quran.forDisplay(ayah.sura, ayah.aya).text;
+    final writing = library.writing(quran);
 
     return EditionBuilder(
       edition: edition,
@@ -152,12 +153,9 @@ class _AyahSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      arabic,
+                      writing.text(ayah.sura, ayah.aya),
                       textDirection: TextDirection.rtl,
-                      style: AppThemes.duaTextStyle(
-                        tokens,
-                        controller.duaFontSize,
-                      ),
+                      style: writing.style(tokens, controller.duaFontSize),
                     ),
                     if (failed) ...[
                       const SizedBox(height: 8),
@@ -236,6 +234,7 @@ class _AyahSheet extends StatelessWidget {
                               context,
                               AyahImageSheet(
                                 quran: quran,
+                                writing: writing,
                                 ayah: ayah,
                                 meaning: meaning,
                               ),
@@ -280,6 +279,7 @@ class _AyahSheet extends StatelessWidget {
     final message = context.l10n.ayahCopied;
     Clipboard.setData(ClipboardData(
       text: [
+        // Uthmani for both scripts: other apps have fonts that can show it.
         quran.forDisplay(ayah.sura, ayah.aya).text,
         if (meaning != null)
           '${meaning.text(index)}\n${meaning.edition.title}',
@@ -334,12 +334,14 @@ class _Action extends StatelessWidget {
 /// A picture of the ayah, with its meaning when one is chosen.
 class AyahImageSheet extends StatefulWidget {
   final Quran quran;
+  final QuranWriting writing;
   final AyahRef ayah;
   final QuranEditionText? meaning;
 
   const AyahImageSheet({
     super.key,
     required this.quran,
+    required this.writing,
     required this.ayah,
     required this.meaning,
   });
@@ -384,7 +386,7 @@ class _AyahImageSheetState extends State<AyahImageSheet> {
     final l10n = context.l10n;
     final meaning = widget.meaning;
     final ayah = widget.ayah;
-    final arabic = widget.quran.forDisplay(ayah.sura, ayah.aya).text;
+    final arabic = widget.writing.text(ayah.sura, ayah.aya);
     const paper = AppThemeTokens.warmParchment;
     return PilgrimSheet(
       title: l10n.shareAsImage,
@@ -414,10 +416,9 @@ class _AyahImageSheetState extends State<AyahImageSheet> {
                   arabic,
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl,
-                  style: AppThemes.duaTextStyle(
-                    paper,
-                    arabic.length > 400 ? 20 : 27,
-                  ).copyWith(color: paper.onHeader),
+                  style: widget.writing
+                      .style(paper, arabic.length > 400 ? 20 : 27)
+                      .copyWith(color: paper.onHeader),
                 ),
                 if (meaning != null) ...[
                   const SizedBox(height: 16),
