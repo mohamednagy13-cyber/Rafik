@@ -187,12 +187,18 @@ class CityPreset {
   String get nameUr => _cityNamesUr[id] ?? nameAr;
   String get nameId => _cityNamesId[id] ?? nameEn;
 
-  String label(AppLang lang) => lang.pick(
-        ar: '$nameAr · $countryAr',
-        en: '$nameEn, $countryEn',
-        ur: '$nameUr · ${_countryNamesUr[countryEn] ?? countryAr}',
-        id: '$nameId, ${_countryNamesId[countryEn] ?? countryEn}',
+  String name(AppLang lang) =>
+      lang.pick(ar: nameAr, en: nameEn, ur: nameUr, id: nameId);
+
+  String country(AppLang lang) => lang.pick(
+        ar: countryAr,
+        en: countryEn,
+        ur: _countryNamesUr[countryEn] ?? countryAr,
+        id: _countryNamesId[countryEn] ?? countryEn,
       );
+
+  String label(AppLang lang) =>
+      '${name(lang)}${lang.isRtl ? ' ·' : ','} ${country(lang)}';
 }
 
 const Map<String, String> _cityNamesUr = {
@@ -545,14 +551,27 @@ class HijriDate {
     'Zulhijah',
   ];
 
+  /// "Rajab 1448 AH"
+  String monthName(AppLang lang) {
+    final name = lang.pick(
+      ar: _monthsAr,
+      en: _monthsEn,
+      ur: _monthsUr,
+      id: _monthsId,
+    )[(month - 1).clamp(0, 11)];
+    return '$name $year ${lang.pick(ar: 'هـ', en: 'AH', ur: 'ھ', id: 'H')}';
+  }
+
   String format(AppLang lang) {
     final idx = (month - 1).clamp(0, 11);
-    return lang.pick(
-      ar: '$day ${_monthsAr[idx]} $year هـ',
-      en: '$day ${_monthsEn[idx]} $year AH',
-      ur: '$day ${_monthsUr[idx]} $year ھ',
-      id: '$day ${_monthsId[idx]} $year H',
+    final name = lang.pick(
+      ar: _monthsAr[idx],
+      en: _monthsEn[idx],
+      ur: _monthsUr[idx],
+      id: _monthsId[idx],
     );
+    final era = lang.pick(ar: 'هـ', en: 'AH', ur: 'ھ', id: 'H');
+    return '$day $name $year $era';
   }
 }
 

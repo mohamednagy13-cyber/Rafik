@@ -58,6 +58,17 @@
     <string name="khatma_notif_body_full">Today\'s target: read up to %1$s (%2$s remaining).</string>
     <string name="khatma_notif_body_target">Today\'s target: read up to %1$s.</string>
     <string name="khatma_notif_body_generic">Keep your daily Quran portion — tap to continue reading.</string>
+    <string name="fasting_channel_name">Fasting reminders</string>
+    <string name="fasting_channel_description">On the evening before a recommended fast</string>
+    <string name="fasting_title_arafah">Tomorrow is the Day of Arafah</string>
+    <string name="fasting_title_ashura">Tomorrow is Ashura</string>
+    <string name="fasting_title_tasua">Tomorrow is Tasu\'a</string>
+    <string name="fasting_title_shawwal">The six days of Shawwal can begin tomorrow</string>
+    <string name="fasting_title_white">Tomorrow is one of the white days</string>
+    <string name="fasting_title_monday">Tomorrow is Monday, a recommended fast</string>
+    <string name="fasting_title_thursday">Tomorrow is Thursday, a recommended fast</string>
+    <string name="fasting_body">If you plan to fast, prepare for suhoor before Fajr.</string>
+    <string name="fasting_body_arafah">If you are not on Hajj and plan to fast, prepare for suhoor before Fajr.</string>
     <string-array name="prayer_names">
         <item>Fajr</item>
         <item>Dhuhr</item>

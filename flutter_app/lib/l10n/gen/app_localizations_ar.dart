@@ -42,6 +42,90 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get gpsLapTitle => 'عدّ الأشواط بالـ GPS';
+
+  @override
+  String get gpsLapOptional => 'اختياري، ويبقى العدّ بالضغط متاحاً دائماً.';
+
+  @override
+  String get gpsLapHowTawaf =>
+      'شغّله عندما تكون بمحاذاة الحجر الأسود. يهتز الهاتف كلما احتسب شوطاً.';
+
+  @override
+  String get gpsLapHowSai =>
+      'شغّله عند الصفا، أو عند الطرف الذي يبدأ منه شوطك التالي. يهتز الهاتف كلما احتسب شوطاً.';
+
+  @override
+  String get gpsLapLimit =>
+      'قد يخطئ الـ GPS بعشرات الأمتار داخل الحرم، وقد يفوته شوط أو يخطئ في احتسابه. فتابع العدّ بنفسك أيضاً.';
+
+  @override
+  String get gpsLapSeventh => 'الشوط السابع تؤكده بنفسك.';
+
+  @override
+  String get gpsLapScreenOn =>
+      'أبقِ التطبيق مفتوحاً والشاشة مضاءة. موقعك لا يغادر هذا الهاتف.';
+
+  @override
+  String get gpsLapTurnOn => 'تشغيل العدّ بالـ GPS';
+
+  @override
+  String get gpsLapNoSignal =>
+      'جارٍ البحث عن إشارة GPS جيدة. اضغط بعد كل شوط الآن.';
+
+  @override
+  String get gpsLapAwayTawaf => 'أنت بعيد عن الكعبة، فلا يمكن العدّ بالـ GPS.';
+
+  @override
+  String get gpsLapAwaySai =>
+      'أنت بعيد عن الصفا والمروة، فلا يمكن العدّ بالـ GPS.';
+
+  @override
+  String get gpsLapWaitTawaf => 'يبدأ العدّ بالـ GPS من محاذاة الحجر الأسود.';
+
+  @override
+  String get gpsLapWaitSafa => 'يبدأ العدّ بالـ GPS من الصفا.';
+
+  @override
+  String get gpsLapWaitMarwah => 'يبدأ العدّ بالـ GPS من المروة.';
+
+  @override
+  String gpsLapFollowing(int lap) {
+    return 'يتابع الـ GPS الشوط $lap.';
+  }
+
+  @override
+  String gpsLapCounted(int lap) {
+    return 'احتسب الـ GPS الشوط $lap. إن كان خطأً فتراجع عنه.';
+  }
+
+  @override
+  String get gpsLapUnsure => 'الـ GPS غير متأكد من هذا الشوط. اضغط عند إتمامه.';
+
+  @override
+  String get gpsLapConfirmLast =>
+      'يبدو أن الشوط السابع اكتمل. اضغط بعد أن تتمّه.';
+
+  @override
+  String get gpsLapLocationOff =>
+      'خدمة الموقع متوقفة. فعّلها أو تابع العدّ بالضغط.';
+
+  @override
+  String get gpsLapDenied => 'لم يُسمح للتطبيق بالموقع. تابع العدّ بالضغط.';
+
+  @override
+  String get gpsLapUnavailable =>
+      'تعذّرت قراءة الـ GPS الآن. تابع العدّ بالضغط.';
+
+  @override
+  String gpsLapAlready(int lap) {
+    return 'احتسب الـ GPS الشوط $lap للتو.';
+  }
+
+  @override
+  String get gpsLapCountAnyway => 'احتسب شوطاً آخر';
+
+  @override
   String get undo => 'تراجع';
 
   @override
@@ -69,9 +153,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favorites => 'المفضلة';
 
   @override
-  String get off => 'ع';
-
-  @override
   String get translation => 'تبديل لغة الترجمة';
 
   @override
@@ -88,11 +169,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get qibla => 'القبلة';
-
-  @override
-  String chooseDuaSection(int count) {
-    return 'اختر قسم الأدعية ($count دعاء)';
-  }
 
   @override
   String get search => 'بحث';
@@ -359,8 +435,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translit => 'نطق لاتيني';
 
   @override
-  String get quranSourcesSaheehInternationalEn =>
-      'مصادر ترجمة القرآن: Saheeh International (EN) • جالندھری (UR) • Kemenag RI (ID)';
+  String quranTranslationSource(String source) {
+    return 'ترجمة القرآن: $source';
+  }
 
   @override
   String get autoSystem => 'تلقائي (النظام)';
@@ -1096,12 +1173,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ayahCopied => 'تم نسخ الآية';
 
   @override
-  String get saveSuraAudio => 'حفظ صوت السورة';
-
-  @override
-  String get suraAudioSaved => 'حُفظ الصوت: يعمل دون إنترنت';
-
-  @override
   String get saveAudioFailed =>
       'تعذّر حفظ بعض الصوت. تحقق من الإنترنت وأعد المحاولة.';
 
@@ -1120,16 +1191,110 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranSource =>
-      'نص القرآن: مشروع تنزيل (tanzil.net) بالرسم العثماني دون تغيير. التلاوة: مشاري العفاسي (everyayah.com).';
+      'نص القرآن: مشروع تنزيل (tanzil.net) بالرسم العثماني دون تغيير.';
 
   @override
   String get readerOptions => 'خيارات القراءة';
+
+  @override
+  String get viewPages => 'المصحف';
+
+  @override
+  String get viewPagesHint =>
+      'صفحات مصحف المدينة سطرًا بسطر. المس الآية لقراءة تفسيرها. حجم الخط يخص العرضين الآخرين.';
+
+  @override
+  String get goToPage => 'الانتقال إلى صفحة';
+
+  @override
+  String get openPage => 'فتح';
+
+  @override
+  String get reciters => 'القرّاء';
+
+  @override
+  String get recitationNeedsInternet =>
+      'هذه الآية غير محفوظة بصوت هذا القارئ. اتصل بالإنترنت، أو احفظ السورة أولًا.';
+
+  @override
+  String saveThisSura(String name) {
+    return 'حفظ سورة $name';
+  }
+
+  @override
+  String get saveWholeQuran => 'حفظ القرآن كاملًا';
+
+  @override
+  String saveWholeQuranConfirm(String reciter, String size) {
+    return 'القرآن كاملًا بصوت $reciter يحتاج نحو $size. يُفضّل الاتصال عبر Wi-Fi. أبقِ رفيق مفتوحًا أثناء الحفظ، وإن توقف فسيكمل من حيث انتهى في المرة القادمة.';
+  }
+
+  @override
+  String get startSaving => 'حفظ';
+
+  @override
+  String get stopSaving => 'إيقاف';
+
+  @override
+  String savingAyat(int done, int total) {
+    return 'جارٍ الحفظ: $done من $total آية';
+  }
+
+  @override
+  String suraSaved(String name) {
+    return 'سورة $name محفوظة';
+  }
+
+  @override
+  String surasSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سورة محفوظة',
+      few: '$count سور محفوظة',
+      two: 'سورتان محفوظتان',
+      one: 'سورة واحدة محفوظة',
+      zero: 'يعمل عبر الإنترنت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wholeQuranSaved => 'القرآن كامل محفوظ';
+
+  @override
+  String get deleteAudio => 'حذف الصوت المحفوظ';
+
+  @override
+  String deleteAudioConfirm(String reciter) {
+    return 'هل تريد حذف تلاوة $reciter المحفوظة من هذا الهاتف؟';
+  }
+
+  @override
+  String get recitersNote =>
+      'التلاوات من everyayah.com. السورة المحفوظة تعمل دون إنترنت.';
+
+  @override
+  String get mushafSource =>
+      'الصفحات: مصحف المدينة، طبعة 1441هـ. النص والخط: DigitalKhatt.';
 
   @override
   String get viewContinuous => 'متصل';
 
   @override
   String get viewByAyah => 'آية آية';
+
+  @override
+  String get quranScript => 'الرسم';
+
+  @override
+  String get scriptUthmani => 'عثماني';
+
+  @override
+  String get scriptIndopak => 'هندي باكستاني';
+
+  @override
+  String get indopakSource => 'نص الرسم الهندي الباكستاني وخطه: DigitalKhatt.';
 
   @override
   String get meaning => 'المعنى';
@@ -1144,8 +1309,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get textSize => 'حجم الخط';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. من موسوعة القرآن الكريم QuranEnc.com، الإصدار $version، دون تغيير.';
+  String editionSource(String title, String site, String version) {
+    return '$title. من $site، الإصدار $version، دون تغيير.';
   }
 
   @override
@@ -1351,6 +1516,236 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get azanTestStarted =>
       'جاري تجربة الأذان… اضغط إيقاف من الإشعار للإسكات.';
+
+  @override
+  String get azanTestStartedIphone =>
+      'يصل تنبيه الأذان بعد 5 ثوانٍ. اقفل الشاشة لتجربته كما سيكون.';
+
+  @override
+  String get azanIphoneNote =>
+      'على الآيفون يُسمَع أول الأذان مع التنبيه، لأن آبل تحدد صوت التنبيهات بـ30 ثانية. اضغط على التنبيه لسماع الأذان كاملًا، وافتح رفيق كل بضعة أيام لتستمر التنبيهات.';
+
+  @override
+  String get trackerTitle => 'صلواتي';
+
+  @override
+  String get trackerHint => 'المس الصلاة بعد أن تصليها';
+
+  @override
+  String get trackerPrivate => 'يُحفظ على هذا الهاتف فقط.';
+
+  @override
+  String get trackerPrayed => 'صليتها';
+
+  @override
+  String get trackerMissed => 'فاتتني';
+
+  @override
+  String get trackerNotYet => 'لم يحن وقتها';
+
+  @override
+  String get trackerNotRequired => 'غير واجبة';
+
+  @override
+  String get trackerNotMarked => 'غير مسجلة';
+
+  @override
+  String get trackerDayOff => 'الصلاة غير واجبة عليّ في هذا اليوم';
+
+  @override
+  String get trackerDayOffHint =>
+      'كأيام الحيض مثلاً. لا تُضاف بقية صلوات اليوم إلى القضاء.';
+
+  @override
+  String get trackerPreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get trackerNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get qadaTitle => 'صلوات للقضاء';
+
+  @override
+  String get qadaEmpty => 'لا شيء الآن. تُضاف هنا كل صلاة تسجلها فائتة.';
+
+  @override
+  String get qadaMadeUp => 'قضيت واحدة';
+
+  @override
+  String get qadaAddPeriod => 'إضافة مدة';
+
+  @override
+  String get qadaAddPeriodHint =>
+      'كم يوماً؟ يضيف كل يوم صلاة من كل من الصلوات الخمس. السنة الهجرية نحو 354 يوماً.';
+
+  @override
+  String get qadaCorrect => 'تعديل العدد';
+
+  @override
+  String get qadaAdvice =>
+      'يختلف العلماء في قضاء صلوات مدة طويلة. اسأل عالماً عن حالتك.';
+
+  @override
+  String get hijriCalendar => 'التقويم الهجري';
+
+  @override
+  String get calendarToday => 'اليوم';
+
+  @override
+  String get calendarPreviousMonth => 'الشهر السابق';
+
+  @override
+  String get calendarNextMonth => 'الشهر التالي';
+
+  @override
+  String get calendarFast => 'صيام مستحب';
+
+  @override
+  String get calendarOccasion => 'مناسبة';
+
+  @override
+  String get calendarComingUp => 'قريباً';
+
+  @override
+  String get calendarTomorrow => 'غداً';
+
+  @override
+  String calendarInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'بعد $n يوماً',
+      few: 'بعد $n أيام',
+      two: 'بعد يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarCorrection => 'تصحيح التاريخ الهجري';
+
+  @override
+  String get calendarDayForward => 'تقديم التاريخ يوماً';
+
+  @override
+  String get calendarDayBack => 'تأخير التاريخ يوماً';
+
+  @override
+  String sourceMuslim(int n) {
+    return 'صحيح مسلم $n';
+  }
+
+  @override
+  String sourceBukhari(int n) {
+    return 'صحيح البخاري $n';
+  }
+
+  @override
+  String sourceTirmidhi(int n) {
+    return 'جامع الترمذي $n';
+  }
+
+  @override
+  String get dayNewYear => 'رأس السنة الهجرية';
+
+  @override
+  String get dayNewYearNote => 'أول أيام السنة الهجرية.';
+
+  @override
+  String get dayTasua => 'تاسوعاء';
+
+  @override
+  String get dayTasuaNote => 'عزم النبي ﷺ على صيام التاسع في العام التالي.';
+
+  @override
+  String get dayAshura => 'عاشوراء';
+
+  @override
+  String get dayAshuraNote => 'يُرجى أن يكفّر صيامه ذنوب السنة التي قبله.';
+
+  @override
+  String get dayRamadanNote => 'شهر الصيام.';
+
+  @override
+  String get dayLastTen => 'العشر الأواخر من رمضان';
+
+  @override
+  String get dayLastTenNote =>
+      'تُتحرّى فيها ليلة القدر. تبدأ أولى لياليها مساء يوم العشرين.';
+
+  @override
+  String get dayEidFitr => 'عيد الفطر';
+
+  @override
+  String get dayEidNote => 'لا يجوز صيام يوم العيد.';
+
+  @override
+  String get daySixShawwal => 'ست من شوال';
+
+  @override
+  String get daySixShawwalNote =>
+      'من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر. لا يلزم أن تكون متتابعة.';
+
+  @override
+  String get dayDhulHijjah => 'عشر ذي الحجة';
+
+  @override
+  String get dayDhulHijjahNote => 'العمل الصالح فيها أفضل منه في سائر الأيام.';
+
+  @override
+  String get dayTarwiyah => 'يوم التروية';
+
+  @override
+  String get dayTarwiyahNote => 'يتوجه الحجاج إلى منى.';
+
+  @override
+  String get dayArafah => 'يوم عرفة';
+
+  @override
+  String get dayArafahNote =>
+      'يُرجى أن يكفّر صيامه ذنوب السنة التي قبله والتي بعده. ولم يصمه النبي ﷺ وهو واقف بعرفة.';
+
+  @override
+  String get dayEidAdha => 'عيد الأضحى';
+
+  @override
+  String get dayTashriq => 'أيام التشريق';
+
+  @override
+  String get dayTashriqNote =>
+      'أيام أكل وشرب. لم يُرخَّص في صيامها إلا للحاج الذي لم يجد الهدي.';
+
+  @override
+  String get fastWeekly => 'الاثنين والخميس';
+
+  @override
+  String get fastWeeklyNote => 'كان النبي ﷺ يتحرى صيام الاثنين والخميس.';
+
+  @override
+  String get fastWhite => 'الأيام البيض';
+
+  @override
+  String get fastWhiteNote =>
+      'الثالث عشر والرابع عشر والخامس عشر من الشهر الهجري.';
+
+  @override
+  String get fastSpecial => 'عرفة وعاشوراء وست شوال';
+
+  @override
+  String get fastSpecialNote =>
+      'قبل عرفة وتاسوعاء وعاشوراء، ومساء عيد الفطر لست شوال.';
+
+  @override
+  String get fastReminders => 'التذكير بالصيام';
+
+  @override
+  String get fastRemindersHint => 'في المساء السابق، لتنوي وتستعد للسحور.';
+
+  @override
+  String get fastRemindersPhone => 'تصل التذكيرات في تطبيق أندرويد.';
+
+  @override
+  String get fastReminderTime => 'وقت التذكير';
 
   @override
   String get khatmaDailyReminder => 'تذكير يومي بورد الختمة';
@@ -1743,4 +2138,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get drawingReplay => 'المس الرسم لإعادة الحركة';
+
+  @override
+  String get sectionSleep => 'أذكار النوم';
+
+  @override
+  String get sectionTravel => 'أدعية السفر';
+
+  @override
+  String get sectionFood => 'أدعية الطعام';
+
+  @override
+  String get sectionFasting => 'السحور والإفطار';
+
+  @override
+  String get duaMomentSuhoor => 'وقت السحور';
+
+  @override
+  String get duaMomentIftar => 'عند الإفطار';
+
+  @override
+  String get duaMomentSleep => 'قبل أن تنام';
+
+  @override
+  String get duaDailyAdhkar => 'أذكار اليوم';
+
+  @override
+  String get duaTimes => 'أذكار الأوقات';
+
+  @override
+  String get duaGroupWorship => 'العمرة والقرآن والسنة';
+
+  @override
+  String get duaGroupPeople => 'ادعُ لمن تحب';
+
+  @override
+  String duaCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دعاء',
+      many: '$n دعاءً',
+      few: '$n أدعية',
+      two: 'دعاءان',
+      one: 'دعاء واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duaContinue => 'تابع من حيث توقفت';
+
+  @override
+  String get duaAllSections => 'كل الأدعية';
+
+  @override
+  String get duaList => 'الفهرس';
+
+  @override
+  String get duaAbout => 'عن هذا الدعاء';
+
+  @override
+  String get duaAboutSource => 'المصدر';
+
+  @override
+  String get duaWasiyyaHint => 'أدعية وصاك بها أهلك وأصحابك';
+
+  @override
+  String get duaRamadanLink => 'أدعية السحور والإفطار';
+
+  @override
+  String get sourceAdapted => 'مقتبس';
+
+  @override
+  String get sourceWeak => 'إسناده ضعيف';
 }

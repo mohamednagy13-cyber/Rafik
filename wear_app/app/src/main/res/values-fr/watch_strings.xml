@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tawaf">Tawaf</string>
+    <string name="sai">Sa\'i</string>
+    <string name="count_rite">Compter : %1$s</string>
+    <string name="rite_progress">%1$s %2$s/7</string>
+    <string name="of_seven">sur 7</string>
+    <string name="laps_spoken">%1$s, %2$s sur 7</string>
+    <string name="tap_after_lap">Touchez après chaque tour</string>
+    <string name="safa_to_marwah">De Safa à Marwah</string>
+    <string name="marwah_to_safa">De Marwah à Safa</string>
+    <string name="undo">Annuler</string>
+    <string name="rite_complete">%1$s terminé</string>
+    <string name="may_allah_accept">Qu\'Allah l\'accepte de vous.</string>
+    <string name="start_sai">Commencer le Sa\'i</string>
+    <string name="start_again">Nouveau compte</string>
+    <string name="in_hours_minutes">dans %1$s h %2$s min</string>
+    <string name="in_minutes">dans %1$s min</string>
+    <string name="open_phone_app">Ouvrez Rafik sur votre téléphone pour utiliser ici sa ville et sa langue.</string>
+    <string name="laps_channel">Compteur de tours</string>
+</resources>

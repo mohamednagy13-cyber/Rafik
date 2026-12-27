@@ -42,6 +42,92 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get gpsLapTitle => 'Hitung putaran dengan GPS';
+
+  @override
+  String get gpsLapOptional => 'Opsional. Ketukan selalu bisa dipakai.';
+
+  @override
+  String get gpsLapHowTawaf =>
+      'Nyalakan saat Anda sejajar dengan Hajar Aswad. Ponsel bergetar setiap kali menghitung satu putaran.';
+
+  @override
+  String get gpsLapHowSai =>
+      'Nyalakan di Safa, atau di ujung tempat putaran berikutnya dimulai. Ponsel bergetar setiap kali menghitung satu putaran.';
+
+  @override
+  String get gpsLapLimit =>
+      'Di dalam Masjidil Haram GPS bisa meleset puluhan meter, sehingga putaran bisa terlewat atau salah hitung. Tetap ingat hitungan Anda sendiri.';
+
+  @override
+  String get gpsLapSeventh => 'Putaran ketujuh Anda konfirmasi sendiri.';
+
+  @override
+  String get gpsLapScreenOn =>
+      'Biarkan aplikasi terbuka dan layar menyala. Lokasi Anda tetap di ponsel ini.';
+
+  @override
+  String get gpsLapTurnOn => 'Nyalakan hitungan GPS';
+
+  @override
+  String get gpsLapNoSignal =>
+      'Mencari sinyal GPS yang baik. Untuk sementara, ketuk tiap putaran.';
+
+  @override
+  String get gpsLapAwayTawaf =>
+      'Anda terlalu jauh dari Ka\'bah untuk hitungan GPS.';
+
+  @override
+  String get gpsLapAwaySai =>
+      'Anda terlalu jauh dari Safa dan Marwah untuk hitungan GPS.';
+
+  @override
+  String get gpsLapWaitTawaf => 'Hitungan GPS dimulai sejajar Hajar Aswad.';
+
+  @override
+  String get gpsLapWaitSafa => 'Hitungan GPS dimulai di Safa.';
+
+  @override
+  String get gpsLapWaitMarwah => 'Hitungan GPS dimulai di Marwah.';
+
+  @override
+  String gpsLapFollowing(int lap) {
+    return 'GPS mengikuti putaran $lap.';
+  }
+
+  @override
+  String gpsLapCounted(int lap) {
+    return 'GPS menghitung putaran $lap. Jika salah, urungkan.';
+  }
+
+  @override
+  String get gpsLapUnsure =>
+      'GPS tidak yakin tentang putaran ini. Ketuk saat selesai.';
+
+  @override
+  String get gpsLapConfirmLast =>
+      'Putaran 7 tampaknya selesai. Ketuk setelah Anda menyelesaikannya.';
+
+  @override
+  String get gpsLapLocationOff => 'Lokasi mati. Nyalakan, atau terus mengetuk.';
+
+  @override
+  String get gpsLapDenied =>
+      'Aplikasi ini tidak diizinkan memakai lokasi. Terus mengetuk.';
+
+  @override
+  String get gpsLapUnavailable =>
+      'GPS tidak dapat dibaca saat ini. Terus mengetuk.';
+
+  @override
+  String gpsLapAlready(int lap) {
+    return 'GPS baru saja menghitung putaran $lap.';
+  }
+
+  @override
+  String get gpsLapCountAnyway => 'Hitung lagi';
+
+  @override
   String get undo => 'Urungkan';
 
   @override
@@ -69,9 +155,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get favorites => 'Favorit';
 
   @override
-  String get off => 'MATI';
-
-  @override
   String get translation => 'Terjemahan';
 
   @override
@@ -88,11 +171,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get qibla => 'Kiblat';
-
-  @override
-  String chooseDuaSection(int count) {
-    return 'Pilih Kategori Doa ($count)';
-  }
 
   @override
   String get search => 'Cari';
@@ -359,14 +437,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get translit => 'Latin';
 
   @override
-  String get quranSourcesSaheehInternationalEn =>
-      'Sumber terjemahan Quran: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)';
+  String quranTranslationSource(String source) {
+    return 'Terjemahan Al-Qur\'an: $source';
+  }
 
   @override
   String get autoSystem => 'Ikuti Sistem';
 
   @override
-  String get adhkarRemindersAndroidWidget => 'Pengingat Zikir & Widget Android';
+  String get adhkarRemindersAndroidWidget => 'Pengingat Zikir & Widget';
 
   @override
   String get n100OfflineOnDeviceReminders =>
@@ -1099,12 +1178,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get ayahCopied => 'Ayat disalin';
 
   @override
-  String get saveSuraAudio => 'Simpan audio surah ini';
-
-  @override
-  String get suraAudioSaved => 'Audio tersimpan: bisa tanpa internet';
-
-  @override
   String get saveAudioFailed =>
       'Sebagian audio gagal disimpan. Periksa internet lalu coba lagi.';
 
@@ -1123,16 +1196,107 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get quranSource =>
-      'Teks Al-Quran: Tanzil Project (tanzil.net), rasm Utsmani, tanpa perubahan. Tilawah: Mishary Alafasy (everyayah.com).';
+      'Teks Al-Quran: Tanzil Project (tanzil.net), rasm Utsmani, tanpa perubahan.';
 
   @override
   String get readerOptions => 'Opsi bacaan';
+
+  @override
+  String get viewPages => 'Mushaf';
+
+  @override
+  String get viewPagesHint =>
+      'Halaman mushaf Madinah, baris demi baris. Sentuh ayat untuk membaca artinya. Ukuran teks berlaku untuk dua tampilan lainnya.';
+
+  @override
+  String get goToPage => 'Buka halaman';
+
+  @override
+  String get openPage => 'Buka';
+
+  @override
+  String get reciters => 'Qari';
+
+  @override
+  String get recitationNeedsInternet =>
+      'Ayat ini belum tersimpan untuk qari ini. Sambungkan internet, atau simpan surahnya dulu.';
+
+  @override
+  String saveThisSura(String name) {
+    return 'Simpan $name';
+  }
+
+  @override
+  String get saveWholeQuran => 'Simpan seluruh Al-Quran';
+
+  @override
+  String saveWholeQuranConfirm(String reciter, String size) {
+    return 'Seluruh Al-Quran oleh $reciter memerlukan sekitar $size. Sebaiknya pakai Wi-Fi. Biarkan Rafik terbuka selama menyimpan; jika terhenti, nanti dilanjutkan dari situ.';
+  }
+
+  @override
+  String get startSaving => 'Simpan';
+
+  @override
+  String get stopSaving => 'Hentikan';
+
+  @override
+  String savingAyat(int done, int total) {
+    return 'Menyimpan $done dari $total ayat';
+  }
+
+  @override
+  String suraSaved(String name) {
+    return '$name tersimpan';
+  }
+
+  @override
+  String surasSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count surah tersimpan',
+      zero: 'Diputar lewat internet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wholeQuranSaved => 'Seluruh Al-Quran tersimpan';
+
+  @override
+  String get deleteAudio => 'Hapus audio tersimpan';
+
+  @override
+  String deleteAudioConfirm(String reciter) {
+    return 'Hapus tilawah $reciter yang tersimpan dari ponsel ini?';
+  }
+
+  @override
+  String get recitersNote =>
+      'Tilawah: everyayah.com. Surah yang tersimpan diputar tanpa internet.';
+
+  @override
+  String get mushafSource =>
+      'Halaman: mushaf Madinah, cetakan 1441 H. Teks dan font: DigitalKhatt.';
 
   @override
   String get viewContinuous => 'Bersambung';
 
   @override
   String get viewByAyah => 'Per ayat';
+
+  @override
+  String get quranScript => 'Rasm';
+
+  @override
+  String get scriptUthmani => 'Utsmani';
+
+  @override
+  String get scriptIndopak => 'IndoPak';
+
+  @override
+  String get indopakSource => 'Teks dan font IndoPak: DigitalKhatt.';
 
   @override
   String get meaning => 'Makna';
@@ -1148,8 +1312,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get textSize => 'Ukuran huruf';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. Dari QuranEnc.com, versi $version, tanpa perubahan.';
+  String editionSource(String title, String site, String version) {
+    return '$title. Dari $site, versi $version, tanpa perubahan.';
   }
 
   @override
@@ -1340,6 +1504,239 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get azanTestStarted =>
       'Memutar uji Azan… ketuk Berhenti di notifikasi untuk mematikan.';
+
+  @override
+  String get azanTestStartedIphone =>
+      'Pengingat azan muncul dalam 5 detik. Kunci ponsel Anda untuk mencobanya seperti sebenarnya.';
+
+  @override
+  String get azanIphoneNote =>
+      'Di iPhone, pengingat memutar awal azan karena Apple membatasi suara pengingat hingga 30 detik. Ketuk pengingat untuk mendengar azan lengkap. Buka Rafik setiap beberapa hari agar pengingat terus berjalan.';
+
+  @override
+  String get trackerTitle => 'Salat saya';
+
+  @override
+  String get trackerHint => 'Sentuh salat setelah Anda mengerjakannya';
+
+  @override
+  String get trackerPrivate => 'Hanya disimpan di ponsel ini.';
+
+  @override
+  String get trackerPrayed => 'Sudah salat';
+
+  @override
+  String get trackerMissed => 'Terlewat';
+
+  @override
+  String get trackerNotYet => 'Belum waktunya';
+
+  @override
+  String get trackerNotRequired => 'Tidak wajib';
+
+  @override
+  String get trackerNotMarked => 'Belum ditandai';
+
+  @override
+  String get trackerDayOff => 'Salat tidak wajib bagi saya pada hari ini';
+
+  @override
+  String get trackerDayOffHint =>
+      'Misalnya saat haid. Sisa salat hari itu tidak ditambahkan ke qada.';
+
+  @override
+  String get trackerPreviousWeek => 'Pekan sebelumnya';
+
+  @override
+  String get trackerNextWeek => 'Pekan berikutnya';
+
+  @override
+  String get qadaTitle => 'Salat yang perlu diqada';
+
+  @override
+  String get qadaEmpty =>
+      'Belum ada. Salat yang Anda tandai terlewat ditambahkan di sini.';
+
+  @override
+  String get qadaMadeUp => 'Sudah qada satu';
+
+  @override
+  String get qadaAddPeriod => 'Tambah satu masa';
+
+  @override
+  String get qadaAddPeriodHint =>
+      'Berapa hari? Setiap hari menambah satu dari masing-masing lima salat. Satu tahun Hijriah sekitar 354 hari.';
+
+  @override
+  String get qadaCorrect => 'Perbaiki jumlah';
+
+  @override
+  String get qadaAdvice =>
+      'Ulama berbeda pendapat tentang mengqada salat dari masa yang panjang. Tanyakan keadaan Anda kepada ulama.';
+
+  @override
+  String get hijriCalendar => 'Kalender Hijriah';
+
+  @override
+  String get calendarToday => 'Hari ini';
+
+  @override
+  String get calendarPreviousMonth => 'Bulan sebelumnya';
+
+  @override
+  String get calendarNextMonth => 'Bulan berikutnya';
+
+  @override
+  String get calendarFast => 'Puasa sunah';
+
+  @override
+  String get calendarOccasion => 'Hari penting';
+
+  @override
+  String get calendarComingUp => 'Yang akan datang';
+
+  @override
+  String get calendarTomorrow => 'Besok';
+
+  @override
+  String calendarInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hari lagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarCorrection => 'Perbaiki tanggal Hijriah';
+
+  @override
+  String get calendarDayForward => 'Majukan tanggal satu hari';
+
+  @override
+  String get calendarDayBack => 'Mundurkan tanggal satu hari';
+
+  @override
+  String sourceMuslim(int n) {
+    return 'Sahih Muslim $n';
+  }
+
+  @override
+  String sourceBukhari(int n) {
+    return 'Sahih al-Bukhari $n';
+  }
+
+  @override
+  String sourceTirmidhi(int n) {
+    return 'Jami\' at-Tirmidzi $n';
+  }
+
+  @override
+  String get dayNewYear => 'Tahun baru Hijriah';
+
+  @override
+  String get dayNewYearNote => 'Hari pertama tahun Hijriah.';
+
+  @override
+  String get dayTasua => 'Tasua';
+
+  @override
+  String get dayTasuaNote =>
+      'Nabi ﷺ berniat berpuasa pada tanggal 9 di tahun berikutnya.';
+
+  @override
+  String get dayAshura => 'Asyura';
+
+  @override
+  String get dayAshuraNote =>
+      'Puasanya diharapkan menghapus dosa setahun sebelumnya.';
+
+  @override
+  String get dayRamadanNote => 'Bulan puasa.';
+
+  @override
+  String get dayLastTen => 'Sepuluh malam terakhir Ramadan';
+
+  @override
+  String get dayLastTenNote =>
+      'Lailatulqadar dicari pada malam-malam ini. Malam pertama dimulai pada petang tanggal 20.';
+
+  @override
+  String get dayEidFitr => 'Idulfitri';
+
+  @override
+  String get dayEidNote => 'Tidak boleh berpuasa pada hari raya.';
+
+  @override
+  String get daySixShawwal => 'Enam hari Syawal';
+
+  @override
+  String get daySixShawwalNote =>
+      'Siapa berpuasa Ramadan lalu enam hari Syawal, seakan-akan berpuasa sepanjang masa. Tidak harus berturut-turut.';
+
+  @override
+  String get dayDhulHijjah => 'Sepuluh hari pertama Zulhijah';
+
+  @override
+  String get dayDhulHijjahNote =>
+      'Amal saleh pada hari-hari ini lebih utama daripada hari lain.';
+
+  @override
+  String get dayTarwiyah => 'Hari Tarwiyah';
+
+  @override
+  String get dayTarwiyahNote => 'Jemaah haji menuju Mina.';
+
+  @override
+  String get dayArafah => 'Hari Arafah';
+
+  @override
+  String get dayArafahNote =>
+      'Puasanya diharapkan menghapus dosa setahun sebelum dan sesudahnya. Nabi ﷺ tidak berpuasa saat wukuf di Arafah.';
+
+  @override
+  String get dayEidAdha => 'Iduladha';
+
+  @override
+  String get dayTashriq => 'Hari Tasyrik';
+
+  @override
+  String get dayTashriqNote =>
+      'Hari makan dan minum. Hanya jemaah haji yang tidak mendapat hewan hadyu yang boleh berpuasa.';
+
+  @override
+  String get fastWeekly => 'Senin dan Kamis';
+
+  @override
+  String get fastWeeklyNote =>
+      'Nabi ﷺ biasa mengutamakan puasa Senin dan Kamis.';
+
+  @override
+  String get fastWhite => 'Ayyamul Bidh';
+
+  @override
+  String get fastWhiteNote => 'Tanggal 13, 14 dan 15 bulan Hijriah.';
+
+  @override
+  String get fastSpecial => 'Arafah, Asyura dan Syawal';
+
+  @override
+  String get fastSpecialNote =>
+      'Sebelum Arafah, Tasua dan Asyura, serta pada malam setelah Idulfitri untuk enam hari Syawal.';
+
+  @override
+  String get fastReminders => 'Pengingat puasa';
+
+  @override
+  String get fastRemindersHint =>
+      'Pada petang sebelumnya, agar Anda dapat berniat dan menyiapkan sahur.';
+
+  @override
+  String get fastRemindersPhone => 'Pengingat muncul di aplikasi Android.';
+
+  @override
+  String get fastReminderTime => 'Waktu pengingat';
 
   @override
   String get khatmaDailyReminder => 'Pengingat Khatam Harian';
@@ -1735,4 +2132,74 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drawingReplay => 'Sentuh gambar untuk mengulang gerakan';
+
+  @override
+  String get sectionSleep => 'Tidur';
+
+  @override
+  String get sectionTravel => 'Perjalanan';
+
+  @override
+  String get sectionFood => 'Makan & minum';
+
+  @override
+  String get sectionFasting => 'Sahur & berbuka';
+
+  @override
+  String get duaMomentSuhoor => 'Waktu sahur';
+
+  @override
+  String get duaMomentIftar => 'Saat berbuka';
+
+  @override
+  String get duaMomentSleep => 'Sebelum tidur';
+
+  @override
+  String get duaDailyAdhkar => 'Zikir harian';
+
+  @override
+  String get duaTimes => 'Untuk setiap saat';
+
+  @override
+  String get duaGroupWorship => 'Umrah, Al-Qur\'an, dan Sunnah';
+
+  @override
+  String get duaGroupPeople => 'Doakan orang lain';
+
+  @override
+  String duaCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n doa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duaContinue => 'Lanjutkan dari tempat berhenti';
+
+  @override
+  String get duaAllSections => 'Semua doa';
+
+  @override
+  String get duaList => 'Daftar';
+
+  @override
+  String get duaAbout => 'Tentang doa ini';
+
+  @override
+  String get duaAboutSource => 'Sumber';
+
+  @override
+  String get duaWasiyyaHint => 'Doa titipan keluarga dan teman';
+
+  @override
+  String get duaRamadanLink => 'Doa sahur dan berbuka';
+
+  @override
+  String get sourceAdapted => 'Disadur';
+
+  @override
+  String get sourceWeak => 'sanad lemah';
 }

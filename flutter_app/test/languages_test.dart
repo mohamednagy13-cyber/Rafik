@@ -35,8 +35,11 @@ void main() {
 
   test('every dua title and label has a translation', () async {
     await CardLabels.load();
-    final data = jsonDecode(File('assets/data/duas.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final data = {
+      for (final name in ['duas', 'daily_duas'])
+        ...jsonDecode(File('assets/data/$name.json').readAsStringSync())
+            as Map<String, dynamic>,
+    };
     final arabicLetters = RegExp(r'[ء-ي]');
     for (final cards in data.values) {
       for (final raw in cards as List<dynamic>) {
@@ -67,7 +70,7 @@ void main() {
         'صحيح مسلم (2720)');
   });
 
-  test('guide steps are complete in all four languages', () {
+  test('guide steps are complete in every language', () {
     for (final lang in AppLang.values) {
       for (final step in kUmrahGuideSteps) {
         expect(step.rulings(lang).length, step.rulingsAr.length);

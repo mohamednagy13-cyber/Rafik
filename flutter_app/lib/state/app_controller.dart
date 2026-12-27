@@ -8,19 +8,27 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../l10n/app_lang.dart';
 import '../l10n/app_strings.dart';
 import '../l10n/card_labels.dart';
+import '../l10n/translations.dart';
 import '../models/mosque_times.dart';
 import '../models/azan_settings.dart';
+import '../models/dua_about.dart';
 import '../models/dua_card.dart';
 import '../models/guidance.dart';
 import '../models/hajj_step.dart';
 import '../models/quran.dart';
+import '../models/reciter.dart';
 import '../models/wasiyya_item.dart';
 import '../services/android_widget_reminder_service.dart';
 import '../services/audio_service.dart';
+import '../services/lap_tracker.dart';
 import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
+import '../services/dua_moment.dart';
 import '../services/ramadan.dart';
+import 'fasting_reminders.dart';
+import 'prayer_log.dart';
 import 'quran_library.dart';
+import 'recitations.dart';
 import 'quran_progress.dart';
 import 'tasbih_counter.dart';
 import '../theme/app_themes.dart';
@@ -33,9 +41,20 @@ class AppController extends ChangeNotifier {
 
   /// The reader's view, translation and saved ayat.
   final QuranLibrary quranLibrary = QuranLibrary();
+  late final Recitations recitations = Recitations(
+    _audioService.store,
+    keep: () => {for (final item in _collectAllQuranAudioItems()) item.key},
+  );
 
   /// Free tasbih, counted by the day.
   final TasbihCounter tasbih = TasbihCounter();
+
+  /// Optional GPS help for the Tawaf and Sa'i counter; off until asked for.
+  late final LapTracker lapTracker = LapTracker(this);
+  /// The five prayers of each day, and those to make up.
+  final PrayerLog prayerLog = PrayerLog();
+
+  final FastingReminders fastingReminders = FastingReminders();
 
   Map<DuaSection, List<DuaCard>> _sections = {};
   bool _isLoaded = false;
@@ -284,6 +303,28 @@ class AppController extends ChangeNotifier {
     );
   }
 
+  /// The day whose prayers are being prayed: from Fajr to the next Fajr, so
+  /// that Isha can still be marked after midnight.
+  DateTime get prayerDay {
+    final now = selectedCityNow;
+    DateTime day(int offset) =>
+        DateTime(now.year, now.month, now.day + offset);
+    // In a northern summer Fajr can come just before midnight.
+    if (!now.isBefore(prayerScheduleFor(day(1)).fajr)) return day(1);
+    return now.isBefore(prayerScheduleFor(day(0)).fajr) ? day(-1) : day(0);
+  }
+
+  /// Whether [prayer] (0 to 4) of [day] can have been prayed by now. Asr
+  /// counts from Dhuhr and Isha from Maghrib, since travellers combine them.
+  bool canMarkPrayer(DateTime day, int prayer) {
+    final today = prayerDay;
+    if (day != today) return day.isBefore(today);
+    final opens = switch (prayer) { 2 => 1, 4 => 3, _ => prayer };
+    return !selectedCityNow.isBefore(
+      prayerScheduleFor(day).fivePrayers[opens].$2,
+    );
+  }
+
   /// The Hijri date of the calendar day in the chosen city.
   HijriDate get hijriToday => PrayerCalculator.gregorianToHijri(
         selectedCityNow,
@@ -349,12 +390,41 @@ class AppController extends ChangeNotifier {
 
   AdhkarTimeMode get effectiveAdhkarMode => _adhkarOverride ?? autoAdhkarMode;
 
+  /// What the Duas home offers first.
+  DuaMoment get duaMoment {
+    final now = selectedCityNow;
+    final today = todayPrayerSchedule;
+    return DuaMoment.at(
+      now,
+      schedule: today,
+      fajr: now.isBefore(today.fajr)
+          ? today.fajr
+          : prayerScheduleFor(DateTime(now.year, now.month, now.day + 1)).fajr,
+      fasting: ramadan.contains(now),
+      has: (section) => sectionCount(section) > 0,
+    );
+  }
+
+  /// Opens the cards of [moment], at the first one that fits it.
+  void openDuaMoment(DuaMoment moment) {
+    if (moment == DuaMoment.adhkar) return openAdhkarForNow();
+    final index = moment == DuaMoment.iftar
+        ? sectionCards(moment.section).indexWhere((c) => c.subCat == 'iftar')
+        : 0;
+    openSectionAndCard(moment.section, index < 0 ? 0 : index);
+  }
+
   Future<void> init() async {
     await _loadData();
     await _loadPreferences();
+    await Translations.load(_lang);
+    if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
+    await recitations.load();
     await tasbih.load();
+    await prayerLog.load();
+    await fastingReminders.load();
     quranProgress.addListener(_onQuranProgressChanged);
     _totalAudioCount = _collectAllQuranAudioItems().length;
     _statusMessage = _isMuted ? strings.mutedStatus : strings.readyStatus;
@@ -365,6 +435,7 @@ class AppController extends ChangeNotifier {
     unawaited(AndroidWidgetReminderService.setWidgetFontSize(_duaFontSize));
     unawaited(_syncAzanReminders());
     unawaited(syncKhatmaReminder());
+    unawaited(_scheduleFasting());
     AndroidWidgetReminderService.setWidgetHandoffListener(applyWidgetHandoff);
     AndroidWidgetReminderService.setOpenTabListener(
       (tab) => onNavigateToTab?.call(tab),
@@ -393,30 +464,54 @@ class AppController extends ChangeNotifier {
   Future<void> reloadFromStorage() async {
     stopAllPlayback(silentStatus: true);
     await _loadPreferences();
+    await Translations.load(_lang);
+    if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
+    await recitations.load();
     await tasbih.load();
+    await prayerLog.load();
+    await fastingReminders.load();
     notifyListeners();
     unawaited(_syncNativeLanguage());
     unawaited(AndroidWidgetReminderService.setWidgetFontSize(_duaFontSize));
     unawaited(_syncAzanReminders());
     unawaited(_scheduleReminders());
+    unawaited(_scheduleFasting());
   }
 
   Future<void> _loadData() async {
     final labels = CardLabels.load();
     final guidance = rootBundle.loadString('assets/data/guidance.json');
-    final rawStr = await rootBundle.loadString('assets/data/duas.json');
-    final decoded = jsonDecode(rawStr) as Map<String, dynamic>;
+    final parts = await Future.wait([
+      for (final name in ['duas', 'daily_duas', 'dua_notes'])
+        rootBundle.loadString('assets/data/$name.json'),
+    ]);
+    final [duas, daily, notes] = [
+      for (final part in parts) jsonDecode(part) as Map<String, dynamic>,
+    ];
+    final decoded = {...duas, ...daily};
+    DuaAbout.loadCollections(notes['collections'] as Map<String, dynamic>);
+    final about = notes['cards'] as Map<String, dynamic>;
+    // The approvals are checked against the translated titles too.
+    await labels;
     final map = <DuaSection, List<DuaCard>>{};
     for (final section in DuaSection.values) {
       final list = (decoded[section.jsonKey] as List<dynamic>? ?? []);
-      map[section] = list
-          .map((e) => DuaCard.fromJson(e as Map<String, dynamic>, section))
-          .toList();
+      map[section] = [
+        for (final (i, card) in list.indexed)
+          DuaCard.fromJson(
+            card as Map<String, dynamic>,
+            section,
+            about: switch (about[
+                '${section.jsonKey}-${'${i + 1}'.padLeft(2, '0')}']) {
+              final Map<String, dynamic> json => DuaAbout.fromJson(json),
+              _ => null,
+            },
+          ),
+      ];
     }
     _sections = map;
-    await labels;
     _guidance = Guidance.fromJson(
       jsonDecode(await guidance) as Map<String, dynamic>,
     );
@@ -564,8 +659,8 @@ class AppController extends ChangeNotifier {
   }
 
   /// Every dua and dhikr in the app, whatever the time of day.
-  int get totalDuaCount =>
-      _sections.values.fold(0, (sum, list) => sum + list.length);
+  int get totalDuaCount => DuaSection.values
+      .fold(0, (sum, section) => sum + sectionCards(section).length);
 
   int adhkarCount(AdhkarTimeMode mode) => _filterAdhkarForMode(
         _sections[DuaSection.adhkar] ?? const [],
@@ -590,7 +685,7 @@ class AppController extends ChangeNotifier {
   }
 
   int sectionCount(DuaSection section) {
-    final raw = _sections[section] ?? const [];
+    final raw = sectionCards(section);
     if (section == DuaSection.adhkar) {
       return _filterAdhkarForMode(raw, effectiveAdhkarMode).length;
     }
@@ -613,15 +708,18 @@ class AppController extends ChangeNotifier {
         .toList();
   }
 
-  List<DuaCard> sectionCards(DuaSection section) =>
-      List.unmodifiable(_sections[section] ?? const []);
+  /// The cards of [section] shown in the app's language. New ones stay out of
+  /// release builds until they are reviewed.
+  List<DuaCard> sectionCards(DuaSection section) => List.unmodifiable(
+        (_sections[section] ?? const <DuaCard>[])
+            .where((c) => c.visibleIn(_lang)),
+      );
 
   List<DuaCard> _allResolvedCards() {
     final all = <DuaCard>[];
     final mode = effectiveAdhkarMode;
     for (final sec in DuaSection.values) {
-      final list = _sections[sec] ?? const [];
-      for (final card in list) {
+      for (final card in sectionCards(sec)) {
         all.add(sec == DuaSection.adhkar ? card.resolveForTime(mode) : card);
       }
     }
@@ -634,6 +732,7 @@ class AppController extends ChangeNotifier {
       final matches = _allResolvedCards().where((item) {
         final hay = stripArabicDiacritics(
           '${item.title} ${item.badge} ${item.dua} ${item.hint} '
+          '${item.noteIn(_lang).$1} ${strings.sectionLabel(item.section)} '
           '${CardLabels.title(item.title, _lang)} '
           '${CardLabels.badge(item.badge, _lang)} '
           '${item.en ?? ""} ${item.ur ?? ""} ${item.idTrans ?? ""} ${item.tr ?? ""}',
@@ -674,7 +773,7 @@ class AppController extends ChangeNotifier {
       ];
     }
 
-    final raw = _sections[_currentSection] ?? const [];
+    final raw = sectionCards(_currentSection);
     if (_currentSection == DuaSection.adhkar) {
       final mode = effectiveAdhkarMode;
       return _filterAdhkarForMode(raw, mode)
@@ -777,13 +876,6 @@ class AppController extends ChangeNotifier {
     } catch (_) {}
   }
 
-  static TranslationLang _matchingTranslation(AppLang lang) => switch (lang) {
-        AppLang.ar => TranslationLang.off,
-        AppLang.en => TranslationLang.en,
-        AppLang.ur => TranslationLang.ur,
-        AppLang.id => TranslationLang.id,
-      };
-
   /// True on first launch, until the user picks a language.
   bool get needsLanguageChoice => _needsLanguageChoice;
 
@@ -799,10 +891,11 @@ class AppController extends ChangeNotifier {
 
   Future<void> setLanguage(AppLang lang) async {
     if (_lang == lang) return;
+    if (Translations.uses(lang)) await Translations.load(lang);
     // The dua translation follows the interface language, unless the user has
     // picked a different one.
-    final previous = _matchingTranslation(_lang);
-    final wanted = _matchingTranslation(lang);
+    final previous = TranslationLang.matching(_lang);
+    final wanted = TranslationLang.matching(lang);
     _lang = lang;
     if (wanted != TranslationLang.off &&
         (_translationLang == TranslationLang.off ||
@@ -823,6 +916,8 @@ class AppController extends ChangeNotifier {
 
   Future<void> setTranslationLang(TranslationLang lang) async {
     if (_translationLang == lang) return;
+    final from = lang.appLang;
+    if (from != null && Translations.uses(from)) await Translations.load(from);
     _translationLang = lang;
     HapticFeedback.selectionClick();
     notifyListeners();
@@ -830,17 +925,6 @@ class AppController extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('umrah_trans_lang_v1', lang.code);
     } catch (_) {}
-  }
-
-  Future<void> cycleTranslationLang() async {
-    const order = [
-      TranslationLang.off,
-      TranslationLang.en,
-      TranslationLang.ur,
-      TranslationLang.id,
-    ];
-    final next = order[(order.indexOf(_translationLang) + 1) % order.length];
-    await setTranslationLang(next);
   }
 
   Future<void> setShowTransliteration(bool show) async {
@@ -1219,7 +1303,11 @@ class AppController extends ChangeNotifier {
     // Isha moves with Ramadan (Umm al-Qura), so the alarms do too.
     await _updatePrayerWidget();
     await _syncAzanReminders();
+    await _scheduleFasting();
   }
+
+  Future<void> _scheduleFasting() =>
+      fastingReminders.schedule(hijriAdjustment: _hijriAdjustment);
 
   Future<void> setShowImsak(bool show) async {
     _showImsak = show;
@@ -1233,12 +1321,7 @@ class AppController extends ChangeNotifier {
   String get prayerWidgetCity {
     for (final city in kCityPresets) {
       if (city.id == _prayerCityId) {
-        return _lang.pick(
-          ar: city.nameAr,
-          en: city.nameEn,
-          ur: city.nameUr,
-          id: city.nameId,
-        );
+        return city.name(_lang);
       }
     }
     return prayerLocationLabel;
@@ -1704,7 +1787,7 @@ class AppController extends ChangeNotifier {
     _audioService.stopSync();
   }
 
-  /// Seamlessly continues playback from the Android Adhkar Home-Screen Widget
+  /// Seamlessly continues playback from the Adhkar Home-Screen Widget
   /// at the exact Morning/Evening card and repetition where the widget left off.
   void applyWidgetHandoff(WidgetHandoff handoff) {
     if (!_isLoaded) return;
@@ -1774,54 +1857,43 @@ class AppController extends ChangeNotifier {
     await _playCard(card, forceAudio: true, allowAutoAdvance: false);
   }
 
-  // Quran reader: recitation ayah by ayah with the same Alafasy files.
+  // Quran reader: recitation ayah by ayah in the chosen reciter's voice.
   AyahRef? _quranAyah;
   AyahRef? get quranPlayingAyah => _quranAyah;
 
-  Future<void> playQuranFrom(int sura, int fromAya, int toAya) async {
+  /// Returns false when an ayah could not be played: not on this phone, and no
+  /// internet to fetch it.
+  Future<bool> playQuranFrom(int sura, int fromAya, int toAya) async {
     _stopMediaOnly();
     unawaited(AndroidWidgetReminderService.stopWidgetAutoplay());
     final session = _playbackSessionId;
+    final reciter = recitations.reciter;
+    var complete = true;
     _isPlaying = true;
     unawaited(_setWakelock(true));
     for (var aya = fromAya; aya <= toAya; aya++) {
-      if (session != _playbackSessionId) return;
+      if (session != _playbackSessionId) return true;
       _quranAyah = AyahRef(sura, aya);
       notifyListeners();
+      if (aya < toAya) _audioService.preloadAyah(sura, aya + 1, reciter);
       final played = await _audioService.playAyah(
         surah: sura,
         ayah: aya,
+        reciter: reciter,
         playbackSpeed: _playbackSpeed,
         isCancelled: () => session != _playbackSessionId,
       );
-      if (!played) break;
+      if (!played) {
+        complete = false;
+        break;
+      }
     }
-    if (session != _playbackSessionId) return;
+    if (session != _playbackSessionId) return true;
     _isPlaying = false;
     _quranAyah = null;
     unawaited(_setWakelock(_haramWakelockActive));
     notifyListeners();
-  }
-
-  /// Downloads every ayah of [sura] for listening without internet.
-  Future<void> saveSuraAudio(
-    int sura,
-    int ayahCount,
-    void Function(int done, int total) onProgress,
-  ) =>
-      _audioService.downloadBatch(
-        [
-          for (var a = 1; a <= ayahCount; a++)
-            AudioItem(key: '${sura}_$a', url: DuaAudioService.everyAyahUrl(sura, a)),
-        ],
-        onProgress: onProgress,
-      );
-
-  Future<bool> isSuraAudioSaved(int sura, int ayahCount) async {
-    for (var a = 1; a <= ayahCount; a++) {
-      if (!await _audioService.isCached('${sura}_$a')) return false;
-    }
-    return true;
+    return complete;
   }
 
   Future<void> playCurrent({bool forceAudio = false}) async {
@@ -2078,7 +2150,7 @@ class AppController extends ChangeNotifier {
             if (seen.add(key)) {
               items.add(AudioItem(
                 key: key,
-                url: DuaAudioService.everyAyahUrl(c.surahNum!, a),
+                url: Reciter.alafasy.url(c.surahNum!, a),
               ));
             }
           }
@@ -2157,7 +2229,11 @@ class AppController extends ChangeNotifier {
     unawaited(_audioService.dispose());
     quranProgress.dispose();
     quranLibrary.dispose();
+    recitations.dispose();
     tasbih.dispose();
+    lapTracker.dispose();
+    prayerLog.dispose();
+    fastingReminders.dispose();
     super.dispose();
   }
 }

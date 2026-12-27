@@ -1,0 +1,98 @@
+name: iPhone build
+
+# Builds and tests the iPhone app on a Mac. There is no Apple account behind it,
+# so nothing here is signed or uploaded to Apple.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['flutter_app/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['flutter_app/ios/**', 'flutter_app/pubspec.*', '.github/workflows/ios.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # The Intel machines have shorter queues than macos-latest.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: flutter_app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.5
+          cache: true
+
+      - name: Build for the App Store, unsigned
+        run: flutter build ios --release --no-codesign
+
+      - name: Build for the simulator
+        run: flutter build ios --simulator --debug
+
+      - name: Project files that Flutter changed
+        run: git add --intent-to-add . && git diff .
+
+      - name: Pick a simulator
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          runtimes = json.load(sys.stdin)["devices"]
+          phones = [(r, d["name"], d["udid"]) for r, ds in runtimes.items() if "iOS" in r
+                    for d in ds if d["name"].startswith("iPhone")]
+          print(sorted(phones)[-1][2])')
+          echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id"
+
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner \
+            -destination "id=$PHONE" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            | grep -iE "error:|warning: .*ios/(Runner|Shared|RafikWidgets)|test case|executed|\*\* TEST"
+
+      - name: Open the app in each language
+        run: |
+          app=com.umrahduas.umrahDuas
+          mkdir -p /tmp/rafik-screens
+          # The tests may have shut the simulator down.
+          xcrun simctl bootstatus "$PHONE" -b
+          # Installs the app afresh with these settings already saved, opens it
+          # and takes a picture: open_app <picture> <language> [<setting> <type> <value>]
+          open_app() {
+            xcrun simctl uninstall "$PHONE" $app
+            xcrun simctl install "$PHONE" build/ios/iphonesimulator/Runner.app
+            local saved
+            saved="$(xcrun simctl get_app_container "$PHONE" $app data)/Library/Preferences/$app.plist"
+            mkdir -p "$(dirname "$saved")"
+            plutil -create binary1 "$saved"
+            plutil -insert 'flutter\.umrah_app_lang' -string "$2" "$saved"
+            if [ -n "${3:-}" ]; then plutil -insert "flutter\.$3" "$4" "$5" "$saved"; fi
+            xcrun simctl launch "$PHONE" $app
+            sleep 25
+            xcrun simctl io "$PHONE" screenshot "/tmp/rafik-screens/$1.png"
+          }
+          for lang in ar en ur id; do open_app $lang $lang; done
+          open_app azan-asks-permission en rafik_azan_enabled_v1 -bool true
+          xcrun simctl spawn "$PHONE" launchctl list | grep $app
+          # What the app handed over to the widgets and the alerts
+          xcrun simctl get_app_container "$PHONE" $app groups | cut -f2 | while read -r group; do
+            plutil -p "$group"/Library/Preferences/*.plist
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-pictures
+          path: |
+            /tmp/rafik-widgets
+            /tmp/rafik-screens

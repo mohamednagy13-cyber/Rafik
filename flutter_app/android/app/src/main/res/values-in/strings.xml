@@ -58,6 +58,17 @@
     <string name="khatma_notif_body_full">Target hari ini: baca hingga %1$s (tersisa %2$s).</string>
     <string name="khatma_notif_body_target">Target hari ini: baca hingga %1$s.</string>
     <string name="khatma_notif_body_generic">Jaga bacaan harian Al-Qur\'an Anda — ketuk untuk melanjutkan.</string>
+    <string name="fasting_channel_name">Pengingat puasa</string>
+    <string name="fasting_channel_description">Pada petang sebelum puasa sunah</string>
+    <string name="fasting_title_arafah">Besok Hari Arafah</string>
+    <string name="fasting_title_ashura">Besok Asyura</string>
+    <string name="fasting_title_tasua">Besok Tasua</string>
+    <string name="fasting_title_shawwal">Puasa enam hari Syawal dapat dimulai besok</string>
+    <string name="fasting_title_white">Besok termasuk Ayyamul Bidh</string>
+    <string name="fasting_title_monday">Besok Senin, hari puasa sunah</string>
+    <string name="fasting_title_thursday">Besok Kamis, hari puasa sunah</string>
+    <string name="fasting_body">Jika berniat puasa, siapkan sahur sebelum Subuh.</string>
+    <string name="fasting_body_arafah">Jika tidak sedang berhaji dan berniat puasa, siapkan sahur sebelum Subuh.</string>
     <string-array name="prayer_names">
         <item>Subuh</item>
         <item>Zuhur</item>

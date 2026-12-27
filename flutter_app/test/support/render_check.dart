@@ -8,6 +8,7 @@ import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/main.dart';
 import 'package:umrah_duas/models/hajj_step.dart';
 import 'package:umrah_duas/models/quran.dart';
+import 'package:umrah_duas/screens/duas_home.dart';
 
 /// Real fonts, so that overflows match what a phone would show. The test
 /// default draws every letter as a wide square.
@@ -85,16 +86,45 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
 
     await tester.tap(find.text(l10n.duas).last);
     await settle();
-    expect(find.text(l10n.umrahRites), findsOneWidget);
+    // The home, down to its last row; then a section with a drawing.
+    expect(find.text(l10n.duaDailyAdhkar), findsOneWidget);
+    Future<void> reveal(String text) async {
+      await tester.scrollUntilVisible(
+        find.text(text),
+        120,
+        scrollable: find
+            .descendant(
+              of: find.byType(DuasHome),
+              matching: find.byType(Scrollable),
+            )
+            .last,
+      );
+      await tester.ensureVisible(find.text(text));
+      await settle();
+    }
+
+    await reveal(l10n.wasiyya);
     expect(
-      Directionality.of(tester.element(find.text(l10n.umrahRites))),
+      Directionality.of(tester.element(find.text(l10n.wasiyya))),
       lang.direction,
     );
-
-    // Category, share and settings sheets.
-    await tester.tap(find.text(l10n.umrahRites));
+    await tester.tap(find.byIcon(Icons.search_rounded));
+    await tester.enterText(find.byType(TextField), 'السفر');
     await settle();
-    expect(find.text(l10n.chooseDuaSection(211)), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '');
+    await settle();
+    await reveal(l10n.sectionTravel);
+    await tester.tap(find.text(l10n.sectionTravel));
+    await settle();
+    expect(find.text(l10n.positionOfTotal(1, 11)), findsOneWidget);
+
+    // Index, note and source, share and settings sheets.
+    await tester.tap(find.text(l10n.duaList));
+    await settle();
+    await closeSheet();
+    await tester.tap(find.byIcon(Icons.info_outline_rounded));
+    await settle();
+    expect(find.text(l10n.duaAboutSource), findsOneWidget);
     await closeSheet();
 
     await tester.tap(find.byIcon(Icons.ios_share_rounded));

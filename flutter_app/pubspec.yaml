@@ -1,7 +1,7 @@
 name: umrah_duas
 description: "Comprehensive cross-platform Islamic companion for Umrah rites, Quranic Duas, Prophetic Sunnah, and Adhkar (Web, Android, iOS)."
 publish_to: 'none'
-version: 4.3.0+22
+version: 5.0.0+23
 
 environment:
   sdk: ^3.12.2
@@ -43,9 +43,13 @@ flutter:
   assets:
     - assets/data/duas.json
     - assets/data/card_labels.json
+    - assets/data/daily_duas.json
+    - assets/data/dua_notes.json
     - assets/data/guidance.json
+    - assets/data/lang/
     - assets/data/quran/
     - assets/data/quran/editions/
+    - assets/licenses/
     - assets/audio/azan/
     - assets/images/logo.png
     - assets/images/icon-512.png
@@ -56,6 +60,12 @@ flutter:
         - asset: assets/fonts/Amiri-Regular.ttf
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
+    - family: NewMadina
+      fonts:
+        - asset: assets/fonts/DigitalKhattNewMadina.ttf
+    - family: DigitalKhattIndoPak
+      fonts:
+        - asset: assets/fonts/DigitalKhattIndoPak.ttf
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/NotoSansArabic-Regular.ttf

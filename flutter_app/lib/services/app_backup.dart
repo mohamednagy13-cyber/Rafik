@@ -46,12 +46,22 @@ class AppBackup {
     'rafik_tasbih_target_v1': SettingType.integer,
     'rafik_sebha_shape_v1': SettingType.text,
     'rafik_sebha_color_v1': SettingType.text,
+    // Prayers and fasting
+    'rafik_prayer_log_v1': SettingType.text,
+    'rafik_fast_rem_weekly_v1': SettingType.flag,
+    'rafik_fast_rem_white_v1': SettingType.flag,
+    'rafik_fast_rem_special_v1': SettingType.flag,
+    'rafik_fast_rem_h_v1': SettingType.integer,
+    'rafik_fast_rem_m_v1': SettingType.integer,
     // Quran
     'quran_bookmark_v1': SettingType.integer,
     'quran_khatma_v1': SettingType.text,
     'quran_khatmas_done_v1': SettingType.integer,
     'quran_edition_v1': SettingType.text,
     'quran_continuous_v1': SettingType.flag,
+    'quran_view_v1': SettingType.text,
+    'quran_reciter_v1': SettingType.text,
+    'quran_script_v1': SettingType.text,
     'quran_saved_ayat_v1': SettingType.texts,
     // Language and look
     'umrah_app_lang': SettingType.text,

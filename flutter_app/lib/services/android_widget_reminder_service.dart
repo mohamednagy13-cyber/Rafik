@@ -35,15 +35,22 @@ class WidgetHandoff {
   }
 }
 
-/// Bridges Flutter to native Android Widgets, offline Reminders, Azan playback,
-/// Khatma daily notifications, and native share sheets.
-/// Gracefully no-ops on Web, iOS, and test environments.
+/// Bridges Flutter to the native widgets, offline reminders, azan, khatma
+/// notifications and share sheets: MainActivity.kt on Android and
+/// NativeBridge.swift on iPhone. Does nothing on the web.
 class AndroidWidgetReminderService {
   static const MethodChannel _channel =
       MethodChannel('com.umrahduas/native_android');
 
   static bool get isSupported =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  /// iOS plays only the first 30 seconds or less of the azan with an alert, and
+  /// the full azan once the user taps it.
+  static bool get isIPhone =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
   static void Function(WidgetHandoff handoff)? _onHandoff;
   static void Function(String tab)? _onOpenTab;
@@ -119,8 +126,7 @@ class AndroidWidgetReminderService {
     }
   }
 
-  /// Opens the dialler (tel:) or a web page (https:). False elsewhere than
-  /// Android or if nothing can handle it, so callers can copy instead.
+  /// Opens the dialler (tel:) or a web page (https:). False on the web or if nothing can handle it, so callers can copy instead.
   static Future<bool> openLink(Uri uri) async {
     if (!isSupported) return false;
     try {
@@ -134,8 +140,9 @@ class AndroidWidgetReminderService {
     }
   }
 
-  /// Saves a PNG to Pictures/Rafik and opens the share chooser with it.
-  /// Returns false where that is not possible (web, iOS, before Android 10).
+  /// Opens the share chooser with a PNG. Android also saves it to
+  /// Pictures/Rafik; on iPhone, saving is one of the choices.
+  /// Returns false where that is not possible (web, before Android 10).
   static Future<bool> shareImage(Uint8List png, String filename) async {
     if (!isSupported) return false;
     try {
@@ -149,7 +156,7 @@ class AndroidWidgetReminderService {
     }
   }
 
-  /// Opens the native Android share chooser with [text]. Returns false on Web/iOS/test.
+  /// Opens the native share chooser with [text]. Returns false on the web.
   static Future<bool> shareText({
     required String text,
     String subject = '',
@@ -316,6 +323,26 @@ class AndroidWidgetReminderService {
         'targetPlace': targetPlace,
         'remainingJuzText': remainingJuzText,
         'todayDone': todayDone,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Reminders on the evening before each of [fasts], given as "2027-02-08
+  /// weekly": the day of the fast and the name of its FastKind.
+  static Future<bool> scheduleFastingReminders({
+    required int hour,
+    required int minute,
+    required List<String> fasts,
+  }) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('scheduleFastingReminders', {
+        'hour': hour,
+        'minute': minute,
+        'fasts': fasts,
       });
       return true;
     } catch (_) {

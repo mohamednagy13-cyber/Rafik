@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rafik</string>
+    <string name="prayer_widget_label">नमाज़ के समय और हिजरी तारीख़</string>
+    <string name="adhkar_widget_label">सुबह और शाम के अज़कार</string>
+    <string name="app_widget_description">आपकी होम स्क्रीन पर सुबह और शाम के अज़कार, एक टैप में लगातार ऑडियो के साथ</string>
+    <string name="prayer_widget_description">आज के ऑफ़लाइन नमाज़ के समय, हिजरी व ईसवी तारीख़ और अगली नमाज़ के साथ</string>
+    <string name="default_city">मक्का</string>
+    <string name="badge_morning">۞ सुबह के अज़कार ☀️</string>
+    <string name="badge_evening">۞ शाम के अज़कार 🌙</string>
+    <string name="widget_repeat_progress">दोहराव %1$s / %2$s</string>
+    <string name="widget_repeat_total">दोहराएँ ×%1$s</string>
+    <string name="widget_play_all">▶ सब चलाएँ</string>
+    <string name="widget_stop">⏹ रोकें (%1$s/%2$s)</string>
+    <string name="widget_previous">पिछला</string>
+    <string name="widget_next">अगला</string>
+    <string name="prayer_hijri_date">%1$s %2$s %3$s हि.</string>
+    <string name="prayer_next">अगली: %1$s</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+    <string name="morning_title">सुबह के अज़कार ☀️</string>
+    <string name="after_prayer_title">नमाज़ के बाद के अज़कार 🕌</string>
+    <string name="evening_title">शाम के अज़कार 🌙</string>
+    <string name="widget_pill_morning">☀️ सुबह</string>
+    <string name="widget_pill_after_prayer">🕌 नमाज़ के बाद</string>
+    <string name="widget_pill_evening">🌙 शाम</string>
+    <string name="autoplay_channel_name">अज़कार चलाना</string>
+    <string name="autoplay_channel_description">विजेट से सुबह और शाम के अज़कार लगातार चलाना</string>
+    <string name="autoplay_repeat">" • दोहराव %1$s/%2$s"</string>
+    <string name="autoplay_next">अगला ›</string>
+    <string name="autoplay_stop">⏹ रोकें</string>
+    <string name="reminder_channel_name">अज़कार और दुआ के रिमाइंडर</string>
+    <string name="reminder_channel_description">सुबह-शाम के अज़कार और जुमे के लिए ऑफ़लाइन रिमाइंडर</string>
+    <string name="reminder_morning_body">अपने दिन की शुरुआत अल्लाह के ज़िक्र से करें — सुबह के अज़कार अभी खोलें।</string>
+    <string name="reminder_evening_body">शाम का ज़िक्र और दिल का सुकून बनाए रखें — शाम के अज़कार अभी खोलें।</string>
+    <string name="reminder_friday_title">जुमा मुबारक — सूरह अल-कह्फ़ और नबी ﷺ पर दुरूद</string>
+    <string name="reminder_friday_body">नबी ﷺ पर ख़ूब दुरूद भेजें और क़बूलियत की घड़ी में दुआ करें।</string>
+    <string name="reminder_test_title">Rafik रिमाइंडर ✓</string>
+    <string name="reminder_test_body">सूचनाएँ ऑफ़लाइन काम कर रही हैं — अल्लाह आपकी इबादत क़बूल करे।</string>
+    <string name="azan_channel_name">अज़ान और नमाज़ की सूचनाएँ</string>
+    <string name="azan_channel_description">नमाज़ के समय पूरी ऑफ़लाइन अज़ान</string>
+    <string name="azan_notif_title">%1$s की नमाज़ का समय</string>
+    <string name="azan_test_title">अज़ान की आवाज़ की जाँच</string>
+    <string name="azan_notif_body">मुअज़्ज़िन: %1$s</string>
+    <string name="azan_stop_action">⏹ अज़ान रोकें</string>
+    <string name="muadhin_makkah">मक्का · शैख़ अली मुल्ला</string>
+    <string name="muadhin_madinah">मदीना · शैख़ इसाम बुख़ारी</string>
+    <string name="muadhin_alafasy">शैख़ मिशारी अल-अफ़ासी</string>
+    <string name="muadhin_abdulbasit">शैख़ अब्दुल बासित</string>
+    <string name="muadhin_rifat">शैख़ मुहम्मद रिफ़अत</string>
+    <string name="pre_prayer_channel_name">नमाज़ से पहले के रिमाइंडर</string>
+    <string name="pre_prayer_channel_description">अगली नमाज़ के समय से पहले सूचना</string>
+    <string name="pre_prayer_notif_title">%1$s की नमाज़ का समय क़रीब है</string>
+    <string name="pre_prayer_notif_body">%2$s की नमाज़ में %1$d मिनट बाक़ी — वुज़ू की तैयारी करें।</string>
+    <string name="khatma_channel_name">रोज़ का ख़त्म रिमाइंडर</string>
+    <string name="khatma_channel_description">आपकी ख़त्म की प्रगति के अनुसार रोज़ क़ुरआन पढ़ने का लक्ष्य</string>
+    <string name="khatma_notif_title">क़ुरआन ख़त्म · दिन %1$d / %2$d</string>
+    <string name="khatma_notif_body_full">आज का लक्ष्य: %1$s तक पढ़ें (%2$s बाक़ी)।</string>
+    <string name="khatma_notif_body_target">आज का लक्ष्य: %1$s तक पढ़ें।</string>
+    <string name="khatma_notif_body_generic">क़ुरआन की रोज़ की तिलावत जारी रखें — पढ़ना जारी रखने के लिए टैप करें।</string>
+    <string-array name="prayer_names">
+        <item>फ़ज्र</item>
+        <item>ज़ुहर</item>
+        <item>अस्र</item>
+        <item>मग़रिब</item>
+        <item>इशा</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>मुहर्रम</item>
+        <item>सफ़र</item>
+        <item>रबीउल-अव्वल</item>
+        <item>रबीउस-सानी</item>
+        <item>जुमादल-ऊला</item>
+        <item>जुमादल-आख़िरा</item>
+        <item>रजब</item>
+        <item>शाबान</item>
+        <item>रमज़ान</item>
+        <item>शव्वाल</item>
+        <item>ज़ुल-क़ादा</item>
+        <item>ज़ुल-हिज्जा</item>
+    </string-array>
+    <string-array name="gregorian_months">
+        <item>जनवरी</item>
+        <item>फ़रवरी</item>
+        <item>मार्च</item>
+        <item>अप्रैल</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुलाई</item>
+        <item>अगस्त</item>
+        <item>सितंबर</item>
+        <item>अक्टूबर</item>
+        <item>नवंबर</item>
+        <item>दिसंबर</item>
+    </string-array>
+    <string name="fasting_channel_name">रोज़े के रिमाइंडर</string>
+    <string name="fasting_channel_description">मुस्तहब रोज़े से एक शाम पहले</string>
+    <string name="fasting_title_arafah">कल यौम-ए-अरफ़ा है</string>
+    <string name="fasting_title_ashura">कल आशूरा है</string>
+    <string name="fasting_title_tasua">कल तासूआ है</string>
+    <string name="fasting_title_shawwal">शव्वाल के छह रोज़े कल से शुरू हो सकते हैं</string>
+    <string name="fasting_title_white">कल अय्याम-ए-बीज़ में से एक है</string>
+    <string name="fasting_title_monday">कल सोमवार है, रोज़ा मुस्तहब है</string>
+    <string name="fasting_title_thursday">कल जुमेरात है, रोज़ा मुस्तहब है</string>
+    <string name="fasting_body">अगर रोज़े का इरादा है तो फ़ज्र से पहले सहरी की तैयारी करें।</string>
+    <string name="fasting_body_arafah">अगर आप हज पर नहीं हैं और रोज़े का इरादा है तो फ़ज्र से पहले सहरी की तैयारी करें।</string>
+</resources>

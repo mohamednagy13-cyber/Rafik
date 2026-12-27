@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
+import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../state/quran_progress.dart';
 import '../theme/app_themes.dart';
@@ -85,6 +86,7 @@ class _QuranTabState extends State<QuranTab> {
     final rows = <Widget>[
       _ContinueCard(
         quran: quran,
+        writing: widget.controller.quranLibrary.writing(quran),
         progress: _progress,
         onOpen: (ref) => _open(quran, ref.sura, ref.aya),
       ),
@@ -222,6 +224,7 @@ class _QuranTabState extends State<QuranTab> {
     QuranEditionText? meaning,
   }) {
     final ref = quran.ref(index);
+    final writing = widget.controller.quranLibrary.writing(quran);
     return PilgrimCard(
       child: ListTile(
         onTap: () => _open(quran, ref.sura, ref.aya),
@@ -235,11 +238,11 @@ class _QuranTabState extends State<QuranTab> {
         ),
         subtitle: meaning == null
             ? Text(
-                quran.forDisplay(ref.sura, ref.aya).text,
+                writing.text(ref.sura, ref.aya),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textDirection: TextDirection.rtl,
-                style: AppThemes.duaTextStyle(tokens, 19),
+                style: writing.style(tokens, 19),
               )
             : Text(
                 meaning.text(index),
@@ -328,11 +331,13 @@ class _QuranTabState extends State<QuranTab> {
 /// so the reader recognises the place by its text.
 class _ContinueCard extends StatelessWidget {
   final Quran quran;
+  final QuranWriting writing;
   final QuranProgress progress;
   final void Function(AyahRef ref) onOpen;
 
   const _ContinueCard({
     required this.quran,
+    required this.writing,
     required this.progress,
     required this.onOpen,
   });
@@ -364,11 +369,12 @@ class _ContinueCard extends StatelessWidget {
                 ),
               ),
               Text(
-                quran.forDisplay(next.sura, next.aya).text,
+                writing.text(next.sura, next.aya),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textDirection: TextDirection.rtl,
-                style: AppThemes.duaTextStyle(tokens, 25)
+                style: writing
+                    .style(tokens, 25)
                     .copyWith(color: tokens.onHeader),
               ),
               Row(

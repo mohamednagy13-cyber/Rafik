@@ -1,7 +1,7 @@
-# Google Play Store Submission Kit — Rafik: Daily, Umrah & Hajj (`v4.3.0+22`)
+# Google Play Store Submission Kit — Rafik: Daily, Umrah & Hajj (`v5.0.0+23`)
 
 - **Application ID:** `com.umrahduas.umrah_duas`
-- **Version:** `4.3.0` (Version Code `22`)
+- **Version:** `5.0.0` (Version Code `23`)
 - **Signed Release Bundle (`.aab`):** `e:\Mobile_app\Umrah\flutter_app\build\app\outputs\bundle\release\app-release.aab`
 - **Live Privacy Policy URL:** `https://umrah-duas-companion.web.app/privacy.html`
 - **Live Web App URL:** `https://umrah-duas-companion.web.app`
@@ -67,52 +67,64 @@
 
 ---
 
-## 5. Release Notes (`v4.3.0+22`) — Ready to Paste (≤ 500 chars each)
+## 5. Release Notes (`v5.0.0+23`) — Ready to Paste (≤ 500 chars each)
 
 ### English (`en-US`)
 ```text
-✨ Rafik (رفيق) v4.3.0 — New Al-Mataf Sunstone Design!
+Rafik 5.0: a new design and much more.
 
-🎨 Redesigned Interface: Calm sunlit Thassos Marble Light & Kaaba Basalt Night themes with a live Haram-teal prayer & Khatma header.
-🕌 Custom 4-Tab Bar: Bespoke Supplication Hands, Mushaf on Rahl, Holy Mosque Guide & Qibla Compass icons.
-🗺️ All-in-One Umrah & Hajj Guide: Vertical step-by-step travel timeline with integrated 7-Lap Counter (Tawaf, Sa'i & Jamarat).
-🔊 Offline Azan (5 Muadhins), Daily Khatma Reminder & Smart Adhkar Widget.
+• Today: prayer times, adhkar and your khatma on one screen
+• Quran: Madinah mushaf pages, IndoPak script, meanings, 10 reciters
+• Prayer tracker and Hijri calendar
+• Free tasbih and Ramadan timetable
+• Door finder for both Holy Mosques, "I'm lost" card, backup
+• Optional GPS lap counting for Tawaf and Sa'i
+• New: Turkish, French, Bengali, Hindi and Malay
 ```
 
 ### Arabic (`ar`)
 ```text
-✨ رفيق (Rafik) v4.3.0 — تصميم «المطاف» الجديد كلياً!
+رفيق 5.0: تصميم جديد ومزايا كثيرة.
 
-🎨 واجهة مطوّرة للنهار والليل: رخام المطاف النهاري وبازلت الكعبة الليلي مع شريط علوي حي لموعد الصلاة القادمة وتقدّم الختمة.
-🕌 شريط سفلي أنيق من 4 تبويبات بأيقونات مرسومة خصيصاً (منها أيقونة المسجد الحرام للدليل).
-🗺️ دمج عدّاد الأشواط (7 أشواط للطواف والسعي والجمرات) داخل دليل العمرة والحج العمودي.
-🔊 الأذان أوفلاين (5 مؤذنين)، تذكير الختمة اليومي، وويدجت الأذكار الذكي.
+• اليوم: المواقيت والأذكار والختمة في شاشة واحدة
+• القرآن: صفحات مصحف المدينة والرسم الهندي والمعاني و10 قراء
+• متابعة الصلوات والتقويم الهجري
+• مسبحة حرة وإمساكية رمضان
+• أبواب الحرمين وبطاقة «ضللت الطريق» ونسخة احتياطية
+• عدّ الأشواط بالـ GPS للطواف والسعي، اختياري
+• لغات جديدة: التركية والفرنسية والبنغالية والهندية والملايوية
 ```
 
 ### Urdu (`ur`)
 ```text
-✨ رفیق (Rafik) v4.3.0 — نیا «المطاف» ڈیزائن!
+رفیق 5.0: نیا ڈیزائن اور بہت کچھ۔
 
-🎨 دن اور رات کے لیے نیا پرسکون انٹرفیس: مطاف ماربل (لائٹ) اور کعبہ بیسالٹ (ڈارک) تھیم، لائیو نماز اور ختمِ قرآن ہیڈر کے ساتھ۔
-🕌 4 خوبصورت کسٹم نیویگیشن آئیکونز (گائیڈ کے لیے مسجدِ حرام آئیکون)۔
-🗺️ 7 چکر کاؤنٹر (طواف، سعی اور جمرات) اب عمرہ و حج گائیڈ کے اندر ضم کر دیا گیا ہے۔
-🔊 5 مؤذنین کی آف لائن اذان، روزانہ ختم یاد دہانی اور اسمارٹ اذکار ویجیٹ۔
+• آج: نماز کے اوقات، اذکار اور ختم ایک ہی اسکرین پر
+• قرآن: مدینہ مصحف کے صفحات، انڈو پاک رسم الخط، ترجمہ، 10 قاری
+• نمازوں کا ریکارڈ اور ہجری کیلنڈر
+• تسبیح اور رمضان کا ٹائم ٹیبل
+• حرمین کے دروازے، گم ہونے کا کارڈ اور بیک اپ
+• طواف اور سعی کے چکر GPS سے گننا، اختیاری
+• نئی زبانیں: ترکی، فرانسیسی، بنگالی، ہندی، ملائی
 ```
 
 ### Indonesian (`id`)
 ```text
-✨ Rafik (رفيق) v4.3.0 — Desain Baru Al-Mataf Sunstone!
+Rafik 5.0: desain baru dan banyak lagi.
 
-🎨 Tampilan Baru Siang & Malam: Tema Marmer Thassos (Terang) & Basalt Ka'bah (Gelap) dengan header waktu salat & progres Khatam langsung.
-🕌 4 Tab Navigasi Kustom: Ikon khusus Tangan Doa, Mushaf di Rekal, Masjidil Haram (Panduan) & Kompas Kiblat.
-🗺️ Penghitung 7 Putaran (Tawaf, Sa'i & Jamarat) kini terintegrasi langsung di dalam Panduan Umrah & Haji vertikal.
-🔊 Azan Offline (5 Muazin), Pengingat Khatam & Widget Zikir Cerdas.
+• Hari ini: waktu salat, zikir, dan khatam di satu layar
+• Al-Qur'an: halaman mushaf Madinah, tulisan IndoPak, terjemahan, 10 qari
+• Catatan salat dan kalender Hijriah
+• Tasbih bebas dan jadwal Ramadan
+• Pencari pintu dua Masjid Suci, kartu "Saya tersesat", cadangan
+• Hitung putaran Tawaf dan Sa'i dengan GPS, opsional
+• Bahasa baru: Turki, Prancis, Bengali, Hindi, Melayu
 ```
 
 ---
 
 ## 6. Upload Steps in Google Play Console
 1. Open [Google Play Console](https://play.google.com/console) → select your app → update Main Store Listing title & descriptions to **Rafik: Daily, Umrah & Hajj**.
-2. Under **Production** (or **Closed testing**) → **Create new release** → upload `flutter_app/build/app/outputs/bundle/release/app-release.aab` (`v4.3.0+22`).
+2. Under **Production** (or **Closed testing**) → **Create new release** → upload `flutter_app/build/app/outputs/bundle/release/app-release.aab` (`v5.0.0+23`).
 3. Paste the localized Release Notes (`en-US`, `ar`, `ur`, `id`) from Section 5 above → **Save & Publish**.
 4. For the Web App, deploy `flutter_app/build/web` via `firebase deploy --only hosting`.

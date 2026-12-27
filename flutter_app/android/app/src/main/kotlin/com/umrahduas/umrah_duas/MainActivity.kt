@@ -118,6 +118,7 @@ class MainActivity : FlutterActivity() {
                     AdhkarAutoplayService.refreshChannelText(applicationContext)
                     AzanPlaybackService.refreshChannelText(applicationContext)
                     PrayerAlarmReceiver.refreshChannelText(applicationContext)
+                    FastingReminderReceiver.refreshChannelText(applicationContext)
                     result.success(true)
                 }
 
@@ -229,6 +230,7 @@ class MainActivity : FlutterActivity() {
                         madhabKey,
                         adjustments,
                     )
+                    WatchSync.send(applicationContext)
                     result.success(true)
                 }
 
@@ -312,6 +314,18 @@ class MainActivity : FlutterActivity() {
                         targetPlace,
                         remainingJuzText,
                         todayDone,
+                    )
+                    result.success(true)
+                }
+
+                "scheduleFastingReminders" -> {
+                    val fasts = call.argument<List<String>>("fasts") ?: emptyList()
+                    if (fasts.isNotEmpty()) requestNotificationPermissionIfNeeded()
+                    FastingReminderReceiver.saveAndSchedule(
+                        applicationContext,
+                        call.argument<Int>("hour") ?: 20,
+                        call.argument<Int>("minute") ?: 0,
+                        fasts,
                     )
                     result.success(true)
                 }

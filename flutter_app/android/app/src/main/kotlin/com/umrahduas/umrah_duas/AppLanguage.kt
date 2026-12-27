@@ -14,7 +14,12 @@ object AppLanguage {
     private const val KEY_CODE = "code"
 
     /** Order matches the rows of card_labels.json: [en, ur, id]. */
-    private val supported = listOf("ar", "en", "ur", "id")
+    private val labelColumns = listOf("en", "ur", "id")
+
+    /** Each has a file in assets/data/lang that translates the English texts. */
+    private val fileLanguages = listOf("tr", "fr", "bn", "hi", "ms")
+
+    private val supported = listOf("ar") + labelColumns + fileLanguages
 
     fun save(context: Context, code: String) {
         if (code !in supported) return
@@ -41,26 +46,47 @@ object AppLanguage {
     @Volatile
     private var cachedTitles: JSONObject? = null
 
+    /** The texts of the last language read from a file, with its code. */
+    @Volatile
+    private var cachedTexts: Pair<String, JSONObject>? = null
+
+    private fun json(context: Context, asset: String, key: String): JSONObject? =
+        try {
+            context.assets
+                .open("flutter_assets/assets/data/$asset")
+                .bufferedReader(Charsets.UTF_8)
+                .use { JSONObject(it.readText()).getJSONObject(key) }
+        } catch (_: Exception) {
+            null
+        }
+
+    /** [english] in the language of [code], or unchanged without a translation. */
+    private fun fromFile(context: Context, code: String, english: String): String {
+        val texts = cachedTexts?.takeIf { it.first == code }?.second
+            ?: json(context, "lang/$code.json", "texts")
+                ?.also { cachedTexts = code to it }
+            ?: return english
+        return texts.optString(english).ifEmpty { english }
+    }
+
     private val numberPrefix = Regex("^([٠-٩0-9]+)\\.\\s*")
     private const val ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
     /** Dua title from the same translation file the app uses; Arabic if absent. */
     fun duaTitle(context: Context, arabic: String): String {
-        val column = supported.indexOf(code(context)) - 1
-        if (column < 0) return arabic
-        val titles = cachedTitles ?: try {
-            context.assets
-                .open("flutter_assets/assets/data/card_labels.json")
-                .bufferedReader(Charsets.UTF_8)
-                .use { JSONObject(it.readText()).getJSONObject("titles") }
-                .also { cachedTitles = it }
-        } catch (_: Exception) {
-            return arabic
-        }
+        val code = code(context)
+        if (code == "ar") return arabic
+        val titles = cachedTitles
+            ?: json(context, "card_labels.json", "titles")?.also { cachedTitles = it }
+            ?: return arabic
         val prefix = numberPrefix.find(arabic)
         val row = titles.optJSONArray(arabic.substring(prefix?.value?.length ?: 0))
             ?: return arabic
-        val translated = row.optString(column).ifEmpty { return arabic }
+        // A file language starts from the English title.
+        val column = labelColumns.indexOf(code).coerceAtLeast(0)
+        val label = row.optString(column).ifEmpty { return arabic }
+        val translated =
+            if (code in fileLanguages) fromFile(context, code, label) else label
         val digits = prefix?.groupValues?.get(1) ?: return translated
         val number = digits.map { d ->
             val i = ARABIC_DIGITS.indexOf(d)

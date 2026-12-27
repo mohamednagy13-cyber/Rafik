@@ -49,6 +49,10 @@ class AppStrings {
       DuaSection.kinship => l10n.kinship,
       DuaSection.friends => l10n.friends,
       DuaSection.ummahDeceased => l10n.ummahDeceased,
+      DuaSection.sleep => l10n.sectionSleep,
+      DuaSection.travel => l10n.sectionTravel,
+      DuaSection.food => l10n.sectionFood,
+      DuaSection.fasting => l10n.sectionFasting,
     };
   }
 

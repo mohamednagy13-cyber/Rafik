@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
+import '../models/dua_about.dart';
 import '../models/dua_card.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import 'dua_about_sheet.dart';
 import 'dua_index_sheet.dart';
+import 'pilgrim_sheet.dart';
 import 'share_card_sheet.dart';
 
 /// Sakina Minimal — Calm, generous-whitespace single-viewport Dua sanctuary card.
@@ -29,6 +32,14 @@ class DuaReadingCard extends StatelessWidget {
     final isFav = controller.isFavorite(card);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final progress = total > 0 ? (index + 1) / total : 1.0;
+    final (note, noteLang) = card.noteIn(
+      guideLang(context.appLang, controller.translationLang),
+    );
+    // New texts only: the older ones have been in the app since before.
+    final draft =
+        card.section.isDaily &&
+        !card.isEmptyPlaceholder &&
+        !card.approvedIn(context.appLang);
 
     return GestureDetector(
       onHorizontalDragEnd: (details) {
@@ -305,21 +316,59 @@ class DuaReadingCard extends StatelessWidget {
                       ),
                     ),
 
-                    // Subtle Single-Line Hint Footer
-                    Container(
-                      padding: const EdgeInsets.only(top: 10),
-                      decoration: BoxDecoration(
-                        border: Border(top: BorderSide(color: tokens.border)),
-                      ),
-                      child: Text(
-                        card.hint,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          height: 1.45,
-                          color: tokens.textSecondary,
+                    // The note in two lines; a touch opens it in full, with
+                    // the source.
+                    Divider(height: 1, color: tokens.border),
+                    InkWell(
+                      borderRadius: BorderRadius.circular(10),
+                      onTap: card.isEmptyPlaceholder
+                          ? null
+                          : () => showPilgrimSheet(
+                              context,
+                              DuaAboutSheet(controller: controller, card: card),
+                            ),
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 10, bottom: 2),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  if (draft && DuaAbout.showDrafts)
+                                    Text(
+                                      context.l10n.guidanceDraft,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                        color: tokens.danger,
+                                      ),
+                                    ),
+                                  Text(
+                                    note,
+                                    textAlign: TextAlign.center,
+                                    textDirection: noteLang.direction,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      height: 1.5,
+                                      color: tokens.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (!card.isEmptyPlaceholder) ...[
+                              const SizedBox(width: 8),
+                              Icon(
+                                Icons.info_outline_rounded,
+                                semanticLabel: context.l10n.duaAbout,
+                                size: 19,
+                                color: tokens.emerald,
+                              ),
+                            ],
+                          ],
                         ),
                       ),
                     ),
@@ -339,38 +388,51 @@ class DuaReadingCard extends StatelessWidget {
                   builder: (_) => DuaIndexSheet(controller: controller),
                 );
               },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 12,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      context.l10n.positionOfTotal(index + 1, total),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: tokens.textSecondary,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    children: [
+                      Text(
+                        context.l10n.positionOfTotal(index + 1, total),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.textSecondary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    SizedBox(
-                      width: 110,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(99),
-                        child: LinearProgressIndicator(
-                          value: progress,
-                          minHeight: 4,
-                          backgroundColor: tokens.surfaceElevated,
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            tokens.emerald,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(99),
+                          child: LinearProgressIndicator(
+                            value: progress,
+                            minHeight: 4,
+                            backgroundColor: tokens.surfaceElevated,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              tokens.emerald,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 12),
+                      Icon(
+                        Icons.format_list_bulleted_rounded,
+                        size: 18,
+                        color: tokens.emerald,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        context.l10n.duaList,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: tokens.emerald,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -502,12 +564,14 @@ class _TasbihPill extends StatelessWidget {
                 color: completed ? Colors.white : tokens.onEmeraldSurface,
               ),
               const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w800,
-                  color: completed ? Colors.white : tokens.onEmeraldSurface,
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                    color: completed ? Colors.white : tokens.onEmeraldSurface,
+                  ),
                 ),
               ),
             ],

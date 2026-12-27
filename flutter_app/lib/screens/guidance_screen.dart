@@ -4,6 +4,7 @@ import '../l10n/app_lang.dart';
 import '../models/guidance.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../widgets/draft_notice.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/rite_drawing.dart';
 import 'doors_sheet.dart';
@@ -63,7 +64,7 @@ class GuidanceScreen extends StatelessWidget {
     return _GuidancePage(
       title: context.l10n.guidanceTitle,
       children: [
-        if (topics.any((t) => !t.reviewedIn(lang))) const _DraftNotice(),
+        if (topics.any((t) => !t.reviewedIn(lang))) const DraftNotice(),
         for (final (i, topic) in topics.indexed) ...[
           if (i > 0) Divider(height: 1, color: tokens.border),
           InkWell(
@@ -135,7 +136,7 @@ class GuidanceTopicScreen extends StatelessWidget {
     return _GuidancePage(
       title: topic.title.of(lang),
       children: [
-        if (!topic.reviewedIn(lang)) const _DraftNotice(),
+        if (!topic.reviewedIn(lang)) const DraftNotice(),
         for (final section in topic.sections) ...[
           _heading(tokens, section.title.of(lang)),
           if (section.drawing case final drawing?) ...[
@@ -357,46 +358,6 @@ class _GuidanceRow extends StatelessWidget {
         ],
       ),
       style: TextStyle(fontSize: 15, height: 1.6, color: tokens.textPrimary),
-    );
-  }
-}
-
-class _DraftNotice extends StatelessWidget {
-  const _DraftNotice();
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    final l10n = context.l10n;
-    return Container(
-      margin: const EdgeInsets.only(top: 14, bottom: 6),
-      padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
-        color: tokens.dangerSurface,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.guidanceDraft,
-            style: TextStyle(
-              fontSize: 14.5,
-              fontWeight: FontWeight.w800,
-              color: tokens.danger,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            l10n.guidanceDraftBody,
-            style: TextStyle(
-              fontSize: 13.5,
-              height: 1.5,
-              color: tokens.textPrimary,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

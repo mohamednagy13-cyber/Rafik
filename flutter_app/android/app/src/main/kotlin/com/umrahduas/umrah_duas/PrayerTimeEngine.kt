@@ -111,11 +111,16 @@ object PrayerTimeEngine {
         val epochMillis: LongArray,
     )
 
+    /** The prayer city keeps the device's own clock rather than a fixed offset. */
+    fun usesDeviceTimeZone(context: Context): Boolean =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getBoolean("use_device_tz", false)
+
     fun loadConfig(context: Context): LocationConfig {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val lat = prefs.getFloat("lat", 21.4225f).toDouble()
         val lng = prefs.getFloat("lng", 39.8262f).toDouble()
-        val useDeviceTz = prefs.getBoolean("use_device_tz", false)
+        val useDeviceTz = usesDeviceTimeZone(context)
         val deviceTzHours = TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 3600000.0
         val tz = if (useDeviceTz) deviceTzHours else prefs.getFloat("utc_offset", 3.0f).toDouble()
         val text = AppLanguage.localized(context)

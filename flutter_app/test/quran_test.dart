@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/models/quran_edition.dart';
+import 'package:umrah_duas/models/quran_writing.dart';
 import 'package:umrah_duas/screens/quran_reader.dart';
 import 'package:umrah_duas/screens/quran_tab.dart';
 import 'package:umrah_duas/state/quran_library.dart';
@@ -52,6 +53,11 @@ void main() {
         QuranEdition.saheeh: 'there is no deity except Him, the Ever-Living',
         QuranEdition.junagarhi: 'اللہ تعالیٰ ہی معبود برحق ہے',
         QuranEdition.kemenag: 'Yang Mahahidup, Yang terus menerus mengurus',
+        QuranEdition.ozek: "Allah, O'ndan başka ilâh yoktur",
+        QuranEdition.maach: 'Il n’est de divinité digne d’être adorée que Lui',
+        QuranEdition.rowwad: 'তিনি ছাড়া কোনো সত্য ইলাহ নেই। তিনি চিরঞ্জীব',
+        QuranEdition.omari: 'उसके सिवा कोई पूज्य नहीं। (वह) जीवित है',
+        QuranEdition.basmeih: 'tiada Tuhan (yang berhak disembah) melainkan Dia',
         QuranEdition.muyassar: 'الله الذي لا يستحق الألوهية والعبودية إلا هو',
       };
       for (final edition in QuranEdition.values) {
@@ -59,7 +65,8 @@ void main() {
           edition,
           _read('assets/data/quran/editions/${edition.key}.json'),
         );
-        expect(text.version, matches(RegExp(r'^\d+\.\d+\.\d+$')));
+        // Tanzil dates its texts, QuranEnc numbers them.
+        expect(text.version, matches(RegExp(r'^\d+[.-]\d+[.-]\d+$')));
         for (var i = 0; i < Quran.ayahTotal; i++) {
           expect(text.text(i).trim(), isNotEmpty, reason: '$edition $i');
         }
@@ -69,6 +76,35 @@ void main() {
       }
     });
 
+    test('has the same letters in the IndoPak script', () {
+      final writing = IndoPakWriting(
+        quran,
+        IndoPakText.parse(_read('assets/data/quran/quran-indopak.txt')),
+      );
+      // Consonants only: the scripts write long vowels and hamza differently.
+      String bare(String text) => Quran.normalize(text)
+          .replaceAll(RegExp('[^\u0621-\u064A]'), '')
+          .replaceAll(RegExp('[اءوي]'), '');
+      for (var i = 0; i < Quran.ayahTotal; i++) {
+        final ref = quran.ref(i);
+        final text = writing.text(ref.sura, ref.aya);
+        expect(text, isNot(contains(RegExp('[۝٠-٩]'))), reason: '$ref');
+        // Two words in this print and one in the other.
+        if (ref == const AyahRef(72, 16)) continue;
+        expect(
+          bare(text),
+          bare(quran.forDisplay(ref.sura, ref.aya).text),
+          reason: '$ref',
+        );
+      }
+      expect(writing.basmala(1), isNull);
+      expect(writing.basmala(2), writing.text(1, 1));
+      expect(writing.basmala(9), isNull);
+      // Numbered as in the rest of the app, with the pause sign on top.
+      expect(writing.sign(1, 1), '\u00A0۝١');
+      expect(writing.sign(1, 2), '\u00A0۝٢ۙ');
+    });
+
     test('finds a meaning typed in plain letters', () {
       expect(
         QuranEditionText.fold('Allāh, [All-]Ẓāhir[12]'),
@@ -76,6 +112,11 @@ void main() {
       );
       // The Urdu file joins these two letters into one character.
       expect(QuranEditionText.fold('وا\uFEFB'), 'والا');
+      expect(QuranEditionText.fold('İlâh, şefaat, ışık'), 'ilah, sefaat, isik');
+      expect(QuranEditionText.fold('Le Très Élevé'), 'le tres eleve');
+      // A dot below is one letter with it, or a sign of its own.
+      expect(QuranEditionText.fold('क़ुरआन'), QuranEditionText.fold('\u0958ुरआन'));
+      expect(QuranEditionText.fold('ছাড়া'), QuranEditionText.fold('ছা\u09DCা'));
     });
 
     test('is shipped unchanged, with the Tanzil notice', () {
@@ -208,8 +249,11 @@ void main() {
           .replaceAll(RegExp('[^ء-ي ]'), ' ')
           .replaceAll(RegExp(r'\s+'), ' ')
           .trim();
-      final duas =
-          jsonDecode(_read('assets/data/duas.json')) as Map<String, dynamic>;
+      final duas = {
+        for (final name in ['duas', 'daily_duas'])
+          ...jsonDecode(_read('assets/data/$name.json'))
+              as Map<String, dynamic>,
+      };
       final differ = <String>{};
       var cards = 0;
       duas.forEach((section, list) {
@@ -221,8 +265,14 @@ void main() {
           cards++;
           final from = card['startAyah'] as int;
           final end = card['endAyah'];
+          final last = end is int && end > 0 ? end : from;
+          final uthmani = [
+            for (var a = from; a <= last; a++) quran.text(sura, a),
+          ].join(' ۝ ');
+          // Copied from the mushaf, marks and all.
+          if (card['dua'] == '﴿$uthmani﴾') continue;
           final mushaf = letters(
-            quran.plainRange(sura, from, end is int && end > 0 ? end : from),
+            quran.plainRange(sura, from, last),
           );
           final dua = card['dua'] as String;
           final quoted = [
@@ -241,7 +291,7 @@ void main() {
       });
       expect(
         cards,
-        93,
+        99,
         reason: 'duas with a surahNum; update when duas are added or removed',
       );
       // quran-38 (Maryam 19:4-5) leaves out part of ayah 5 and has وَهَبْ
@@ -342,15 +392,15 @@ void main() {
       await library.load();
       expect(library.editionFor(AppLang.en), QuranEdition.saheeh);
       expect(library.editionFor(AppLang.ar), QuranEdition.muyassar);
-      expect(library.continuousFor(AppLang.ar), isTrue);
-      expect(library.continuousFor(AppLang.ur), isFalse);
+      expect(library.viewFor(AppLang.ar), QuranView.pages);
+      expect(library.viewFor(AppLang.ur), QuranView.ayat);
 
       await library.setEdition(QuranEdition.kemenag);
-      await library.setContinuous(true);
+      await library.setView(QuranView.continuous);
       final again = QuranLibrary();
       await again.load();
       expect(again.editionFor(AppLang.en), QuranEdition.kemenag);
-      expect(again.continuousFor(AppLang.en), isTrue);
+      expect(again.viewFor(AppLang.en), QuranView.continuous);
       await again.setEdition(null);
       expect(again.editionFor(AppLang.en), isNull);
     });
@@ -358,6 +408,45 @@ void main() {
 
   group('screens', () {
     final l10n = AppLang.en.l10n;
+
+    testWidgets('the IndoPak script is kept and fits a narrow phone', (
+      tester,
+    ) async {
+      await tester.runAsync(Quran.load);
+      await tester.runAsync(() => QuranEditionText.load(QuranEdition.junagarhi));
+      final c = await startController(tester, {'umrah_app_lang': 'ur'});
+      await showScreen(
+        tester,
+        c,
+        () => QuranReader(controller: c, quran: quran, sura: 2, startAya: 255),
+        lang: AppLang.ur,
+        size: const Size(320, 640),
+      );
+      final t = AppLang.ur.l10n;
+      await tester.tap(find.byTooltip(t.readerOptions));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.scriptIndopak));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
+      await tester.pumpAndSettle();
+      expect(c.quranLibrary.script, QuranScript.indopak);
+      expect(find.text(t.indopakSource), findsOneWidget);
+      await tester.tap(find.byTooltip(t.close));
+      await tester.pumpAndSettle();
+      final throne = c.quranLibrary.writing(quran).text(2, 255);
+      expect(find.textContaining(throne, findRichText: true), findsOneWidget);
+
+      await c.quranLibrary.setView(QuranView.continuous);
+      await tester.pumpAndSettle();
+      expect(find.textContaining(throne, findRichText: true), findsOneWidget);
+
+      final again = QuranLibrary();
+      await tester.runAsync(again.load);
+      expect(again.script, QuranScript.indopak);
+      await tester.pumpWidget(const SizedBox());
+      again.dispose();
+    });
 
     // A layout overflow throws and fails the test.
     for (final lang in AppLang.values) {
@@ -370,7 +459,7 @@ void main() {
         );
         final c = await startController(tester, {'umrah_app_lang': lang.code});
         // The same view in every language here; the continuous one is below.
-        await c.quranLibrary.setContinuous(false);
+        await c.quranLibrary.setView(QuranView.ayat);
         final t = lang.l10n;
         // The space left between the app's top bar and bottom navigation.
         await showScreen(

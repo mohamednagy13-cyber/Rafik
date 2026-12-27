@@ -212,7 +212,7 @@ void main() {
   testWidgets('Today asks for a location until there is one', (tester) async {
     final c = await startController(tester);
     await showScreen(tester, c, () => HomeScreen(controller: c),
-        inScaffold: false);
+        inScaffold: false, size: const Size(360, 1200));
     final l10n = AppLang.en.l10n;
     expect(find.text(l10n.setLocationHint), findsOneWidget);
     expect(find.text(l10n.nearTheKaaba), findsNothing);

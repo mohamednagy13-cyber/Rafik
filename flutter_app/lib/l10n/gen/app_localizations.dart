@@ -6,8 +6,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
 import 'app_localizations_id.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_tr.dart';
 import 'app_localizations_ur.dart';
 
 // ignore_for_file: type=lint
@@ -94,8 +99,13 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('bn'),
     Locale('en'),
+    Locale('fr'),
+    Locale('hi'),
     Locale('id'),
+    Locale('ms'),
+    Locale('tr'),
     Locale('ur'),
   ];
 
@@ -153,6 +163,144 @@ abstract class AppLocalizations {
   /// **'Counted Lap {before} of 7'**
   String countedLapOf7(Object before);
 
+  /// No description provided for @gpsLapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Count laps with GPS'**
+  String get gpsLapTitle;
+
+  /// No description provided for @gpsLapOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Tapping always works.'**
+  String get gpsLapOptional;
+
+  /// No description provided for @gpsLapHowTawaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on when you are in line with the Black Stone. The phone vibrates each time it counts a lap.'**
+  String get gpsLapHowTawaf;
+
+  /// No description provided for @gpsLapHowSai.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on at Safa, or at the end where your next lap begins. The phone vibrates each time it counts a lap.'**
+  String get gpsLapHowSai;
+
+  /// No description provided for @gpsLapLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS can be tens of metres off inside the Haram and may miss a lap or get one wrong. Keep your own count too.'**
+  String get gpsLapLimit;
+
+  /// No description provided for @gpsLapSeventh.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirm the seventh lap yourself.'**
+  String get gpsLapSeventh;
+
+  /// No description provided for @gpsLapScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open and the screen on. Your location stays on this phone.'**
+  String get gpsLapScreenOn;
+
+  /// No description provided for @gpsLapTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on GPS counting'**
+  String get gpsLapTurnOn;
+
+  /// No description provided for @gpsLapNoSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a good GPS signal. Tap each lap for now.'**
+  String get gpsLapNoSignal;
+
+  /// No description provided for @gpsLapAwayTawaf.
+  ///
+  /// In en, this message translates to:
+  /// **'You are too far from the Kaaba for GPS counting.'**
+  String get gpsLapAwayTawaf;
+
+  /// No description provided for @gpsLapAwaySai.
+  ///
+  /// In en, this message translates to:
+  /// **'You are too far from Safa and Marwah for GPS counting.'**
+  String get gpsLapAwaySai;
+
+  /// No description provided for @gpsLapWaitTawaf.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counting begins in line with the Black Stone.'**
+  String get gpsLapWaitTawaf;
+
+  /// No description provided for @gpsLapWaitSafa.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counting begins at Safa.'**
+  String get gpsLapWaitSafa;
+
+  /// No description provided for @gpsLapWaitMarwah.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counting begins at Marwah.'**
+  String get gpsLapWaitMarwah;
+
+  /// No description provided for @gpsLapFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS is following lap {lap}.'**
+  String gpsLapFollowing(int lap);
+
+  /// No description provided for @gpsLapCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counted lap {lap}. If that is wrong, undo it.'**
+  String gpsLapCounted(int lap);
+
+  /// No description provided for @gpsLapUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS is not sure about this lap. Tap when you finish it.'**
+  String get gpsLapUnsure;
+
+  /// No description provided for @gpsLapConfirmLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Lap 7 looks finished. Tap once you have completed it.'**
+  String get gpsLapConfirmLast;
+
+  /// No description provided for @gpsLapLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off. Turn it on, or keep tapping.'**
+  String get gpsLapLocationOff;
+
+  /// No description provided for @gpsLapDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is not allowed for this app. Keep tapping.'**
+  String get gpsLapDenied;
+
+  /// No description provided for @gpsLapUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS cannot be read right now. Keep tapping.'**
+  String get gpsLapUnavailable;
+
+  /// No description provided for @gpsLapAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS has just counted lap {lap}.'**
+  String gpsLapAlready(int lap);
+
+  /// No description provided for @gpsLapCountAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Count another'**
+  String get gpsLapCountAnyway;
+
   /// No description provided for @undo.
   ///
   /// In en, this message translates to:
@@ -207,12 +355,6 @@ abstract class AppLocalizations {
   /// **'Favorites'**
   String get favorites;
 
-  /// No description provided for @off.
-  ///
-  /// In en, this message translates to:
-  /// **'OFF'**
-  String get off;
-
   /// No description provided for @translation.
   ///
   /// In en, this message translates to:
@@ -248,12 +390,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Qibla'**
   String get qibla;
-
-  /// No description provided for @chooseDuaSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose Dua Section ({count})'**
-  String chooseDuaSection(int count);
 
   /// No description provided for @search.
   ///
@@ -705,11 +841,11 @@ abstract class AppLocalizations {
   /// **'Translit'**
   String get translit;
 
-  /// No description provided for @quranSourcesSaheehInternationalEn.
+  /// No description provided for @quranTranslationSource.
   ///
   /// In en, this message translates to:
-  /// **'Quran sources: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)'**
-  String get quranSourcesSaheehInternationalEn;
+  /// **'Quran translation: {source}'**
+  String quranTranslationSource(String source);
 
   /// No description provided for @autoSystem.
   ///
@@ -720,7 +856,7 @@ abstract class AppLocalizations {
   /// No description provided for @adhkarRemindersAndroidWidget.
   ///
   /// In en, this message translates to:
-  /// **'Adhkar Reminders & Android Widget'**
+  /// **'Adhkar Reminders & Widget'**
   String get adhkarRemindersAndroidWidget;
 
   /// No description provided for @n100OfflineOnDeviceReminders.
@@ -2011,18 +2147,6 @@ abstract class AppLocalizations {
   /// **'Ayah copied'**
   String get ayahCopied;
 
-  /// No description provided for @saveSuraAudio.
-  ///
-  /// In en, this message translates to:
-  /// **'Save this surah\'s audio'**
-  String get saveSuraAudio;
-
-  /// No description provided for @suraAudioSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio saved: works without internet'**
-  String get suraAudioSaved;
-
   /// No description provided for @saveAudioFailed.
   ///
   /// In en, this message translates to:
@@ -2050,7 +2174,7 @@ abstract class AppLocalizations {
   /// No description provided for @quranSource.
   ///
   /// In en, this message translates to:
-  /// **'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).'**
+  /// **'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged.'**
   String get quranSource;
 
   /// No description provided for @readerOptions.
@@ -2058,6 +2182,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reading options'**
   String get readerOptions;
+
+  /// No description provided for @viewPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf'**
+  String get viewPages;
+
+  /// No description provided for @viewPagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The pages of the Madinah mushaf, line for line. Touch an ayah for its meaning. Text size applies to the other two views.'**
+  String get viewPagesHint;
+
+  /// No description provided for @goToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page'**
+  String get goToPage;
+
+  /// No description provided for @openPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openPage;
+
+  /// No description provided for @reciters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciters'**
+  String get reciters;
+
+  /// No description provided for @recitationNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'This ayah is not saved for this reciter. Connect to the internet, or save the surah first.'**
+  String get recitationNeedsInternet;
+
+  /// No description provided for @saveThisSura.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {name}'**
+  String saveThisSura(String name);
+
+  /// No description provided for @saveWholeQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the whole Quran'**
+  String get saveWholeQuran;
+
+  /// No description provided for @saveWholeQuranConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole Quran by {reciter} takes about {size}. Wi-Fi is best. Keep Rafik open while it saves; if it stops, it goes on from there next time.'**
+  String saveWholeQuranConfirm(String reciter, String size);
+
+  /// No description provided for @startSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get startSaving;
+
+  /// No description provided for @stopSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopSaving;
+
+  /// No description provided for @savingAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving {done} of {total} ayat'**
+  String savingAyat(int done, int total);
+
+  /// No description provided for @suraSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is saved'**
+  String suraSaved(String name);
+
+  /// No description provided for @surasSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Plays over the internet} =1{1 surah saved} other{{count} surahs saved}}'**
+  String surasSaved(int count);
+
+  /// No description provided for @wholeQuranSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran saved'**
+  String get wholeQuranSaved;
+
+  /// No description provided for @deleteAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved audio'**
+  String get deleteAudio;
+
+  /// No description provided for @deleteAudioConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the saved recitation of {reciter} from this phone?'**
+  String deleteAudioConfirm(String reciter);
+
+  /// No description provided for @recitersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitations: everyayah.com. A saved surah plays without internet.'**
+  String get recitersNote;
+
+  /// No description provided for @mushafSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages: Madinah mushaf, 1441 AH print. Text and font: DigitalKhatt.'**
+  String get mushafSource;
 
   /// No description provided for @viewContinuous.
   ///
@@ -2070,6 +2308,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ayah by ayah'**
   String get viewByAyah;
+
+  /// No description provided for @quranScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get quranScript;
+
+  /// No description provided for @scriptUthmani.
+  ///
+  /// In en, this message translates to:
+  /// **'Uthmani'**
+  String get scriptUthmani;
+
+  /// No description provided for @scriptIndopak.
+  ///
+  /// In en, this message translates to:
+  /// **'IndoPak'**
+  String get scriptIndopak;
+
+  /// No description provided for @indopakSource.
+  ///
+  /// In en, this message translates to:
+  /// **'IndoPak text and font: DigitalKhatt.'**
+  String get indopakSource;
 
   /// No description provided for @meaning.
   ///
@@ -2098,8 +2360,8 @@ abstract class AppLocalizations {
   /// No description provided for @editionSource.
   ///
   /// In en, this message translates to:
-  /// **'{title}. From QuranEnc.com, version {version}, unchanged.'**
-  String editionSource(String title, String version);
+  /// **'{title}. From {site}, version {version}, unchanged.'**
+  String editionSource(String title, String site, String version);
 
   /// No description provided for @pageN.
   ///
@@ -2406,6 +2668,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playing Azan test… tap Stop in the notification to silence.'**
   String get azanTestStarted;
+
+  /// No description provided for @azanTestStartedIphone.
+  ///
+  /// In en, this message translates to:
+  /// **'The azan alert comes in 5 seconds. Lock your phone to try it as it will be.'**
+  String get azanTestStartedIphone;
+
+  /// No description provided for @azanIphoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.'**
+  String get azanIphoneNote;
+
+  /// No description provided for @trackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My prayers'**
+  String get trackerTitle;
+
+  /// No description provided for @trackerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch a prayer once you have prayed it'**
+  String get trackerHint;
+
+  /// No description provided for @trackerPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept only on this phone.'**
+  String get trackerPrivate;
+
+  /// No description provided for @trackerPrayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayed'**
+  String get trackerPrayed;
+
+  /// No description provided for @trackerMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get trackerMissed;
+
+  /// No description provided for @trackerNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet time'**
+  String get trackerNotYet;
+
+  /// No description provided for @trackerNotRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not required'**
+  String get trackerNotRequired;
+
+  /// No description provided for @trackerNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get trackerNotMarked;
+
+  /// No description provided for @trackerDayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer is not required of me on this day'**
+  String get trackerDayOff;
+
+  /// No description provided for @trackerDayOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example during menstruation. The rest of the day\'s prayers are not added to make up.'**
+  String get trackerDayOffHint;
+
+  /// No description provided for @trackerPreviousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get trackerPreviousWeek;
+
+  /// No description provided for @trackerNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get trackerNextWeek;
+
+  /// No description provided for @qadaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers to make up'**
+  String get qadaTitle;
+
+  /// No description provided for @qadaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing now. A prayer you mark as missed is added here.'**
+  String get qadaEmpty;
+
+  /// No description provided for @qadaMadeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Made up one'**
+  String get qadaMadeUp;
+
+  /// No description provided for @qadaAddPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a period'**
+  String get qadaAddPeriod;
+
+  /// No description provided for @qadaAddPeriodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days? Each day adds one of each of the five prayers. A Hijri year has about 354 days.'**
+  String get qadaAddPeriodHint;
+
+  /// No description provided for @qadaCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the number'**
+  String get qadaCorrect;
+
+  /// No description provided for @qadaAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholars differ on making up the prayers of a long period. Ask a scholar about your own case.'**
+  String get qadaAdvice;
+
+  /// No description provided for @hijriCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri calendar'**
+  String get hijriCalendar;
+
+  /// No description provided for @calendarToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// No description provided for @calendarPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPreviousMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended fast'**
+  String get calendarFast;
+
+  /// No description provided for @calendarOccasion.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion'**
+  String get calendarOccasion;
+
+  /// No description provided for @calendarComingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get calendarComingUp;
+
+  /// No description provided for @calendarTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get calendarTomorrow;
+
+  /// No description provided for @calendarInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{In {n} day} other{In {n} days}}'**
+  String calendarInDays(int n);
+
+  /// No description provided for @calendarCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the Hijri date'**
+  String get calendarCorrection;
+
+  /// No description provided for @calendarDayForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the date one day on'**
+  String get calendarDayForward;
+
+  /// No description provided for @calendarDayBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the date one day back'**
+  String get calendarDayBack;
+
+  /// No description provided for @sourceMuslim.
+  ///
+  /// In en, this message translates to:
+  /// **'Sahih Muslim {n}'**
+  String sourceMuslim(int n);
+
+  /// No description provided for @sourceBukhari.
+  ///
+  /// In en, this message translates to:
+  /// **'Sahih al-Bukhari {n}'**
+  String sourceBukhari(int n);
+
+  /// No description provided for @sourceTirmidhi.
+  ///
+  /// In en, this message translates to:
+  /// **'Jami\' at-Tirmidhi {n}'**
+  String sourceTirmidhi(int n);
+
+  /// No description provided for @dayNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri new year'**
+  String get dayNewYear;
+
+  /// No description provided for @dayNewYearNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The first day of the Hijri year.'**
+  String get dayNewYearNote;
+
+  /// No description provided for @dayTasua.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasu\'a'**
+  String get dayTasua;
+
+  /// No description provided for @dayTasuaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet ﷺ intended to fast the 9th in the year to come.'**
+  String get dayTasuaNote;
+
+  /// No description provided for @dayAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashura'**
+  String get dayAshura;
+
+  /// No description provided for @dayAshuraNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting it is hoped to wipe out the sins of the year before.'**
+  String get dayAshuraNote;
+
+  /// No description provided for @dayRamadanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The month of fasting.'**
+  String get dayRamadanNote;
+
+  /// No description provided for @dayLastTen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last ten nights of Ramadan'**
+  String get dayLastTen;
+
+  /// No description provided for @dayLastTenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Night of Qadr is sought in them. The first begins on the evening of the 20th.'**
+  String get dayLastTenNote;
+
+  /// No description provided for @dayEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get dayEidFitr;
+
+  /// No description provided for @dayEidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting is not allowed on the day of Eid.'**
+  String get dayEidNote;
+
+  /// No description provided for @daySixShawwal.
+  ///
+  /// In en, this message translates to:
+  /// **'Six days of Shawwal'**
+  String get daySixShawwal;
+
+  /// No description provided for @daySixShawwalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever fasts Ramadan and follows it with six days of Shawwal is as if they fasted always. They need not be in a row.'**
+  String get daySixShawwalNote;
+
+  /// No description provided for @dayDhulHijjah.
+  ///
+  /// In en, this message translates to:
+  /// **'First ten days of Dhu al-Hijjah'**
+  String get dayDhulHijjah;
+
+  /// No description provided for @dayDhulHijjahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Good deeds in them are better than on any other days.'**
+  String get dayDhulHijjahNote;
+
+  /// No description provided for @dayTarwiyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Tarwiyah'**
+  String get dayTarwiyah;
+
+  /// No description provided for @dayTarwiyahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilgrims go to Mina.'**
+  String get dayTarwiyahNote;
+
+  /// No description provided for @dayArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Arafah'**
+  String get dayArafah;
+
+  /// No description provided for @dayArafahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting it is hoped to wipe out the sins of the year before and the year after. The Prophet ﷺ did not fast it while standing at Arafah.'**
+  String get dayArafahNote;
+
+  /// No description provided for @dayEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get dayEidAdha;
+
+  /// No description provided for @dayTashriq.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of Tashriq'**
+  String get dayTashriq;
+
+  /// No description provided for @dayTashriqNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of eating and drinking. Only a pilgrim who has no sacrificial animal may fast them.'**
+  String get dayTashriqNote;
+
+  /// No description provided for @fastWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Mondays and Thursdays'**
+  String get fastWeekly;
+
+  /// No description provided for @fastWeeklyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet ﷺ used to seek out fasting on Mondays and Thursdays.'**
+  String get fastWeeklyNote;
+
+  /// No description provided for @fastWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White days'**
+  String get fastWhite;
+
+  /// No description provided for @fastWhiteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The 13th, 14th and 15th of the Hijri month.'**
+  String get fastWhiteNote;
+
+  /// No description provided for @fastSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Arafah, Ashura and Shawwal'**
+  String get fastSpecial;
+
+  /// No description provided for @fastSpecialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Before Arafah, Tasu\'a and Ashura, and on the evening of Eid al-Fitr for the six days.'**
+  String get fastSpecialNote;
+
+  /// No description provided for @fastReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting reminders'**
+  String get fastReminders;
+
+  /// No description provided for @fastRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the evening before, so you can intend the fast and plan suhoor.'**
+  String get fastRemindersHint;
+
+  /// No description provided for @fastRemindersPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders arrive in the Android app.'**
+  String get fastRemindersPhone;
+
+  /// No description provided for @fastReminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get fastReminderTime;
 
   /// No description provided for @khatmaDailyReminder.
   ///
@@ -3114,6 +3784,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Touch the drawing to see the walk again'**
   String get drawingReplay;
+
+  /// No description provided for @sectionSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get sectionSleep;
+
+  /// No description provided for @sectionTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get sectionTravel;
+
+  /// No description provided for @sectionFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get sectionFood;
+
+  /// No description provided for @sectionFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor & iftar'**
+  String get sectionFasting;
+
+  /// No description provided for @duaMomentSuhoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor time'**
+  String get duaMomentSuhoor;
+
+  /// No description provided for @duaMomentIftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaking the fast'**
+  String get duaMomentIftar;
+
+  /// No description provided for @duaMomentSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you sleep'**
+  String get duaMomentSleep;
+
+  /// No description provided for @duaDailyAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily adhkar'**
+  String get duaDailyAdhkar;
+
+  /// No description provided for @duaTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Through your day'**
+  String get duaTimes;
+
+  /// No description provided for @duaGroupWorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Umrah, Quran and Sunnah'**
+  String get duaGroupWorship;
+
+  /// No description provided for @duaGroupPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Pray for others'**
+  String get duaGroupPeople;
+
+  /// No description provided for @duaCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 dua} other{{n} duas}}'**
+  String duaCount(int n);
+
+  /// No description provided for @duaContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you stopped'**
+  String get duaContinue;
+
+  /// No description provided for @duaAllSections.
+  ///
+  /// In en, this message translates to:
+  /// **'All duas'**
+  String get duaAllSections;
+
+  /// No description provided for @duaList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get duaList;
+
+  /// No description provided for @duaAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this dua'**
+  String get duaAbout;
+
+  /// No description provided for @duaAboutSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get duaAboutSource;
+
+  /// No description provided for @duaWasiyyaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas that family and friends asked you to make'**
+  String get duaWasiyyaHint;
+
+  /// No description provided for @duaRamadanLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas for suhoor and iftar'**
+  String get duaRamadanLink;
+
+  /// No description provided for @sourceAdapted.
+  ///
+  /// In en, this message translates to:
+  /// **'Adapted'**
+  String get sourceAdapted;
+
+  /// No description provided for @sourceWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'weak chain'**
+  String get sourceWeak;
 }
 
 class _AppLocalizationsDelegate
@@ -3126,8 +3922,17 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'id', 'ur'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'en',
+    'fr',
+    'hi',
+    'id',
+    'ms',
+    'tr',
+    'ur',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3138,10 +3943,20 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
     case 'en':
       return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
     case 'id':
       return AppLocalizationsId();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'tr':
+      return AppLocalizationsTr();
     case 'ur':
       return AppLocalizationsUr();
   }

@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 import 'compass_service.dart';
@@ -122,4 +124,37 @@ class MobileCompassBackend implements CompassBackend {
   }
 }
 
-CompassBackend createPlatformCompassBackend() => MobileCompassBackend();
+/// The iPhone's own compass. The raw magnetometer that [MobileCompassBackend]
+/// reads is not corrected on iOS for the magnetism of the phone itself.
+class IPhoneCompassBackend implements CompassBackend {
+  static const _channel = EventChannel('com.umrahduas/heading');
+
+  final StreamController<double> _controller =
+      StreamController<double>.broadcast();
+  StreamSubscription<dynamic>? _sub;
+
+  @override
+  Stream<double> get headingStream => _controller.stream;
+
+  @override
+  Future<bool> start() async {
+    stop();
+    _sub = _channel.receiveBroadcastStream().listen(
+      (heading) => _controller.add((heading as num).toDouble()),
+      // No compass in this device: the screen shows the bearing instead.
+      onError: (_) {},
+    );
+    return true;
+  }
+
+  @override
+  void stop() {
+    _sub?.cancel();
+    _sub = null;
+  }
+}
+
+CompassBackend createPlatformCompassBackend() =>
+    defaultTargetPlatform == TargetPlatform.iOS
+        ? IPhoneCompassBackend()
+        : MobileCompassBackend();

@@ -1,0 +1,3158 @@
+{
+ "collections": {
+  "bukhari": {
+   "ar": "صحيح البخاري",
+   "en": "Sahih al-Bukhari",
+   "ur": "صحیح بخاری",
+   "id": "Sahih al-Bukhari"
+  },
+  "muslim": {
+   "ar": "صحيح مسلم",
+   "en": "Sahih Muslim",
+   "ur": "صحیح مسلم",
+   "id": "Sahih Muslim"
+  },
+  "abudawud": {
+   "ar": "سنن أبي داود",
+   "en": "Sunan Abi Dawud",
+   "ur": "سنن ابو داود",
+   "id": "Sunan Abu Dawud"
+  },
+  "tirmidhi": {
+   "ar": "جامع الترمذي",
+   "en": "Jami‘ at-Tirmidhi",
+   "ur": "جامع ترمذی",
+   "id": "Jami' at-Tirmidzi"
+  },
+  "nasai": {
+   "ar": "سنن النسائي",
+   "en": "Sunan an-Nasa'i",
+   "ur": "سنن نسائی",
+   "id": "Sunan an-Nasa'i"
+  },
+  "ibnmajah": {
+   "ar": "سنن ابن ماجه",
+   "en": "Sunan Ibn Majah",
+   "ur": "سنن ابن ماجہ",
+   "id": "Sunan Ibnu Majah"
+  },
+  "ahmad": {
+   "ar": "مسند أحمد",
+   "en": "Musnad Ahmad",
+   "ur": "مسند احمد",
+   "id": "Musnad Ahmad"
+  },
+  "nasai-kubra": {
+   "ar": "السنن الكبرى للنسائي",
+   "en": "an-Nasa'i, as-Sunan al-Kubra",
+   "ur": "السنن الکبریٰ للنسائی",
+   "id": "an-Nasa'i, as-Sunan al-Kubra"
+  },
+  "hakim": {
+   "ar": "المستدرك للحاكم",
+   "en": "al-Hakim, al-Mustadrak",
+   "ur": "مستدرک حاکم",
+   "id": "al-Hakim, al-Mustadrak"
+  },
+  "ibnhibban": {
+   "ar": "صحيح ابن حبان",
+   "en": "Sahih Ibn Hibban",
+   "ur": "صحیح ابن حبان",
+   "id": "Sahih Ibnu Hibban"
+  },
+  "daraqutni": {
+   "ar": "سنن الدارقطني",
+   "en": "Sunan ad-Daraqutni",
+   "ur": "سنن دارقطنی",
+   "id": "Sunan ad-Daraquthni"
+  },
+  "bayhaqi": {
+   "ar": "السنن الكبرى للبيهقي",
+   "en": "al-Bayhaqi, as-Sunan al-Kubra",
+   "ur": "السنن الکبریٰ للبیہقی",
+   "id": "al-Baihaqi, as-Sunan al-Kubra"
+  },
+  "shafii": {
+   "ar": "مسند الشافعي",
+   "en": "Musnad ash-Shafi‘i",
+   "ur": "مسند شافعی",
+   "id": "Musnad asy-Syafi'i"
+  },
+  "ibnabishaybah": {
+   "ar": "مصنف ابن أبي شيبة",
+   "en": "Musannaf Ibn Abi Shaybah",
+   "ur": "مصنف ابن ابی شیبہ",
+   "id": "Mushannaf Ibnu Abi Syaibah"
+  },
+  "abdurrazzaq": {
+   "ar": "مصنف عبد الرزاق",
+   "en": "Musannaf Abd ar-Razzaq",
+   "ur": "مصنف عبد الرزاق",
+   "id": "Mushannaf Abdurrazzaq"
+  },
+  "tabarani": {
+   "ar": "المعجم الكبير للطبراني",
+   "en": "at-Tabarani, al-Mu‘jam al-Kabir",
+   "ur": "المعجم الکبیر للطبرانی",
+   "id": "at-Tabarani, al-Mu'jam al-Kabir"
+  }
+ },
+ "cards": {
+  "umrah-01": {
+   "type": "hadith",
+   "refs": [
+    "muslim:1207",
+    "bukhari:5089"
+   ],
+   "note": {
+    "en": "Set aside the world and its finery for Allah, and bring to mind that you are answering His call.",
+    "ur": "دنیا اور اس کی زینت کو اللہ کے لیے چھوڑ دیں اور دل میں یہ نیت حاضر کریں کہ آپ اللہ کی پکار پر لبیک کہہ رہے ہیں۔",
+    "id": "Tinggalkan dunia dan perhiasannya karena Allah, dan hadirkan niat bahwa engkau sedang memenuhi panggilan-Nya."
+   },
+   "review": {}
+  },
+  "umrah-02": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:1549",
+    "muslim:1184"
+   ],
+   "note": {
+    "en": "Men raise their voices with it and women say it quietly. Keep repeating it until you see the House and begin Tawaf.",
+    "ur": "مرد اسے بلند آواز سے اور عورتیں آہستہ آواز سے پڑھیں۔ بیت اللہ کو دیکھ کر طواف شروع کرنے تک اسے پڑھتے رہیں۔",
+    "id": "Laki-laki mengeraskan suara dan perempuan memelankannya. Teruslah membacanya sampai melihat Baitullah dan memulai tawaf."
+   },
+   "review": {}
+  },
+  "umrah-03": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:466",
+    "abudawud:465",
+    "ibnmajah:771"
+   ],
+   "note": {
+    "en": "Enter with your right foot first, mindful of the greatness of Allah's Sacred House.",
+    "ur": "داخل ہوتے وقت پہلے دایاں پاؤں رکھیں اور بیت اللہ الحرام کی عظمت کو محسوس کریں۔",
+    "id": "Dahulukan kaki kanan ketika masuk sambil menghayati keagungan Baitullah al-Haram."
+   },
+   "review": {}
+  },
+  "umrah-04": {
+   "type": "athar",
+   "refs": [
+    "bayhaqi",
+    "shafii"
+   ],
+   "weak": true,
+   "note": {
+    "en": "A noble place where dua is answered. Raise your hands and ask Allah for what you need.",
+    "ur": "یہ ایک باعظمت مقام ہے جہاں دعا قبول ہوتی ہے۔ ہاتھ اٹھائیں اور اللہ سے اپنی حاجت مانگیں۔",
+    "id": "Tempat mulia yang doa di dalamnya dikabulkan. Angkatlah kedua tanganmu dan mintalah kebutuhanmu kepada Allah."
+   },
+   "review": {}
+  },
+  "umrah-05": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:1613",
+    "ahmad:4628"
+   ],
+   "note": {
+    "en": "Touch the Black Stone, or point to it with your right hand without pushing, at the start of every round.",
+    "ur": "ہر چکر کے آغاز میں حجرِ اسود کا استلام کریں، یا دھکم پیل کے بغیر دائیں ہاتھ سے اس کی طرف اشارہ کریں۔",
+    "id": "Sentuhlah Hajar Aswad, atau berisyaratlah ke arahnya dengan tangan kanan tanpa berdesakan, di awal setiap putaran."
+   },
+   "review": {}
+  },
+  "umrah-06": {
+   "type": "quran",
+   "refs": [
+    "quran:2:201",
+    "abudawud:1892"
+   ],
+   "note": {
+    "en": "Repeat this comprehensive Quranic dua between the two corners in every round.",
+    "ur": "ہر چکر میں دونوں رکنوں کے درمیان یہ جامع قرآنی دعا دہرائیں۔",
+    "id": "Ulangi doa Al-Qur'an yang lengkap ini di antara dua rukun pada setiap putaran."
+   },
+   "review": {}
+  },
+  "umrah-07": {
+   "type": "quran",
+   "refs": [
+    "quran:2:125",
+    "muslim:1218"
+   ],
+   "note": {
+    "en": "Pray two short rak'ahs, with Al-Kafirun in the first and Al-Ikhlas in the second.",
+    "ur": "دو ہلکی رکعتیں پڑھیں، پہلی میں سورۃ الکافرون اور دوسری میں سورۃ الاخلاص۔",
+    "id": "Salatlah dua rakaat ringan, membaca Al-Kafirun pada rakaat pertama dan Al-Ikhlas pada rakaat kedua."
+   },
+   "review": {}
+  },
+  "umrah-08": {
+   "type": "athar",
+   "refs": [
+    "daraqutni:2738",
+    "hakim:1745"
+   ],
+   "note": {
+    "en": "Drink your fill of Zamzam facing the qiblah, for Zamzam water is for whatever it is drunk for.",
+    "ur": "قبلہ رخ ہو کر زمزم خوب سیر ہو کر پئیں، کیونکہ زمزم کا پانی اسی مقصد کے لیے ہے جس کے لیے پیا جائے۔",
+    "id": "Minumlah air Zamzam sampai puas sambil menghadap kiblat, karena air Zamzam sesuai dengan tujuan orang yang meminumnya."
+   },
+   "review": {}
+  },
+  "umrah-09": {
+   "type": "quran",
+   "refs": [
+    "quran:2:158",
+    "muslim:1218"
+   ],
+   "note": {
+    "en": "Recite the verse and say this only once, at the start of the first lap, as you come near Safa.",
+    "ur": "یہ آیت اور ذکر صرف پہلے چکر کے آغاز میں، صفا پہاڑی کے قریب پہنچنے پر پڑھیں۔",
+    "id": "Bacalah ayat dan zikir ini hanya pada awal putaran pertama, ketika mendekati bukit Safa."
+   },
+   "review": {}
+  },
+  "umrah-10": {
+   "type": "hadith",
+   "refs": [
+    "muslim:1218"
+   ],
+   "note": {
+    "en": "Face the qiblah and say it three times, with long dua in between.",
+    "ur": "قبلہ رخ ہو کر یہ ذکر تین بار دہرائیں اور درمیان میں لمبی دعا کریں۔",
+    "id": "Menghadaplah ke kiblat dan ulangi zikir ini tiga kali, dengan doa yang panjang di antaranya."
+   },
+   "review": {}
+  },
+  "umrah-11": {
+   "type": "athar",
+   "refs": [
+    "ibnabishaybah:16281"
+   ],
+   "note": {
+    "en": "Only men walk fast and jog between the two green markers, following the steps of our mother Hajar, peace be upon her.",
+    "ur": "دونوں سبز نشانوں کے درمیان صرف مرد تیز چلیں اور دوڑیں، ہماری ماں ہاجرہ علیہا السلام کی سعی کی پیروی میں۔",
+    "id": "Hanya laki-laki yang berlari kecil di antara dua tanda hijau, meneladani sa'i ibunda kita Hajar ‘alaihassalam."
+   },
+   "review": {}
+  },
+  "umrah-12": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:1728",
+    "muslim:1302"
+   ],
+   "note": {
+    "en": "For men, shaving is better, or shortening the hair all over. Women trim a fingertip's length from the ends of their hair.",
+    "ur": "مرد کے لیے سر منڈوانا افضل ہے، یا پورے سر کے بال کتروانا۔ عورت اپنے بالوں کے سروں سے انگلی کے پور کے برابر کاٹے۔",
+    "id": "Bagi laki-laki, mencukur habis lebih utama, atau memendekkan seluruh rambut. Perempuan memotong ujung rambutnya seruas jari."
+   },
+   "review": {}
+  },
+  "quran-01": {
+   "type": "quran",
+   "refs": [
+    "quran:1:6-7"
+   ],
+   "note": {
+    "en": "Asking to be guided to the path of the blessed and kept firm on the truth.",
+    "ur": "انعام یافتہ لوگوں کے راستے کی ہدایت اور حق پر ثابت قدمی کی دعا۔",
+    "id": "Memohon petunjuk ke jalan orang yang diberi nikmat dan keteguhan di atas kebenaran."
+   },
+   "review": {}
+  },
+  "quran-02": {
+   "type": "quran",
+   "refs": [
+    "quran:2:127"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, the close friend of Allah, and Ismail, peace be upon them, as they raised the foundations of the House.",
+    "ur": "خلیل اللہ ابراہیم اور اسماعیل علیہما السلام کی دعا جب وہ بیت اللہ کی بنیادیں اٹھا رہے تھے۔",
+    "id": "Doa Ibrahim kekasih Allah dan Ismail ‘alaihimassalam ketika meninggikan fondasi Baitullah."
+   },
+   "review": {}
+  },
+  "quran-03": {
+   "type": "quran",
+   "refs": [
+    "quran:2:128"
+   ],
+   "note": {
+    "en": "A dua of submission to Allah, for righteous descendants and for knowing the rites of worship.",
+    "ur": "اللہ کے سامنے سر جھکانے، اولاد کی نیکی اور مناسک سیکھنے کی دعا۔",
+    "id": "Doa berserah diri kepada Allah, memohon keturunan yang saleh dan pengetahuan tentang manasik."
+   },
+   "review": {}
+  },
+  "quran-04": {
+   "type": "quran",
+   "refs": [
+    "quran:2:201"
+   ],
+   "note": {
+    "en": "The most complete dua for the good of this world and the next, and for protection from the Fire.",
+    "ur": "دنیا و آخرت کی بھلائی اور آگ سے بچاؤ کی سب سے جامع دعا۔",
+    "id": "Doa paling lengkap untuk kebaikan dunia dan akhirat serta perlindungan dari neraka."
+   },
+   "review": {}
+  },
+  "quran-05": {
+   "type": "quran",
+   "refs": [
+    "quran:2:250"
+   ],
+   "note": {
+    "en": "The dua of the believers with Talut, asking for patience, firmness and victory.",
+    "ur": "طالوت کے ساتھ اہلِ ایمان کی صبر، ثابت قدمی اور نصرت کی دعا۔",
+    "id": "Doa kaum mukmin bersama Talut, memohon kesabaran, keteguhan, dan kemenangan."
+   },
+   "review": {}
+  },
+  "quran-06": {
+   "type": "quran",
+   "refs": [
+    "quran:2:285"
+   ],
+   "note": {
+    "en": "Declaring full obedience to Allah, asking His forgiveness and returning to Him.",
+    "ur": "اللہ کی کامل اطاعت کا اعلان، مغفرت کی طلب اور اسی کی طرف رجوع۔",
+    "id": "Menyatakan ketaatan penuh kepada Allah, memohon ampunan, dan kembali kepada-Nya."
+   },
+   "review": {}
+  },
+  "quran-07": {
+   "type": "quran",
+   "refs": [
+    "quran:2:286"
+   ],
+   "note": {
+    "en": "The closing verses of Al-Baqarah, which are enough for whoever recites them at night.",
+    "ur": "سورۃ البقرہ کی آخری آیات، جو رات کو انہیں پڑھ لے وہ اس کے لیے کافی ہیں۔",
+    "id": "Ayat-ayat penutup Al-Baqarah, yang mencukupi siapa pun yang membacanya pada malam hari."
+   },
+   "review": {}
+  },
+  "quran-08": {
+   "type": "quran",
+   "refs": [
+    "quran:3:8"
+   ],
+   "note": {
+    "en": "The dua of those firm in knowledge, asking to be kept on guidance.",
+    "ur": "علم میں پختہ لوگوں کی ہدایت پر ثابت قدمی کی دعا۔",
+    "id": "Doa orang-orang yang mendalam ilmunya, memohon keteguhan di atas petunjuk."
+   },
+   "review": {}
+  },
+  "quran-09": {
+   "type": "quran",
+   "refs": [
+    "quran:3:9"
+   ],
+   "note": {
+    "en": "Bringing the Day of Resurrection to mind, certain of Allah's true promise.",
+    "ur": "قیامت کے دن کو یاد کرنا اور اللہ کے سچے وعدے پر یقین۔",
+    "id": "Mengingat hari Kiamat dan meyakini janji Allah yang benar."
+   },
+   "review": {}
+  },
+  "quran-10": {
+   "type": "quran",
+   "refs": [
+    "quran:3:16"
+   ],
+   "note": {
+    "en": "Drawing near to Allah through faith, to gain forgiveness and safety from the Fire.",
+    "ur": "ایمان کے وسیلے سے اللہ سے مغفرت اور آگ سے نجات کی دعا۔",
+    "id": "Bertawasul kepada Allah dengan iman untuk meraih ampunan dan selamat dari neraka."
+   },
+   "review": {}
+  },
+  "quran-11": {
+   "type": "quran",
+   "refs": [
+    "quran:3:26-27"
+   ],
+   "note": {
+    "en": "The great verse of sovereignty, which contains the Greatest Name of Allah.",
+    "ur": "بادشاہی کی عظیم آیت، جس میں اللہ کا اسمِ اعظم ہے۔",
+    "id": "Ayat agung tentang kerajaan Allah, yang mengandung nama Allah yang paling agung."
+   },
+   "review": {}
+  },
+  "quran-12": {
+   "type": "quran",
+   "refs": [
+    "quran:3:38"
+   ],
+   "note": {
+    "en": "The dua of the prophet Zakariyya, peace be upon him, asking for righteous offspring.",
+    "ur": "اللہ کے نبی زکریا علیہ السلام کی نیک اولاد کی دعا۔",
+    "id": "Doa Nabi Zakaria ‘alaihissalam memohon keturunan yang saleh."
+   },
+   "review": {}
+  },
+  "quran-13": {
+   "type": "quran",
+   "refs": [
+    "quran:3:53"
+   ],
+   "note": {
+    "en": "The dua of the disciples, affirming their faith and hoping to be counted among the witnesses.",
+    "ur": "حواریوں کی دعا، ایمان کا اقرار اور گواہی دینے والوں میں شامل ہونے کی امید۔",
+    "id": "Doa kaum Hawariyyun, mengikrarkan iman dan berharap termasuk orang-orang yang bersaksi."
+   },
+   "review": {}
+  },
+  "quran-14": {
+   "type": "quran",
+   "refs": [
+    "quran:3:147"
+   ],
+   "note": {
+    "en": "The dua of the devoted on meeting the enemy, asking for forgiveness and firmness.",
+    "ur": "دشمن کا سامنا کرتے وقت اللہ والوں کی مغفرت اور ثابت قدمی کی دعا۔",
+    "id": "Doa orang-orang yang bertakwa saat menghadapi musuh, memohon ampunan dan keteguhan."
+   },
+   "review": {}
+  },
+  "quran-15": {
+   "type": "quran",
+   "refs": [
+    "quran:3:191-194"
+   ],
+   "note": {
+    "en": "The dua of people of understanding who reflect on the creation of the heavens and the earth.",
+    "ur": "آسمانوں اور زمین کی تخلیق میں غور کرنے والے عقل مندوں کی دعا۔",
+    "id": "Doa orang-orang berakal yang merenungkan penciptaan langit dan bumi."
+   },
+   "review": {}
+  },
+  "quran-16": {
+   "type": "quran",
+   "refs": [
+    "quran:5:83"
+   ],
+   "note": {
+    "en": "The dua of the believers when they heard what was revealed to the Messenger and their eyes filled with tears.",
+    "ur": "اہلِ ایمان کی دعا جب انہوں نے رسول پر نازل ہونے والا کلام سنا اور ان کی آنکھیں آنسوؤں سے بہہ پڑیں۔",
+    "id": "Doa orang-orang beriman ketika mendengar apa yang diturunkan kepada Rasul lalu mata mereka berlinang air mata."
+   },
+   "review": {}
+  },
+  "quran-17": {
+   "type": "quran",
+   "refs": [
+    "quran:5:114"
+   ],
+   "note": {
+    "en": "The dua of Isa son of Maryam, peace be upon him, asking for provision and blessing from heaven.",
+    "ur": "عیسیٰ ابن مریم علیہ السلام کی آسمان سے رزق اور برکت کی دعا۔",
+    "id": "Doa Isa putra Maryam ‘alaihissalam memohon rezeki dan berkah dari langit."
+   },
+   "review": {}
+  },
+  "quran-18": {
+   "type": "quran",
+   "refs": [
+    "quran:4:75"
+   ],
+   "note": {
+    "en": "The dua of the oppressed for deliverance from injustice and those who commit it.",
+    "ur": "کمزور اور مظلوم لوگوں کی ظلم اور ظالموں سے نجات کی دعا۔",
+    "id": "Doa kaum tertindas agar diselamatkan dari kezaliman dan orang-orang zalim."
+   },
+   "review": {}
+  },
+  "quran-19": {
+   "type": "quran",
+   "refs": [
+    "quran:7:23"
+   ],
+   "note": {
+    "en": "The dua of our parents Adam and Hawwa, peace be upon them, in repentance and seeking forgiveness.",
+    "ur": "ہمارے والدین آدم اور حوا علیہما السلام کی توبہ اور استغفار کی دعا۔",
+    "id": "Doa orang tua kita Adam dan Hawa ‘alaihimassalam untuk bertobat dan memohon ampun."
+   },
+   "review": {}
+  },
+  "quran-20": {
+   "type": "quran",
+   "refs": [
+    "quran:7:47"
+   ],
+   "note": {
+    "en": "The dua of the people of the Heights when their eyes are turned towards the people of the Fire.",
+    "ur": "اصحابِ اعراف کی دعا جب ان کی نگاہیں دوزخ والوں کی طرف پھیری جائیں گی۔",
+    "id": "Doa penghuni A'raf ketika pandangan mereka dialihkan ke arah penghuni neraka."
+   },
+   "review": {}
+  },
+  "quran-21": {
+   "type": "quran",
+   "refs": [
+    "quran:7:89"
+   ],
+   "note": {
+    "en": "The dua of the prophet Shu'ayb, peace be upon him, trusting in Allah and asking Him to support the truth.",
+    "ur": "اللہ کے نبی شعیب علیہ السلام کی توکل اور حق کی نصرت کی دعا۔",
+    "id": "Doa Nabi Syuaib ‘alaihissalam, bertawakal dan memohon kemenangan bagi kebenaran."
+   },
+   "review": {}
+  },
+  "quran-22": {
+   "type": "quran",
+   "refs": [
+    "quran:7:126"
+   ],
+   "note": {
+    "en": "The dua of Pharaoh's magicians when they believed in the Lord of Musa and Harun.",
+    "ur": "فرعون کے جادوگروں کی دعا جب وہ موسیٰ اور ہارون کے رب پر ایمان لے آئے۔",
+    "id": "Doa para penyihir Firaun ketika mereka beriman kepada Rabb Musa dan Harun."
+   },
+   "review": {}
+  },
+  "quran-23": {
+   "type": "quran",
+   "refs": [
+    "quran:7:151"
+   ],
+   "note": {
+    "en": "The dua of Musa, peace be upon him, for himself and his brother Harun.",
+    "ur": "موسیٰ علیہ السلام کی اپنے لیے اور اپنے بھائی ہارون کے لیے دعا۔",
+    "id": "Doa Musa ‘alaihissalam untuk dirinya dan saudaranya, Harun."
+   },
+   "review": {}
+  },
+  "quran-24": {
+   "type": "quran",
+   "refs": [
+    "quran:7:155"
+   ],
+   "note": {
+    "en": "The dua of Musa, peace be upon him, after the earthquake, humbly asking for Allah's forgiveness and mercy.",
+    "ur": "زلزلے کے بعد موسیٰ علیہ السلام کی اللہ کی مغفرت اور رحمت کے لیے عاجزانہ دعا۔",
+    "id": "Doa Musa ‘alaihissalam setelah gempa, merendahkan diri memohon ampunan dan rahmat Allah."
+   },
+   "review": {}
+  },
+  "quran-25": {
+   "type": "quran",
+   "refs": [
+    "quran:9:129"
+   ],
+   "note": {
+    "en": "The close of Surah At-Tawbah: leaving every matter to Allah, Lord of the mighty Throne, who is enough for every worry.",
+    "ur": "سورۃ التوبہ کا اختتام: ہر معاملہ عرشِ عظیم کے رب اللہ کے سپرد کرنا، جو ہر فکر کے لیے کافی ہے۔",
+    "id": "Penutup Surah At-Taubah: menyerahkan semua urusan kepada Allah, Rabb Arasy yang agung, yang mencukupi segala kerisauan."
+   },
+   "review": {}
+  },
+  "quran-26": {
+   "type": "quran",
+   "refs": [
+    "quran:10:85-86"
+   ],
+   "note": {
+    "en": "The dua of the people of Musa, peace be upon him, when Pharaoh's oppression grew severe.",
+    "ur": "موسیٰ علیہ السلام کی قوم کی دعا جب فرعون کا ظلم سخت ہو گیا۔",
+    "id": "Doa kaum Musa ‘alaihissalam ketika kekejaman Firaun semakin berat."
+   },
+   "review": {}
+  },
+  "quran-27": {
+   "type": "quran",
+   "refs": [
+    "quran:11:47"
+   ],
+   "note": {
+    "en": "The dua of Nuh, peace be upon him, seeking refuge from asking for what he had no knowledge of.",
+    "ur": "نوح علیہ السلام کی دعا، اس چیز کے مانگنے سے پناہ جس کا انہیں علم نہ تھا۔",
+    "id": "Doa Nuh ‘alaihissalam, berlindung dari meminta sesuatu yang tidak ia ketahui."
+   },
+   "review": {}
+  },
+  "quran-28": {
+   "type": "quran",
+   "refs": [
+    "quran:12:33"
+   ],
+   "note": {
+    "en": "The dua of Yusuf the truthful, peace be upon him, asking to be kept safe from temptation and evil.",
+    "ur": "یوسف صدیق علیہ السلام کی فتنوں سے حفاظت اور برائی کو دور کرنے کی دعا۔",
+    "id": "Doa Yusuf yang jujur ‘alaihissalam, memohon dijaga dari godaan dan dijauhkan dari keburukan."
+   },
+   "review": {}
+  },
+  "quran-29": {
+   "type": "quran",
+   "refs": [
+    "quran:12:101"
+   ],
+   "note": {
+    "en": "The dua of Yusuf the truthful, peace be upon him, after he was given authority and his family was reunited.",
+    "ur": "یوسف صدیق علیہ السلام کی دعا جب انہیں اقتدار مل گیا اور ان کا خاندان اکٹھا ہو گیا۔",
+    "id": "Doa Yusuf yang jujur ‘alaihissalam setelah kekuasaannya sempurna dan keluarganya berkumpul kembali."
+   },
+   "review": {}
+  },
+  "quran-30": {
+   "type": "quran",
+   "refs": [
+    "quran:14:35"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him, for safety in Makkah and pure monotheism for his descendants.",
+    "ur": "ابراہیم خلیل علیہ السلام کی مکہ مکرمہ کے امن اور اپنی اولاد کے لیے خالص توحید کی دعا۔",
+    "id": "Doa Ibrahim ‘alaihissalam agar Makkah aman dan keturunannya bertauhid murni."
+   },
+   "review": {}
+  },
+  "quran-31": {
+   "type": "quran",
+   "refs": [
+    "quran:14:37"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him, by the Sacred House, asking that hearts incline to its people and that they be provided for.",
+    "ur": "بیت اللہ کے پاس ابراہیم علیہ السلام کی دلوں کو مائل کرنے اور رزق عطا کرنے کی دعا۔",
+    "id": "Doa Ibrahim ‘alaihissalam di dekat Baitullah agar hati manusia condong kepada mereka dan rezeki dilimpahkan."
+   },
+   "review": {}
+  },
+  "quran-32": {
+   "type": "quran",
+   "refs": [
+    "quran:14:38"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him, calling on Allah whose knowledge encompasses everything.",
+    "ur": "ابراہیم خلیل علیہ السلام کی دعا، اللہ کے اس علم کے ذکر کے ساتھ جو ہر چیز کو محیط ہے۔",
+    "id": "Doa Ibrahim ‘alaihissalam dengan menyebut ilmu Allah yang meliputi segala sesuatu."
+   },
+   "review": {}
+  },
+  "quran-33": {
+   "type": "quran",
+   "refs": [
+    "quran:14:40"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him, to keep up the prayer and have his dua accepted.",
+    "ur": "ابراہیم علیہ السلام کی نماز قائم کرنے اور دعا قبول ہونے کی دعا۔",
+    "id": "Doa Ibrahim ‘alaihissalam agar dapat menegakkan salat dan doanya diterima."
+   },
+   "review": {}
+  },
+  "quran-34": {
+   "type": "quran",
+   "refs": [
+    "quran:14:41"
+   ],
+   "note": {
+    "en": "A comprehensive dua for forgiveness for oneself, one's parents and all the believers.",
+    "ur": "اپنے لیے، والدین کے لیے اور تمام اہلِ ایمان کے لیے مغفرت کی جامع دعا۔",
+    "id": "Doa lengkap memohon ampunan bagi diri sendiri, kedua orang tua, dan seluruh orang beriman."
+   },
+   "review": {}
+  },
+  "quran-35": {
+   "type": "quran",
+   "refs": [
+    "quran:17:24"
+   ],
+   "note": {
+    "en": "A dua of kindness and mercy for one's parents, in return for raising us when we were small.",
+    "ur": "بچپن میں پرورش کے بدلے والدین کے لیے نیکی اور رحمت کی دعا۔",
+    "id": "Doa bakti dan kasih sayang bagi kedua orang tua yang telah mendidik kita sewaktu kecil."
+   },
+   "review": {}
+  },
+  "quran-36": {
+   "type": "quran",
+   "refs": [
+    "quran:17:80"
+   ],
+   "note": {
+    "en": "A dua for truthfulness and success in every matter, and for Allah's help and support.",
+    "ur": "ہر معاملے میں سچائی، توفیق اور اللہ کی نصرت و تائید کی دعا۔",
+    "id": "Doa memohon kejujuran dan taufik dalam segala urusan serta pertolongan dan dukungan Allah."
+   },
+   "review": {}
+  },
+  "quran-37": {
+   "type": "quran",
+   "refs": [
+    "quran:18:10"
+   ],
+   "note": {
+    "en": "The dua of the young men of the Cave when they took shelter there, seeking Allah's protection.",
+    "ur": "اصحابِ کہف کے نوجوانوں کی دعا جب انہوں نے اللہ کی پناہ لیتے ہوئے غار میں ٹھکانا لیا۔",
+    "id": "Doa para pemuda Ashabul Kahfi ketika berlindung ke gua, memohon perlindungan Allah."
+   },
+   "review": {}
+  },
+  "quran-38": {
+   "type": "quran",
+   "refs": [
+    "quran:19:4-5"
+   ],
+   "note": {
+    "en": "Zakariyya, peace be upon him, pleads through his weakness and grey hair for his request to be answered.",
+    "ur": "زکریا علیہ السلام اپنی کمزوری اور بڑھاپے کا ذکر کر کے اپنی دعا کی قبولیت مانگتے ہیں۔",
+    "id": "Zakaria ‘alaihissalam menyebut kelemahan dan ubannya agar permohonannya dikabulkan."
+   },
+   "review": {}
+  },
+  "quran-39": {
+   "type": "quran",
+   "refs": [
+    "quran:20:25-28"
+   ],
+   "note": {
+    "en": "The dua of Musa, peace be upon him, when he was given his mission, asking for ease and clear speech.",
+    "ur": "رسالت ملنے پر موسیٰ علیہ السلام کی آسانی اور واضح بیان کی دعا۔",
+    "id": "Doa Musa ‘alaihissalam ketika diberi risalah, memohon kemudahan dan kefasihan."
+   },
+   "review": {}
+  },
+  "quran-40": {
+   "type": "quran",
+   "refs": [
+    "quran:20:114"
+   ],
+   "note": {
+    "en": "Allah commanded His Prophet ﷺ to ask for more beneficial knowledge.",
+    "ur": "اللہ تعالیٰ نے اپنے نبی ﷺ کو نفع بخش علم میں اضافے کی دعا کا حکم دیا۔",
+    "id": "Allah memerintahkan Nabi-Nya ﷺ untuk memohon tambahan ilmu yang bermanfaat."
+   },
+   "review": {}
+  },
+  "quran-41": {
+   "type": "quran",
+   "refs": [
+    "quran:21:83"
+   ],
+   "note": {
+    "en": "The dua of Ayyub, peace be upon him, spoken with the finest manners in hardship and illness.",
+    "ur": "آزمائش اور بیماری میں ایوب علیہ السلام کی نہایت ادب بھری دعا۔",
+    "id": "Doa Ayyub ‘alaihissalam dengan adab yang luhur ketika ditimpa ujian dan sakit."
+   },
+   "review": {}
+  },
+  "quran-42": {
+   "type": "quran",
+   "refs": [
+    "quran:21:87"
+   ],
+   "note": {
+    "en": "The dua of Yunus, peace be upon him, in the belly of the whale. No distressed person makes it without Allah granting relief.",
+    "ur": "مچھلی کے پیٹ میں یونس علیہ السلام کی دعا۔ جو بھی پریشان حال یہ دعا کرے، اللہ اس کی پریشانی دور فرما دیتا ہے۔",
+    "id": "Doa Yunus ‘alaihissalam di dalam perut ikan. Tidaklah orang yang kesusahan berdoa dengannya melainkan Allah memberinya kelapangan."
+   },
+   "review": {}
+  },
+  "quran-43": {
+   "type": "quran",
+   "refs": [
+    "quran:21:89"
+   ],
+   "note": {
+    "en": "The dua of Zakariyya, peace be upon him, asking for a righteous child and descendants.",
+    "ur": "زکریا علیہ السلام کی نیک بیٹے اور اولاد کی دعا۔",
+    "id": "Doa Zakaria ‘alaihissalam memohon anak yang saleh dan keturunan."
+   },
+   "review": {}
+  },
+  "quran-44": {
+   "type": "quran",
+   "refs": [
+    "quran:23:26"
+   ],
+   "note": {
+    "en": "The dua of Nuh, peace be upon him, when his people denied him, asking for Allah's help and support.",
+    "ur": "قوم کے جھٹلانے پر نوح علیہ السلام کی اللہ کی نصرت اور تائید کی دعا۔",
+    "id": "Doa Nuh ‘alaihissalam ketika didustakan kaumnya, memohon pertolongan dan dukungan Allah."
+   },
+   "review": {}
+  },
+  "quran-45": {
+   "type": "quran",
+   "refs": [
+    "quran:23:29"
+   ],
+   "note": {
+    "en": "The dua of Nuh, peace be upon him, when the Ark came to rest. It is also said on settling in any new place.",
+    "ur": "کشتی کے ٹھہرنے پر نوح علیہ السلام کی دعا۔ کسی بھی نئی جگہ اترنے پر بھی پڑھی جاتی ہے۔",
+    "id": "Doa Nuh ‘alaihissalam ketika bahtera berlabuh. Juga dibaca saat menempati tempat baru."
+   },
+   "review": {}
+  },
+  "quran-46": {
+   "type": "quran",
+   "refs": [
+    "quran:23:93-94"
+   ],
+   "note": {
+    "en": "Quranic guidance to seek refuge from being included in the punishment or left among the wrongdoers.",
+    "ur": "عذاب کی لپیٹ میں آنے یا ظالموں میں شامل رہنے سے پناہ مانگنے کی قرآنی ہدایت۔",
+    "id": "Bimbingan Al-Qur'an untuk berlindung agar tidak terkena azab atau tetap berada di antara orang zalim."
+   },
+   "review": {}
+  },
+  "quran-47": {
+   "type": "quran",
+   "refs": [
+    "quran:23:97-98"
+   ],
+   "note": {
+    "en": "The complete way of seeking refuge taught to the Prophet, from the whisperings of the devils and their presence.",
+    "ur": "شیطانوں کے وسوسوں اور ان کی موجودگی سے نبی کی مکمل پناہ کی دعا۔",
+    "id": "Permohonan perlindungan Nabi yang sempurna dari bisikan setan dan kehadiran mereka."
+   },
+   "review": {}
+  },
+  "quran-48": {
+   "type": "quran",
+   "refs": [
+    "quran:23:109"
+   ],
+   "note": {
+    "en": "The dua of Allah's righteous servants, joining faith with asking for forgiveness and mercy.",
+    "ur": "اللہ کے نیک بندوں کی دعا، جس میں ایمان کے ساتھ مغفرت اور رحمت کی طلب ہے۔",
+    "id": "Doa hamba-hamba Allah yang saleh, memadukan iman dengan permohonan ampunan dan rahmat."
+   },
+   "review": {}
+  },
+  "quran-49": {
+   "type": "quran",
+   "refs": [
+    "quran:23:118"
+   ],
+   "note": {
+    "en": "The close of Surah Al-Mu'minun, asking for forgiveness and vast mercy.",
+    "ur": "سورۃ المؤمنون کا اختتام، مغفرت اور وسیع رحمت کی دعا۔",
+    "id": "Penutup Surah Al-Mu'minun, memohon ampunan dan rahmat yang luas."
+   },
+   "review": {}
+  },
+  "quran-50": {
+   "type": "quran",
+   "refs": [
+    "quran:25:65-66"
+   ],
+   "note": {
+    "en": "The dua of the servants of the Most Merciful for safety from the terrors and punishment of Hell.",
+    "ur": "رحمٰن کے بندوں کی جہنم کی ہولناکیوں اور عذاب سے نجات کی دعا۔",
+    "id": "Doa hamba-hamba Ar-Rahman agar selamat dari kengerian dan azab Jahanam."
+   },
+   "review": {}
+  },
+  "quran-51": {
+   "type": "quran",
+   "refs": [
+    "quran:25:74"
+   ],
+   "note": {
+    "en": "The dua of the servants of the Most Merciful for righteous families and to be leaders in piety.",
+    "ur": "رحمٰن کے بندوں کی اہل و اولاد کی نیکی اور تقویٰ میں پیشوائی کی دعا۔",
+    "id": "Doa hamba-hamba Ar-Rahman untuk kesalehan keluarga dan anak serta menjadi teladan dalam ketakwaan."
+   },
+   "review": {}
+  },
+  "quran-52": {
+   "type": "quran",
+   "refs": [
+    "quran:26:83-89"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him, for wisdom, a good name, the inheritance of Paradise and a sound heart on the Day of Resurrection.",
+    "ur": "ابراہیم علیہ السلام کی حکمت، نیک نامی، جنت کی وراثت اور قیامت کے دن سلامت دل کی دعا۔",
+    "id": "Doa Ibrahim ‘alaihissalam memohon hikmah, nama baik, warisan surga, dan hati yang selamat pada hari Kebangkitan."
+   },
+   "review": {}
+  },
+  "quran-53": {
+   "type": "quran",
+   "refs": [
+    "quran:26:117-118"
+   ],
+   "note": {
+    "en": "The dua of Nuh, peace be upon him, for a clear judgement and the rescue of the believers with him.",
+    "ur": "نوح علیہ السلام کی کھلے فیصلے اور اپنے ساتھ ایمان والوں کی نجات کی دعا۔",
+    "id": "Doa Nuh ‘alaihissalam memohon keputusan yang nyata dan keselamatan orang beriman bersamanya."
+   },
+   "review": {}
+  },
+  "quran-54": {
+   "type": "quran",
+   "refs": [
+    "quran:26:169"
+   ],
+   "note": {
+    "en": "The dua of Lut, peace be upon him, asking that he and his family be saved from indecency and corruption.",
+    "ur": "لوط علیہ السلام کی اپنے اور اپنے گھر والوں کے لیے بے حیائی اور فساد سے نجات کی دعا۔",
+    "id": "Doa Lut ‘alaihissalam memohon keselamatan bagi dirinya dan keluarganya dari kekejian dan kerusakan."
+   },
+   "review": {}
+  },
+  "quran-55": {
+   "type": "quran",
+   "refs": [
+    "quran:27:19"
+   ],
+   "note": {
+    "en": "The dua of Sulayman, peace be upon him, when he smiled at the words of the ant.",
+    "ur": "سلیمان علیہ السلام کی دعا جب وہ چیونٹی کی بات پر مسکرا کر ہنس پڑے۔",
+    "id": "Doa Sulaiman ‘alaihissalam ketika tersenyum mendengar perkataan semut."
+   },
+   "review": {}
+  },
+  "quran-56": {
+   "type": "quran",
+   "refs": [
+    "quran:28:16"
+   ],
+   "note": {
+    "en": "The dua of Musa, peace be upon him, in regret, asking his Lord's forgiveness. And He forgave him.",
+    "ur": "موسیٰ علیہ السلام کی ندامت بھری استغفار کی دعا، تو اللہ نے انہیں بخش دیا۔",
+    "id": "Doa Musa ‘alaihissalam yang menyesal dan memohon ampun kepada Rabbnya, lalu Allah mengampuninya."
+   },
+   "review": {}
+  },
+  "quran-57": {
+   "type": "quran",
+   "refs": [
+    "quran:28:17"
+   ],
+   "note": {
+    "en": "The promise of Musa, peace be upon him, in thanks for being forgiven, never to help a wrongdoer or a criminal.",
+    "ur": "مغفرت کی نعمت کے شکر میں موسیٰ علیہ السلام کا اپنے رب سے عہد کہ کبھی کسی ظالم یا مجرم کی مدد نہیں کریں گے۔",
+    "id": "Janji Musa ‘alaihissalam kepada Rabbnya, sebagai syukur atas ampunan-Nya, untuk tidak membantu orang zalim ataupun pendosa."
+   },
+   "review": {}
+  },
+  "quran-58": {
+   "type": "quran",
+   "refs": [
+    "quran:28:21"
+   ],
+   "note": {
+    "en": "The dua of Musa, peace be upon him, when he left Egypt afraid and watchful.",
+    "ur": "موسیٰ علیہ السلام کی دعا جب وہ ڈرتے اور چوکنا ہو کر مصر سے نکلے۔",
+    "id": "Doa Musa ‘alaihissalam ketika keluar dari Mesir dengan rasa takut dan waspada."
+   },
+   "review": {}
+  },
+  "quran-59": {
+   "type": "quran",
+   "refs": [
+    "quran:28:24"
+   ],
+   "note": {
+    "en": "The dua of Musa, peace be upon him, at the water of Madyan, when he turned to the shade seeking relief from Allah.",
+    "ur": "مدین کے پانی پر موسیٰ علیہ السلام کی دعا جب وہ اللہ کی کشائش مانگتے ہوئے سائے کی طرف لوٹے۔",
+    "id": "Doa Musa ‘alaihissalam di sumber air Madyan ketika berteduh, mengharapkan kelapangan dari Allah."
+   },
+   "review": {}
+  },
+  "quran-60": {
+   "type": "quran",
+   "refs": [
+    "quran:29:30"
+   ],
+   "note": {
+    "en": "The dua of Lut, peace be upon him, facing his corrupt people.",
+    "ur": "اپنی فسادی قوم کے مقابلے میں لوط علیہ السلام کی دعا۔",
+    "id": "Doa Lut ‘alaihissalam ketika menghadapi kaumnya yang berbuat kerusakan."
+   },
+   "review": {}
+  },
+  "quran-61": {
+   "type": "quran",
+   "refs": [
+    "quran:37:100"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him. Allah gave him Ismail, a gentle son.",
+    "ur": "ابراہیم علیہ السلام کی دعا، تو اللہ نے انہیں بردبار بیٹے اسماعیل عطا فرمائے۔",
+    "id": "Doa Ibrahim ‘alaihissalam, lalu Allah menganugerahinya Ismail, anak yang penyantun."
+   },
+   "review": {}
+  },
+  "quran-62": {
+   "type": "quran",
+   "refs": [
+    "quran:40:7-9"
+   ],
+   "note": {
+    "en": "The dua of the angels who carry the Throne and those near to Allah, for the believers who repent.",
+    "ur": "عرش اٹھانے والے اور مقرب فرشتوں کی توبہ کرنے والے اہلِ ایمان کے لیے دعا۔",
+    "id": "Doa para malaikat pemikul Arasy dan yang didekatkan bagi orang beriman yang bertobat."
+   },
+   "review": {}
+  },
+  "quran-63": {
+   "type": "quran",
+   "refs": [
+    "quran:44:12"
+   ],
+   "note": {
+    "en": "Asking Allah to lift hardship and punishment while declaring faith.",
+    "ur": "ایمان کے اعلان کے ساتھ اللہ سے مصیبت اور عذاب دور کرنے کی دعا۔",
+    "id": "Memohon Allah mengangkat musibah dan azab sambil menyatakan iman."
+   },
+   "review": {}
+  },
+  "quran-64": {
+   "type": "quran",
+   "refs": [
+    "quran:46:15"
+   ],
+   "note": {
+    "en": "A dua, on reaching forty, of thanks for blessings, kindness to parents and righteous children.",
+    "ur": "چالیس سال کی عمر کو پہنچنے پر نعمت کے شکر، والدین سے نیکی اور اولاد کی اصلاح کی دعا۔",
+    "id": "Doa mensyukuri nikmat, berbakti kepada orang tua, dan kesalehan keturunan ketika mencapai usia empat puluh."
+   },
+   "review": {}
+  },
+  "quran-65": {
+   "type": "quran",
+   "refs": [
+    "quran:54:10"
+   ],
+   "note": {
+    "en": "The brief dua of Nuh, peace be upon him, when the harm grew severe. Allah opened the gates of heaven with pouring rain.",
+    "ur": "اذیت بڑھنے پر نوح علیہ السلام کی مختصر دعا، تو اللہ نے موسلا دھار پانی کے ساتھ آسمان کے دروازے کھول دیے۔",
+    "id": "Doa singkat Nuh ‘alaihissalam ketika gangguan semakin berat, lalu Allah membuka pintu-pintu langit dengan air yang tercurah."
+   },
+   "review": {}
+  },
+  "quran-66": {
+   "type": "quran",
+   "refs": [
+    "quran:59:10"
+   ],
+   "note": {
+    "en": "A dua for a clean heart and forgiveness for all the believers, those before us and those to come.",
+    "ur": "دل کی صفائی اور پہلے اور بعد کے تمام اہلِ ایمان کی مغفرت کی دعا۔",
+    "id": "Doa memohon hati yang bersih dan ampunan bagi seluruh orang beriman, yang terdahulu dan yang kemudian."
+   },
+   "review": {}
+  },
+  "quran-67": {
+   "type": "quran",
+   "refs": [
+    "quran:60:4-5"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him, and those with him, leaving their affair to Allah.",
+    "ur": "ابراہیم علیہ السلام اور ان کے ساتھیوں کی اپنا معاملہ اللہ کے سپرد کرنے کی دعا۔",
+    "id": "Doa Ibrahim ‘alaihissalam dan orang-orang yang bersamanya, menyerahkan urusan kepada Allah."
+   },
+   "review": {}
+  },
+  "quran-68": {
+   "type": "quran",
+   "refs": [
+    "quran:66:8"
+   ],
+   "note": {
+    "en": "The dua of the believers on the Sirat, on the day the light of the hypocrites is put out.",
+    "ur": "پل صراط پر اہلِ ایمان کی دعا، جس دن منافقوں کے نور بجھا دیے جائیں گے۔",
+    "id": "Doa orang beriman di atas sirat pada hari cahaya orang munafik dipadamkan."
+   },
+   "review": {}
+  },
+  "quran-69": {
+   "type": "quran",
+   "refs": [
+    "quran:66:11"
+   ],
+   "note": {
+    "en": "The dua of Asiyah, Pharaoh's wife, who asked for nearness to Allah in Paradise and rescue from tyranny.",
+    "ur": "فرعون کی بیوی آسیہ کی دعا، جنہوں نے جنت میں اللہ کا قرب اور سرکشی سے نجات مانگی۔",
+    "id": "Doa Asiyah, istri Firaun, yang memohon kedekatan dengan Allah di surga dan keselamatan dari kezaliman."
+   },
+   "review": {}
+  },
+  "quran-70": {
+   "type": "quran",
+   "refs": [
+    "quran:71:26-27"
+   ],
+   "note": {
+    "en": "The dua of Nuh, peace be upon him, after nine hundred and fifty years of calling his people with patience.",
+    "ur": "ساڑھے نو سو سال کی دعوت اور صبر کے بعد نوح علیہ السلام کی دعا۔",
+    "id": "Doa Nuh ‘alaihissalam setelah sembilan ratus lima puluh tahun berdakwah dan bersabar."
+   },
+   "review": {}
+  },
+  "quran-71": {
+   "type": "quran",
+   "refs": [
+    "quran:71:28"
+   ],
+   "note": {
+    "en": "The comprehensive dua of Nuh, peace be upon him, for forgiveness for the believers and ruin for the wrongdoers.",
+    "ur": "نوح علیہ السلام کی جامع دعا، اہلِ ایمان کے لیے مغفرت اور ظالموں کے لیے ہلاکت۔",
+    "id": "Doa lengkap Nuh ‘alaihissalam: ampunan bagi orang beriman dan kebinasaan bagi orang zalim."
+   },
+   "review": {}
+  },
+  "quran-72": {
+   "type": "quran",
+   "refs": [
+    "quran:113:1-5"
+   ],
+   "note": {
+    "en": "Seeking refuge with the Lord of daybreak from the evil of all creatures, the darkness of night, magic and envy.",
+    "ur": "صبح کے رب کی پناہ، تمام مخلوق کے شر، رات کی تاریکی، جادو اور حسد سے۔",
+    "id": "Berlindung kepada Rabb waktu subuh dari kejahatan semua makhluk, gelapnya malam, sihir, dan kedengkian."
+   },
+   "review": {}
+  },
+  "quran-73": {
+   "type": "quran",
+   "refs": [
+    "quran:114:1-6"
+   ],
+   "note": {
+    "en": "The last surah of the Quran: seeking refuge with the Lord, King and God of mankind from the whisperings of devils among jinn and people.",
+    "ur": "قرآن کی آخری سورت: لوگوں کے رب، بادشاہ اور معبود کی پناہ، جنوں اور انسانوں کے شیطانوں کے وسوسوں سے۔",
+    "id": "Surah terakhir dalam mushaf: berlindung kepada Rabb, Raja, dan Sembahan manusia dari bisikan setan jin dan manusia."
+   },
+   "review": {}
+  },
+  "sunnah-01": {
+   "type": "quran",
+   "refs": [
+    "quran:2:201",
+    "bukhari:6389",
+    "muslim:2690"
+   ],
+   "note": {
+    "en": "The dua the Prophet ﷺ made most often, because it joins the good of this life and the next with protection from the Fire.",
+    "ur": "نبی ﷺ سب سے زیادہ یہی دعا کرتے تھے، کیونکہ اس میں دنیا و آخرت کی بھلائی اور آگ سے بچاؤ جمع ہے۔",
+    "id": "Doa yang paling sering dibaca Nabi ﷺ, karena menghimpun kebaikan dunia dan akhirat serta perlindungan dari neraka."
+   },
+   "review": {}
+  },
+  "sunnah-02": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2720"
+   ],
+   "note": {
+    "en": "A precise dua that brings together the three great aims of human life.",
+    "ur": "ایک پختہ دعا جو انسانی زندگی کے تین بڑے مقاصد کو جمع کرتی ہے۔",
+    "id": "Doa yang padat dan menghimpun tiga tujuan besar kehidupan manusia."
+   },
+   "review": {}
+  },
+  "sunnah-03": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2721"
+   ],
+   "note": {
+    "en": "It joins inner soundness, through guidance and piety, with outward uprightness, through chastity and contentment.",
+    "ur": "اس میں ہدایت اور تقویٰ سے باطن کی اصلاح اور پاک دامنی اور بے نیازی سے ظاہر کی درستی جمع ہے۔",
+    "id": "Memadukan kebaikan batin melalui petunjuk dan takwa dengan lurusnya lahir melalui kesucian diri serta rasa cukup jiwa dan harta."
+   },
+   "review": {}
+  },
+  "sunnah-04": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6363",
+    "bukhari:2893"
+   ],
+   "note": {
+    "en": "A complete prophetic protection against the causes of emotional, financial and social weakness.",
+    "ur": "ایک مکمل نبوی حصار جو نفسیاتی، مالی اور سماجی کمزوری کے اسباب کا علاج ہے۔",
+    "id": "Perlindungan lengkap dari Nabi yang mengatasi sebab-sebab kelemahan jiwa, harta, dan sosial."
+   },
+   "review": {}
+  },
+  "sunnah-05": {
+   "type": "hadith",
+   "refs": [
+    "ibnmajah:3846"
+   ],
+   "note": {
+    "en": "The all-embracing dua that the Prophet ﷺ taught Aishah, Mother of the Believers.",
+    "ur": "وہ جامع دعا جو نبی ﷺ نے ام المؤمنین عائشہ رضی اللہ عنہا کو سکھائی۔",
+    "id": "Doa menyeluruh yang diajarkan Nabi ﷺ kepada Ummul Mukminin Aisyah radhiyallahu ‘anha."
+   },
+   "review": {}
+  },
+  "sunnah-06": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6347",
+    "muslim:2707"
+   ],
+   "note": {
+    "en": "A comprehensive plea for refuge from calamities in religion and worldly life, and from a bad end.",
+    "ur": "دین و دنیا کی مصیبتوں اور برے انجام سے پناہ کی جامع دعا۔",
+    "id": "Permohonan perlindungan yang lengkap dari musibah agama dan dunia serta akhir yang buruk."
+   },
+   "review": {}
+  },
+  "sunnah-07": {
+   "type": "hadith",
+   "refs": [
+    "muslim:483"
+   ],
+   "note": {
+    "en": "It covers every kind of sin and shortcoming. The Prophet ﷺ used to say it regularly in his prostration.",
+    "ur": "یہ ہر قسم کے گناہ اور کوتاہی کو شامل ہے۔ نبی ﷺ اپنے سجدے میں اسے پابندی سے پڑھتے تھے۔",
+    "id": "Mencakup segala jenis dosa dan kekurangan. Nabi ﷺ rutin membacanya dalam sujud."
+   },
+   "review": {}
+  },
+  "sunnah-08": {
+   "type": "hadith",
+   "refs": [
+    "tirmidhi:2140",
+    "tirmidhi:3522"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ often prayed and swore an oath with these words, for hearts are between two fingers of the Most Merciful.",
+    "ur": "نبی ﷺ اکثر یہی دعا اور قسم کے الفاظ کہتے تھے، کیونکہ دل رحمٰن کی دو انگلیوں کے درمیان ہیں۔",
+    "id": "Nabi ﷺ sering berdoa dan bersumpah dengan kata-kata ini, karena hati berada di antara dua jari Ar-Rahman."
+   },
+   "review": {}
+  },
+  "sunnah-09": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2654"
+   ],
+   "note": {
+    "en": "Asking Allah to turn the heart's inner will towards what pleases Him and to keep it upright.",
+    "ur": "اللہ سے دعا کہ دل کے ارادے کو اپنی رضا کی طرف پھیر دے اور اسے استقامت پر قائم رکھے۔",
+    "id": "Memohon agar Allah mengarahkan kehendak hati kepada keridaan-Nya dan tetap istikamah."
+   },
+   "review": {}
+  },
+  "sunnah-10": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2739"
+   ],
+   "note": {
+    "en": "A dua to protect blessings and keep well-being from changing or being struck by sudden trial.",
+    "ur": "نعمتوں کی حفاظت اور عافیت کو بدلنے اور اچانک آزمائش سے بچانے کی دعا۔",
+    "id": "Doa untuk menjaga nikmat dan memelihara keselamatan dari perubahan dan musibah mendadak."
+   },
+   "review": {}
+  },
+  "sunnah-11": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:834",
+    "muslim:2705"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught this to his beloved Abu Bakr as-Siddiq to say in his prayer.",
+    "ur": "نبی ﷺ نے یہ دعا اپنے محبوب ابو بکر صدیق رضی اللہ عنہ کو نماز میں پڑھنے کے لیے سکھائی۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Abu Bakar ash-Shiddiq yang dicintainya untuk dibaca dalam salat."
+   },
+   "review": {}
+  },
+  "sunnah-12": {
+   "type": "hadith",
+   "refs": [
+    "nasai:1305"
+   ],
+   "note": {
+    "en": "One of the greatest duas of the Sunnah for trusting Allah's decree and asking for the highest bliss of the Hereafter.",
+    "ur": "تقدیر اللہ کے سپرد کرنے اور آخرت کی اعلیٰ ترین نعمت مانگنے کی سنت کی عظیم ترین دعاؤں میں سے ایک۔",
+    "id": "Salah satu doa sunnah teragung untuk berserah pada takdir dan memohon kenikmatan akhirat yang tertinggi."
+   },
+   "review": {}
+  },
+  "sunnah-13": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2697"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught these words to people who had just accepted Islam and said: “These bring together for you your worldly life and your Hereafter.”",
+    "ur": "نبی ﷺ یہ کلمات نئے مسلمان کو سکھاتے اور فرماتے: ”یہ تمہارے لیے تمہاری دنیا اور آخرت کو جمع کر دیتے ہیں۔“",
+    "id": "Nabi ﷺ mengajarkannya kepada orang yang baru masuk Islam dan bersabda: “Kalimat-kalimat ini menghimpun dunia dan akhiratmu.”"
+   },
+   "review": {}
+  },
+  "sunnah-14": {
+   "type": "hadith",
+   "refs": [
+    "tirmidhi:3551",
+    "abudawud:1510"
+   ],
+   "note": {
+    "en": "A great dua that guards a person from the plots of enemies and fills the heart with humility and devotion.",
+    "ur": "ایک عظیم دعا جو بندے کو دشمنوں کی چالوں سے بچاتی اور دل کو عاجزی اور انکساری سے بھر دیتی ہے۔",
+    "id": "Doa agung yang menjaga hamba dari tipu daya musuh dan memenuhi hatinya dengan ketundukan dan kekhusyukan."
+   },
+   "review": {}
+  },
+  "sunnah-15": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2722"
+   ],
+   "note": {
+    "en": "Protection for the mind from knowledge that brings no benefit, for the heart from hardness, and for dua from going unanswered.",
+    "ur": "عقل کو بے فائدہ علم سے، دل کو سختی سے اور دعا کو رد ہونے سے بچانے کی دعا۔",
+    "id": "Perlindungan bagi akal dari ilmu yang tak bermanfaat, bagi hati dari kekerasan, dan bagi doa dari tertolak."
+   },
+   "review": {}
+  },
+  "sunnah-16": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2722"
+   ],
+   "note": {
+    "en": "Asking for purity and piety from Allah alone, without relying on one's own power or strength.",
+    "ur": "اپنی طاقت اور قوت پر بھروسا کیے بغیر صرف اللہ سے پاکیزگی اور تزکیہ مانگنا۔",
+    "id": "Memohon kesucian dan penyucian jiwa hanya kepada Allah, tanpa bersandar pada daya dan kekuatan sendiri."
+   },
+   "review": {}
+  },
+  "sunnah-17": {
+   "type": "hadith",
+   "refs": [
+    "tirmidhi:3502"
+   ],
+   "note": {
+    "en": "A comprehensive dua for a sound body and for keeping insight from being absorbed in material things.",
+    "ur": "اعضا کی سلامتی اور بصیرت کو مادی دنیا میں ڈوبنے سے بچانے کی جامع دعا۔",
+    "id": "Doa lengkap untuk keselamatan anggota tubuh dan menjaga mata hati dari larut dalam urusan materi."
+   },
+   "review": {}
+  },
+  "sunnah-18": {
+   "type": "hadith",
+   "refs": [
+    "tirmidhi:3513",
+    "ibnmajah:3850"
+   ],
+   "note": {
+    "en": "What the Prophet ﷺ advised Aishah to say on the noblest of nights, asking for sins and their effects to be wiped away.",
+    "ur": "سب سے افضل رات کے لیے عائشہ رضی اللہ عنہا کو نبی ﷺ کی وصیت؛ گناہ اور اس کے اثرات مٹانے کی دعا۔",
+    "id": "Wasiat Nabi ﷺ kepada Aisyah radhiyallahu ‘anha pada malam paling mulia, memohon agar dosa dan bekasnya dihapus."
+   },
+   "review": {}
+  },
+  "sunnah-19": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5074",
+    "ibnmajah:3871"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ never left out these words in the evening and the morning, because their protection is so complete.",
+    "ur": "نبی ﷺ صبح و شام یہ کلمات کبھی نہیں چھوڑتے تھے، کیونکہ ان میں مکمل حفاظت اور سلامتی ہے۔",
+    "id": "Nabi ﷺ tidak pernah meninggalkan kalimat-kalimat ini pada petang dan pagi, karena perlindungannya menyeluruh."
+   },
+   "review": {}
+  },
+  "sunnah-20": {
+   "type": "hadith",
+   "refs": [
+    "ahmad:19992",
+    "nasai-kubra:10766"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught this to Husayn ibn Ubayd when he accepted Islam: guidance to what is right and protection from desires.",
+    "ur": "نبی ﷺ نے یہ دعا حصین بن عبید کو ان کے اسلام لانے پر سکھائی؛ راہِ راست کی توفیق اور خواہشِ نفس سے حفاظت۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Hushain bin Ubaid ketika masuk Islam: taufik menuju kebenaran dan perlindungan dari hawa nafsu."
+   },
+   "review": {}
+  },
+  "sunnah-21": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2725"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught this to Ali ibn Abi Talib so that he would reach what is right and just in every matter.",
+    "ur": "نبی ﷺ نے یہ دعا علی بن ابی طالب رضی اللہ عنہ کو سکھائی تاکہ ہر معاملے میں حق اور انصاف تک پہنچیں۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Ali bin Abi Thalib radhiyallahu ‘anhu agar tepat dalam kebenaran dan keadilan di segala urusan."
+   },
+   "review": {}
+  },
+  "sunnah-22": {
+   "type": "hadith",
+   "refs": [
+    "muslim:486"
+   ],
+   "note": {
+    "en": "One of the duas of the Prophet ﷺ in Witr and in the prostrations of the night prayer: fleeing from Allah's anger to His mercy.",
+    "ur": "وتر اور قیام اللیل کے سجدوں میں نبی ﷺ کی دعاؤں میں سے؛ اللہ کے غضب سے اس کی رحمت کی طرف بھاگنا۔",
+    "id": "Salah satu doa Nabi ﷺ dalam Witir dan sujud salat malam: lari dari murka Allah menuju rahmat-Nya."
+   },
+   "review": {}
+  },
+  "sunnah-23": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6306"
+   ],
+   "note": {
+    "en": "It affirms Allah's oneness, sees His blessings and admits weakness and sin. The greatest form of seeking forgiveness.",
+    "ur": "اس میں توحید کا اقرار، نعمت کا احساس اور عاجزی و گناہ کا اعتراف ہے۔ یہ استغفار کا سب سے عظیم صیغہ ہے۔",
+    "id": "Mengesakan Allah, menyadari nikmat-Nya, serta mengakui kelemahan dan dosa. Bentuk istigfar yang paling agung."
+   },
+   "review": {}
+  },
+  "sunnah-24": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6398",
+    "muslim:2719"
+   ],
+   "note": {
+    "en": "A plea for forgiveness that takes in all that is past and to come, hidden and open.",
+    "ur": "ایسا استغفار جو پہلے اور بعد کے، چھپے اور کھلے تمام گناہوں کو شامل ہے۔",
+    "id": "Istigfar yang mencakup semua dosa yang telah lalu dan yang kemudian, yang tersembunyi dan yang tampak."
+   },
+   "review": {}
+  },
+  "sunnah-25": {
+   "type": "hadith",
+   "refs": [
+    "ahmad:3712"
+   ],
+   "note": {
+    "en": "No one struck by worry or grief says this without Allah removing it and putting joy in its place.",
+    "ur": "جسے کوئی فکر یا غم پہنچے اور وہ یہ دعا پڑھے، اللہ اس کی فکر اور غم دور کر کے اس کی جگہ خوشی عطا فرماتا ہے۔",
+    "id": "Tidaklah seseorang ditimpa gelisah atau sedih lalu mengucapkannya, melainkan Allah menghilangkannya dan menggantinya dengan kegembiraan."
+   },
+   "review": {}
+  },
+  "sunnah-26": {
+   "type": "hadith",
+   "refs": [
+    "ahmad:4255",
+    "ibnhibban"
+   ],
+   "note": {
+    "en": "Asking to stay firm in faith until death and to win the highest rank of Paradise.",
+    "ur": "موت تک ایمان پر ثابت قدمی اور جنت کے اعلیٰ ترین درجات پانے کی دعا۔",
+    "id": "Memohon keteguhan iman hingga wafat dan meraih derajat surga yang tertinggi."
+   },
+   "review": {}
+  },
+  "sunnah-27": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2716"
+   ],
+   "note": {
+    "en": "A few words that seek refuge both from the results of past sins and from trials to come.",
+    "ur": "چند کلمات جن میں گزشتہ گناہوں کے انجام اور آنے والے فتنوں دونوں سے پناہ ہے۔",
+    "id": "Kalimat singkat yang memohon perlindungan dari akibat dosa yang lalu dan fitnah yang akan datang."
+   },
+   "review": {}
+  },
+  "sunnah-28": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:1544",
+    "nasai:5460"
+   ],
+   "note": {
+    "en": "Protection from hardship in living, from humiliation, and from wronging others or being wronged.",
+    "ur": "تنگ دستی، ذلت، ظلم اور زیادتی سے بندے کی حفاظت۔",
+    "id": "Penjagaan dari sempitnya hidup, kehinaan, kezaliman, dan perbuatan melampaui batas."
+   },
+   "review": {}
+  },
+  "sunnah-29": {
+   "type": "hadith",
+   "refs": [
+    "muslim:770"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ opened his night prayer with this, asking for insight and guidance to the truth in times of trial.",
+    "ur": "نبی ﷺ رات کی نماز اس سے شروع کرتے، فتنوں کے وقت بصیرت اور حق کی ہدایت مانگتے ہوئے۔",
+    "id": "Nabi ﷺ membuka salat malamnya dengan doa ini, memohon mata hati dan petunjuk kepada kebenaran saat terjadi fitnah."
+   },
+   "review": {}
+  },
+  "adhkar-01": {
+   "type": "quran",
+   "refs": [
+    "quran:2:255",
+    "hakim"
+   ],
+   "note": {
+    "en": "Whoever says it in the morning is protected from the jinn until evening, and whoever says it in the evening is protected until morning.",
+    "ur": "جو صبح اسے پڑھے وہ شام تک جنوں سے محفوظ رہتا ہے، اور جو شام کو پڑھے وہ صبح تک محفوظ رہتا ہے۔",
+    "id": "Siapa yang membacanya pada pagi hari dilindungi dari jin sampai petang, dan siapa yang membacanya pada petang hari dilindungi sampai pagi."
+   },
+   "review": {}
+  },
+  "adhkar-02": {
+   "type": "quran",
+   "refs": [
+    "quran:112:1-4",
+    "abudawud:5082",
+    "tirmidhi:3575"
+   ],
+   "note": {
+    "en": "Recited three times morning and evening. It equals a third of the Quran and is enough for you against everything.",
+    "ur": "صبح و شام تین بار پڑھی جاتی ہے؛ یہ تہائی قرآن کے برابر ہے اور ہر چیز سے کافی ہے۔",
+    "id": "Dibaca tiga kali pagi dan petang; sebanding dengan sepertiga Al-Qur'an dan mencukupi dari segala sesuatu."
+   },
+   "review": {}
+  },
+  "adhkar-03": {
+   "type": "quran",
+   "refs": [
+    "quran:113:1-5",
+    "abudawud:5082",
+    "tirmidhi:3575"
+   ],
+   "note": {
+    "en": "Recited three times morning and evening for protection from the evil of creatures, magic and envy.",
+    "ur": "مخلوق کے شر، جادو اور حسد سے حفاظت کے لیے صبح و شام تین بار پڑھی جاتی ہے۔",
+    "id": "Dibaca tiga kali pagi dan petang untuk perlindungan dari kejahatan makhluk, sihir, dan kedengkian."
+   },
+   "review": {}
+  },
+  "adhkar-04": {
+   "type": "quran",
+   "refs": [
+    "quran:114:1-6",
+    "abudawud:5082",
+    "tirmidhi:3575"
+   ],
+   "note": {
+    "en": "Whoever recites Al-Ikhlas, Al-Falaq and An-Nas three times in the morning and evening, they are enough for them against everything.",
+    "ur": "جو صبح و شام تین بار سورۃ الاخلاص اور معوذتین پڑھے، یہ اس کے لیے ہر چیز سے کافی ہیں۔",
+    "id": "Siapa yang membaca Al-Ikhlas, Al-Falaq, dan An-Nas tiga kali pagi dan petang, semuanya mencukupinya dari segala sesuatu."
+   },
+   "review": {}
+  },
+  "adhkar-05": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6306"
+   ],
+   "note": {
+    "en": "Whoever says it in the evening with certainty and dies that night enters Paradise, and the same applies in the morning.",
+    "ur": "جو یقین کے ساتھ شام کو یہ پڑھے اور اسی رات فوت ہو جائے وہ جنت میں داخل ہوگا، اور صبح کے لیے بھی یہی ہے۔",
+    "id": "Siapa yang mengucapkannya dengan yakin pada petang hari lalu wafat malam itu, ia masuk surga; demikian pula pada pagi hari."
+   },
+   "review": {}
+  },
+  "adhkar-06": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2723",
+    "abudawud:5071"
+   ],
+   "note": {
+    "en": "Opens the day and the night by declaring worship for Allah alone and leaving matters to Him, in the correct morning and evening wording.",
+    "ur": "دن اور رات کا آغاز خالص بندگی کے اعلان اور معاملہ اللہ کے سپرد کرنے سے، صبح و شام کے صحیح الفاظ میں۔",
+    "id": "Membuka hari dan malam dengan menyatakan penghambaan yang murni dan menyerahkan urusan kepada Allah, dengan lafaz pagi dan petang yang benar."
+   },
+   "review": {}
+  },
+  "adhkar-07": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5068",
+    "tirmidhi:3391"
+   ],
+   "note": {
+    "en": "In the morning it ends with “wa ilayka-n-nushūr” and in the evening with “wa ilayka-l-maṣīr”.",
+    "ur": "صبح کو «وإليك النشور» اور شام کو «وإليك المصير» پر ختم ہوتی ہے۔",
+    "id": "Pada pagi hari ditutup dengan “wa ilaikan-nusyur” dan pada petang hari dengan “wa ilaikal-masir”."
+   },
+   "review": {}
+  },
+  "adhkar-08": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5088",
+    "tirmidhi:3388"
+   ],
+   "note": {
+    "en": "Whoever says it three times in the morning is not struck by sudden calamity until evening, and whoever says it three times in the evening is not struck until morning.",
+    "ur": "جو صبح تین بار پڑھے اسے شام تک اچانک کوئی مصیبت نہیں پہنچتی، اور جو شام کو تین بار پڑھے اسے صبح تک نہیں پہنچتی۔",
+    "id": "Siapa yang mengucapkannya tiga kali pada pagi hari tidak ditimpa musibah mendadak sampai petang, dan siapa yang mengucapkannya tiga kali pada petang hari tidak ditimpa sampai pagi."
+   },
+   "review": {}
+  },
+  "adhkar-09": {
+   "type": "hadith",
+   "refs": [
+    "ibnmajah:3870",
+    "tirmidhi:3389"
+   ],
+   "note": {
+    "en": "Whoever says it three times morning and evening, Allah has promised to please them on the Day of Resurrection.",
+    "ur": "جو صبح و شام تین بار پڑھے، اللہ پر حق ہے کہ قیامت کے دن اسے راضی کرے۔",
+    "id": "Siapa yang mengucapkannya tiga kali pagi dan petang, Allah pasti membuatnya rida pada hari Kiamat."
+   },
+   "review": {}
+  },
+  "adhkar-10": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5074",
+    "ibnmajah:3871"
+   ],
+   "note": {
+    "en": "Complete protection from all six directions. The Prophet ﷺ never left it out in the evening and the morning.",
+    "ur": "چھ اطراف سے مکمل حفاظت؛ نبی ﷺ صبح و شام اسے کبھی نہیں چھوڑتے تھے۔",
+    "id": "Penjagaan menyeluruh dari enam arah; Nabi ﷺ tidak pernah meninggalkannya pada petang dan pagi."
+   },
+   "review": {}
+  },
+  "adhkar-11": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5090"
+   ],
+   "note": {
+    "en": "A dua to protect the body and to be safe from poverty, disbelief and the punishment of the grave.",
+    "ur": "اعضا کی حفاظت اور فقر، کفر اور عذابِ قبر سے سلامتی کی دعا۔",
+    "id": "Doa untuk menjaga anggota tubuh dan selamat dari kefakiran, kekufuran, dan azab kubur."
+   },
+   "review": {}
+  },
+  "adhkar-12": {
+   "type": "quran",
+   "refs": [
+    "quran:9:129",
+    "abudawud:5081"
+   ],
+   "note": {
+    "en": "Whoever says it seven times morning and evening, Allah takes care of what worries them in this world and the next.",
+    "ur": "جو صبح و شام سات بار پڑھے، اللہ دنیا و آخرت کی ہر فکر میں اس کے لیے کافی ہو جاتا ہے۔",
+    "id": "Siapa yang mengucapkannya tujuh kali pagi dan petang, Allah mencukupinya dari urusan dunia dan akhirat yang merisaukannya."
+   },
+   "review": {}
+  },
+  "adhkar-13": {
+   "type": "hadith",
+   "refs": [
+    "tirmidhi:3392",
+    "tirmidhi:3529",
+    "abudawud:5067"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught Abu Bakr as-Siddiq to say this in the morning, in the evening and on going to bed.",
+    "ur": "نبی ﷺ نے ابو بکر صدیق رضی اللہ عنہ کو صبح، شام اور بستر پر جاتے وقت پڑھنے کے لیے سکھائی۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Abu Bakar ash-Shiddiq untuk dibaca pada pagi, petang, dan ketika hendak tidur."
+   },
+   "review": {}
+  },
+  "adhkar-14": {
+   "type": "hadith",
+   "refs": [
+    "nasai-kubra:10405",
+    "hakim:2000"
+   ],
+   "note": {
+    "en": "The advice of the Prophet ﷺ to his daughter Fatimah: giving up reliance on oneself and calling on the Ever-Living, the Sustainer.",
+    "ur": "نبی ﷺ کی اپنی بیٹی فاطمہ رضی اللہ عنہا کو وصیت؛ اپنی طاقت سے براءت اور حی و قیوم سے فریاد۔",
+    "id": "Wasiat Nabi ﷺ kepada putrinya Fatimah radhiyallahu ‘anha: melepaskan diri dari daya sendiri dan memohon pertolongan kepada Yang Mahahidup lagi Maha Berdiri Sendiri."
+   },
+   "review": {}
+  },
+  "adhkar-15": {
+   "type": "hadith",
+   "refs": [
+    "ahmad:15367",
+    "nasai-kubra:9829"
+   ],
+   "note": {
+    "en": "Renewing the covenant of pure monotheism and the upright way of Ibrahim, in its morning and evening wording.",
+    "ur": "خالص توحید اور حنیفیت کے عہد کی تجدید، صبح و شام کے الفاظ میں۔",
+    "id": "Memperbarui janji tauhid yang murni dan agama yang lurus, dengan lafaz pagi dan petang."
+   },
+   "review": {}
+  },
+  "adhkar-16": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2726"
+   ],
+   "note": {
+    "en": "For the morning only. The Prophet ﷺ told Juwayriyah, Mother of the Believers, that it outweighs long hours of dhikr.",
+    "ur": "یہ صبح کا خاص ذکر ہے؛ نبی ﷺ نے ام المؤمنین جویریہ رضی اللہ عنہا سے فرمایا کہ یہ گھنٹوں کے ذکر کے برابر ہے۔",
+    "id": "Zikir khusus pagi; Nabi ﷺ bersabda kepada Ummul Mukminin Juwairiyah bahwa zikir ini menyamai zikir berjam-jam."
+   },
+   "review": {}
+  },
+  "adhkar-17": {
+   "type": "hadith",
+   "refs": [
+    "ibnmajah:925"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this after the taslim of Fajr. It gathers the aims of the whole day.",
+    "ur": "نبی ﷺ فجر کی نماز کا سلام پھیر کر یہ پڑھتے؛ اس میں پورے دن کے مقاصد جمع ہیں۔",
+    "id": "Nabi ﷺ mengucapkannya setelah salam salat Subuh; menghimpun seluruh tujuan hari itu."
+   },
+   "review": {}
+  },
+  "adhkar-18": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2692"
+   ],
+   "note": {
+    "en": "Whoever says it a hundred times morning and evening, no one brings anything better on the Day of Resurrection except someone who said the same or more.",
+    "ur": "جو صبح و شام سو بار پڑھے، قیامت کے دن کوئی اس سے بہتر عمل نہیں لائے گا سوائے اس کے جس نے اتنا ہی یا اس سے زیادہ پڑھا ہو۔",
+    "id": "Siapa yang mengucapkannya seratus kali pagi dan petang, tidak ada yang membawa amalan lebih baik pada hari Kiamat kecuali orang yang mengucapkan yang sama atau lebih."
+   },
+   "review": {}
+  },
+  "adhkar-19": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2693",
+    "abudawud:5077"
+   ],
+   "note": {
+    "en": "Whoever says it ten times is like someone who freed four people from the descendants of Ismail.",
+    "ur": "جو دس بار پڑھے وہ اس شخص کی طرح ہے جس نے اسماعیل علیہ السلام کی اولاد میں سے چار افراد آزاد کیے۔",
+    "id": "Siapa yang mengucapkannya sepuluh kali, ia seperti orang yang memerdekakan empat jiwa dari keturunan Ismail."
+   },
+   "review": {}
+  },
+  "adhkar-20": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2709",
+    "tirmidhi:3604"
+   ],
+   "note": {
+    "en": "For the evening only. Whoever says it three times in the evening is not harmed by any sting that night.",
+    "ur": "یہ شام کا خاص ذکر ہے؛ جو شام کو تین بار پڑھے اسے اس رات کوئی ڈنک یا اذیت نقصان نہیں پہنچاتی۔",
+    "id": "Zikir khusus petang; siapa yang mengucapkannya tiga kali pada petang hari tidak akan dicelakai sengatan pada malam itu."
+   },
+   "review": {}
+  },
+  "adhkar-21": {
+   "type": "hadith",
+   "refs": [
+    "tabarani"
+   ],
+   "weak": true,
+   "note": {
+    "en": "“Whoever sends blessings on me ten times in the morning and ten times in the evening will receive my intercession on the Day of Resurrection.”",
+    "ur": "”جو صبح دس بار اور شام دس بار مجھ پر درود بھیجے، قیامت کے دن اسے میری شفاعت پہنچے گی۔“",
+    "id": "“Siapa yang berselawat kepadaku sepuluh kali pada pagi hari dan sepuluh kali pada petang hari, ia akan memperoleh syafaatku pada hari Kiamat.”"
+   },
+   "review": {}
+  },
+  "adhkar-22": {
+   "type": "hadith",
+   "refs": [
+    "muslim:591"
+   ],
+   "note": {
+    "en": "When the Prophet ﷺ finished his prayer he asked forgiveness three times and said this.",
+    "ur": "نبی ﷺ نماز سے فارغ ہوتے تو تین بار استغفار کرتے اور یہ ذکر پڑھتے۔",
+    "id": "Apabila selesai salat, Nabi ﷺ beristigfar tiga kali lalu mengucapkan zikir ini."
+   },
+   "review": {}
+  },
+  "adhkar-23": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:844",
+    "muslim:593"
+   ],
+   "note": {
+    "en": "Said after every obligatory prayer.",
+    "ur": "ہر فرض نماز کے بعد پڑھا جاتا ہے۔",
+    "id": "Dibaca setelah setiap salat wajib."
+   },
+   "review": {}
+  },
+  "adhkar-24": {
+   "type": "hadith",
+   "refs": [
+    "muslim:594"
+   ],
+   "note": {
+    "en": "The Messenger of Allah ﷺ used to say these words after every prayer.",
+    "ur": "رسول اللہ ﷺ ہر نماز کے بعد یہ کلمات پڑھتے تھے۔",
+    "id": "Rasulullah ﷺ mengucapkan kalimat tahlil ini setelah setiap salat."
+   },
+   "review": {}
+  },
+  "adhkar-25": {
+   "type": "quran",
+   "refs": [
+    "quran:2:255",
+    "nasai-kubra"
+   ],
+   "note": {
+    "en": "Whoever recites Ayat al-Kursi after every obligatory prayer, nothing keeps them from entering Paradise except death.",
+    "ur": "جو ہر فرض نماز کے بعد آیت الکرسی پڑھے، اسے جنت میں داخل ہونے سے موت کے سوا کوئی چیز نہیں روکتی۔",
+    "id": "Siapa yang membaca Ayat Kursi setelah setiap salat wajib, tidak ada yang menghalanginya masuk surga kecuali kematian."
+   },
+   "review": {}
+  },
+  "adhkar-26": {
+   "type": "hadith",
+   "refs": [
+    "muslim:597"
+   ],
+   "note": {
+    "en": "Thirty-three times after every obligatory prayer.",
+    "ur": "ہر فرض نماز کے بعد تینتیس بار۔",
+    "id": "Tiga puluh tiga kali setelah setiap salat wajib."
+   },
+   "review": {}
+  },
+  "adhkar-27": {
+   "type": "hadith",
+   "refs": [
+    "muslim:597"
+   ],
+   "note": {
+    "en": "Thirty-three times after every obligatory prayer.",
+    "ur": "ہر فرض نماز کے بعد تینتیس بار۔",
+    "id": "Tiga puluh tiga kali setelah setiap salat wajib."
+   },
+   "review": {}
+  },
+  "adhkar-28": {
+   "type": "hadith",
+   "refs": [
+    "muslim:597"
+   ],
+   "note": {
+    "en": "Thirty-three times after every obligatory prayer.",
+    "ur": "ہر فرض نماز کے بعد تینتیس بار۔",
+    "id": "Tiga puluh tiga kali setelah setiap salat wajib."
+   },
+   "review": {}
+  },
+  "adhkar-29": {
+   "type": "hadith",
+   "refs": [
+    "muslim:597"
+   ],
+   "note": {
+    "en": "This completes the hundred. Sins are forgiven even if they are like the foam of the sea.",
+    "ur": "اس سے سو مکمل ہوتے ہیں؛ گناہ بخش دیے جاتے ہیں خواہ سمندر کی جھاگ کے برابر ہوں۔",
+    "id": "Penyempurna seratus; dosa-dosanya diampuni meskipun sebanyak buih di laut."
+   },
+   "review": {}
+  },
+  "adhkar-30": {
+   "type": "quran",
+   "refs": [
+    "quran:112:1-4",
+    "abudawud:1523"
+   ],
+   "note": {
+    "en": "Recite Al-Ikhlas, Al-Falaq and An-Nas once after each prayer, and three times after Fajr and Maghrib.",
+    "ur": "ہر نماز کے بعد سورۃ الاخلاص، الفلق اور الناس ایک بار، اور فجر اور مغرب کے بعد تین بار پڑھیں۔",
+    "id": "Bacalah Al-Ikhlas, Al-Falaq, dan An-Nas sekali setelah setiap salat, dan tiga kali setelah Subuh dan Magrib."
+   },
+   "review": {}
+  },
+  "adhkar-31": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:1522"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ advised Mu'adh ibn Jabal never to leave this out after any prayer.",
+    "ur": "نبی ﷺ نے معاذ بن جبل رضی اللہ عنہ کو وصیت فرمائی کہ ہر نماز کے بعد اسے نہ چھوڑیں۔",
+    "id": "Nabi ﷺ berwasiat kepada Mu'adz bin Jabal agar tidak meninggalkannya setelah setiap salat."
+   },
+   "review": {}
+  },
+  "family-01": {
+   "type": "quran",
+   "refs": [
+    "quran:25:74"
+   ],
+   "note": {
+    "en": "The dua of the servants of the Most Merciful for righteous spouses and children, and to be an example in piety.",
+    "ur": "رحمٰن کے بندوں کی ازواج اور اولاد کی نیکی اور تقویٰ میں نمونہ بننے کی دعا۔",
+    "id": "Doa hamba-hamba Ar-Rahman agar pasangan dan anak menjadi saleh dan mereka menjadi teladan dalam takwa."
+   },
+   "review": {}
+  },
+  "family-02": {
+   "type": "quran",
+   "refs": [
+    "quran:14:40"
+   ],
+   "note": {
+    "en": "The dua of Ibrahim, peace be upon him, for the prayer to stay firm in his descendants after him.",
+    "ur": "ابراہیم خلیل علیہ السلام کی اپنی نسل میں نماز قائم رہنے کی دعا۔",
+    "id": "Doa Ibrahim ‘alaihissalam agar salat tetap tegak pada keturunan sesudahnya."
+   },
+   "review": {}
+  },
+  "family-03": {
+   "type": "quran",
+   "refs": [
+    "quran:3:38"
+   ],
+   "note": {
+    "en": "The dua of Zakariyya, peace be upon him, in the prayer chamber, asking for good and righteous offspring.",
+    "ur": "محراب میں زکریا علیہ السلام کی پاکیزہ اور نیک اولاد کی دعا۔",
+    "id": "Doa Zakaria ‘alaihissalam di mihrab memohon keturunan yang baik dan saleh."
+   },
+   "review": {}
+  },
+  "family-04": {
+   "type": "quran",
+   "refs": [
+    "quran:2:128"
+   ],
+   "note": {
+    "en": "A dua of submission to Allah, asking that our descendants be a community devoted to Him.",
+    "ur": "اللہ کے سامنے سر جھکانے اور اپنی اولاد کو فرمانبردار عبادت گزار امت بنانے کی دعا۔",
+    "id": "Doa berserah diri kepada Allah dan memohon agar keturunan kita menjadi umat yang tunduk dan beribadah."
+   },
+   "review": {}
+  },
+  "family-05": {
+   "type": "quran",
+   "refs": [
+    "quran:46:15"
+   ],
+   "note": {
+    "en": "A complete dua that ties together kindness to parents, good deeds and righteous children.",
+    "ur": "جامع دعا جو والدین سے نیکی، عمل کی درستی اور اولاد کی اصلاح کو جوڑتی ہے۔",
+    "id": "Doa menyeluruh yang menghubungkan bakti kepada orang tua, lurusnya amal, dan kesalehan anak."
+   },
+   "review": {}
+  },
+  "family-06": {
+   "type": "athar",
+   "refs": [
+    "abdurrazzaq:10460",
+    "ibnabishaybah:17441",
+    "tabarani:8993"
+   ],
+   "note": {
+    "en": "Reported from the Companion Abdullah ibn Mas'ud, on blessing between husband and wife.",
+    "ur": "میاں بیوی کے درمیان باہمی برکت کے بارے میں صحابی عبداللہ بن مسعود رضی اللہ عنہ سے منقول۔",
+    "id": "Diriwayatkan dari sahabat Abdullah bin Mas'ud radhiyallahu ‘anhu tentang keberkahan antara suami dan istri."
+   },
+   "review": {}
+  },
+  "family-07": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:2160",
+    "ibnmajah:2252"
+   ],
+   "note": {
+    "en": "Guidance from the Prophet ﷺ for blessing in a wife's nature and character.",
+    "ur": "بیوی کے مزاج اور اخلاق میں برکت کے لیے نبوی ہدایت۔",
+    "id": "Bimbingan Nabi untuk memohon keberkahan pada tabiat dan akhlak istri."
+   },
+   "review": {}
+  },
+  "family-08": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:969"
+   ],
+   "note": {
+    "en": "A blessed prophetic dua that joins harmony at home with protection of the body and children.",
+    "ur": "مبارک نبوی دعا جس میں گھر کی اصلاح اور اعضا و اولاد کی حفاظت جمع ہے۔",
+    "id": "Doa Nabi yang penuh berkah, memadukan kebaikan rumah tangga dengan penjagaan tubuh dan keturunan."
+   },
+   "review": {}
+  },
+  "family-09": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Protection for married life from the devil's provocations, and a plea for tranquillity and lawful provision.",
+    "ur": "ازدواجی زندگی کو شیطان کے وسوسوں سے بچانے اور سکون اور حلال رزق مانگنے کی دعا۔",
+    "id": "Perlindungan bagi kehidupan suami istri dari godaan setan serta permohonan ketenangan dan rezeki halal."
+   },
+   "review": {}
+  },
+  "family-10": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking Allah that love between spouses reach from this world to the highest Firdaws.",
+    "ur": "اللہ سے دعا کہ میاں بیوی کی محبت دنیا سے فردوسِ اعلیٰ تک قائم رہے۔",
+    "id": "Memohon agar cinta suami istri berlanjut dari dunia hingga Firdaus yang tertinggi."
+   },
+   "review": {}
+  },
+  "family-11": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:3371",
+    "abudawud:4737"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ sought protection for Hasan and Husayn with this and said: “Your forefather Ibrahim used to seek protection for Ismail and Ishaq with it.”",
+    "ur": "نبی ﷺ حسن اور حسین رضی اللہ عنہما کو اس سے دم کرتے اور فرماتے: ”تمہارے باپ ابراہیم اسماعیل اور اسحاق کو اسی سے دم کرتے تھے۔“",
+    "id": "Nabi ﷺ memohonkan perlindungan bagi Hasan dan Husain dengannya dan bersabda: “Sesungguhnya bapak kalian Ibrahim memohonkan perlindungan bagi Ismail dan Ishaq dengannya.”"
+   },
+   "review": {}
+  },
+  "family-12": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua that asks for children to be kept from harm and guided to goodness.",
+    "ur": "بچوں کو اذیت سے بچانے اور نیکی اور ہدایت کی توفیق کی دعا۔",
+    "id": "Doa agar anak-anak dijaga dari bahaya dan diberi taufik untuk berbakti dan mendapat petunjuk."
+   },
+   "review": {}
+  },
+  "family-13": {
+   "type": "adapted",
+   "refs": [
+    "quran:49:7"
+   ],
+   "note": {
+    "en": "Asking that love of faith be planted in children's hearts, and dislike of sin.",
+    "ur": "بچوں کے دلوں میں ایمان کی محبت اور گناہوں سے نفرت پیدا کرنے کی دعا۔",
+    "id": "Memohon agar cinta iman ditanamkan di hati anak-anak dan kebencian terhadap maksiat."
+   },
+   "review": {}
+  },
+  "family-14": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua for success in learning, a clear mind and sound steps in study and life.",
+    "ur": "علم میں کامیابی، ذہن کی صفائی اور تعلیم و زندگی میں درست قدموں کی دعا۔",
+    "id": "Doa untuk keberhasilan ilmu, kejernihan pikiran, dan langkah yang tepat dalam belajar dan kehidupan."
+   },
+   "review": {}
+  },
+  "family-15": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Protection for children's bodies, minds and religion, and good company for them.",
+    "ur": "بچوں کے جسم، عقل اور دین کی حفاظت اور ان کے لیے نیک صحبت کی دعا۔",
+    "id": "Penjagaan tubuh, akal, dan agama anak-anak serta kemudahan mendapat teman yang saleh."
+   },
+   "review": {}
+  },
+  "family-16": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking Allah to make children people of the Quran, of goodness and of happiness in both worlds.",
+    "ur": "اللہ سے دعا کہ بچوں کو اہلِ قرآن، نیک اور دونوں جہانوں میں خوش بخت بنائے۔",
+    "id": "Memohon agar Allah menjadikan anak-anak ahli Al-Qur'an, berbakti, dan bahagia di dunia dan akhirat."
+   },
+   "review": {}
+  },
+  "kinship-01": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "The bond of kinship hangs from the Throne. Dua for relatives puts out hidden resentment and brings blessing.",
+    "ur": "رشتہ داری عرش سے معلق ہے؛ رشتہ داروں کے لیے دعا چھپی رنجشوں کو بجھاتی اور برکت لاتی ہے۔",
+    "id": "Tali rahim tergantung di Arasy; mendoakan kerabat memadamkan dendam yang terpendam dan mendatangkan berkah."
+   },
+   "review": {}
+  },
+  "kinship-02": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "“The one who keeps ties is not the one who returns the same, but the one who, when ties are cut, joins them.”",
+    "ur": "”صلہ رحمی کرنے والا وہ نہیں جو بدلے میں نیکی کرے، بلکہ وہ ہے کہ جب اس سے رشتہ توڑا جائے تو وہ جوڑے۔“",
+    "id": "“Penyambung silaturahmi bukanlah orang yang membalas setimpal, melainkan orang yang menyambungnya ketika diputus.”"
+   },
+   "review": {}
+  },
+  "kinship-03": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua that covers relatives who are sick, tested, far away or have passed away.",
+    "ur": "جامع دعا جو بیمار، مصیبت زدہ، غیر حاضر اور فوت شدہ رشتہ داروں سب کو شامل ہے۔",
+    "id": "Doa menyeluruh bagi kerabat yang sakit, tertimpa ujian, berada jauh, dan telah wafat."
+   },
+   "review": {}
+  },
+  "kinship-04": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "“A man's uncle is like his father.” Dua for paternal uncles and aunts is part of honouring your father.",
+    "ur": "”آدمی کا چچا اس کے باپ کی مانند ہے“؛ چچاؤں اور پھوپھیوں کے لیے دعا والد سے نیکی کا تسلسل ہے۔",
+    "id": "“Paman seseorang itu serupa ayahnya.” Mendoakan paman dan bibi dari pihak ayah adalah kelanjutan bakti kepada ayah."
+   },
+   "review": {}
+  },
+  "kinship-05": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Loyalty and honour to the elders on your father's side, asking for their well-being and a good end.",
+    "ur": "والد کی طرف کے بزرگوں سے وفا اور اکرام، اور ان کے لیے عافیت اور حسنِ خاتمہ کی دعا۔",
+    "id": "Kesetiaan dan penghormatan kepada sesepuh dari pihak ayah, memohon kesehatan dan akhir yang baik bagi mereka."
+   },
+   "review": {}
+  },
+  "kinship-06": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua for cousins on the father's side, for blessing in their living and safety from trials.",
+    "ur": "چچا اور پھوپھی زاد بہن بھائیوں کے لیے روزی میں برکت اور فتنوں سے حفاظت کی دعا۔",
+    "id": "Doa bagi sepupu dari pihak ayah agar kehidupannya diberkahi dan dijaga dari fitnah."
+   },
+   "review": {}
+  },
+  "kinship-07": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Protecting the brotherhood between cousins from disputes and broken ties.",
+    "ur": "چچا زاد بھائیوں کے درمیان اخوت کو جھگڑوں اور قطع تعلقی سے بچانے کی دعا۔",
+    "id": "Menjaga persaudaraan antarsepupu dari perselisihan dan putusnya hubungan."
+   },
+   "review": {}
+  },
+  "kinship-08": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "“The maternal aunt has the place of the mother.” Dua for maternal uncles and aunts is among the best good deeds.",
+    "ur": "”خالہ ماں کے درجے میں ہے“؛ ماموؤں اور خالاؤں کے لیے دعا بہترین نیکیوں میں سے ہے۔",
+    "id": "“Bibi dari pihak ibu menempati kedudukan ibu.” Mendoakan paman dan bibi dari pihak ibu termasuk bakti yang paling utama."
+   },
+   "review": {}
+  },
+  "kinship-09": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking for well-being, safety and blessing in family, wealth and children for your mother's relatives.",
+    "ur": "والدہ کے رشتہ داروں کے لیے عافیت، امن اور اہل، مال اور اولاد میں برکت کی دعا۔",
+    "id": "Memohon kesehatan, keamanan, dan berkah pada keluarga, harta, dan anak bagi kerabat dari pihak ibu."
+   },
+   "review": {}
+  },
+  "kinship-10": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua for cousins on the mother's side, for uprightness and success in all their affairs.",
+    "ur": "ماموں اور خالہ زاد بہن بھائیوں کے لیے استقامت اور تمام معاملات میں کامیابی کی دعا۔",
+    "id": "Doa bagi sepupu dari pihak ibu agar istikamah dan berhasil dalam semua urusan."
+   },
+   "review": {}
+  },
+  "kinship-11": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Strengthening love and cooperation in good between cousins on the mother's side.",
+    "ur": "ماموں اور خالہ زاد بہن بھائیوں کے درمیان محبت اور نیکی میں تعاون کو مضبوط کرنے کی دعا۔",
+    "id": "Mempererat cinta dan kerja sama dalam kebaikan di antara sepupu dari pihak ibu."
+   },
+   "review": {}
+  },
+  "friends-01": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A Muslim's dua for a brother in his absence is answered, and the angel appointed to him says: “Amin, and the same for you.”",
+    "ur": "مسلمان کی اپنے بھائی کے لیے پیٹھ پیچھے دعا قبول ہوتی ہے، اور مقرر فرشتہ کہتا ہے: ”آمین، اور تمہارے لیے بھی ایسا ہی ہو۔“",
+    "id": "Doa seorang muslim bagi saudaranya dari kejauhan dikabulkan, dan malaikat yang ditugaskan berkata: “Amin, dan bagimu yang serupa.”"
+   },
+   "review": {}
+  },
+  "friends-02": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking for sound decisions and deeds, and for right guidance in both worlds.",
+    "ur": "فیصلوں اور کاموں میں درستی اور دونوں جہانوں میں رشد کی توفیق کی دعا۔",
+    "id": "Memohon ketepatan dalam keputusan dan amal serta taufik menuju kebenaran di dunia dan akhirat."
+   },
+   "review": {}
+  },
+  "friends-03": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Insight to tell truth from falsehood, and not relying on oneself.",
+    "ur": "حق اور باطل میں تمیز کی بصیرت اور اپنے نفس پر بھروسا نہ کرنے کی دعا۔",
+    "id": "Mata hati untuk membedakan yang benar dan yang batil serta tidak bersandar pada diri sendiri."
+   },
+   "review": {}
+  },
+  "friends-04": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua for ample, blessed provision, and that they open the way to good wherever they are.",
+    "ur": "کشادہ اور بابرکت رزق کی دعا، اور یہ کہ وہ جہاں بھی ہوں خیر کی کنجیاں بنیں۔",
+    "id": "Doa memohon rezeki yang luas dan berkah serta menjadi pembuka kebaikan di mana pun mereka berada."
+   },
+   "review": {}
+  },
+  "friends-05": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Sincere support in their absence for family and friends in times of hardship.",
+    "ur": "سختی اور تنگی کے وقت گھر والوں اور دوستوں کے لیے پیٹھ پیچھے سچی غم خواری۔",
+    "id": "Dukungan tulus dari kejauhan bagi keluarga dan sahabat di masa sulit."
+   },
+   "review": {}
+  },
+  "friends-06": {
+   "type": "adapted",
+   "refs": [
+    "bukhari:6363"
+   ],
+   "note": {
+    "en": "Including those you love in the Prophet's dua for refuge from worry, debt and being overpowered.",
+    "ur": "غم، قرض اور مغلوب ہونے سے نبوی پناہ کی جامع دعا میں اپنے پیاروں کو شامل کرنا۔",
+    "id": "Menyertakan orang-orang tercinta dalam doa perlindungan Nabi dari kerisauan, utang, dan penindasan."
+   },
+   "review": {}
+  },
+  "friends-07": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua for lasting well-being and safety from calamity for family and loved ones.",
+    "ur": "گھر والوں اور پیاروں کے لیے دائمی عافیت اور مصیبتوں سے سلامتی کی دعا۔",
+    "id": "Doa agar keluarga dan orang tercinta senantiasa sehat dan selamat dari musibah."
+   },
+   "review": {}
+  },
+  "friends-08": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking for near relief, peace of mind and a good state for those we love.",
+    "ur": "اپنے پیاروں کے لیے قریب کی کشادگی، ذہنی سکون اور حالات کی درستی کی دعا۔",
+    "id": "Memohon kelapangan yang dekat, ketenangan hati, dan keadaan yang baik bagi orang yang kita cintai."
+   },
+   "review": {}
+  },
+  "friends-09": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "The truest gift you can give a friend in private is to ask forgiveness for them and pray that Allah covers their faults.",
+    "ur": "تنہائی میں دوست کے لیے سب سے سچا تحفہ یہ ہے کہ آپ اس کے لیے استغفار اور پردہ پوشی کی دعا کریں۔",
+    "id": "Hadiah paling tulus bagi sahabatmu saat sendiri adalah memohonkan ampun dan agar aibnya ditutupi."
+   },
+   "review": {}
+  },
+  "friends-10": {
+   "type": "adapted",
+   "refs": [
+    "bukhari:5743",
+    "muslim:2191"
+   ],
+   "note": {
+    "en": "The authentic prophetic ruqyah, asking for a full cure that leaves no trace of illness.",
+    "ur": "ثابت شدہ نبوی دم، ایسی مکمل شفا کی دعا جو بیماری کا کوئی اثر نہ چھوڑے۔",
+    "id": "Rukiah Nabi yang sahih, memohon kesembuhan sempurna yang tidak meninggalkan bekas penyakit."
+   },
+   "review": {}
+  },
+  "friends-11": {
+   "type": "adapted",
+   "refs": [
+    "tirmidhi:3502"
+   ],
+   "note": {
+    "en": "Asking for lasting health in the body and protection from illness.",
+    "ur": "اعضا کی دائمی صحت و عافیت اور بیماریوں سے حفاظت کی دعا۔",
+    "id": "Memohon kesehatan tubuh yang langgeng dan perlindungan dari penyakit."
+   },
+   "review": {}
+  },
+  "friends-12": {
+   "type": "adapted",
+   "refs": [
+    "tirmidhi:2140"
+   ],
+   "note": {
+    "en": "Brotherhood for Allah's sake is shade under the Throne of the Most Merciful and a station of light on the Day of Resurrection.",
+    "ur": "اللہ کے لیے بھائی چارہ قیامت کے دن رحمٰن کے عرش کے نیچے سایہ اور نور کا مقام ہے۔",
+    "id": "Persaudaraan karena Allah adalah naungan di bawah Arasy Ar-Rahman dan kedudukan bercahaya pada hari Kiamat."
+   },
+   "review": {}
+  },
+  "ummahDeceased-01": {
+   "type": "quran",
+   "refs": [
+    "quran:59:10"
+   ],
+   "note": {
+    "en": "Clearing the heart of resentment towards the believers and asking forgiveness for those who came before us in faith.",
+    "ur": "اہلِ ایمان کے لیے دل کو کینے سے پاک کرنا اور ایمان میں ہم سے پہلے گزرنے والوں کے لیے استغفار۔",
+    "id": "Membersihkan hati dari dengki terhadap orang beriman dan memohonkan ampun bagi yang mendahului kita dalam iman."
+   },
+   "review": {}
+  },
+  "ummahDeceased-02": {
+   "type": "quran",
+   "refs": [
+    "quran:71:28"
+   ],
+   "note": {
+    "en": "Whoever asks forgiveness for the believing men and women, Allah records a good deed for them for every one of those believers.",
+    "ur": "جو مومن مردوں اور عورتوں کے لیے استغفار کرے، اللہ اس کے لیے ہر مومن مرد و عورت کے بدلے ایک نیکی لکھتا ہے۔",
+    "id": "Siapa yang memohonkan ampun bagi mukmin laki-laki dan perempuan, Allah menuliskan baginya satu kebaikan untuk setiap mukmin dan mukminah."
+   },
+   "review": {}
+  },
+  "ummahDeceased-03": {
+   "type": "quran",
+   "refs": [
+    "quran:14:41"
+   ],
+   "note": {
+    "en": "Bringing to mind the great standing for judgement, and asking forgiveness for parents and all the believers.",
+    "ur": "حساب کے عظیم موقع کو یاد کرنا اور والدین اور تمام اہلِ ایمان کے لیے مغفرت مانگنا۔",
+    "id": "Mengingat saat perhitungan yang agung dan memohon ampunan bagi orang tua dan seluruh orang beriman."
+   },
+   "review": {}
+  },
+  "ummahDeceased-04": {
+   "type": "quran",
+   "refs": [
+    "quran:2:286"
+   ],
+   "note": {
+    "en": "After each sentence of this verse Allah said: “I have done so.”",
+    "ur": "اس آیت کے ہر جملے کے بعد اللہ تعالیٰ نے فرمایا: ”میں نے ایسا کر دیا۔“",
+    "id": "Setelah setiap kalimat dalam ayat ini Allah berfirman: “Telah Aku lakukan.”"
+   },
+   "review": {}
+  },
+  "ummahDeceased-05": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A comprehensive dua that takes in the Muslim community across time and place.",
+    "ur": "جامع دعا جو ہر زمانے اور ہر جگہ کی امتِ مسلمہ کو شامل ہے۔",
+    "id": "Doa lengkap yang mencakup umat Islam di sepanjang waktu dan tempat."
+   },
+   "review": {}
+  },
+  "ummahDeceased-06": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A gift of mercy and dua for every Muslim who died upon monotheism.",
+    "ur": "توحید پر فوت ہونے والے تمام مسلمانوں کے لیے رحمت اور دعا کا تحفہ۔",
+    "id": "Hadiah rahmat dan doa bagi semua muslim yang wafat di atas tauhid."
+   },
+   "review": {}
+  },
+  "ummahDeceased-07": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "It joins dua for tranquillity for those in the graves with relief, settled debts and healing for the living.",
+    "ur": "اہلِ قبور کے لیے سکون اور زندوں کے لیے کشادگی، قرض کی ادائیگی اور شفا کی دعا کو جمع کرتی ہے۔",
+    "id": "Memadukan doa ketenangan bagi penghuni kubur dengan kelapangan, pelunasan utang, dan kesembuhan bagi yang hidup."
+   },
+   "review": {}
+  },
+  "ummahDeceased-08": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "A dua for the good of the Ummah and the protection of its safety and dignity.",
+    "ur": "امت کے حالات کی اصلاح اور اس کے امن اور وقار کی حفاظت کی دعا۔",
+    "id": "Doa untuk kebaikan keadaan umat serta terjaganya keamanan dan kehormatannya."
+   },
+   "review": {}
+  },
+  "ummahDeceased-09": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Living out the meaning of one body by supporting Muslims who are suffering and oppressed.",
+    "ur": "مصیبت زدہ اور کمزور مسلمانوں کی مدد میں ایک جسم ہونے کے مفہوم کو پورا کرنا۔",
+    "id": "Mewujudkan makna satu tubuh dalam membela kaum muslim yang tertimpa musibah dan tertindas."
+   },
+   "review": {}
+  },
+  "ummahDeceased-10": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking Allah to keep trials, epidemics and tribulations away from the lands of Islam.",
+    "ur": "اللہ سے مسلمانوں کے علاقوں سے بلاؤں، وباؤں اور فتنوں کو دور کرنے کی دعا۔",
+    "id": "Memohon Allah menolak bala, wabah, dan fitnah dari negeri-negeri Islam."
+   },
+   "review": {}
+  },
+  "ummahDeceased-11": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Good leaders and good advisers are among the greatest causes of the Ummah's affairs being set right.",
+    "ur": "حکمران اور اس کے نیک مشیروں کی اصلاح امت کے معاملات کی درستی کے بڑے اسباب میں سے ہے۔",
+    "id": "Baiknya pemimpin dan penasihatnya termasuk sebab terbesar lurusnya urusan umat."
+   },
+   "review": {}
+  },
+  "ummahDeceased-12": {
+   "type": "hadith",
+   "refs": [
+    "muslim:963"
+   ],
+   "note": {
+    "en": "The most complete and best known dua of the Prophet ﷺ in the funeral prayer. Awf ibn Malik said: I wished that I had been the one who died.",
+    "ur": "نمازِ جنازہ میں نبی ﷺ کی سب سے جامع اور مشہور دعا؛ عوف بن مالک رضی اللہ عنہ نے کہا: میں نے تمنا کی کہ کاش وہ میت میں ہوتا۔",
+    "id": "Doa Nabi ﷺ yang paling lengkap dan masyhur dalam salat jenazah. Auf bin Malik berkata: Aku berharap akulah jenazah itu."
+   },
+   "review": {}
+  },
+  "ummahDeceased-13": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:3201",
+    "ibnmajah:1498"
+   ],
+   "note": {
+    "en": "It recalls the unity of the Ummah, and holds to Islam in life and to faith at death.",
+    "ur": "یہ امت کی وحدت اور زندگی میں اسلام اور وفات پر ایمان سے وابستگی کو یاد دلاتی ہے۔",
+    "id": "Mengingatkan kesatuan umat serta berpegang pada Islam selama hidup dan pada iman ketika wafat."
+   },
+   "review": {}
+  },
+  "ummahDeceased-14": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:3202",
+    "ibnmajah:1499"
+   ],
+   "note": {
+    "en": "Name the deceased and their father, calling on Allah's protection and faithfulness.",
+    "ur": "میت کا نام اور اس کے والد کا نام لیا جاتا ہے، اللہ کی پناہ اور وفا کے وسیلے سے۔",
+    "id": "Sebutkan nama almarhum dan nama ayahnya, memohon dengan perlindungan dan kesetiaan Allah."
+   },
+   "review": {}
+  },
+  "ummahDeceased-15": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:3200"
+   ],
+   "weak": true,
+   "note": {
+    "en": "Those who pray at a funeral intercede with Allah for the deceased, so make sincere dua for them.",
+    "ur": "جنازہ پڑھنے والے اللہ کے ہاں میت کے سفارشی ہیں، اس لیے اس کے لیے اخلاص سے دعا کریں۔",
+    "id": "Orang yang menyalati jenazah adalah pemberi syafaat baginya di sisi Allah, maka ikhlaslah mendoakannya."
+   },
+   "review": {}
+  },
+  "ummahDeceased-16": {
+   "type": "hadith",
+   "refs": [
+    "hakim"
+   ],
+   "note": {
+    "en": "Pleading through the servant's need for Allah's mercy, while Allah has no need to punish His servants.",
+    "ur": "بندے کی اللہ کی رحمت کی محتاجی اور اللہ کی بندوں کے عذاب سے بے نیازی کے وسیلے سے دعا۔",
+    "id": "Memohon dengan menyebut butuhnya hamba akan rahmat Allah dan ketidakbutuhan Allah untuk mengazab hamba-Nya."
+   },
+   "review": {}
+  },
+  "ummahDeceased-17": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Farat: a child who goes ahead of its parents to Paradise, prepares a home for them and intercedes for them.",
+    "ur": "فَرَط: وہ بچہ جو والدین سے پہلے جنت میں جا کر ان کے لیے گھر تیار کرتا اور ان کی سفارش کرتا ہے۔",
+    "id": "Farath: anak yang mendahului kedua orang tuanya ke surga, menyiapkan tempat, dan memberi syafaat bagi mereka."
+   },
+   "review": {}
+  },
+  "ummahDeceased-18": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "It is reported in the authentic Sunnah that the believers' children are in Paradise in the care of Ibrahim, peace be upon him.",
+    "ur": "صحیح روایت میں ہے کہ اہلِ ایمان کے بچے جنت میں ابراہیم خلیل اللہ علیہ السلام کی کفالت میں ہیں۔",
+    "id": "Disebutkan dalam riwayat sahih bahwa anak-anak orang beriman berada di surga dalam asuhan Ibrahim ‘alaihissalam."
+   },
+   "review": {}
+  },
+  "ummahDeceased-19": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Staying with the deceased through dua in the first stage of the Hereafter, asking for comfort and light.",
+    "ur": "آخرت کی پہلی منزل میں دعا کے ذریعے میت کا ساتھ دینا اور اس کے لیے انس اور نور مانگنا۔",
+    "id": "Menemani almarhum dengan doa di tahap pertama akhirat, memohon ketenteraman dan cahaya."
+   },
+   "review": {}
+  },
+  "ummahDeceased-20": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking for space and safety in the grave until Allah raises them secure.",
+    "ur": "برزخ میں کشادگی اور امن کی دعا یہاں تک کہ اللہ اسے امن کے ساتھ اٹھائے۔",
+    "id": "Memohon kelapangan dan keamanan di alam barzakh hingga Allah membangkitkannya dengan aman."
+   },
+   "review": {}
+  },
+  "ummahDeceased-21": {
+   "type": "adapted",
+   "refs": [
+    "abudawud:3221"
+   ],
+   "note": {
+    "en": "After the burial the Prophet ﷺ said: “Ask forgiveness for your brother and ask that he be kept firm, for he is being questioned now.”",
+    "ur": "دفن کے بعد نبی ﷺ نے فرمایا: ”اپنے بھائی کے لیے استغفار کرو اور اس کے لیے ثابت قدمی مانگو، کیونکہ اس وقت اس سے سوال کیا جا رہا ہے۔“",
+    "id": "Setelah pemakaman, Nabi ﷺ bersabda: “Mohonkan ampun bagi saudaramu dan mintakan keteguhan baginya, karena sekarang ia sedang ditanya.”"
+   },
+   "review": {}
+  },
+  "ummahDeceased-22": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Bringing the great scenes of the Day of Resurrection to mind and asking to win the company of the Prophet ﷺ.",
+    "ur": "قیامت کے عظیم مناظر کو یاد کرنا اور نبی ﷺ کی قربت پانے کی دعا۔",
+    "id": "Mengingat peristiwa besar hari Kiamat dan memohon kebahagiaan berada di dekat Nabi ﷺ."
+   },
+   "review": {}
+  },
+  "ummahDeceased-23": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Pleading through Allah's generosity to the one who has come to Him as a guest.",
+    "ur": "جو اللہ کے جوار میں پہنچا ہے، اس کے لیے اللہ کے کرم اور مہمان نوازی کا وسیلہ۔",
+    "id": "Memohon dengan kemurahan Allah kepada orang yang datang sebagai tamu-Nya."
+   },
+   "review": {}
+  },
+  "ummahDeceased-24": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking for the deceased the lasting bliss described in Surah Al-Waqi'ah.",
+    "ur": "میت کے لیے سورۃ الواقعہ میں بیان کی گئی دائمی نعمتوں کی دعا۔",
+    "id": "Memohon bagi almarhum kenikmatan abadi yang digambarkan dalam Surah Al-Waqi'ah."
+   },
+   "review": {}
+  },
+  "ummahDeceased-25": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Fasting and the Quran intercede for a servant on the Day of Resurrection, so ask that they intercede for your dead.",
+    "ur": "روزہ اور قرآن قیامت کے دن بندے کی سفارش کریں گے؛ اپنے مرحومین کے لیے ان کی سفارش کی دعا کریں۔",
+    "id": "Puasa dan Al-Qur'an memberi syafaat bagi hamba pada hari Kiamat; mohonlah agar keduanya memberi syafaat bagi almarhum."
+   },
+   "review": {}
+  },
+  "ummahDeceased-26": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "Asking to be covered on the day of the great presentation and saved with a sound heart.",
+    "ur": "سب سے بڑی پیشی کے دن پردہ پوشی اور سلامت دل کے ساتھ نجات کی دعا۔",
+    "id": "Memohon agar ditutupi pada hari penghadapan yang besar dan selamat dengan hati yang bersih."
+   },
+   "review": {}
+  },
+  "ummahDeceased-27": {
+   "type": "general",
+   "refs": [],
+   "note": {
+    "en": "The closing dua for the deceased, asking for complete light and to be raised among those Allah has blessed.",
+    "ur": "میت کے لیے دعاؤں کا اختتام، مکمل نور اور انعام یافتہ لوگوں کے ساتھ اٹھائے جانے کی دعا۔",
+    "id": "Penutup doa bagi almarhum, memohon cahaya yang sempurna dan dibangkitkan bersama orang-orang yang diberi nikmat."
+   },
+   "review": {}
+  },
+  "sleep-01": {
+   "type": "quran",
+   "refs": [
+    "quran:112:1-4",
+    "bukhari:5017"
+   ],
+   "note": {
+    "en": "Bring your palms together, blow lightly into them and recite Al-Ikhlas, Al-Falaq and An-Nas. Then wipe over as much of your body as you can, starting with the head and face. Do this three times.",
+    "ur": "دونوں ہتھیلیاں ملا کر ان میں پھونکیں اور سورۃ الاخلاص، الفلق اور الناس پڑھیں، پھر سر اور چہرے سے شروع کر کے جہاں تک ہو سکے جسم پر پھیریں۔ یہ عمل تین بار کریں۔",
+    "id": "Rapatkan kedua telapak tangan, tiup perlahan, lalu baca Al-Ikhlas, Al-Falaq, dan An-Nas. Usapkan ke tubuh sejauh yang terjangkau, mulai dari kepala dan wajah. Lakukan tiga kali."
+   },
+   "review": {}
+  },
+  "sleep-02": {
+   "type": "quran",
+   "refs": [
+    "quran:113:1-5",
+    "bukhari:5017"
+   ],
+   "note": {
+    "en": "Bring your palms together, blow lightly into them and recite Al-Ikhlas, Al-Falaq and An-Nas. Then wipe over as much of your body as you can, starting with the head and face. Do this three times.",
+    "ur": "دونوں ہتھیلیاں ملا کر ان میں پھونکیں اور سورۃ الاخلاص، الفلق اور الناس پڑھیں، پھر سر اور چہرے سے شروع کر کے جہاں تک ہو سکے جسم پر پھیریں۔ یہ عمل تین بار کریں۔",
+    "id": "Rapatkan kedua telapak tangan, tiup perlahan, lalu baca Al-Ikhlas, Al-Falaq, dan An-Nas. Usapkan ke tubuh sejauh yang terjangkau, mulai dari kepala dan wajah. Lakukan tiga kali."
+   },
+   "review": {}
+  },
+  "sleep-03": {
+   "type": "quran",
+   "refs": [
+    "quran:114:1-6",
+    "bukhari:5017"
+   ],
+   "note": {
+    "en": "Bring your palms together, blow lightly into them and recite Al-Ikhlas, Al-Falaq and An-Nas. Then wipe over as much of your body as you can, starting with the head and face. Do this three times.",
+    "ur": "دونوں ہتھیلیاں ملا کر ان میں پھونکیں اور سورۃ الاخلاص، الفلق اور الناس پڑھیں، پھر سر اور چہرے سے شروع کر کے جہاں تک ہو سکے جسم پر پھیریں۔ یہ عمل تین بار کریں۔",
+    "id": "Rapatkan kedua telapak tangan, tiup perlahan, lalu baca Al-Ikhlas, Al-Falaq, dan An-Nas. Usapkan ke tubuh sejauh yang terjangkau, mulai dari kepala dan wajah. Lakukan tiga kali."
+   },
+   "review": {}
+  },
+  "sleep-04": {
+   "type": "quran",
+   "refs": [
+    "quran:2:255",
+    "bukhari:2311"
+   ],
+   "note": {
+    "en": "Whoever recites it on going to bed has a guardian from Allah over them, and no devil comes near them until morning.",
+    "ur": "جو بستر پر جاتے وقت اسے پڑھے، اللہ کی طرف سے ایک نگہبان اس پر مقرر رہتا ہے اور صبح تک شیطان اس کے قریب نہیں آتا۔",
+    "id": "Siapa yang membacanya ketika hendak tidur akan dijaga oleh penjaga dari Allah, dan setan tidak mendekatinya sampai pagi."
+   },
+   "review": {}
+  },
+  "sleep-05": {
+   "type": "quran",
+   "refs": [
+    "quran:2:285-286",
+    "bukhari:5009",
+    "muslim:807"
+   ],
+   "note": {
+    "en": "Whoever recites these two verses at night, they are enough for them.",
+    "ur": "جو رات کو سورۃ البقرہ کی یہ آخری دو آیات پڑھ لے، وہ اس کے لیے کافی ہیں۔",
+    "id": "Siapa yang membaca dua ayat ini pada malam hari, keduanya mencukupinya."
+   },
+   "review": {}
+  },
+  "sleep-06": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6320",
+    "muslim:2714",
+    "tirmidhi:3401"
+   ],
+   "note": {
+    "en": "Dust off your bed first, then lie down on your right side.",
+    "ur": "پہلے اپنا بستر جھاڑ لیں، پھر دائیں کروٹ لیٹیں۔",
+    "id": "Kibaskan dahulu tempat tidurmu, lalu berbaringlah miring ke kanan."
+   },
+   "review": {}
+  },
+  "sleep-07": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6324",
+    "muslim:2711"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this when he was about to sleep. Sleep is likened to death.",
+    "ur": "نبی ﷺ سونے کا ارادہ فرماتے تو یہ پڑھتے۔ نیند موت کے مشابہ ہے۔",
+    "id": "Nabi ﷺ mengucapkannya ketika hendak tidur. Tidur diserupakan dengan kematian."
+   },
+   "review": {}
+  },
+  "sleep-08": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5045",
+    "tirmidhi:3398"
+   ],
+   "note": {
+    "en": "When he lay down, the Prophet ﷺ put his right hand under his cheek and said this.",
+    "ur": "نبی ﷺ سوتے وقت اپنا دایاں ہاتھ رخسار کے نیچے رکھ کر یہ پڑھتے۔",
+    "id": "Ketika hendak tidur, Nabi ﷺ meletakkan tangan kanannya di bawah pipi lalu mengucapkannya."
+   },
+   "review": {}
+  },
+  "sleep-09": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:5362",
+    "muslim:2727"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught this to Ali and Fatimah and said it was better for them than a servant: SubhanAllah 33 times, Alhamdulillah 33 times, Allahu akbar 34 times.",
+    "ur": "نبی ﷺ نے یہ علی اور فاطمہ رضی اللہ عنہما کو سکھایا اور فرمایا کہ یہ ان کے لیے خادم سے بہتر ہے: سبحان اللہ 33 بار، الحمد للہ 33 بار، اللہ اکبر 34 بار۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Ali dan Fatimah dan bersabda bahwa ini lebih baik bagi mereka daripada seorang pembantu: Subhanallah 33 kali, Alhamdulillah 33 kali, Allahu akbar 34 kali."
+   },
+   "review": {}
+  },
+  "sleep-10": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:5362",
+    "muslim:2727"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught this to Ali and Fatimah and said it was better for them than a servant: SubhanAllah 33 times, Alhamdulillah 33 times, Allahu akbar 34 times.",
+    "ur": "نبی ﷺ نے یہ علی اور فاطمہ رضی اللہ عنہما کو سکھایا اور فرمایا کہ یہ ان کے لیے خادم سے بہتر ہے: سبحان اللہ 33 بار، الحمد للہ 33 بار، اللہ اکبر 34 بار۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Ali dan Fatimah dan bersabda bahwa ini lebih baik bagi mereka daripada seorang pembantu: Subhanallah 33 kali, Alhamdulillah 33 kali, Allahu akbar 34 kali."
+   },
+   "review": {}
+  },
+  "sleep-11": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:5362",
+    "muslim:2727"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught this to Ali and Fatimah and said it was better for them than a servant: SubhanAllah 33 times, Alhamdulillah 33 times, Allahu akbar 34 times.",
+    "ur": "نبی ﷺ نے یہ علی اور فاطمہ رضی اللہ عنہما کو سکھایا اور فرمایا کہ یہ ان کے لیے خادم سے بہتر ہے: سبحان اللہ 33 بار، الحمد للہ 33 بار، اللہ اکبر 34 بار۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Ali dan Fatimah dan bersabda bahwa ini lebih baik bagi mereka daripada seorang pembantu: Subhanallah 33 kali, Alhamdulillah 33 kali, Allahu akbar 34 kali."
+   },
+   "review": {}
+  },
+  "sleep-12": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2715"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this when he went to bed.",
+    "ur": "نبی ﷺ بستر پر تشریف لے جاتے تو یہ پڑھتے۔",
+    "id": "Nabi ﷺ mengucapkannya ketika menuju tempat tidur."
+   },
+   "review": {}
+  },
+  "sleep-13": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2713"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught people to say this when lying down to sleep on the right side.",
+    "ur": "نبی ﷺ دائیں کروٹ سوتے وقت یہ دعا پڑھنے کی تعلیم دیتے تھے۔",
+    "id": "Nabi ﷺ mengajarkan untuk mengucapkannya ketika berbaring tidur miring ke kanan."
+   },
+   "review": {}
+  },
+  "sleep-14": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6313",
+    "muslim:2710"
+   ],
+   "note": {
+    "en": "Make wudu as for prayer, lie on your right side, and make these your last words. Whoever dies that night dies upon the fitrah.",
+    "ur": "نماز جیسا وضو کریں، دائیں کروٹ لیٹیں اور انہیں اپنے آخری کلمات بنائیں؛ جو اس رات فوت ہو جائے وہ فطرت پر فوت ہوگا۔",
+    "id": "Berwudulah seperti untuk salat, berbaringlah miring ke kanan, dan jadikan ini ucapan terakhirmu. Siapa yang wafat malam itu, ia wafat di atas fitrah."
+   },
+   "review": {}
+  },
+  "sleep-15": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:1154"
+   ],
+   "note": {
+    "en": "Whoever wakes at night, says this and then makes dua will be answered. If they make wudu and pray, their prayer is accepted.",
+    "ur": "جو رات کو بیدار ہو کر یہ پڑھے اور پھر دعا کرے، اس کی دعا قبول ہوتی ہے، اور اگر وضو کر کے نماز پڑھے تو اس کی نماز قبول ہوتی ہے۔",
+    "id": "Siapa yang terbangun di malam hari, mengucapkannya, lalu berdoa, doanya dikabulkan. Jika ia berwudu dan salat, salatnya diterima."
+   },
+   "review": {}
+  },
+  "sleep-16": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:3893",
+    "tirmidhi:3528"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught them to say this when frightened.",
+    "ur": "نبی ﷺ گھبراہٹ کے وقت یہ کلمات پڑھنا سکھاتے تھے۔",
+    "id": "Nabi ﷺ mengajarkan untuk mengucapkannya ketika merasa takut."
+   },
+   "review": {}
+  },
+  "sleep-17": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:6312",
+    "muslim:2711"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this when he woke from sleep.",
+    "ur": "نبی ﷺ نیند سے بیدار ہوتے تو یہ پڑھتے۔",
+    "id": "Nabi ﷺ mengucapkannya ketika bangun tidur."
+   },
+   "review": {}
+  },
+  "travel-01": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5095",
+    "tirmidhi:3426"
+   ],
+   "note": {
+    "en": "Whoever says this is told: you are guided, taken care of and protected. And the devil turns away from them.",
+    "ur": "یہ کہنے والے سے کہا جاتا ہے: تجھے ہدایت دی گئی، تیری کفایت کی گئی اور تجھے بچا لیا گیا، اور شیطان اس سے دور ہو جاتا ہے۔",
+    "id": "Kepada yang mengucapkannya dikatakan: engkau diberi petunjuk, dicukupi, dan dilindungi. Setan pun menjauh darinya."
+   },
+   "review": {}
+  },
+  "travel-02": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:5094",
+    "tirmidhi:3427"
+   ],
+   "note": {
+    "en": "Umm Salamah said that the Prophet ﷺ never left her house without raising his eyes to the sky and saying this.",
+    "ur": "ام سلمہ رضی اللہ عنہا فرماتی ہیں کہ نبی ﷺ جب بھی میرے گھر سے نکلتے تو آسمان کی طرف نگاہ اٹھا کر یہ پڑھتے۔",
+    "id": "Ummu Salamah berkata bahwa Nabi ﷺ tidak pernah keluar dari rumahnya tanpa mengarahkan pandangan ke langit dan mengucapkannya."
+   },
+   "review": {}
+  },
+  "travel-03": {
+   "type": "hadith",
+   "refs": [
+    "ibnmajah:2825"
+   ],
+   "note": {
+    "en": "Said by the traveller to family and friends. To more than one person say “astawdi‘ukumu-llāh”.",
+    "ur": "مسافر اپنے گھر والوں اور رخصت کرنے والوں سے کہے۔ ایک سے زیادہ لوگوں کے لیے «أستودعكم الله» کہیں۔",
+    "id": "Diucapkan musafir kepada keluarga dan yang melepasnya. Untuk lebih dari satu orang: “astawdi‘ukumullāh”."
+   },
+   "review": {}
+  },
+  "travel-04": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:2600",
+    "tirmidhi:3443"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said goodbye to travellers with these words.",
+    "ur": "نبی ﷺ سفر پر جانے والوں کو ان کلمات سے رخصت فرماتے تھے۔",
+    "id": "Nabi ﷺ melepas orang yang hendak bepergian dengan ucapan ini."
+   },
+   "review": {}
+  },
+  "travel-05": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:2602",
+    "tirmidhi:3446",
+    "quran:43:13-14"
+   ],
+   "note": {
+    "en": "Say “Bismillah” as you get on, and the rest once you are seated.",
+    "ur": "سوار ہوتے وقت «بسم الله» کہیں اور بیٹھ جانے کے بعد باقی دعا پڑھیں۔",
+    "id": "Ucapkan “Bismillah” saat naik, lalu lanjutkan setelah duduk."
+   },
+   "review": {}
+  },
+  "travel-06": {
+   "type": "hadith",
+   "refs": [
+    "muslim:1342",
+    "quran:43:13-14"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this once seated on his camel, setting out on a journey. A traveller's dua is answered, so ask often.",
+    "ur": "نبی ﷺ سفر کے لیے اونٹ پر بیٹھ جاتے تو یہ پڑھتے۔ مسافر کی دعا قبول ہوتی ہے، اس لیے کثرت سے دعا کریں۔",
+    "id": "Nabi ﷺ mengucapkannya setelah duduk di atas untanya ketika berangkat safar. Doa musafir dikabulkan, maka perbanyaklah berdoa."
+   },
+   "review": {}
+  },
+  "travel-07": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:2993"
+   ],
+   "note": {
+    "en": "Jabir said: when we went uphill we said “Allahu akbar”, and when we came down we said “SubhanAllah”.",
+    "ur": "جابر رضی اللہ عنہ فرماتے ہیں: جب ہم اوپر چڑھتے تو اللہ اکبر کہتے اور جب نیچے اترتے تو سبحان اللہ کہتے۔",
+    "id": "Jabir berkata: ketika mendaki kami bertakbir, dan ketika menurun kami bertasbih."
+   },
+   "review": {}
+  },
+  "travel-08": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2718"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this on a journey, in the last part of the night.",
+    "ur": "نبی ﷺ سفر میں سحر کے وقت یہ پڑھتے تھے۔",
+    "id": "Nabi ﷺ mengucapkannya dalam safar pada akhir malam."
+   },
+   "review": {}
+  },
+  "travel-09": {
+   "type": "hadith",
+   "refs": [
+    "nasai-kubra:8775",
+    "ibnhibban:2709"
+   ],
+   "note": {
+    "en": "Said on seeing the town you are about to enter.",
+    "ur": "جس شہر میں داخل ہونا ہو اسے دیکھ کر پڑھی جاتی ہے۔",
+    "id": "Diucapkan ketika melihat kota yang hendak dimasuki."
+   },
+   "review": {}
+  },
+  "travel-10": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2708"
+   ],
+   "note": {
+    "en": "Whoever stops at a place and says this, nothing will harm them until they leave it.",
+    "ur": "جو کسی جگہ ٹھہرے اور یہ پڑھے، وہاں سے روانہ ہونے تک کوئی چیز اسے نقصان نہیں پہنچائے گی۔",
+    "id": "Siapa yang singgah di suatu tempat lalu mengucapkannya, tidak ada yang membahayakannya sampai ia meninggalkan tempat itu."
+   },
+   "review": {}
+  },
+  "travel-11": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:1797",
+    "muslim:1344"
+   ],
+   "note": {
+    "en": "Returning from battle, Hajj or Umrah, the Prophet ﷺ said “Allahu akbar” three times on every rise, then these words.",
+    "ur": "نبی ﷺ غزوے، حج یا عمرے سے لوٹتے تو ہر بلندی پر تین بار اللہ اکبر کہتے، پھر یہ پڑھتے۔",
+    "id": "Sepulang dari perang, haji, atau umrah, Nabi ﷺ bertakbir tiga kali di setiap tempat tinggi lalu mengucapkannya."
+   },
+   "review": {}
+  },
+  "food-01": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:5376",
+    "muslim:2022"
+   ],
+   "note": {
+    "en": "Say the name of Allah, eat with your right hand, and eat from what is nearest to you.",
+    "ur": "اللہ کا نام لیں، دائیں ہاتھ سے کھائیں اور اپنے سامنے سے کھائیں۔",
+    "id": "Sebutlah nama Allah, makanlah dengan tangan kanan, dan makanlah yang terdekat denganmu."
+   },
+   "review": {}
+  },
+  "food-02": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:3767",
+    "tirmidhi:1858"
+   ],
+   "note": {
+    "en": "For someone who forgot to say Bismillah at the start and then remembered.",
+    "ur": "جو شروع میں بسم اللہ بھول جائے اور پھر یاد آئے تو یہ کہے۔",
+    "id": "Bagi yang lupa membaca basmalah di awal makan lalu teringat."
+   },
+   "review": {}
+  },
+  "food-03": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:3730",
+    "tirmidhi:3455"
+   ],
+   "note": {
+    "en": "After milk, say instead: “Allāhumma bārik lanā fīhi wa zidnā minh” (O Allah, bless it for us and give us more of it).",
+    "ur": "دودھ پینے پر کہیں: «اللهم بارك لنا فيه وزدنا منه» (اے اللہ! ہمارے لیے اس میں برکت دے اور ہمیں مزید عطا فرما)۔",
+    "id": "Setelah minum susu ucapkan: “Allāhumma bārik lanā fīhi wa zidnā minh” (Ya Allah, berkahilah kami padanya dan tambahkanlah untuk kami)."
+   },
+   "review": {}
+  },
+  "food-04": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:4023",
+    "tirmidhi:3458"
+   ],
+   "note": {
+    "en": "Whoever says this after eating is forgiven their past sins.",
+    "ur": "جو کھانے کے بعد یہ پڑھے اس کے پچھلے گناہ معاف کر دیے جاتے ہیں۔",
+    "id": "Siapa yang mengucapkannya sesudah makan, diampuni dosanya yang telah lalu."
+   },
+   "review": {}
+  },
+  "food-05": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:5458"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this when his meal was cleared away.",
+    "ur": "نبی ﷺ کا دسترخوان اٹھایا جاتا تو یہ پڑھتے۔",
+    "id": "Nabi ﷺ mengucapkannya ketika hidangannya diangkat."
+   },
+   "review": {}
+  },
+  "food-06": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2042",
+    "tirmidhi:3576"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ made this dua for someone who hosted him.",
+    "ur": "نبی ﷺ نے اپنے میزبان کے لیے یہ دعا فرمائی۔",
+    "id": "Nabi ﷺ mendoakan orang yang menjamunya dengan doa ini."
+   },
+   "review": {}
+  },
+  "food-07": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2055"
+   ],
+   "note": {
+    "en": "A good dua for those who hand out food and water to pilgrims.",
+    "ur": "حاجیوں اور معتمرین میں کھانا اور پانی تقسیم کرنے والوں کے لیے یہ دعا مناسب ہے۔",
+    "id": "Cocok untuk mereka yang membagikan makanan dan air kepada jemaah."
+   },
+   "review": {}
+  },
+  "fasting-01": {
+   "type": "quran",
+   "refs": [
+    "quran:3:16-17",
+    "bukhari:1923"
+   ],
+   "note": {
+    "en": "The next verse praises those who ask forgiveness before dawn. We know of no special dua for suhoor in the Sunnah, but there is blessing in suhoor.",
+    "ur": "اگلی آیت میں اللہ نے سحر کے وقت استغفار کرنے والوں کی تعریف فرمائی ہے۔ سنت میں سحری کی کوئی مخصوص دعا ہمارے علم میں نہیں، البتہ سحری میں برکت ہے۔",
+    "id": "Ayat berikutnya memuji orang yang memohon ampun pada waktu sahur. Kami tidak mengetahui doa khusus sahur dalam sunnah, tetapi dalam sahur ada berkah."
+   },
+   "review": {}
+  },
+  "fasting-02": {
+   "type": "hadith",
+   "refs": [
+    "muslim:2697",
+    "bukhari:1145"
+   ],
+   "note": {
+    "en": "Suhoor falls in the last third of the night, a time when dua is answered. This is a general dua the Prophet ﷺ taught; say it or ask for whatever you wish.",
+    "ur": "سحری رات کے آخری تہائی حصے میں ہوتی ہے جو قبولیت کا وقت ہے۔ یہ ایک عام دعا ہے جو نبی ﷺ نے سکھائی؛ یہ پڑھیں یا جو چاہیں مانگیں۔",
+    "id": "Sahur berada di sepertiga malam terakhir, waktu dikabulkannya doa. Ini doa umum yang diajarkan Nabi ﷺ; bacalah doa ini atau mintalah apa yang kamu inginkan."
+   },
+   "review": {}
+  },
+  "fasting-03": {
+   "type": "hadith",
+   "refs": [
+    "bukhari:1894",
+    "muslim:1151"
+   ],
+   "note": {
+    "en": "Fasting is a shield. Avoid bad language and foolish behaviour, and if anyone fights or insults you, say this.",
+    "ur": "روزہ ڈھال ہے۔ روزے دار بے ہودہ بات اور نادانی نہ کرے، اور اگر کوئی اس سے لڑے یا گالی دے تو یہ کہے۔",
+    "id": "Puasa adalah perisai. Jangan berkata kotor dan berbuat bodoh, dan jika ada yang mengajak berkelahi atau mencaci, ucapkanlah ini."
+   },
+   "review": {}
+  },
+  "fasting-04": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:2357",
+    "abudawud:2356"
+   ],
+   "note": {
+    "en": "Say it after the first bite or sip. The Prophet ﷺ broke his fast with fresh dates, or dried dates, or else a few sips of water.",
+    "ur": "پہلا لقمہ یا گھونٹ لینے کے بعد پڑھیں۔ نبی ﷺ تازہ کھجوروں سے افطار فرماتے، نہ ہوتیں تو خشک کھجوروں سے، اور وہ بھی نہ ہوتیں تو پانی کے چند گھونٹ سے۔",
+    "id": "Dibaca setelah suapan atau tegukan pertama. Nabi ﷺ berbuka dengan kurma segar, jika tidak ada dengan kurma kering, dan jika tidak ada dengan beberapa teguk air."
+   },
+   "review": {}
+  },
+  "fasting-05": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:2358"
+   ],
+   "weak": true,
+   "note": {
+    "en": "Widely said, but its chain of narration is weak. The one before it, “Dhahaba-ẓ-ẓama'”, is better established.",
+    "ur": "یہ دعا مشہور ہے مگر اس کی سند ضعیف ہے۔ اس سے پہلے والی دعا «ذهب الظمأ» زیادہ ثابت ہے۔",
+    "id": "Doa ini masyhur, tetapi sanadnya lemah. Doa sebelumnya, “Dhahaba-ẓ-ẓama’”, lebih kuat riwayatnya."
+   },
+   "review": {}
+  },
+  "fasting-06": {
+   "type": "hadith",
+   "refs": [
+    "abudawud:3854",
+    "ibnmajah:1747"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ said this to Sa‘d ibn ‘Ubadah after eating at his home.",
+    "ur": "نبی ﷺ نے سعد بن عبادہ رضی اللہ عنہ کے ہاں کھانا کھا کر یہ فرمایا۔",
+    "id": "Nabi ﷺ mengucapkannya kepada Sa‘d bin ‘Ubadah setelah makan di rumahnya."
+   },
+   "review": {}
+  },
+  "fasting-07": {
+   "type": "hadith",
+   "refs": [
+    "tirmidhi:3451"
+   ],
+   "note": {
+    "en": "Said on seeing the new moon of Ramadan or any other month.",
+    "ur": "رمضان یا کسی بھی مہینے کا نیا چاند دیکھ کر پڑھی جاتی ہے۔",
+    "id": "Dibaca ketika melihat hilal Ramadan atau bulan lainnya."
+   },
+   "review": {}
+  },
+  "fasting-08": {
+   "type": "hadith",
+   "refs": [
+    "ibnmajah:3850",
+    "tirmidhi:3513"
+   ],
+   "note": {
+    "en": "The Prophet ﷺ taught this to Aishah to say if she found Laylat al-Qadr. Say it often in the last ten nights.",
+    "ur": "نبی ﷺ نے عائشہ رضی اللہ عنہا کو شبِ قدر پانے پر یہ دعا سکھائی۔ آخری عشرے میں اسے کثرت سے پڑھیں۔",
+    "id": "Nabi ﷺ mengajarkannya kepada Aisyah untuk dibaca jika mendapati Lailatulqadar. Perbanyaklah pada sepuluh malam terakhir."
+   },
+   "review": {}
+  }
+ }
+}

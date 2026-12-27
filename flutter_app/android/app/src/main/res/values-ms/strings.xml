@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rafik</string>
+    <string name="prayer_widget_label">Waktu Solat &amp; Tarikh Hijrah</string>
+    <string name="adhkar_widget_label">Zikir Pagi &amp; Petang</string>
+    <string name="app_widget_description">Zikir pagi &amp; petang dengan main audio berterusan sekali sentuh di skrin utama anda</string>
+    <string name="prayer_widget_description">Waktu solat hari ini tanpa internet dengan tarikh Hijrah &amp; Masihi dan solat seterusnya</string>
+    <string name="default_city">Makkah</string>
+    <string name="badge_morning">۞ Zikir Pagi ☀️</string>
+    <string name="badge_evening">۞ Zikir Petang 🌙</string>
+    <string name="widget_repeat_progress">Ulangan %1$s / %2$s</string>
+    <string name="widget_repeat_total">Ulang ×%1$s</string>
+    <string name="widget_play_all">▶ Main Semua</string>
+    <string name="widget_stop">⏹ Henti (%1$s/%2$s)</string>
+    <string name="widget_previous">Sebelumnya</string>
+    <string name="widget_next">Seterusnya</string>
+    <string name="prayer_hijri_date">%1$s %2$s %3$s H</string>
+    <string name="prayer_next">Seterusnya: %1$s</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+    <string name="morning_title">Zikir Pagi ☀️</string>
+    <string name="after_prayer_title">Zikir Selepas Solat 🕌</string>
+    <string name="evening_title">Zikir Petang 🌙</string>
+    <string name="widget_pill_morning">☀️ Pagi</string>
+    <string name="widget_pill_after_prayer">🕌 Selepas Solat</string>
+    <string name="widget_pill_evening">🌙 Petang</string>
+    <string name="autoplay_channel_name">Main audio zikir</string>
+    <string name="autoplay_channel_description">Main zikir pagi &amp; petang secara berterusan daripada widget</string>
+    <string name="autoplay_repeat">" • Ulangan %1$s/%2$s"</string>
+    <string name="autoplay_next">Seterusnya ›</string>
+    <string name="autoplay_stop">⏹ Henti</string>
+    <string name="reminder_channel_name">Peringatan zikir &amp; doa</string>
+    <string name="reminder_channel_description">Peringatan tanpa internet untuk zikir pagi, petang dan hari Jumaat</string>
+    <string name="reminder_morning_body">Mulakan hari dengan mengingati Allah — buka zikir pagi sekarang.</string>
+    <string name="reminder_evening_body">Jaga zikir petang dan ketenangan hati — buka zikir petang sekarang.</string>
+    <string name="reminder_friday_title">Jumaat yang berkat — Surah Al-Kahfi dan selawat ke atas Nabi ﷺ</string>
+    <string name="reminder_friday_body">Perbanyakkan selawat ke atas Nabi ﷺ dan berdoalah pada waktu mustajab.</string>
+    <string name="reminder_test_title">Peringatan Rafik ✓</string>
+    <string name="reminder_test_body">Pemberitahuan berfungsi tanpa internet — semoga Allah menerima ibadah anda.</string>
+    <string name="azan_channel_name">Azan &amp; panggilan solat</string>
+    <string name="azan_channel_description">Azan penuh tanpa internet pada waktu solat</string>
+    <string name="azan_notif_title">Telah masuk waktu solat %1$s</string>
+    <string name="azan_test_title">Ujian bunyi azan</string>
+    <string name="azan_notif_body">Muazin: %1$s</string>
+    <string name="azan_stop_action">⏹ Henti Azan</string>
+    <string name="muadhin_makkah">Makkah · Sheikh Ali Mulla</string>
+    <string name="muadhin_madinah">Madinah · Sheikh Essam Bukhari</string>
+    <string name="muadhin_alafasy">Sheikh Mishary Alafasy</string>
+    <string name="muadhin_abdulbasit">Sheikh Abdul Basit</string>
+    <string name="muadhin_rifat">Sheikh Muhammad Rifat</string>
+    <string name="pre_prayer_channel_name">Peringatan sebelum solat</string>
+    <string name="pre_prayer_channel_description">Makluman sebelum waktu solat seterusnya</string>
+    <string name="pre_prayer_notif_title">Waktu solat %1$s semakin hampir</string>
+    <string name="pre_prayer_notif_body">%1$d minit lagi sebelum solat %2$s — bersedia untuk berwuduk.</string>
+    <string name="khatma_channel_name">Peringatan khatam harian</string>
+    <string name="khatma_channel_description">Sasaran bacaan Al-Quran harian mengikut kemajuan khatam anda</string>
+    <string name="khatma_notif_title">Khatam Al-Quran · Hari %1$d daripada %2$d</string>
+    <string name="khatma_notif_body_full">Sasaran hari ini: baca hingga %1$s (baki %2$s).</string>
+    <string name="khatma_notif_body_target">Sasaran hari ini: baca hingga %1$s.</string>
+    <string name="khatma_notif_body_generic">Teruskan bacaan Al-Quran harian anda — sentuh untuk menyambung.</string>
+    <string-array name="prayer_names">
+        <item>Subuh</item>
+        <item>Zohor</item>
+        <item>Asar</item>
+        <item>Maghrib</item>
+        <item>Isyak</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharam</item>
+        <item>Safar</item>
+        <item>Rabiulawal</item>
+        <item>Rabiulakhir</item>
+        <item>Jamadilawal</item>
+        <item>Jamadilakhir</item>
+        <item>Rejab</item>
+        <item>Syaaban</item>
+        <item>Ramadan</item>
+        <item>Syawal</item>
+        <item>Zulkaedah</item>
+        <item>Zulhijah</item>
+    </string-array>
+    <string-array name="gregorian_months">
+        <item>Januari</item>
+        <item>Februari</item>
+        <item>Mac</item>
+        <item>April</item>
+        <item>Mei</item>
+        <item>Jun</item>
+        <item>Julai</item>
+        <item>Ogos</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>November</item>
+        <item>Disember</item>
+    </string-array>
+    <string name="fasting_channel_name">Peringatan puasa</string>
+    <string name="fasting_channel_description">Pada petang sebelum puasa sunat</string>
+    <string name="fasting_title_arafah">Esok Hari Arafah</string>
+    <string name="fasting_title_ashura">Esok Asyura</string>
+    <string name="fasting_title_tasua">Esok Tasu\'a</string>
+    <string name="fasting_title_shawwal">Puasa enam hari Syawal boleh bermula esok</string>
+    <string name="fasting_title_white">Esok salah satu hari putih</string>
+    <string name="fasting_title_monday">Esok Isnin, puasa sunat</string>
+    <string name="fasting_title_thursday">Esok Khamis, puasa sunat</string>
+    <string name="fasting_body">Jika anda ingin berpuasa, sediakan sahur sebelum Subuh.</string>
+    <string name="fasting_body_arafah">Jika anda bukan sedang menunaikan haji dan ingin berpuasa, sediakan sahur sebelum Subuh.</string>
+</resources>
