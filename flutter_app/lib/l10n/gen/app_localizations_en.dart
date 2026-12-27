@@ -1514,6 +1514,230 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get azanIphoneNote =>
       'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.';
+  String get trackerTitle => 'My prayers';
+
+  @override
+  String get trackerHint => 'Touch a prayer once you have prayed it';
+
+  @override
+  String get trackerPrivate => 'Kept only on this phone.';
+
+  @override
+  String get trackerPrayed => 'Prayed';
+
+  @override
+  String get trackerMissed => 'Missed';
+
+  @override
+  String get trackerNotYet => 'Not yet time';
+
+  @override
+  String get trackerNotRequired => 'Not required';
+
+  @override
+  String get trackerNotMarked => 'Not marked';
+
+  @override
+  String get trackerDayOff => 'Prayer is not required of me on this day';
+
+  @override
+  String get trackerDayOffHint =>
+      'For example during menstruation. The rest of the day\'s prayers are not added to make up.';
+
+  @override
+  String get trackerPreviousWeek => 'Previous week';
+
+  @override
+  String get trackerNextWeek => 'Next week';
+
+  @override
+  String get qadaTitle => 'Prayers to make up';
+
+  @override
+  String get qadaEmpty =>
+      'Nothing now. A prayer you mark as missed is added here.';
+
+  @override
+  String get qadaMadeUp => 'Made up one';
+
+  @override
+  String get qadaAddPeriod => 'Add a period';
+
+  @override
+  String get qadaAddPeriodHint =>
+      'How many days? Each day adds one of each of the five prayers. A Hijri year has about 354 days.';
+
+  @override
+  String get qadaCorrect => 'Correct the number';
+
+  @override
+  String get qadaAdvice =>
+      'Scholars differ on making up the prayers of a long period. Ask a scholar about your own case.';
+
+  @override
+  String get hijriCalendar => 'Hijri calendar';
+
+  @override
+  String get calendarToday => 'Today';
+
+  @override
+  String get calendarPreviousMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarFast => 'Recommended fast';
+
+  @override
+  String get calendarOccasion => 'Occasion';
+
+  @override
+  String get calendarComingUp => 'Coming up';
+
+  @override
+  String get calendarTomorrow => 'Tomorrow';
+
+  @override
+  String calendarInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'In $n days',
+      one: 'In $n day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarCorrection => 'Correct the Hijri date';
+
+  @override
+  String get calendarDayForward => 'Move the date one day on';
+
+  @override
+  String get calendarDayBack => 'Move the date one day back';
+
+  @override
+  String sourceMuslim(int n) {
+    return 'Sahih Muslim $n';
+  }
+
+  @override
+  String sourceBukhari(int n) {
+    return 'Sahih al-Bukhari $n';
+  }
+
+  @override
+  String sourceTirmidhi(int n) {
+    return 'Jami\' at-Tirmidhi $n';
+  }
+
+  @override
+  String get dayNewYear => 'Hijri new year';
+
+  @override
+  String get dayNewYearNote => 'The first day of the Hijri year.';
+
+  @override
+  String get dayTasua => 'Tasu\'a';
+
+  @override
+  String get dayTasuaNote =>
+      'The Prophet ﷺ intended to fast the 9th in the year to come.';
+
+  @override
+  String get dayAshura => 'Ashura';
+
+  @override
+  String get dayAshuraNote =>
+      'Fasting it is hoped to wipe out the sins of the year before.';
+
+  @override
+  String get dayRamadanNote => 'The month of fasting.';
+
+  @override
+  String get dayLastTen => 'Last ten nights of Ramadan';
+
+  @override
+  String get dayLastTenNote =>
+      'The Night of Qadr is sought in them. The first begins on the evening of the 20th.';
+
+  @override
+  String get dayEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get dayEidNote => 'Fasting is not allowed on the day of Eid.';
+
+  @override
+  String get daySixShawwal => 'Six days of Shawwal';
+
+  @override
+  String get daySixShawwalNote =>
+      'Whoever fasts Ramadan and follows it with six days of Shawwal is as if they fasted always. They need not be in a row.';
+
+  @override
+  String get dayDhulHijjah => 'First ten days of Dhu al-Hijjah';
+
+  @override
+  String get dayDhulHijjahNote =>
+      'Good deeds in them are better than on any other days.';
+
+  @override
+  String get dayTarwiyah => 'Day of Tarwiyah';
+
+  @override
+  String get dayTarwiyahNote => 'Pilgrims go to Mina.';
+
+  @override
+  String get dayArafah => 'Day of Arafah';
+
+  @override
+  String get dayArafahNote =>
+      'Fasting it is hoped to wipe out the sins of the year before and the year after. The Prophet ﷺ did not fast it while standing at Arafah.';
+
+  @override
+  String get dayEidAdha => 'Eid al-Adha';
+
+  @override
+  String get dayTashriq => 'Days of Tashriq';
+
+  @override
+  String get dayTashriqNote =>
+      'Days of eating and drinking. Only a pilgrim who has no sacrificial animal may fast them.';
+
+  @override
+  String get fastWeekly => 'Mondays and Thursdays';
+
+  @override
+  String get fastWeeklyNote =>
+      'The Prophet ﷺ used to seek out fasting on Mondays and Thursdays.';
+
+  @override
+  String get fastWhite => 'White days';
+
+  @override
+  String get fastWhiteNote => 'The 13th, 14th and 15th of the Hijri month.';
+
+  @override
+  String get fastSpecial => 'Arafah, Ashura and Shawwal';
+
+  @override
+  String get fastSpecialNote =>
+      'Before Arafah, Tasu\'a and Ashura, and on the evening of Eid al-Fitr for the six days.';
+
+  @override
+  String get fastReminders => 'Fasting reminders';
+
+  @override
+  String get fastRemindersHint =>
+      'On the evening before, so you can intend the fast and plan suhoor.';
+
+  @override
+  String get fastRemindersPhone => 'Reminders arrive in the Android app.';
+
+  @override
+  String get fastReminderTime => 'Reminder time';
 
   @override
   String get khatmaDailyReminder => 'Daily Khatma Reminder';

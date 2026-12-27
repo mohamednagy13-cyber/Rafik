@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import 'l10n/app_lang.dart';
 import 'screens/home_screen.dart';
@@ -30,6 +31,8 @@ void main() {
       );
     }
   });
+  // Dates use the same digits as the times, counts and Hijri dates beside them.
+  DateFormat.useNativeDigitsByDefaultFor('ar', false);
   runApp(const UmrahDuasApp());
 }
 

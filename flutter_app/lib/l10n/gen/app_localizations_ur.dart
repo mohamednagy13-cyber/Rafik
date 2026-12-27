@@ -1493,6 +1493,228 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get azanIphoneNote =>
       'آئی فون پر الرٹ کے ساتھ اذان کا ابتدائی حصہ چلتا ہے، کیونکہ ایپل الرٹ کی آواز 30 سیکنڈ تک محدود رکھتا ہے۔ مکمل اذان سننے کے لیے الرٹ پر ٹیپ کریں، اور الرٹ جاری رکھنے کے لیے ہر چند دن بعد رفیق کھولیں۔';
+  String get trackerTitle => 'میری نمازیں';
+
+  @override
+  String get trackerHint => 'نماز پڑھنے کے بعد اسے چھوئیں';
+
+  @override
+  String get trackerPrivate => 'صرف اسی فون پر محفوظ رہتا ہے۔';
+
+  @override
+  String get trackerPrayed => 'پڑھ لی';
+
+  @override
+  String get trackerMissed => 'رہ گئی';
+
+  @override
+  String get trackerNotYet => 'ابھی وقت نہیں ہوا';
+
+  @override
+  String get trackerNotRequired => 'واجب نہیں';
+
+  @override
+  String get trackerNotMarked => 'نشان نہیں لگا';
+
+  @override
+  String get trackerDayOff => 'اس دن مجھ پر نماز واجب نہیں';
+
+  @override
+  String get trackerDayOffHint =>
+      'مثلاً ایامِ حیض میں۔ دن کی باقی نمازیں قضا میں شامل نہیں ہوتیں۔';
+
+  @override
+  String get trackerPreviousWeek => 'پچھلا ہفتہ';
+
+  @override
+  String get trackerNextWeek => 'اگلا ہفتہ';
+
+  @override
+  String get qadaTitle => 'قضا نمازیں';
+
+  @override
+  String get qadaEmpty =>
+      'ابھی کوئی نہیں۔ جس نماز کو آپ رہ گئی لکھیں وہ یہاں شامل ہو جاتی ہے۔';
+
+  @override
+  String get qadaMadeUp => 'ایک قضا پڑھی';
+
+  @override
+  String get qadaAddPeriod => 'مدت شامل کریں';
+
+  @override
+  String get qadaAddPeriodHint =>
+      'کتنے دن؟ ہر دن پانچوں نمازوں میں سے ایک ایک شامل کرتا ہے۔ ہجری سال میں تقریباً 354 دن ہوتے ہیں۔';
+
+  @override
+  String get qadaCorrect => 'تعداد درست کریں';
+
+  @override
+  String get qadaAdvice =>
+      'لمبی مدت کی نمازوں کی قضا میں علماء کا اختلاف ہے۔ اپنے معاملے میں کسی عالم سے پوچھیں۔';
+
+  @override
+  String get hijriCalendar => 'ہجری کیلنڈر';
+
+  @override
+  String get calendarToday => 'آج';
+
+  @override
+  String get calendarPreviousMonth => 'پچھلا مہینہ';
+
+  @override
+  String get calendarNextMonth => 'اگلا مہینہ';
+
+  @override
+  String get calendarFast => 'مستحب روزہ';
+
+  @override
+  String get calendarOccasion => 'خاص دن';
+
+  @override
+  String get calendarComingUp => 'آنے والے دن';
+
+  @override
+  String get calendarTomorrow => 'کل';
+
+  @override
+  String calendarInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دن بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarCorrection => 'ہجری تاریخ درست کریں';
+
+  @override
+  String get calendarDayForward => 'تاریخ ایک دن آگے کریں';
+
+  @override
+  String get calendarDayBack => 'تاریخ ایک دن پیچھے کریں';
+
+  @override
+  String sourceMuslim(int n) {
+    return 'صحیح مسلم $n';
+  }
+
+  @override
+  String sourceBukhari(int n) {
+    return 'صحیح بخاری $n';
+  }
+
+  @override
+  String sourceTirmidhi(int n) {
+    return 'جامع ترمذی $n';
+  }
+
+  @override
+  String get dayNewYear => 'نیا ہجری سال';
+
+  @override
+  String get dayNewYearNote => 'ہجری سال کا پہلا دن۔';
+
+  @override
+  String get dayTasua => 'تاسوعا';
+
+  @override
+  String get dayTasuaNote =>
+      'نبی ﷺ نے اگلے سال نویں کا روزہ رکھنے کا ارادہ فرمایا تھا۔';
+
+  @override
+  String get dayAshura => 'عاشورا';
+
+  @override
+  String get dayAshuraNote =>
+      'امید ہے کہ اس کا روزہ پچھلے سال کے گناہوں کا کفارہ بنے۔';
+
+  @override
+  String get dayRamadanNote => 'روزوں کا مہینہ۔';
+
+  @override
+  String get dayLastTen => 'رمضان کا آخری عشرہ';
+
+  @override
+  String get dayLastTenNote =>
+      'ان میں شبِ قدر تلاش کی جاتی ہے۔ پہلی رات 20 تاریخ کی شام سے شروع ہوتی ہے۔';
+
+  @override
+  String get dayEidFitr => 'عید الفطر';
+
+  @override
+  String get dayEidNote => 'عید کے دن روزہ جائز نہیں۔';
+
+  @override
+  String get daySixShawwal => 'شوال کے چھ روزے';
+
+  @override
+  String get daySixShawwalNote =>
+      'جس نے رمضان کے روزے رکھے پھر شوال کے چھ روزے رکھے، گویا اس نے ہمیشہ روزے رکھے۔ ان کا لگاتار ہونا ضروری نہیں۔';
+
+  @override
+  String get dayDhulHijjah => 'عشرۂ ذوالحجہ';
+
+  @override
+  String get dayDhulHijjahNote => 'ان میں نیک عمل باقی دنوں سے افضل ہے۔';
+
+  @override
+  String get dayTarwiyah => 'یومِ ترویہ';
+
+  @override
+  String get dayTarwiyahNote => 'حجاج منیٰ جاتے ہیں۔';
+
+  @override
+  String get dayArafah => 'یومِ عرفہ';
+
+  @override
+  String get dayArafahNote =>
+      'امید ہے کہ اس کا روزہ پچھلے اور اگلے سال کے گناہوں کا کفارہ بنے۔ نبی ﷺ نے عرفات میں وقوف کے دوران یہ روزہ نہیں رکھا۔';
+
+  @override
+  String get dayEidAdha => 'عید الاضحیٰ';
+
+  @override
+  String get dayTashriq => 'ایامِ تشریق';
+
+  @override
+  String get dayTashriqNote =>
+      'کھانے پینے کے دن۔ ان میں روزے کی اجازت صرف اس حاجی کو ہے جسے قربانی میسر نہ ہو۔';
+
+  @override
+  String get fastWeekly => 'پیر اور جمعرات';
+
+  @override
+  String get fastWeeklyNote =>
+      'نبی ﷺ پیر اور جمعرات کے روزے کا اہتمام فرماتے تھے۔';
+
+  @override
+  String get fastWhite => 'ایامِ بیض';
+
+  @override
+  String get fastWhiteNote => 'ہجری مہینے کی 13، 14 اور 15 تاریخ۔';
+
+  @override
+  String get fastSpecial => 'عرفہ، عاشورا اور شوال';
+
+  @override
+  String get fastSpecialNote =>
+      'عرفہ، تاسوعا اور عاشورا سے پہلے، اور شوال کے چھ روزوں کے لیے عید الفطر کی شام۔';
+
+  @override
+  String get fastReminders => 'روزے کی یاد دہانی';
+
+  @override
+  String get fastRemindersHint =>
+      'ایک شام پہلے، تاکہ آپ نیت اور سحری کی تیاری کر سکیں۔';
+
+  @override
+  String get fastRemindersPhone => 'یاد دہانیاں اینڈرائیڈ ایپ میں آتی ہیں۔';
+
+  @override
+  String get fastReminderTime => 'یاد دہانی کا وقت';
 
   @override
   String get khatmaDailyReminder => 'روزانہ ختمِ قرآن یاد دہانی';

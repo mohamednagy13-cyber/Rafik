@@ -14,9 +14,11 @@ import '../widgets/lost_card_button.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/pilgrim_tools_bar.dart';
 import '../widgets/prayer_day_arc.dart';
+import '../widgets/prayer_marks.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/umrah_step_illustration.dart';
 import 'doors_sheet.dart';
+import 'hijri_calendar_screen.dart';
 import 'places_sheet.dart';
 import 'quran_reader.dart';
 import 'ramadan_screen.dart';
@@ -183,6 +185,8 @@ class _TodayTabState extends State<TodayTab> {
         ],
         _adhkarCard(context),
         gap,
+        TodayPrayersCard(controller: _c),
+        gap,
         _quranCard(),
         gap,
         IntrinsicHeight(
@@ -194,6 +198,11 @@ class _TodayTabState extends State<TodayTab> {
               Expanded(child: _qiblaTile()),
             ],
           ),
+        ),
+        gap,
+        HijriTodayCard(
+          controller: _c,
+          skipRamadan: RamadanTodayCard.isDue(_c),
         ),
         gap,
         _holyMosqueTiles(context),

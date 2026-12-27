@@ -58,6 +58,17 @@
     <string name="khatma_notif_body_full">ورد اليوم: القراءة حتى %1$s (المتبقي %2$s).</string>
     <string name="khatma_notif_body_target">ورد اليوم: القراءة حتى %1$s.</string>
     <string name="khatma_notif_body_generic">حافظ على وردك اليومي من القرآن الكريم — اضغط لمتابعة القراءة.</string>
+    <string name="fasting_channel_name">التذكير بالصيام</string>
+    <string name="fasting_channel_description">في المساء السابق ليوم يُستحب صيامه</string>
+    <string name="fasting_title_arafah">غداً يوم عرفة</string>
+    <string name="fasting_title_ashura">غداً عاشوراء</string>
+    <string name="fasting_title_tasua">غداً تاسوعاء</string>
+    <string name="fasting_title_shawwal">يمكن بدء صيام ست من شوال غداً</string>
+    <string name="fasting_title_white">غداً من الأيام البيض</string>
+    <string name="fasting_title_monday">غداً الاثنين، ويُستحب صيامه</string>
+    <string name="fasting_title_thursday">غداً الخميس، ويُستحب صيامه</string>
+    <string name="fasting_body">إن نويت الصيام فاستعد للسحور قبل الفجر.</string>
+    <string name="fasting_body_arafah">إن لم تكن حاجاً ونويت الصيام فاستعد للسحور قبل الفجر.</string>
     <string-array name="prayer_names">
         <item>الفجر</item>
         <item>الظهر</item>

@@ -64,7 +64,7 @@
      4. **Guide (Umrah, Hajj & Integrated 7-Lap Counter):** Holy Mosque / Al-Masjid al-Haram — Kaaba with sandstone Kiswah band framed by twin Haram minarets & sanctuary arch (`RafikNavIconKind.holyMosque`). Houses the 3-way pill switcher (`Umrah · Hajj · Counter`, where the integrated Counter segment uses the 7-bead Tasbih ring `RafikNavIconKind.counter`).
      5. **Prayer & Qibla:** Architectural Qibla Mihrab Compass (`RafikNavIconKind.qibla`)
 
-4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency, the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, Quran reading or khatma, then Tasbih and Qibla tiles. No streaks, scores or targets missed.
+4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency, the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, today's prayers, Quran reading or khatma, Tasbih and Qibla tiles, then the Hijri calendar. No streaks, scores or targets missed.
 5. **Prayer & Qibla order:** next prayer, today's times, compass, location, adhkar shortcut. Each prayer can be moved by up to 30 minutes to match the local mosque; azan alarms and widgets follow the same change.
 6. **Tasbih (`TasbihScreen`, `Sebha`):** a sebha hangs around the count, and the whole area is the tap target. Each count draws one bead across the gap at the bottom; the imam bead and tassel arrive when a round is complete. Three bead shapes and six materials, chosen from the palette button. Beads stand still when the phone asks for reduced motion. Counts are per phrase and per day, with a target of 33, 100 or none.
 
@@ -122,6 +122,15 @@
 3. Never mirrored for right to left: the ring is a clock and a walk, not text.
 4. One thing to press per screen, at least 48 dp. On the counter the whole screen is the button.
 5. Digits are Western in every language, as in the phone app.
+
+## Prayer tracker & Hijri calendar
+
+1. **Prayer tracker (`PrayerTrackerScreen`):** each prayer is prayed, missed, or left blank once its time comes. No points, streaks, percentages or red marks, and a blank is never counted as missed. A missed prayer adds one to the prayers to make up; "Made up one" takes one off. A day when prayer is not required adds nothing.
+2. **Hijri calendar (`HijriCalendarScreen`):** a month grid with one dot for a recommended fast and one for an occasion. The moon in the header follows the chosen day. It is calculated and follows the user's own Hijri correction; days when fasting is forbidden never carry a fast dot.
+3. **Occasions** carry their hadith source where one is cited. Mawlid, 27 Rajab and 15 Sha'ban are left out on purpose, because scholars differ on marking them: the religious reviewer decides.
+4. **Fasting reminders** are off by default and come the evening before, at a time the user picks.
+
+---
 
 ## App Icon
 

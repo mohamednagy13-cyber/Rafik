@@ -58,6 +58,17 @@
     <string name="khatma_notif_body_full">آج کا ہدف: %1$s تک پڑھیں (باقی %2$s)۔</string>
     <string name="khatma_notif_body_target">آج کا ہدف: %1$s تک پڑھیں۔</string>
     <string name="khatma_notif_body_generic">اپنا روزانہ قرآن کا ورد جاری رکھیں — پڑھنے کے لیے ٹیپ کریں۔</string>
+    <string name="fasting_channel_name">روزے کی یاد دہانی</string>
+    <string name="fasting_channel_description">مستحب روزے سے ایک شام پہلے</string>
+    <string name="fasting_title_arafah">کل یومِ عرفہ ہے</string>
+    <string name="fasting_title_ashura">کل عاشورا ہے</string>
+    <string name="fasting_title_tasua">کل تاسوعا ہے</string>
+    <string name="fasting_title_shawwal">شوال کے چھ روزے کل سے شروع ہو سکتے ہیں</string>
+    <string name="fasting_title_white">کل ایامِ بیض میں سے ہے</string>
+    <string name="fasting_title_monday">کل پیر ہے، روزہ مستحب ہے</string>
+    <string name="fasting_title_thursday">کل جمعرات ہے، روزہ مستحب ہے</string>
+    <string name="fasting_body">اگر روزے کا ارادہ ہے تو فجر سے پہلے سحری کی تیاری کریں۔</string>
+    <string name="fasting_body_arafah">اگر آپ حج پر نہیں ہیں اور روزے کا ارادہ ہے تو فجر سے پہلے سحری کی تیاری کریں۔</string>
     <string-array name="prayer_names">
         <item>فجر</item>
         <item>ظہر</item>

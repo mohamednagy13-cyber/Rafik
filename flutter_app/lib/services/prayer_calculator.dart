@@ -545,6 +545,17 @@ class HijriDate {
     'Zulhijah',
   ];
 
+  /// "Rajab 1448 AH"
+  String monthName(AppLang lang) {
+    final name = lang.pick(
+      ar: _monthsAr,
+      en: _monthsEn,
+      ur: _monthsUr,
+      id: _monthsId,
+    )[(month - 1).clamp(0, 11)];
+    return '$name $year ${lang.pick(ar: 'هـ', en: 'AH', ur: 'ھ', id: 'H')}';
+  }
+
   String format(AppLang lang) {
     final idx = (month - 1).clamp(0, 11);
     return lang.pick(

@@ -1502,6 +1502,229 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get azanIphoneNote =>
       'Di iPhone, pengingat memutar awal azan karena Apple membatasi suara pengingat hingga 30 detik. Ketuk pengingat untuk mendengar azan lengkap. Buka Rafik setiap beberapa hari agar pengingat terus berjalan.';
+  String get trackerTitle => 'Salat saya';
+
+  @override
+  String get trackerHint => 'Sentuh salat setelah Anda mengerjakannya';
+
+  @override
+  String get trackerPrivate => 'Hanya disimpan di ponsel ini.';
+
+  @override
+  String get trackerPrayed => 'Sudah salat';
+
+  @override
+  String get trackerMissed => 'Terlewat';
+
+  @override
+  String get trackerNotYet => 'Belum waktunya';
+
+  @override
+  String get trackerNotRequired => 'Tidak wajib';
+
+  @override
+  String get trackerNotMarked => 'Belum ditandai';
+
+  @override
+  String get trackerDayOff => 'Salat tidak wajib bagi saya pada hari ini';
+
+  @override
+  String get trackerDayOffHint =>
+      'Misalnya saat haid. Sisa salat hari itu tidak ditambahkan ke qada.';
+
+  @override
+  String get trackerPreviousWeek => 'Pekan sebelumnya';
+
+  @override
+  String get trackerNextWeek => 'Pekan berikutnya';
+
+  @override
+  String get qadaTitle => 'Salat yang perlu diqada';
+
+  @override
+  String get qadaEmpty =>
+      'Belum ada. Salat yang Anda tandai terlewat ditambahkan di sini.';
+
+  @override
+  String get qadaMadeUp => 'Sudah qada satu';
+
+  @override
+  String get qadaAddPeriod => 'Tambah satu masa';
+
+  @override
+  String get qadaAddPeriodHint =>
+      'Berapa hari? Setiap hari menambah satu dari masing-masing lima salat. Satu tahun Hijriah sekitar 354 hari.';
+
+  @override
+  String get qadaCorrect => 'Perbaiki jumlah';
+
+  @override
+  String get qadaAdvice =>
+      'Ulama berbeda pendapat tentang mengqada salat dari masa yang panjang. Tanyakan keadaan Anda kepada ulama.';
+
+  @override
+  String get hijriCalendar => 'Kalender Hijriah';
+
+  @override
+  String get calendarToday => 'Hari ini';
+
+  @override
+  String get calendarPreviousMonth => 'Bulan sebelumnya';
+
+  @override
+  String get calendarNextMonth => 'Bulan berikutnya';
+
+  @override
+  String get calendarFast => 'Puasa sunah';
+
+  @override
+  String get calendarOccasion => 'Hari penting';
+
+  @override
+  String get calendarComingUp => 'Yang akan datang';
+
+  @override
+  String get calendarTomorrow => 'Besok';
+
+  @override
+  String calendarInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hari lagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarCorrection => 'Perbaiki tanggal Hijriah';
+
+  @override
+  String get calendarDayForward => 'Majukan tanggal satu hari';
+
+  @override
+  String get calendarDayBack => 'Mundurkan tanggal satu hari';
+
+  @override
+  String sourceMuslim(int n) {
+    return 'Sahih Muslim $n';
+  }
+
+  @override
+  String sourceBukhari(int n) {
+    return 'Sahih al-Bukhari $n';
+  }
+
+  @override
+  String sourceTirmidhi(int n) {
+    return 'Jami\' at-Tirmidzi $n';
+  }
+
+  @override
+  String get dayNewYear => 'Tahun baru Hijriah';
+
+  @override
+  String get dayNewYearNote => 'Hari pertama tahun Hijriah.';
+
+  @override
+  String get dayTasua => 'Tasua';
+
+  @override
+  String get dayTasuaNote =>
+      'Nabi ﷺ berniat berpuasa pada tanggal 9 di tahun berikutnya.';
+
+  @override
+  String get dayAshura => 'Asyura';
+
+  @override
+  String get dayAshuraNote =>
+      'Puasanya diharapkan menghapus dosa setahun sebelumnya.';
+
+  @override
+  String get dayRamadanNote => 'Bulan puasa.';
+
+  @override
+  String get dayLastTen => 'Sepuluh malam terakhir Ramadan';
+
+  @override
+  String get dayLastTenNote =>
+      'Lailatulqadar dicari pada malam-malam ini. Malam pertama dimulai pada petang tanggal 20.';
+
+  @override
+  String get dayEidFitr => 'Idulfitri';
+
+  @override
+  String get dayEidNote => 'Tidak boleh berpuasa pada hari raya.';
+
+  @override
+  String get daySixShawwal => 'Enam hari Syawal';
+
+  @override
+  String get daySixShawwalNote =>
+      'Siapa berpuasa Ramadan lalu enam hari Syawal, seakan-akan berpuasa sepanjang masa. Tidak harus berturut-turut.';
+
+  @override
+  String get dayDhulHijjah => 'Sepuluh hari pertama Zulhijah';
+
+  @override
+  String get dayDhulHijjahNote =>
+      'Amal saleh pada hari-hari ini lebih utama daripada hari lain.';
+
+  @override
+  String get dayTarwiyah => 'Hari Tarwiyah';
+
+  @override
+  String get dayTarwiyahNote => 'Jemaah haji menuju Mina.';
+
+  @override
+  String get dayArafah => 'Hari Arafah';
+
+  @override
+  String get dayArafahNote =>
+      'Puasanya diharapkan menghapus dosa setahun sebelum dan sesudahnya. Nabi ﷺ tidak berpuasa saat wukuf di Arafah.';
+
+  @override
+  String get dayEidAdha => 'Iduladha';
+
+  @override
+  String get dayTashriq => 'Hari Tasyrik';
+
+  @override
+  String get dayTashriqNote =>
+      'Hari makan dan minum. Hanya jemaah haji yang tidak mendapat hewan hadyu yang boleh berpuasa.';
+
+  @override
+  String get fastWeekly => 'Senin dan Kamis';
+
+  @override
+  String get fastWeeklyNote =>
+      'Nabi ﷺ biasa mengutamakan puasa Senin dan Kamis.';
+
+  @override
+  String get fastWhite => 'Ayyamul Bidh';
+
+  @override
+  String get fastWhiteNote => 'Tanggal 13, 14 dan 15 bulan Hijriah.';
+
+  @override
+  String get fastSpecial => 'Arafah, Asyura dan Syawal';
+
+  @override
+  String get fastSpecialNote =>
+      'Sebelum Arafah, Tasua dan Asyura, serta pada malam setelah Idulfitri untuk enam hari Syawal.';
+
+  @override
+  String get fastReminders => 'Pengingat puasa';
+
+  @override
+  String get fastRemindersHint =>
+      'Pada petang sebelumnya, agar Anda dapat berniat dan menyiapkan sahur.';
+
+  @override
+  String get fastRemindersPhone => 'Pengingat muncul di aplikasi Android.';
+
+  @override
+  String get fastReminderTime => 'Waktu pengingat';
 
   @override
   String get khatmaDailyReminder => 'Pengingat Khatam Harian';

@@ -1514,6 +1514,226 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get azanIphoneNote =>
       'على الآيفون يُسمَع أول الأذان مع التنبيه، لأن آبل تحدد صوت التنبيهات بـ30 ثانية. اضغط على التنبيه لسماع الأذان كاملًا، وافتح رفيق كل بضعة أيام لتستمر التنبيهات.';
+  String get trackerTitle => 'صلواتي';
+
+  @override
+  String get trackerHint => 'المس الصلاة بعد أن تصليها';
+
+  @override
+  String get trackerPrivate => 'يُحفظ على هذا الهاتف فقط.';
+
+  @override
+  String get trackerPrayed => 'صليتها';
+
+  @override
+  String get trackerMissed => 'فاتتني';
+
+  @override
+  String get trackerNotYet => 'لم يحن وقتها';
+
+  @override
+  String get trackerNotRequired => 'غير واجبة';
+
+  @override
+  String get trackerNotMarked => 'غير مسجلة';
+
+  @override
+  String get trackerDayOff => 'الصلاة غير واجبة عليّ في هذا اليوم';
+
+  @override
+  String get trackerDayOffHint =>
+      'كأيام الحيض مثلاً. لا تُضاف بقية صلوات اليوم إلى القضاء.';
+
+  @override
+  String get trackerPreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get trackerNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get qadaTitle => 'صلوات للقضاء';
+
+  @override
+  String get qadaEmpty => 'لا شيء الآن. تُضاف هنا كل صلاة تسجلها فائتة.';
+
+  @override
+  String get qadaMadeUp => 'قضيت واحدة';
+
+  @override
+  String get qadaAddPeriod => 'إضافة مدة';
+
+  @override
+  String get qadaAddPeriodHint =>
+      'كم يوماً؟ يضيف كل يوم صلاة من كل من الصلوات الخمس. السنة الهجرية نحو 354 يوماً.';
+
+  @override
+  String get qadaCorrect => 'تعديل العدد';
+
+  @override
+  String get qadaAdvice =>
+      'يختلف العلماء في قضاء صلوات مدة طويلة. اسأل عالماً عن حالتك.';
+
+  @override
+  String get hijriCalendar => 'التقويم الهجري';
+
+  @override
+  String get calendarToday => 'اليوم';
+
+  @override
+  String get calendarPreviousMonth => 'الشهر السابق';
+
+  @override
+  String get calendarNextMonth => 'الشهر التالي';
+
+  @override
+  String get calendarFast => 'صيام مستحب';
+
+  @override
+  String get calendarOccasion => 'مناسبة';
+
+  @override
+  String get calendarComingUp => 'قريباً';
+
+  @override
+  String get calendarTomorrow => 'غداً';
+
+  @override
+  String calendarInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'بعد $n يوماً',
+      few: 'بعد $n أيام',
+      two: 'بعد يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarCorrection => 'تصحيح التاريخ الهجري';
+
+  @override
+  String get calendarDayForward => 'تقديم التاريخ يوماً';
+
+  @override
+  String get calendarDayBack => 'تأخير التاريخ يوماً';
+
+  @override
+  String sourceMuslim(int n) {
+    return 'صحيح مسلم $n';
+  }
+
+  @override
+  String sourceBukhari(int n) {
+    return 'صحيح البخاري $n';
+  }
+
+  @override
+  String sourceTirmidhi(int n) {
+    return 'جامع الترمذي $n';
+  }
+
+  @override
+  String get dayNewYear => 'رأس السنة الهجرية';
+
+  @override
+  String get dayNewYearNote => 'أول أيام السنة الهجرية.';
+
+  @override
+  String get dayTasua => 'تاسوعاء';
+
+  @override
+  String get dayTasuaNote => 'عزم النبي ﷺ على صيام التاسع في العام التالي.';
+
+  @override
+  String get dayAshura => 'عاشوراء';
+
+  @override
+  String get dayAshuraNote => 'يُرجى أن يكفّر صيامه ذنوب السنة التي قبله.';
+
+  @override
+  String get dayRamadanNote => 'شهر الصيام.';
+
+  @override
+  String get dayLastTen => 'العشر الأواخر من رمضان';
+
+  @override
+  String get dayLastTenNote =>
+      'تُتحرّى فيها ليلة القدر. تبدأ أولى لياليها مساء يوم العشرين.';
+
+  @override
+  String get dayEidFitr => 'عيد الفطر';
+
+  @override
+  String get dayEidNote => 'لا يجوز صيام يوم العيد.';
+
+  @override
+  String get daySixShawwal => 'ست من شوال';
+
+  @override
+  String get daySixShawwalNote =>
+      'من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر. لا يلزم أن تكون متتابعة.';
+
+  @override
+  String get dayDhulHijjah => 'عشر ذي الحجة';
+
+  @override
+  String get dayDhulHijjahNote => 'العمل الصالح فيها أفضل منه في سائر الأيام.';
+
+  @override
+  String get dayTarwiyah => 'يوم التروية';
+
+  @override
+  String get dayTarwiyahNote => 'يتوجه الحجاج إلى منى.';
+
+  @override
+  String get dayArafah => 'يوم عرفة';
+
+  @override
+  String get dayArafahNote =>
+      'يُرجى أن يكفّر صيامه ذنوب السنة التي قبله والتي بعده. ولم يصمه النبي ﷺ وهو واقف بعرفة.';
+
+  @override
+  String get dayEidAdha => 'عيد الأضحى';
+
+  @override
+  String get dayTashriq => 'أيام التشريق';
+
+  @override
+  String get dayTashriqNote =>
+      'أيام أكل وشرب. لم يُرخَّص في صيامها إلا للحاج الذي لم يجد الهدي.';
+
+  @override
+  String get fastWeekly => 'الاثنين والخميس';
+
+  @override
+  String get fastWeeklyNote => 'كان النبي ﷺ يتحرى صيام الاثنين والخميس.';
+
+  @override
+  String get fastWhite => 'الأيام البيض';
+
+  @override
+  String get fastWhiteNote =>
+      'الثالث عشر والرابع عشر والخامس عشر من الشهر الهجري.';
+
+  @override
+  String get fastSpecial => 'عرفة وعاشوراء وست شوال';
+
+  @override
+  String get fastSpecialNote =>
+      'قبل عرفة وتاسوعاء وعاشوراء، ومساء عيد الفطر لست شوال.';
+
+  @override
+  String get fastReminders => 'التذكير بالصيام';
+
+  @override
+  String get fastRemindersHint => 'في المساء السابق، لتنوي وتستعد للسحور.';
+
+  @override
+  String get fastRemindersPhone => 'تصل التذكيرات في تطبيق أندرويد.';
+
+  @override
+  String get fastReminderTime => 'وقت التذكير';
 
   @override
   String get khatmaDailyReminder => 'تذكير يومي بورد الختمة';
