@@ -390,12 +390,6 @@ abstract class AppLocalizations {
   /// **'Qibla'**
   String get qibla;
 
-  /// No description provided for @chooseDuaSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose Dua Section ({count})'**
-  String chooseDuaSection(int count);
-
   /// No description provided for @search.
   ///
   /// In en, this message translates to:
@@ -3357,6 +3351,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Touch the drawing to see the walk again'**
   String get drawingReplay;
+
+  /// No description provided for @sectionSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get sectionSleep;
+
+  /// No description provided for @sectionTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get sectionTravel;
+
+  /// No description provided for @sectionFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get sectionFood;
+
+  /// No description provided for @sectionFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor & iftar'**
+  String get sectionFasting;
+
+  /// No description provided for @duaMomentSuhoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor time'**
+  String get duaMomentSuhoor;
+
+  /// No description provided for @duaMomentIftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaking the fast'**
+  String get duaMomentIftar;
+
+  /// No description provided for @duaMomentSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you sleep'**
+  String get duaMomentSleep;
+
+  /// No description provided for @duaDailyAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily adhkar'**
+  String get duaDailyAdhkar;
+
+  /// No description provided for @duaTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Through your day'**
+  String get duaTimes;
+
+  /// No description provided for @duaGroupWorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Umrah, Quran and Sunnah'**
+  String get duaGroupWorship;
+
+  /// No description provided for @duaGroupPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Pray for others'**
+  String get duaGroupPeople;
+
+  /// No description provided for @duaCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 dua} other{{n} duas}}'**
+  String duaCount(int n);
+
+  /// No description provided for @duaContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you stopped'**
+  String get duaContinue;
+
+  /// No description provided for @duaAllSections.
+  ///
+  /// In en, this message translates to:
+  /// **'All duas'**
+  String get duaAllSections;
+
+  /// No description provided for @duaList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get duaList;
+
+  /// No description provided for @duaAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this dua'**
+  String get duaAbout;
+
+  /// No description provided for @duaAboutSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get duaAboutSource;
+
+  /// No description provided for @duaWasiyyaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas that family and friends asked you to make'**
+  String get duaWasiyyaHint;
+
+  /// No description provided for @duaRamadanLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas for suhoor and iftar'**
+  String get duaRamadanLink;
+
+  /// No description provided for @sourceAdapted.
+  ///
+  /// In en, this message translates to:
+  /// **'Adapted'**
+  String get sourceAdapted;
+
+  /// No description provided for @sourceWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'weak chain'**
+  String get sourceWeak;
 }
 
 class _AppLocalizationsDelegate

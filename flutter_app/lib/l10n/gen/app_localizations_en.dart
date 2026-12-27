@@ -177,11 +177,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qibla => 'Qibla';
 
   @override
-  String chooseDuaSection(int count) {
-    return 'Choose Dua Section ($count)';
-  }
-
-  @override
   String get search => 'Search';
 
   @override
@@ -1909,4 +1904,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawingReplay => 'Touch the drawing to see the walk again';
+
+  @override
+  String get sectionSleep => 'Sleep';
+
+  @override
+  String get sectionTravel => 'Travel';
+
+  @override
+  String get sectionFood => 'Food';
+
+  @override
+  String get sectionFasting => 'Suhoor & iftar';
+
+  @override
+  String get duaMomentSuhoor => 'Suhoor time';
+
+  @override
+  String get duaMomentIftar => 'Breaking the fast';
+
+  @override
+  String get duaMomentSleep => 'Before you sleep';
+
+  @override
+  String get duaDailyAdhkar => 'Daily adhkar';
+
+  @override
+  String get duaTimes => 'Through your day';
+
+  @override
+  String get duaGroupWorship => 'Umrah, Quran and Sunnah';
+
+  @override
+  String get duaGroupPeople => 'Pray for others';
+
+  @override
+  String duaCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n duas',
+      one: '1 dua',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duaContinue => 'Continue where you stopped';
+
+  @override
+  String get duaAllSections => 'All duas';
+
+  @override
+  String get duaList => 'List';
+
+  @override
+  String get duaAbout => 'About this dua';
+
+  @override
+  String get duaAboutSource => 'Source';
+
+  @override
+  String get duaWasiyyaHint => 'Duas that family and friends asked you to make';
+
+  @override
+  String get duaRamadanLink => 'Duas for suhoor and iftar';
+
+  @override
+  String get sourceAdapted => 'Adapted';
+
+  @override
+  String get sourceWeak => 'weak chain';
 }

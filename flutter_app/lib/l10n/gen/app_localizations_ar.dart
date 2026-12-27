@@ -174,11 +174,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qibla => 'القبلة';
 
   @override
-  String chooseDuaSection(int count) {
-    return 'اختر قسم الأدعية ($count دعاء)';
-  }
-
-  @override
   String get search => 'بحث';
 
   @override
@@ -1903,4 +1898,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get drawingReplay => 'المس الرسم لإعادة الحركة';
+
+  @override
+  String get sectionSleep => 'أذكار النوم';
+
+  @override
+  String get sectionTravel => 'أدعية السفر';
+
+  @override
+  String get sectionFood => 'أدعية الطعام';
+
+  @override
+  String get sectionFasting => 'السحور والإفطار';
+
+  @override
+  String get duaMomentSuhoor => 'وقت السحور';
+
+  @override
+  String get duaMomentIftar => 'عند الإفطار';
+
+  @override
+  String get duaMomentSleep => 'قبل أن تنام';
+
+  @override
+  String get duaDailyAdhkar => 'أذكار اليوم';
+
+  @override
+  String get duaTimes => 'أذكار الأوقات';
+
+  @override
+  String get duaGroupWorship => 'العمرة والقرآن والسنة';
+
+  @override
+  String get duaGroupPeople => 'ادعُ لمن تحب';
+
+  @override
+  String duaCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دعاء',
+      many: '$n دعاءً',
+      few: '$n أدعية',
+      two: 'دعاءان',
+      one: 'دعاء واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duaContinue => 'تابع من حيث توقفت';
+
+  @override
+  String get duaAllSections => 'كل الأدعية';
+
+  @override
+  String get duaList => 'الفهرس';
+
+  @override
+  String get duaAbout => 'عن هذا الدعاء';
+
+  @override
+  String get duaAboutSource => 'المصدر';
+
+  @override
+  String get duaWasiyyaHint => 'أدعية وصاك بها أهلك وأصحابك';
+
+  @override
+  String get duaRamadanLink => 'أدعية السحور والإفطار';
+
+  @override
+  String get sourceAdapted => 'مقتبس';
+
+  @override
+  String get sourceWeak => 'إسناده ضعيف';
 }

@@ -12,6 +12,7 @@ import '../widgets/mosque_scene.dart';
 import '../widgets/playback_dock.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/settings_sheet.dart';
+import 'duas_home.dart';
 import 'prayer_qibla_tab.dart';
 import 'quran_tab.dart';
 import 'today_tab.dart';
@@ -35,15 +36,17 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   HomeTab _activeTab = HomeTab.today;
   String? _guideStepId; // set when a flow opens the guide at a specific step
-  bool _isSearchOpen = false;
-  final TextEditingController _searchCtrl = TextEditingController();
-  final FocusNode _searchFocus = FocusNode();
+
+  /// The Duas tab shows either its home or the cards opened from there.
+  bool _readingDuas = false;
 
   @override
   void initState() {
     super.initState();
-    widget.controller.onNavigateToDuasTab = () =>
-        _openFromOutside(HomeTab.duas);
+    widget.controller.onNavigateToDuasTab = () {
+      _readingDuas = true;
+      _openFromOutside(HomeTab.duas);
+    };
     widget.controller.onNavigateToTab = _openLink;
   }
 
@@ -56,13 +59,20 @@ class _HomeScreenState extends State<HomeScreen> {
         _openFromOutside(HomeTab.guide);
       case 'adhkar_morning':
         c.openAdhkarForNow(AdhkarTimeMode.morning);
+        _readingDuas = true;
         _openFromOutside(HomeTab.duas);
       case 'adhkar_evening':
         c.openAdhkarForNow(AdhkarTimeMode.evening);
+        _readingDuas = true;
         _openFromOutside(HomeTab.duas);
       case 'today':
         _openFromOutside(HomeTab.today);
       case 'duas':
+        _closeReader();
+        _openFromOutside(HomeTab.duas);
+      case 'fasting':
+        c.switchSection(DuaSection.fasting);
+        _readingDuas = true;
         _openFromOutside(HomeTab.duas);
       case 'quran':
         _openFromOutside(HomeTab.quran);
@@ -77,39 +87,28 @@ class _HomeScreenState extends State<HomeScreen> {
   void _openFromOutside(HomeTab tab) {
     if (!mounted) return;
     Navigator.of(context).popUntil((route) => route.isFirst);
-    if (_activeTab != tab) setState(() => _activeTab = tab);
+    setState(() => _activeTab = tab);
+  }
+
+  void _openReader() => setState(() {
+    _readingDuas = true;
+    _activeTab = HomeTab.duas;
+  });
+
+  /// Back to the Duas home. The reading stops, since its controls go away.
+  void _closeReader() {
+    if (!_readingDuas) return;
+    final c = widget.controller;
+    c.stopAllPlayback(silentStatus: true);
+    if (c.isFavoritesMode) c.toggleFavoritesMode();
+    setState(() => _readingDuas = false);
   }
 
   @override
   void dispose() {
     widget.controller.onNavigateToDuasTab = null;
     widget.controller.onNavigateToTab = null;
-    _searchCtrl.dispose();
-    _searchFocus.dispose();
     super.dispose();
-  }
-
-  void _openCategorySheet() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _SakinaCategorySheet(
-        controller: widget.controller,
-        onOpenSearch: () {
-          Navigator.of(context).pop();
-          setState(() {
-            _activeTab = HomeTab.duas;
-            _isSearchOpen = true;
-          });
-          Future.microtask(() => _searchFocus.requestFocus());
-        },
-        onOpenWasiyya: () {
-          Navigator.of(context).pop();
-          _openWasiyyaSheet();
-        },
-      ),
-    );
   }
 
   void _openWasiyyaSheet() {
@@ -151,64 +150,25 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// The Duas tab's section pill inside the Haram-teal Sanctuary Header.
-  Widget _sectionPicker(AppThemeTokens tokens, String title, int count) {
-    return Material(
-      color: tokens.headerSurface,
-      borderRadius: BorderRadius.circular(99),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(99),
-        onTap: _openCategorySheet,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: tokens.onHeader.withValues(alpha: 0.16)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                    color: tokens.onHeader,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 7),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 7,
-                  vertical: 1.5,
-                ),
-                decoration: BoxDecoration(
-                  color: tokens.gold,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: Text(
-                  '$count',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: tokens.onGold,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 3),
-              Icon(
-                Icons.keyboard_arrow_down_rounded,
-                size: 18,
-                color: tokens.onHeaderMuted,
-              ),
-            ],
+  /// The open section's name and a way back to the Duas home.
+  Widget _readerTitle(AppThemeTokens tokens, String title) {
+    return Row(
+      children: [
+        Tooltip(
+          message: context.l10n.duaAllSections,
+          child: _TopCircleBtn(
+            tokens: tokens,
+            onTap: _closeReader,
+            child: Icon(
+              Icons.arrow_back_rounded,
+              size: 20,
+              color: tokens.onHeader,
+            ),
           ),
         ),
-      ),
+        const SizedBox(width: 10),
+        Flexible(child: _title(tokens, title)),
+      ],
     );
   }
 
@@ -385,25 +345,32 @@ class _HomeScreenState extends State<HomeScreen> {
     final list = c.activeList;
     final card = c.currentCard;
     final activeSec = c.currentSection;
-    final sectionTitle = c.isFavoritesMode
+    final searching = c.searchQuery.trim().isNotEmpty;
+    final sectionTitle = searching
+        ? context.l10n.searchResults
+        : c.isFavoritesMode
         ? (context.l10n.favorites)
         : t.sectionLabel(activeSec, adhkarMode: c.effectiveAdhkarMode);
-    final sectionCount = c.isFavoritesMode
-        ? c.favoritesCount
-        : c.sectionCount(activeSec);
     final isDark = tokens.brightness == Brightness.dark;
     final langCode = c.translationLang == TranslationLang.off
         ? (context.l10n.off)
         : c.translationLang.shortCode;
 
-    return CallbackShortcuts(
+    final reading = _activeTab == HomeTab.duas && _readingDuas;
+
+    return PopScope(
+      canPop: !reading,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) _closeReader();
+      },
+      child: CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.arrowRight): () {
-          if (_activeTab != HomeTab.duas) return;
+          if (!reading) return;
           c.nextCard(autoPlay: true);
         },
         const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
-          if (_activeTab != HomeTab.duas) return;
+          if (!reading) return;
           c.prevCard(autoPlay: false);
         },
       },
@@ -436,11 +403,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                       HomeTab.today => LiveClock(
                                         builder: (_) => _todayTitle(tokens),
                                       ),
-                                      HomeTab.duas => _sectionPicker(
-                                        tokens,
-                                        sectionTitle,
-                                        sectionCount,
-                                      ),
+                                      HomeTab.duas =>
+                                        _readingDuas
+                                            ? _readerTitle(tokens, sectionTitle)
+                                            : _title(
+                                                tokens,
+                                                context.l10n.duas,
+                                              ),
                                       HomeTab.quran => _title(
                                         tokens,
                                         context.l10n.quran,
@@ -542,55 +511,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Column(
                         children: [
                           const SizedBox(height: 8),
-                          // Optional Collapsible Search Bar
-                          if (_activeTab == HomeTab.duas && _isSearchOpen)
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(18, 0, 18, 6),
-                              child: SizedBox(
-                                height: 40,
-                                child: TextField(
-                                  controller: _searchCtrl,
-                                  focusNode: _searchFocus,
-                                  onChanged: c.setSearchQuery,
-                                  style: const TextStyle(fontSize: 13.5),
-                                  decoration: InputDecoration(
-                                    hintText: t.searchHint(c.totalDuaCount),
-                                    prefixIcon: Icon(
-                                      Icons.search_rounded,
-                                      size: 18,
-                                      color: tokens.emerald,
-                                    ),
-                                    suffixIcon: IconButton(
-                                      icon: const Icon(
-                                        Icons.close_rounded,
-                                        size: 18,
-                                      ),
-                                      onPressed: () {
-                                        _searchCtrl.clear();
-                                        c.setSearchQuery('');
-                                        setState(() => _isSearchOpen = false);
-                                      },
-                                    ),
-                                    filled: true,
-                                    fillColor: tokens.surface,
-                                    contentPadding: EdgeInsets.zero,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(99),
-                                      borderSide: BorderSide(
-                                        color: tokens.border,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(99),
-                                      borderSide: BorderSide(
-                                        color: tokens.border,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-
                           // Active Tab Single-Viewport Content
                           if (_activeTab == HomeTab.today) ...[
                             Expanded(
@@ -598,10 +518,19 @@ class _HomeScreenState extends State<HomeScreen> {
                                 controller: c,
                                 onOpenAdhkar: () {
                                   c.openAdhkarForNow();
-                                  setState(() => _activeTab = HomeTab.duas);
+                                  _openReader();
                                 },
                                 onOpenGuide: _openGuide,
                                 onOpenPrayer: _openPrayer,
+                              ),
+                            ),
+                          ] else if (_activeTab == HomeTab.duas &&
+                              !_readingDuas) ...[
+                            Expanded(
+                              child: DuasHome(
+                                controller: c,
+                                onOpenReader: _openReader,
+                                onOpenWasiyya: _openWasiyyaSheet,
                               ),
                             ),
                           ] else if (_activeTab == HomeTab.duas) ...[
@@ -688,7 +617,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 onOpenAdhkar: (mode) {
                                   c.setAdhkarTimeMode(mode);
                                   c.switchSection(DuaSection.adhkar);
-                                  setState(() => _activeTab = HomeTab.duas);
+                                  _openReader();
                                 },
                               ),
                             ),
@@ -731,9 +660,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   : null,
               onDestinationSelected: (idx) {
                 HapticFeedback.selectionClick();
-                if (HomeTab.values[idx] != HomeTab.duas) c.releaseAdhkarMode();
+                final tab = HomeTab.values[idx];
+                // Touching Duas again leads back to its home.
+                if (tab == HomeTab.duas && _activeTab == tab) _closeReader();
+                if (tab != HomeTab.duas) c.releaseAdhkarMode();
                 setState(() {
-                  _activeTab = HomeTab.values[idx];
+                  _activeTab = tab;
                   _guideStepId = null;
                 });
               },
@@ -763,6 +695,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }
@@ -860,218 +793,6 @@ class _AdhkarChip extends StatelessWidget {
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: selected ? Colors.white : tokens.textSecondary,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Clean 2-column Sakina Bottom Sheet for choosing any of the 8 Dua categories,
-/// Favorites, Search, or Personal Wasiyya list — keeping the main screen calm!
-class _SakinaCategorySheet extends StatelessWidget {
-  final AppController controller;
-  final VoidCallback onOpenSearch;
-  final VoidCallback onOpenWasiyya;
-
-  const _SakinaCategorySheet({
-    required this.controller,
-    required this.onOpenSearch,
-    required this.onOpenWasiyya,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    final t = controller.strings;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
-      ),
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: tokens.borderStrong,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              context.l10n.chooseDuaSection(controller.totalDuaCount),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: tokens.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 14),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: DuaSection.values.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
-                mainAxisExtent: 54,
-              ),
-              itemBuilder: (context, idx) {
-                final sec = DuaSection.values[idx];
-                final selected =
-                    !controller.isFavoritesMode &&
-                    controller.currentSection == sec;
-                final label = t.sectionLabel(
-                  sec,
-                  adhkarMode: controller.effectiveAdhkarMode,
-                );
-                final count = controller.sectionCount(sec);
-                return Material(
-                  color: selected ? tokens.emeraldSurface : tokens.canvas,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    side: BorderSide(
-                      color: selected ? tokens.emerald : tokens.border,
-                    ),
-                  ),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(14),
-                    onTap: () {
-                      controller.switchSection(sec);
-                      Navigator.of(context).pop();
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              label,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13,
-                                height: 1.2,
-                                fontWeight: FontWeight.w700,
-                                color: selected
-                                    ? tokens.emerald
-                                    : tokens.textPrimary,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            '$count',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w800,
-                              color: selected
-                                  ? tokens.emerald
-                                  : tokens.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 12),
-            // Quick Tools Row: Search · Favorites · Wasiyya List
-            // Icon above the label, so a label never breaks mid-word.
-            Row(
-              children: [
-                _SheetToolButton(
-                  icon: Icons.search_rounded,
-                  label: context.l10n.search,
-                  color: tokens.textPrimary,
-                  onTap: onOpenSearch,
-                ),
-                const SizedBox(width: 8),
-                _SheetToolButton(
-                  icon: Icons.star_rounded,
-                  label: context.l10n.saved(controller.favoritesCount),
-                  color: tokens.gold,
-                  onTap: () {
-                    controller.toggleFavoritesMode();
-                    Navigator.of(context).pop();
-                  },
-                ),
-                const SizedBox(width: 8),
-                _SheetToolButton(
-                  icon: Icons.volunteer_activism_rounded,
-                  label: context.l10n.wasiyya,
-                  color: tokens.emerald,
-                  onTap: onOpenWasiyya,
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SheetToolButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _SheetToolButton({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    return Expanded(
-      child: Material(
-        color: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: tokens.border),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 20, color: color),
-                const SizedBox(height: 4),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                      color: color,
-                    ),
-                  ),
-                ),
-              ],
             ),
           ),
         ),

@@ -208,8 +208,11 @@ void main() {
           .replaceAll(RegExp('[^ء-ي ]'), ' ')
           .replaceAll(RegExp(r'\s+'), ' ')
           .trim();
-      final duas =
-          jsonDecode(_read('assets/data/duas.json')) as Map<String, dynamic>;
+      final duas = {
+        for (final name in ['duas', 'daily_duas'])
+          ...jsonDecode(_read('assets/data/$name.json'))
+              as Map<String, dynamic>,
+      };
       final differ = <String>{};
       var cards = 0;
       duas.forEach((section, list) {
@@ -221,8 +224,14 @@ void main() {
           cards++;
           final from = card['startAyah'] as int;
           final end = card['endAyah'];
+          final last = end is int && end > 0 ? end : from;
+          final uthmani = [
+            for (var a = from; a <= last; a++) quran.text(sura, a),
+          ].join(' ۝ ');
+          // Copied from the mushaf, marks and all.
+          if (card['dua'] == '﴿$uthmani﴾') continue;
           final mushaf = letters(
-            quran.plainRange(sura, from, end is int && end > 0 ? end : from),
+            quran.plainRange(sura, from, last),
           );
           final dua = card['dua'] as String;
           final quoted = [
@@ -241,7 +250,7 @@ void main() {
       });
       expect(
         cards,
-        93,
+        99,
         reason: 'duas with a surahNum; update when duas are added or removed',
       );
       // quran-38 (Maryam 19:4-5) leaves out part of ayah 5 and has وَهَبْ

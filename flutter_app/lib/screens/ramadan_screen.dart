@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../l10n/app_lang.dart';
+import '../models/dua_card.dart';
 import '../models/quran.dart';
 import '../services/prayer_calculator.dart';
 import '../services/ramadan.dart';
@@ -100,7 +101,16 @@ class _RamadanScreenState extends State<RamadanScreen> {
                       SliverPadding(
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                         sliver: SliverToBoxAdapter(
-                          child: _firstDay(month, tokens),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (_c.sectionCount(DuaSection.fasting) > 0) ...[
+                                _duasLink(tokens),
+                                const SizedBox(height: 10),
+                              ],
+                              _firstDay(month, tokens),
+                            ],
+                          ),
                         ),
                       ),
                       // The columns are only times, so their names stay.
@@ -187,6 +197,18 @@ class _RamadanScreenState extends State<RamadanScreen> {
       ),
     );
   }
+
+  Widget _duasLink(AppThemeTokens tokens) => OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: tokens.emerald,
+          side: BorderSide(color: tokens.borderStrong),
+          minimumSize: const Size(0, 48),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        onPressed: () => _c.onNavigateToTab?.call('fasting'),
+        icon: const Icon(Icons.nights_stay_outlined, size: 19),
+        label: Text(context.l10n.duaRamadanLink),
+      );
 
   Widget _header(RamadanMonth month, AppThemeTokens tokens) {
     final l10n = context.l10n;

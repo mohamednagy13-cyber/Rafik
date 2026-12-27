@@ -10,6 +10,7 @@ import '../l10n/app_strings.dart';
 import '../l10n/card_labels.dart';
 import '../models/mosque_times.dart';
 import '../models/azan_settings.dart';
+import '../models/dua_about.dart';
 import '../models/dua_card.dart';
 import '../models/guidance.dart';
 import '../models/hajj_step.dart';
@@ -21,6 +22,7 @@ import '../services/audio_service.dart';
 import '../services/lap_tracker.dart';
 import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
+import '../services/dua_moment.dart';
 import '../services/ramadan.dart';
 import 'quran_library.dart';
 import 'recitations.dart';
@@ -359,6 +361,30 @@ class AppController extends ChangeNotifier {
 
   AdhkarTimeMode get effectiveAdhkarMode => _adhkarOverride ?? autoAdhkarMode;
 
+  /// What the Duas home offers first.
+  DuaMoment get duaMoment {
+    final now = selectedCityNow;
+    final today = todayPrayerSchedule;
+    return DuaMoment.at(
+      now,
+      schedule: today,
+      fajr: now.isBefore(today.fajr)
+          ? today.fajr
+          : prayerScheduleFor(DateTime(now.year, now.month, now.day + 1)).fajr,
+      fasting: ramadan.contains(now),
+      has: (section) => sectionCount(section) > 0,
+    );
+  }
+
+  /// Opens the cards of [moment], at the first one that fits it.
+  void openDuaMoment(DuaMoment moment) {
+    if (moment == DuaMoment.adhkar) return openAdhkarForNow();
+    final index = moment == DuaMoment.iftar
+        ? sectionCards(moment.section).indexWhere((c) => c.subCat == 'iftar')
+        : 0;
+    openSectionAndCard(moment.section, index < 0 ? 0 : index);
+  }
+
   Future<void> init() async {
     await _loadData();
     await _loadPreferences();
@@ -418,17 +444,35 @@ class AppController extends ChangeNotifier {
   Future<void> _loadData() async {
     final labels = CardLabels.load();
     final guidance = rootBundle.loadString('assets/data/guidance.json');
-    final rawStr = await rootBundle.loadString('assets/data/duas.json');
-    final decoded = jsonDecode(rawStr) as Map<String, dynamic>;
+    final parts = await Future.wait([
+      for (final name in ['duas', 'daily_duas', 'dua_notes'])
+        rootBundle.loadString('assets/data/$name.json'),
+    ]);
+    final [duas, daily, notes] = [
+      for (final part in parts) jsonDecode(part) as Map<String, dynamic>,
+    ];
+    final decoded = {...duas, ...daily};
+    DuaAbout.loadCollections(notes['collections'] as Map<String, dynamic>);
+    final about = notes['cards'] as Map<String, dynamic>;
+    // The approvals are checked against the translated titles too.
+    await labels;
     final map = <DuaSection, List<DuaCard>>{};
     for (final section in DuaSection.values) {
       final list = (decoded[section.jsonKey] as List<dynamic>? ?? []);
-      map[section] = list
-          .map((e) => DuaCard.fromJson(e as Map<String, dynamic>, section))
-          .toList();
+      map[section] = [
+        for (final (i, card) in list.indexed)
+          DuaCard.fromJson(
+            card as Map<String, dynamic>,
+            section,
+            about: switch (about[
+                '${section.jsonKey}-${'${i + 1}'.padLeft(2, '0')}']) {
+              final Map<String, dynamic> json => DuaAbout.fromJson(json),
+              _ => null,
+            },
+          ),
+      ];
     }
     _sections = map;
-    await labels;
     _guidance = Guidance.fromJson(
       jsonDecode(await guidance) as Map<String, dynamic>,
     );
@@ -576,8 +620,8 @@ class AppController extends ChangeNotifier {
   }
 
   /// Every dua and dhikr in the app, whatever the time of day.
-  int get totalDuaCount =>
-      _sections.values.fold(0, (sum, list) => sum + list.length);
+  int get totalDuaCount => DuaSection.values
+      .fold(0, (sum, section) => sum + sectionCards(section).length);
 
   int adhkarCount(AdhkarTimeMode mode) => _filterAdhkarForMode(
         _sections[DuaSection.adhkar] ?? const [],
@@ -602,7 +646,7 @@ class AppController extends ChangeNotifier {
   }
 
   int sectionCount(DuaSection section) {
-    final raw = _sections[section] ?? const [];
+    final raw = sectionCards(section);
     if (section == DuaSection.adhkar) {
       return _filterAdhkarForMode(raw, effectiveAdhkarMode).length;
     }
@@ -625,15 +669,18 @@ class AppController extends ChangeNotifier {
         .toList();
   }
 
-  List<DuaCard> sectionCards(DuaSection section) =>
-      List.unmodifiable(_sections[section] ?? const []);
+  /// The cards of [section] shown in the app's language. New ones stay out of
+  /// release builds until they are reviewed.
+  List<DuaCard> sectionCards(DuaSection section) => List.unmodifiable(
+        (_sections[section] ?? const <DuaCard>[])
+            .where((c) => c.visibleIn(_lang)),
+      );
 
   List<DuaCard> _allResolvedCards() {
     final all = <DuaCard>[];
     final mode = effectiveAdhkarMode;
     for (final sec in DuaSection.values) {
-      final list = _sections[sec] ?? const [];
-      for (final card in list) {
+      for (final card in sectionCards(sec)) {
         all.add(sec == DuaSection.adhkar ? card.resolveForTime(mode) : card);
       }
     }
@@ -646,6 +693,7 @@ class AppController extends ChangeNotifier {
       final matches = _allResolvedCards().where((item) {
         final hay = stripArabicDiacritics(
           '${item.title} ${item.badge} ${item.dua} ${item.hint} '
+          '${item.noteIn(_lang).$1} ${strings.sectionLabel(item.section)} '
           '${CardLabels.title(item.title, _lang)} '
           '${CardLabels.badge(item.badge, _lang)} '
           '${item.en ?? ""} ${item.ur ?? ""} ${item.idTrans ?? ""} ${item.tr ?? ""}',
@@ -686,7 +734,7 @@ class AppController extends ChangeNotifier {
       ];
     }
 
-    final raw = _sections[_currentSection] ?? const [];
+    final raw = sectionCards(_currentSection);
     if (_currentSection == DuaSection.adhkar) {
       final mode = effectiveAdhkarMode;
       return _filterAdhkarForMode(raw, mode)

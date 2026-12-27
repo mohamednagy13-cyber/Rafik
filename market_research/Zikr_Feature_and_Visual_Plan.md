@@ -50,7 +50,7 @@ If the 12th tester joins after ~10 January, move the Quran items to Release 2 an
 
 As built on 6 December 2026:
 - **Text:** Tanzil's Uthmani and Simple Clean files (version 1.1), copied byte for byte with their copyright notice, in `assets/data/quran/`; `quran-meta.json` holds sura names, ayah counts, juz' starts and the 15 sajdas from Tanzil's metadata. The app credits Tanzil with a link to tanzil.net at the end of every sura. Tests check 6,236 ayat, 114 suras, the juz' starts and that every ayah matches the file.
-- **Duas against the mushaf:** 91 duas cite an ayah range (73 in the Quran section). All match except `quran-38` (Maryam 19:4–5): it leaves out the start of ayah 5 without marking it and has «وَهَبْ» for «فَهَبْ». The reviewer note is in `content_review/dua_review_sheet.csv`; the dua text is unchanged.
+- **Duas against the mushaf:** 91 duas cite an ayah range (73 in the Quran section). All match except `quran-38` (Maryam 19:4–5): it leaves out the start of ayah 5 without marking it and has «وَهَبْ» for «فَهَبْ». The reviewer note is in `content_review/dua_questions.json`; the dua text is unchanged.
 - **State:** `QuranProgress` (`lib/state/quran_progress.dart`): bookmark, plan (start date, days), completed khatmas. "Behind" counts only past days; progress is measured in juz'.
 - **Screens:** `lib/screens/quran_tab.dart` (khatma card, search, surah and juz' lists) and `quran_reader.dart` (opens at any ayah, recitation from an ayah, "I read up to here", save a sura's audio). The 5-tab bar fits 320 dp in all four languages.
 - **Reminder:** not built yet.
@@ -88,7 +88,7 @@ Quran translations (EN/UR/ID, licence check each) and tafseer (Arabic Muyassar f
 
 ## Reviewer workload, in order of deadline
 
-1. Dua sources/text/audio (`content_review/dua_review_sheet.csv`) and translations (`translation_review.csv`) — before public release.
+1. Dua sources/text/audio (`content_review/export_dua_sheet.py`) and translations (`translation_review.csv`) — before public release.
 2. Fatwa links per language; Ihram drawings; Miqat/women/mistakes text; khatma dua — by mid-January for Ramadan.
 3. Madinah, Hajj types, diagrams, dua notes — by mid-March for Hajj.
 
