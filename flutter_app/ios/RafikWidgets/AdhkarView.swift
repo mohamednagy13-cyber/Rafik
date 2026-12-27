@@ -83,6 +83,7 @@ struct AdhkarView<ModeButton: View, StepButton: View>: View {
             .foregroundStyle(WidgetStyle.ink)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
+            .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: 28)
             .cell(active: true, radius: 14)
         }
