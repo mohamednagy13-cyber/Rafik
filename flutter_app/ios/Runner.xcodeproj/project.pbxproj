@@ -118,10 +118,13 @@
 		27EDCE61B34AC5D8C267E16D /* PrayerViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerViews.swift; sourceTree = "<group>"; };
 		293CCA977ABB39106BE53E6C /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
 		3059F54A67A23F858845C67F /* id */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		30A4AC449F4C241AD8272008 /* bn */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		35389C51B5FE1FA96DE4BBA0 /* azan_abdulbasit.caf */ = {isa = PBXFileReference; includeInIndex = 1; path = azan_abdulbasit.caf; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		3C119E58CB211FC28FD7BDFE /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		4EB303C8FF1D2EADD941C082 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4F9A998B224DB22C475771A2 /* AdhkarLibrary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AdhkarLibrary.swift; sourceTree = "<group>"; };
 		5021AD15A845441897635C31 /* NativeText.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeText.swift; sourceTree = "<group>"; };
 		55C3ECD6AFA9422AFCAD2CD6 /* prayer_times.json */ = {isa = PBXFileReference; includeInIndex = 1; path = prayer_times.json; sourceTree = "<group>"; };
@@ -150,7 +153,9 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		99BA4F3D25ED44BEAEE392B6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9E9A81249590087A502463A7 /* hi */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A0C047BF8FDC3E9681A18A63 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A47989B7FB9C29E4072EDF94 /* ms */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ms; path = ms.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AA2C4266E546795AB73372F8 /* RafikWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RafikWidgets.swift; sourceTree = "<group>"; };
 		AACDFBEE7020A1174A930CB0 /* azan_makkah.caf */ = {isa = PBXFileReference; includeInIndex = 1; path = azan_makkah.caf; sourceTree = "<group>"; };
 		B0C3621FDEEAC65DC4E1E1B0 /* NotificationScheduler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationScheduler.swift; sourceTree = "<group>"; };
@@ -436,6 +441,11 @@
 				ar,
 				ur,
 				id,
+				tr,
+				fr,
+				bn,
+				hi,
+				ms,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
@@ -652,6 +662,11 @@
 				A0C047BF8FDC3E9681A18A63 /* en */,
 				77BC59AFC9848D786067523B /* ur */,
 				3059F54A67A23F858845C67F /* id */,
+				3C119E58CB211FC28FD7BDFE /* tr */,
+				4EB303C8FF1D2EADD941C082 /* fr */,
+				30A4AC449F4C241AD8272008 /* bn */,
+				9E9A81249590087A502463A7 /* hi */,
+				A47989B7FB9C29E4072EDF94 /* ms */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

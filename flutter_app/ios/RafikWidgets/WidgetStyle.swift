@@ -37,7 +37,7 @@ extension View {
   }
 
   func language(_ text: NativeText) -> some View {
-    environment(\.locale, Locale(identifier: text.code))
+    environment(\.locale, Locale(identifier: "\(text.code)@numbers=latn"))
       .environment(\.layoutDirection, text.isRightToLeft ? .rightToLeft : .leftToRight)
   }
 }

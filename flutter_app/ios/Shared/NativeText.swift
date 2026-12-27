@@ -49,6 +49,11 @@ struct NativeText {
     return text
   }
 
+  /// A dua's English title in this language, or unchanged without a translation.
+  func duaTitle(_ english: String) -> String {
+    (entries["dua_titles"] as? [String: String])?[english] ?? english
+  }
+
   func item(_ key: String, _ index: Int) -> String {
     let list = entries[key] as? [String] ?? []
     return list.indices.contains(index) ? list[index] : ""

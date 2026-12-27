@@ -16,6 +16,11 @@
 		<string>en</string>
 		<string>ur</string>
 		<string>id</string>
+		<string>tr</string>
+		<string>fr</string>
+		<string>bn</string>
+		<string>hi</string>
+		<string>ms</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Rafik</string>

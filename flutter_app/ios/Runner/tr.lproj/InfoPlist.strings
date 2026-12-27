@@ -1,0 +1,3 @@
+"NSLocationWhenInUseUsageDescription" = "Konumunuz yalnızca cihazınızda, namaz vakitlerini ve kıble yönünü doğru hesaplamak ve kaydettiğiniz yerlere dönmenize yardım etmek için kullanılır. Konumunuz cihazınızdan hiç çıkmaz.";
+"NSMotionUsageDescription" = "Cihazınızda kıble pusulasını yönlendirmek için kullanılır.";
+"NSPhotoLibraryAddUsageDescription" = "Yalnızca bir dua veya ayet görselini fotoğraflarınıza kaydetmeyi seçtiğinizde kullanılır.";

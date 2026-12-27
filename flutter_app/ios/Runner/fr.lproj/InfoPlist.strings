@@ -1,0 +1,3 @@
+"NSLocationWhenInUseUsageDescription" = "Utilisée uniquement sur votre appareil pour calculer les heures de prière et la direction de la Qibla, et pour vous guider vers les lieux que vous enregistrez. Votre position ne quitte jamais votre appareil.";
+"NSMotionUsageDescription" = "Utilisé sur votre appareil pour orienter la boussole de la Qibla.";
+"NSPhotoLibraryAddUsageDescription" = "Utilisé uniquement lorsque vous choisissez d'enregistrer l'image d'une doua ou d'un verset dans vos photos.";

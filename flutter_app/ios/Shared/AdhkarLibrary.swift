@@ -60,17 +60,19 @@ enum AdhkarLibrary {
   /// The title from the app's translations, or in Arabic if there is none.
   static func title(_ arabic: String, language: String) -> String {
     if language == "ar" { return arabic }
-    // The other languages are translated from English and show that title here.
-    let column = ["en", "ur", "id"].firstIndex(of: language) ?? 0
+    // The other languages are translated from the English title.
+    let column = ["en", "ur", "id"].firstIndex(of: language)
     let prefix = arabic.range(of: "^[٠-٩0-9]+\\.\\s*", options: .regularExpression)
     let name = String(arabic[(prefix?.upperBound ?? arabic.startIndex)...])
     guard
-      let row = titles[name] as? [String], row.indices.contains(column),
-      !row[column].isEmpty
+      let row = titles[name] as? [String], row.indices.contains(column ?? 0),
+      !row[column ?? 0].isEmpty
     else { return arabic }
-    guard let prefix else { return row[column] }
+    var label = row[column ?? 0]
+    if column == nil { label = NativeText(code: language).duaTitle(label) }
+    guard let prefix else { return label }
     let number = arabic[prefix].compactMap { $0.wholeNumberValue }.map(String.init).joined()
-    return "\(number). \(row[column])"
+    return "\(number). \(label)"
   }
 }
 

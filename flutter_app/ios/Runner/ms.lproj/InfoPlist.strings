@@ -1,0 +1,3 @@
+"NSLocationWhenInUseUsageDescription" = "Digunakan hanya pada peranti anda untuk mengira waktu solat dan arah kiblat dengan tepat, serta memandu anda kembali ke tempat yang anda simpan. Lokasi anda tidak pernah keluar dari peranti anda.";
+"NSMotionUsageDescription" = "Digunakan pada peranti anda untuk menghalakan kompas kiblat.";
+"NSPhotoLibraryAddUsageDescription" = "Digunakan hanya apabila anda memilih untuk menyimpan imej doa atau ayat ke dalam foto anda.";
