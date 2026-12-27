@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
 import '../models/quran_edition.dart';
+import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import 'pilgrim_sheet.dart';
@@ -69,6 +70,37 @@ class ReaderOptionsSheet extends StatelessWidget {
               style: segmentStyle(tokens),
               onSelectionChanged: (s) => library.setContinuous(s.first),
             ),
+            heading(l10n.quranScript),
+            SegmentedButton<QuranScript>(
+              segments: [
+                ButtonSegment(
+                  value: QuranScript.uthmani,
+                  label: Text(l10n.scriptUthmani),
+                ),
+                ButtonSegment(
+                  value: QuranScript.indopak,
+                  label: Text(l10n.scriptIndopak),
+                ),
+              ],
+              selected: {library.script},
+              showSelectedIcon: false,
+              style: segmentStyle(tokens),
+              onSelectionChanged: (s) => library.setScript(s.first),
+            ),
+            if (library.script == QuranScript.indopak)
+              InkWell(
+                onTap: () => showLicensePage(context: context),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      l10n.indopakSource,
+                      style: TextStyle(fontSize: 12.5, color: tokens.emerald),
+                    ),
+                  ),
+                ),
+              ),
             heading(l10n.textSize),
             Row(
               children: [

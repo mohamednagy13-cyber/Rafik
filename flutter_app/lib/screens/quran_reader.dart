@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import '../l10n/app_lang.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
+import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/ayah_sheet.dart';
@@ -49,6 +50,7 @@ class _QuranReaderState extends State<QuranReader> {
 
   AppController get _c => widget.controller;
   Quran get _quran => widget.quran;
+  QuranWriting get _writing => _c.quranLibrary.writing(_quran);
   QuranSura get _info => _quran.sura(_sura);
 
   @override
@@ -226,6 +228,7 @@ class _QuranReaderState extends State<QuranReader> {
     Widget run(({int from, int to, int page}) r) => _PageRun(
           key: ValueKey('run-$_sura-${r.from}'),
           quran: _quran,
+          writing: _writing,
           sura: _sura,
           from: r.from,
           to: r.to,
@@ -253,6 +256,7 @@ class _QuranReaderState extends State<QuranReader> {
     Widget item(int aya) => _AyahTile(
           key: ValueKey('ayah-$_sura-$aya'),
           quran: _quran,
+          writing: _writing,
           sura: _sura,
           aya: aya,
           meaning: meaning,
@@ -284,9 +288,10 @@ class _QuranReaderState extends State<QuranReader> {
     required int after,
     required Widget Function(int i) itemAfter,
   }) {
-    final header = _SuraHeader(quran: _quran, sura: _sura, failed: failed);
+    final header =
+        _SuraHeader(writing: _writing, sura: _sura, failed: failed);
     final footer = _ReaderFooter(
-      quran: _quran,
+      writing: _writing,
       sura: _sura,
       meaning: meaning,
       onOpen: _goTo,
@@ -324,14 +329,14 @@ class _QuranReaderState extends State<QuranReader> {
 }
 
 class _SuraHeader extends StatelessWidget {
-  final Quran quran;
+  final QuranWriting writing;
   final int sura;
 
   /// The chosen translation could not be opened.
   final bool failed;
 
   const _SuraHeader({
-    required this.quran,
+    required this.writing,
     required this.sura,
     required this.failed,
   });
@@ -340,8 +345,8 @@ class _SuraHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
-    final info = quran.sura(sura);
-    final basmala = quran.forDisplay(sura, 1).basmala;
+    final info = writing.quran.sura(sura);
+    final basmala = writing.basmala(sura);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
       child: Column(
@@ -376,7 +381,8 @@ class _SuraHeader extends StatelessWidget {
               basmala,
               textAlign: TextAlign.center,
               textDirection: TextDirection.rtl,
-              style: AppThemes.duaTextStyle(tokens, 24)
+              style: writing
+                  .style(tokens, 24)
                   .copyWith(color: tokens.goldStrong),
             ),
           ],
@@ -386,13 +392,10 @@ class _SuraHeader extends StatelessWidget {
   }
 }
 
-/// The end-of-ayah sign with the number in Arabic digits, after a no-break
-/// space so it never sits alone on a line.
-String _ayahSign(int aya) => '\u00A0۝${_arabicNumber(aya)}';
-
 /// A run of ayat as continuous text, up to where the mushaf turns the page.
 class _PageRun extends StatefulWidget {
   final Quran quran;
+  final QuranWriting writing;
   final int sura;
   final int from;
   final int to;
@@ -406,6 +409,7 @@ class _PageRun extends StatefulWidget {
   const _PageRun({
     super.key,
     required this.quran,
+    required this.writing,
     required this.sura,
     required this.from,
     required this.to,
@@ -480,11 +484,11 @@ class _PageRunState extends State<_PageRun> {
         ),
         children: [
           TextSpan(
-            text: quran.forDisplay(widget.sura, aya).text,
+            text: widget.writing.text(widget.sura, aya),
             recognizer: tap,
           ),
           TextSpan(
-            text: _ayahSign(aya),
+            text: widget.writing.sign(widget.sura, aya),
             recognizer: tap,
             style: TextStyle(color: tokens.goldStrong),
           ),
@@ -512,7 +516,7 @@ class _PageRunState extends State<_PageRun> {
               key: _text,
               textDirection: TextDirection.rtl,
               textAlign: TextAlign.justify,
-              style: AppThemes.duaTextStyle(tokens, widget.fontSize),
+              style: widget.writing.style(tokens, widget.fontSize),
             ),
           ),
           if (turns) _PageTurn(page: widget.page),
@@ -563,6 +567,7 @@ class _PageTurn extends StatelessWidget {
 
 class _AyahTile extends StatelessWidget {
   final Quran quran;
+  final QuranWriting writing;
   final int sura;
   final int aya;
   final QuranEditionText? meaning;
@@ -575,6 +580,7 @@ class _AyahTile extends StatelessWidget {
   const _AyahTile({
     super.key,
     required this.quran,
+    required this.writing,
     required this.sura,
     required this.aya,
     required this.meaning,
@@ -589,7 +595,7 @@ class _AyahTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
-    final style = AppThemes.duaTextStyle(tokens, fontSize);
+    final style = writing.style(tokens, fontSize);
     return Material(
       color: playing ? tokens.emeraldSurface : Colors.transparent,
       child: InkWell(
@@ -609,9 +615,9 @@ class _AyahTile extends StatelessWidget {
             children: [
               Text.rich(
                 TextSpan(children: [
-                  TextSpan(text: quran.forDisplay(sura, aya).text),
+                  TextSpan(text: writing.text(sura, aya)),
                   TextSpan(
-                    text: _ayahSign(aya),
+                    text: writing.sign(sura, aya),
                     style: TextStyle(color: tokens.goldStrong),
                   ),
                 ]),
@@ -674,13 +680,13 @@ class _Tag extends StatelessWidget {
 }
 
 class _ReaderFooter extends StatelessWidget {
-  final Quran quran;
+  final QuranWriting writing;
   final int sura;
   final QuranEditionText? meaning;
   final void Function(int sura) onOpen;
 
   const _ReaderFooter({
-    required this.quran,
+    required this.writing,
     required this.sura,
     required this.meaning,
     required this.onOpen,
@@ -691,6 +697,7 @@ class _ReaderFooter extends StatelessWidget {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
     final lang = context.appLang;
+    final quran = writing.quran;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(
@@ -721,12 +728,12 @@ class _ReaderFooter extends StatelessWidget {
           InkWell(
             onTap: () => openOrCopy(
               context,
-              Uri.parse(Quran.sourceUrl),
-              copy: Quran.sourceUrl,
+              Uri.parse(writing.sourceUrl),
+              copy: writing.sourceUrl,
               copiedMessage: l10n.linkCopied,
             ),
             child: Text(
-              l10n.quranSource,
+              writing is IndoPakWriting ? l10n.indopakSource : l10n.quranSource,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: tokens.textSecondary),
             ),
@@ -736,12 +743,16 @@ class _ReaderFooter extends StatelessWidget {
             InkWell(
               onTap: () => openOrCopy(
                 context,
-                Uri.parse(QuranEditionText.sourceUrl),
-                copy: QuranEditionText.sourceUrl,
+                Uri.parse(meaning.edition.url),
+                copy: meaning.edition.url,
                 copiedMessage: l10n.linkCopied,
               ),
               child: Text(
-                l10n.editionSource(meaning.edition.credit, meaning.version),
+                l10n.editionSource(
+                  meaning.edition.credit,
+                  meaning.edition.site,
+                  meaning.version,
+                ),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: tokens.textSecondary),
               ),

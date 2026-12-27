@@ -1126,6 +1126,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get viewByAyah => 'آیت بہ آیت';
 
   @override
+  String get quranScript => 'رسم الخط';
+
+  @override
+  String get scriptUthmani => 'عثمانی';
+
+  @override
+  String get scriptIndopak => 'انڈو پاک';
+
+  @override
+  String get indopakSource => 'انڈو پاک متن اور فونٹ: DigitalKhatt۔';
+
+  @override
   String get meaning => 'معنی';
 
   @override
@@ -1138,8 +1150,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get textSize => 'حروف کا سائز';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title۔ QuranEnc.com سے، ورژن $version، بغیر تبدیلی۔';
+  String editionSource(String title, String site, String version) {
+    return '$title۔ $site سے، ورژن $version، بغیر تبدیلی۔';
   }
 
   @override

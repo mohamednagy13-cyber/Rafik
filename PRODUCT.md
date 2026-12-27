@@ -9,7 +9,7 @@ android
 ## Users
 
 - **Primary users:** Practicing Muslims worldwide using the app both in daily life (prayers, Azan, Morning/After-Prayer/Evening Adhkar, Quran reading & Khatma plans) and during Umrah and Hajj pilgrimages in Makkah and Madinah.
-- **Languages & Scripts:** Native Arabic (`ar`, RTL), English (`en`, LTR), Urdu (`ur`, RTL), and Indonesian (`id`, LTR).
+- **Languages & Scripts:** Native Arabic (`ar`, RTL), English (`en`, LTR), Urdu (`ur`, RTL), Indonesian (`id`, LTR), Turkish (`tr`), French (`fr`), Bengali (`bn`), Hindi (`hi`) and Malay (`ms`).
 
 ## Product Purpose
 
@@ -17,7 +17,7 @@ android
 
 ## Positioning
 
-A complete, zero-network, zero-ad companion uniting daily worship (5 bundled famous Muadhin Azan voices, 114-Surah Uthmani Mushaf with Khatma progress reminders, prayer-aware Adhkar widgets) and step-by-step pilgrimage guidance (interactive vertical Umrah/Hajj timeline, 7-lap counter, Way Back hotel/tent compass, packing checklist, Saudi emergency contacts) in four first-class languages.
+A complete, zero-network, zero-ad companion uniting daily worship (5 bundled famous Muadhin Azan voices, 114-Surah Uthmani Mushaf with Khatma progress reminders, prayer-aware Adhkar widgets) and step-by-step pilgrimage guidance (interactive vertical Umrah/Hajj timeline, 7-lap counter, Way Back hotel/tent compass, packing checklist, Saudi emergency contacts) in nine languages.
 
 ## Operating Context
 
@@ -35,7 +35,7 @@ A complete, zero-network, zero-ad companion uniting daily worship (5 bundled fam
 
 - **Name:** `Rafik: Daily, Umrah & Hajj (Offline)` (short launcher label: `Rafik` / `رفيق` / `رفیق`).
 - **Voice:** Serene, trustworthy, reverent, never gamified, never hype-driven, never cluttered.
-- **Real assets on hand:** 9 authentic Makkah/Madinah step photographs (`flutter_app/assets/images/steps/`), 5 offline Muadhin Azan MP3s (`assets/audio/azan/`), 114-Surah Tanzil Uthmani Quran text, meanings in EN/UR/ID and the short Arabic tafsir from QuranEnc.com, 211+ verified Duas & Adhkar with audio, Amiri & NotoSansArabic bundled fonts.
+- **Real assets on hand:** 9 authentic Makkah/Madinah step photographs (`flutter_app/assets/images/steps/`), 5 offline Muadhin Azan MP3s (`assets/audio/azan/`), 114-Surah Tanzil Uthmani Quran text, the same text in the IndoPak script (DigitalKhatt), meanings in EN/UR/ID/TR/FR/BN/HI, in Malay from tanzil.net, and the short Arabic tafsir from QuranEnc.com, 211+ verified Duas & Adhkar with audio, Amiri & NotoSansArabic bundled fonts.
 
 ## Evidence on Hand
 

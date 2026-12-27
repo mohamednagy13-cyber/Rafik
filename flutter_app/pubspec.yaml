@@ -47,6 +47,7 @@ flutter:
     - assets/data/lang/
     - assets/data/quran/
     - assets/data/quran/editions/
+    - assets/licenses/
     - assets/audio/azan/
     - assets/images/logo.png
     - assets/images/icon-512.png
@@ -57,6 +58,9 @@ flutter:
         - asset: assets/fonts/Amiri-Regular.ttf
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
+    - family: DigitalKhattIndoPak
+      fonts:
+        - asset: assets/fonts/DigitalKhattIndoPak.ttf
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/NotoSansArabic-Regular.ttf

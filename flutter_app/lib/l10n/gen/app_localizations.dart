@@ -2078,6 +2078,30 @@ abstract class AppLocalizations {
   /// **'Ayah by ayah'**
   String get viewByAyah;
 
+  /// No description provided for @quranScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get quranScript;
+
+  /// No description provided for @scriptUthmani.
+  ///
+  /// In en, this message translates to:
+  /// **'Uthmani'**
+  String get scriptUthmani;
+
+  /// No description provided for @scriptIndopak.
+  ///
+  /// In en, this message translates to:
+  /// **'IndoPak'**
+  String get scriptIndopak;
+
+  /// No description provided for @indopakSource.
+  ///
+  /// In en, this message translates to:
+  /// **'IndoPak text and font: DigitalKhatt.'**
+  String get indopakSource;
+
   /// No description provided for @meaning.
   ///
   /// In en, this message translates to:
@@ -2105,8 +2129,8 @@ abstract class AppLocalizations {
   /// No description provided for @editionSource.
   ///
   /// In en, this message translates to:
-  /// **'{title}. From QuranEnc.com, version {version}, unchanged.'**
-  String editionSource(String title, String version);
+  /// **'{title}. From {site}, version {version}, unchanged.'**
+  String editionSource(String title, String site, String version);
 
   /// No description provided for @pageN.
   ///

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/models/quran_edition.dart';
+import 'package:umrah_duas/models/quran_writing.dart';
 import 'package:umrah_duas/screens/quran_reader.dart';
 import 'package:umrah_duas/screens/quran_tab.dart';
 import 'package:umrah_duas/state/quran_library.dart';
@@ -56,6 +57,7 @@ void main() {
         QuranEdition.maach: 'Il n’est de divinité digne d’être adorée que Lui',
         QuranEdition.rowwad: 'তিনি ছাড়া কোনো সত্য ইলাহ নেই। তিনি চিরঞ্জীব',
         QuranEdition.omari: 'उसके सिवा कोई पूज्य नहीं। (वह) जीवित है',
+        QuranEdition.basmeih: 'tiada Tuhan (yang berhak disembah) melainkan Dia',
         QuranEdition.muyassar: 'الله الذي لا يستحق الألوهية والعبودية إلا هو',
       };
       for (final edition in QuranEdition.values) {
@@ -63,7 +65,8 @@ void main() {
           edition,
           _read('assets/data/quran/editions/${edition.key}.json'),
         );
-        expect(text.version, matches(RegExp(r'^\d+\.\d+\.\d+$')));
+        // Tanzil dates its texts, QuranEnc numbers them.
+        expect(text.version, matches(RegExp(r'^\d+[.-]\d+[.-]\d+$')));
         for (var i = 0; i < Quran.ayahTotal; i++) {
           expect(text.text(i).trim(), isNotEmpty, reason: '$edition $i');
         }
@@ -71,6 +74,35 @@ void main() {
         expect(text.text(index), contains(throne[edition]!));
         expect(text.search(throne[edition]!), contains(index));
       }
+    });
+
+    test('has the same letters in the IndoPak script', () {
+      final writing = IndoPakWriting(
+        quran,
+        IndoPakText.parse(_read('assets/data/quran/quran-indopak.txt')),
+      );
+      // Consonants only: the scripts write long vowels and hamza differently.
+      String bare(String text) => Quran.normalize(text)
+          .replaceAll(RegExp('[^\u0621-\u064A]'), '')
+          .replaceAll(RegExp('[اءوي]'), '');
+      for (var i = 0; i < Quran.ayahTotal; i++) {
+        final ref = quran.ref(i);
+        final text = writing.text(ref.sura, ref.aya);
+        expect(text, isNot(contains(RegExp('[۝٠-٩]'))), reason: '$ref');
+        // Two words in this print and one in the other.
+        if (ref == const AyahRef(72, 16)) continue;
+        expect(
+          bare(text),
+          bare(quran.forDisplay(ref.sura, ref.aya).text),
+          reason: '$ref',
+        );
+      }
+      expect(writing.basmala(1), isNull);
+      expect(writing.basmala(2), writing.text(1, 1));
+      expect(writing.basmala(9), isNull);
+      // Numbered as in the rest of the app, with the pause sign on top.
+      expect(writing.sign(1, 1), '\u00A0۝١');
+      expect(writing.sign(1, 2), '\u00A0۝٢ۙ');
     });
 
     test('finds a meaning typed in plain letters', () {
@@ -367,6 +399,45 @@ void main() {
 
   group('screens', () {
     final l10n = AppLang.en.l10n;
+
+    testWidgets('the IndoPak script is kept and fits a narrow phone', (
+      tester,
+    ) async {
+      await tester.runAsync(Quran.load);
+      await tester.runAsync(() => QuranEditionText.load(QuranEdition.junagarhi));
+      final c = await startController(tester, {'umrah_app_lang': 'ur'});
+      await showScreen(
+        tester,
+        c,
+        () => QuranReader(controller: c, quran: quran, sura: 2, startAya: 255),
+        lang: AppLang.ur,
+        size: const Size(320, 640),
+      );
+      final t = AppLang.ur.l10n;
+      await tester.tap(find.byTooltip(t.readerOptions));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.scriptIndopak));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
+      await tester.pumpAndSettle();
+      expect(c.quranLibrary.script, QuranScript.indopak);
+      expect(find.text(t.indopakSource), findsOneWidget);
+      await tester.tap(find.byTooltip(t.close));
+      await tester.pumpAndSettle();
+      final throne = c.quranLibrary.writing(quran).text(2, 255);
+      expect(find.textContaining(throne, findRichText: true), findsOneWidget);
+
+      await c.quranLibrary.setContinuous(true);
+      await tester.pumpAndSettle();
+      expect(find.textContaining(throne, findRichText: true), findsOneWidget);
+
+      final again = QuranLibrary();
+      await tester.runAsync(again.load);
+      expect(again.script, QuranScript.indopak);
+      await tester.pumpWidget(const SizedBox());
+      again.dispose();
+    });
 
     // A layout overflow throws and fails the test.
     for (final lang in AppLang.values) {

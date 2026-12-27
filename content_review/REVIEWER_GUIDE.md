@@ -40,3 +40,13 @@ The text is in `flutter_app/assets/data/guidance.json`. Nothing in it shows in a
 2. A scholar fills in the first review sheet; a native reader fills in each translation's sheet.
 3. Preview: `python content_review/import_guidance_review.py returned.xlsx`. Apply: add `--write`, then run `flutter test`.
 4. Make the listed corrections by hand. A changed text needs approval again, and the next export holds only what is still open.
+
+## Turkish, French, Bengali, Hindi and Malay
+
+These texts were translated by machine and nobody has checked them yet. The meanings of the Quran are not among them: those come from published translations.
+
+1. Build the workbook, one sheet for each language: `python content_review/export_language_workbook.py languages.xlsx` (`pip install openpyxl`).
+2. A native reader who knows the religious terms fills in the `REVIEW_` columns.
+3. Enter corrections by hand: interface texts in `flutter_app/lib/l10n/app_<code>.arb`, then `flutter gen-l10n`; the rest with `python flutter_app/tool/translations.py --add <code> file.json`.
+
+After any change to the English texts, `python flutter_app/tool/translations.py` lists what each language is missing.

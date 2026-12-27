@@ -1140,6 +1140,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get viewByAyah => 'Ayet ayet';
 
   @override
+  String get quranScript => 'Yazı';
+
+  @override
+  String get scriptUthmani => 'Osmanî';
+
+  @override
+  String get scriptIndopak => 'Hint-Pakistan';
+
+  @override
+  String get indopakSource => 'Hint-Pakistan metni ve yazı tipi: DigitalKhatt.';
+
+  @override
   String get meaning => 'Meal';
 
   @override
@@ -1152,8 +1164,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get textSize => 'Yazı boyutu';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. QuranEnc.com, sürüm $version, değiştirilmemiştir.';
+  String editionSource(String title, String site, String version) {
+    return '$title. $site, sürüm $version, değiştirilmemiştir.';
   }
 
   @override

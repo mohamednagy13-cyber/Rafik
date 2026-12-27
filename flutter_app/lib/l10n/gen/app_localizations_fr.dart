@@ -1145,6 +1145,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get viewByAyah => 'Verset par verset';
 
   @override
+  String get quranScript => 'Graphie';
+
+  @override
+  String get scriptUthmani => 'Uthmani';
+
+  @override
+  String get scriptIndopak => 'Indo-pakistanaise';
+
+  @override
+  String get indopakSource =>
+      'Texte et police indo-pakistanais : DigitalKhatt.';
+
+  @override
   String get meaning => 'Sens';
 
   @override
@@ -1158,8 +1171,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get textSize => 'Taille du texte';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. Source : QuranEnc.com, version $version, non modifiée.';
+  String editionSource(String title, String site, String version) {
+    return '$title. Source : $site, version $version, non modifiée.';
   }
 
   @override

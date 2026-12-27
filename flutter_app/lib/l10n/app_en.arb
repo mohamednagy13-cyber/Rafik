@@ -713,14 +713,21 @@
   "readerOptions": "Reading options",
   "viewContinuous": "Continuous",
   "viewByAyah": "Ayah by ayah",
+  "quranScript": "Script",
+  "scriptUthmani": "Uthmani",
+  "scriptIndopak": "IndoPak",
+  "indopakSource": "IndoPak text and font: DigitalKhatt.",
   "meaning": "Meaning",
   "meaningOff": "Arabic only",
   "meaningMissing": "The translation could not be opened. The Arabic text is complete.",
   "textSize": "Text size",
-  "editionSource": "{title}. From QuranEnc.com, version {version}, unchanged.",
+  "editionSource": "{title}. From {site}, version {version}, unchanged.",
   "@editionSource": {
     "placeholders": {
       "title": {
+        "type": "String"
+      },
+      "site": {
         "type": "String"
       },
       "version": {

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +22,14 @@ class _AppScrollBehavior extends MaterialScrollBehavior {
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    for (final name in ['digitalkhatt-indopak-font', 'digitalkhatt-text']) {
+      yield LicenseEntryWithLineBreaks(
+        ['DigitalKhatt'],
+        await rootBundle.loadString('assets/licenses/$name.txt'),
+      );
+    }
+  });
   runApp(const UmrahDuasApp());
 }
 

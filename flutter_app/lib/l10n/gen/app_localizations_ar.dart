@@ -1130,6 +1130,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewByAyah => 'آية آية';
 
   @override
+  String get quranScript => 'الرسم';
+
+  @override
+  String get scriptUthmani => 'عثماني';
+
+  @override
+  String get scriptIndopak => 'هندي باكستاني';
+
+  @override
+  String get indopakSource => 'نص الرسم الهندي الباكستاني وخطه: DigitalKhatt.';
+
+  @override
   String get meaning => 'المعنى';
 
   @override
@@ -1142,8 +1154,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get textSize => 'حجم الخط';
 
   @override
-  String editionSource(String title, String version) {
-    return '$title. من موسوعة القرآن الكريم QuranEnc.com، الإصدار $version، دون تغيير.';
+  String editionSource(String title, String site, String version) {
+    return '$title. من $site، الإصدار $version، دون تغيير.';
   }
 
   @override

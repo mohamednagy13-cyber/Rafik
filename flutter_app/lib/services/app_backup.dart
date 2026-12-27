@@ -52,6 +52,7 @@ class AppBackup {
     'quran_khatmas_done_v1': SettingType.integer,
     'quran_edition_v1': SettingType.text,
     'quran_continuous_v1': SettingType.flag,
+    'quran_script_v1': SettingType.text,
     'quran_saved_ayat_v1': SettingType.texts,
     // Language and look
     'umrah_app_lang': SettingType.text,

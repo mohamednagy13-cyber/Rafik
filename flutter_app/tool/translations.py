@@ -31,6 +31,7 @@ EDITIONS = {
     "fr": "french_rashid",
     "bn": "bengali_rwwad",
     "hi": "hindi_omari",
+    "ms": "malay_basmeih",
 }
 CODES = ["tr", "fr", "bn", "hi", "ms"]
 

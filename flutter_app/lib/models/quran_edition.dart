@@ -20,6 +20,14 @@ enum QuranEdition {
   maach('french_rashid', AppLang.fr, 'Rachid Maach', ''),
   rowwad('bengali_rwwad', AppLang.bn, 'রুওয়াদ অনুবাদ সেন্টার', ''),
   omari('hindi_omari', AppLang.hi, 'अज़ीज़ुल हक़ उमरी', ''),
+  basmeih(
+    'malay_basmeih',
+    AppLang.ms,
+    'Abdullah Muhammad Basmeih',
+    '',
+    site: 'tanzil.net',
+    url: 'https://tanzil.net/trans/',
+  ),
   muyassar(
     'arabic_moyassar',
     AppLang.ar,
@@ -27,9 +35,16 @@ enum QuranEdition {
     'مجمع الملك فهد لطباعة المصحف الشريف',
   );
 
-  const QuranEdition(this.key, this.lang, this.title, this.publisher);
+  const QuranEdition(
+    this.key,
+    this.lang,
+    this.title,
+    this.publisher, {
+    this.site = 'QuranEnc.com',
+    this.url = 'https://quranenc.com',
+  });
 
-  /// The edition's name on QuranEnc.com, and its file name here.
+  /// Its file name here and, for most, its name on QuranEnc.com.
   final String key;
   final AppLang lang;
   final String title;
@@ -37,15 +52,18 @@ enum QuranEdition {
   /// Named beside the title where the two differ.
   final String publisher;
 
+  /// Where the text was published, to be named wherever it is shown.
+  final String site;
+  final String url;
+
   bool get isTafsir => this == muyassar;
 
   String get credit => publisher.isEmpty
       ? title
       : '$title${lang == AppLang.ar ? '،' : ','} $publisher';
 
-  /// English where a language has no edition.
   static QuranEdition forLang(AppLang lang) =>
-      values.firstWhere((e) => e.lang == lang, orElse: () => saheeh);
+      values.firstWhere((e) => e.lang == lang);
 
   static QuranEdition? fromKey(String? key) {
     for (final e in values) {
@@ -55,11 +73,9 @@ enum QuranEdition {
   }
 }
 
-/// An edition's text from QuranEnc.com, shipped unchanged in
-/// assets/data/quran/editions by tool/import_quranenc.py.
+/// An edition's text, shipped unchanged in assets/data/quran/editions by
+/// tool/import_quranenc.py or tool/import_tanzil_translation.py.
 class QuranEditionText {
-  static const String sourceUrl = 'https://quranenc.com';
-
   final QuranEdition edition;
   final String version;
   final List<String> _texts;

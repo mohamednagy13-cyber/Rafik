@@ -54,9 +54,9 @@ extension TranslationLangMeta on TranslationLang {
         TranslationLang.en => 'Saheeh International',
         TranslationLang.ur => 'مولانا فتح محمد جالندھری',
         TranslationLang.id => 'Kementerian Agama RI',
-        _ => QuranEdition.forLang(appLang!).lang == appLang
-            ? '${QuranEdition.forLang(appLang!).credit} (QuranEnc.com)'
-            : TranslationLang.en.quranSource,
+        _ => switch (QuranEdition.forLang(appLang!)) {
+            final edition => '${edition.credit} (${edition.site})',
+          },
       };
 
   String get shortCode =>

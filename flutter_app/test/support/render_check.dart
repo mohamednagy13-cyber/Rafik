@@ -15,8 +15,7 @@ import 'package:umrah_duas/models/quran.dart';
 /// [uiFont] stands in for the interface family. Android falls back to Roboto
 /// for Latin letters, so Latin languages pass Roboto here. A family can only be
 /// registered once per test file, hence one file per script.
-/// [fallback] adds a script that phones draw with a font of their own.
-Future<void> loadFonts(String uiFont, {String? fallback}) async {
+Future<void> loadFonts(String uiFont) async {
   Future<ByteData> read(String path) async =>
       ByteData.sublistView(await File(path).readAsBytes());
   await (FontLoader('NotoSansArabic')..addFont(read(uiFont))).load();
