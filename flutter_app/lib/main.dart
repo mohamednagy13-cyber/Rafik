@@ -74,17 +74,13 @@ class _UmrahDuasAppState extends State<UmrahDuasApp>
         final tokens = AppThemeTokens.of(effectiveThemeId);
         final isDark = tokens.brightness == Brightness.dark;
 
-        SystemChrome.setSystemUIOverlayStyle(
-          SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            // Deep Haram teal / basalt sanctuary header sits behind status bar
-            // in both Light and Dark modes, so light status icons stay crisp.
-            statusBarIconBrightness: Brightness.light,
-            statusBarBrightness: Brightness.dark,
-            systemNavigationBarColor: tokens.surface,
-            systemNavigationBarIconBrightness:
-                isDark ? Brightness.light : Brightness.dark,
-          ),
+        final systemBars = SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+          statusBarBrightness: tokens.brightness,
+          systemNavigationBarColor: tokens.surface,
+          systemNavigationBarIconBrightness:
+              isDark ? Brightness.light : Brightness.dark,
         );
 
         final activeTheme = AppThemes.build(effectiveThemeId);
@@ -99,9 +95,23 @@ class _UmrahDuasAppState extends State<UmrahDuasApp>
           theme: activeTheme,
           darkTheme: activeTheme,
           themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
+          // MaterialApp sets its own style on every build, so a call to
+          // SystemChrome here would be overwritten. Regions win over it.
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: systemBars,
+            child: child!,
+          ),
           home: _controller.isLoaded && _controller.needsLanguageChoice
               ? LanguagePickerScreen(controller: _controller)
-              : HomeScreen(controller: _controller),
+              // The home header is dark in every theme, so light status icons
+              // stay crisp on it.
+              : AnnotatedRegion<SystemUiOverlayStyle>(
+                  value: systemBars.copyWith(
+                    statusBarIconBrightness: Brightness.light,
+                    statusBarBrightness: Brightness.dark,
+                  ),
+                  child: HomeScreen(controller: _controller),
+                ),
         );
       },
     );
