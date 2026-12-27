@@ -392,9 +392,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ? c.favoritesCount
         : c.sectionCount(activeSec);
     final isDark = tokens.brightness == Brightness.dark;
-    final langCode = c.translationLang == TranslationLang.off
-        ? (context.l10n.off)
-        : c.translationLang.shortCode;
 
     return CallbackShortcuts(
       bindings: {
@@ -458,27 +455,41 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                                 const SizedBox(width: 8),
 
-                                // 1-Tap Translation Language Cycle Pill, where there is a
+                                // Translation menu, where there is a
                                 // translation to switch
                                 if (_activeTab == HomeTab.duas ||
                                     _activeTab == HomeTab.guide) ...[
-                                  Tooltip(
-                                    message: context.l10n.translation,
+                                  PopupMenuButton<TranslationLang>(
+                                    tooltip: context.l10n.translation,
+                                    initialValue: c.translationLang,
+                                    onSelected: c.setTranslationLang,
+                                    padding: EdgeInsets.zero,
+                                    position: PopupMenuPosition.under,
+                                    itemBuilder: (context) => [
+                                      for (final t in _translations(c))
+                                        PopupMenuItem(
+                                          value: t,
+                                          child: Text(t.label(context.l10n)),
+                                        ),
+                                    ],
                                     child: _TopCircleBtn(
                                       tokens: tokens,
-                                      onTap: c.cycleTranslationLang,
-                                      child: Text(
-                                        langCode,
-                                        style: TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w800,
-                                          color:
-                                              c.translationLang ==
-                                                  TranslationLang.off
-                                              ? tokens.onHeader
-                                              : tokens.gold,
-                                        ),
-                                      ),
+                                      child:
+                                          c.translationLang ==
+                                              TranslationLang.off
+                                          ? Icon(
+                                              Icons.translate_rounded,
+                                              size: 18,
+                                              color: tokens.onHeader,
+                                            )
+                                          : Text(
+                                              c.translationLang.shortCode,
+                                              style: TextStyle(
+                                                fontSize: 11.5,
+                                                fontWeight: FontWeight.w800,
+                                                color: tokens.gold,
+                                              ),
+                                            ),
                                     ),
                                   ),
                                   const SizedBox(width: 7),
@@ -798,14 +809,25 @@ class _HeaderBackdrop extends StatelessWidget {
   }
 }
 
+/// Off and the reader's own language first.
+List<TranslationLang> _translations(AppController c) {
+  final first = {TranslationLang.off, TranslationLang.matching(c.lang)};
+  return [
+    ...first,
+    ...TranslationLang.values.where((t) => !first.contains(t)),
+  ];
+}
+
 class _TopCircleBtn extends StatelessWidget {
   final AppThemeTokens tokens;
-  final VoidCallback onTap;
+
+  /// Null leaves the tap to the widget around it.
+  final VoidCallback? onTap;
   final Widget child;
 
   const _TopCircleBtn({
     required this.tokens,
-    required this.onTap,
+    this.onTap,
     required this.child,
   });
 

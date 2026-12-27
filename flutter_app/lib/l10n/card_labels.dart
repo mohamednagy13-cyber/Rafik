@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import 'app_lang.dart';
+import 'translations.dart';
 
 /// Translated dua titles and labels, keyed by the Arabic text in duas.json.
 /// Anything without a translation is shown in Arabic.
@@ -26,7 +27,10 @@ class CardLabels {
 
   static String? _pick(dynamic row, AppLang lang) {
     if (row == null || lang == AppLang.ar) return null;
-    return (row as List<dynamic>)[lang.index - 1] as String;
+    final texts = row as List<dynamic>;
+    return lang.isBuiltIn
+        ? texts[lang.index - 1] as String
+        : Translations.of(lang, texts.first as String);
   }
 
   static String title(String arabic, AppLang lang) {

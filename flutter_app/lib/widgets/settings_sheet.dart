@@ -84,26 +84,21 @@ class SettingsSheet extends StatelessWidget {
                         ),
                   ),
                   const SizedBox(height: 8),
-                  Row(
+                  _LangGrid(
                     children: [
-                      for (final lang in AppLang.values) ...[
-                        if (lang != AppLang.values.first)
-                          const SizedBox(width: 8),
-                        Expanded(
-                          child: _LangOption(
-                            label: lang.nativeName,
-                            selected: controller.lang == lang,
-                            tokens: tokens,
-                            onTap: () => controller.setLanguage(lang),
-                          ),
+                      for (final lang in AppLang.values)
+                        _LangOption(
+                          label: lang.nativeName,
+                          selected: controller.lang == lang,
+                          tokens: tokens,
+                          onTap: () => controller.setLanguage(lang),
                         ),
-                      ],
                     ],
                   ),
 
                   const SizedBox(height: 18),
 
-                  // 1b. Dua Translation & Transliteration (EN / UR / ID)
+                  // 1b. Dua Translation & Transliteration 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -142,57 +137,28 @@ class SettingsSheet extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Row(
-                    children: TranslationLang.values.map((lang) {
-                      final selected = controller.translationLang == lang;
-                      return Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 3),
-                          child: Material(
-                            color: selected
-                                ? tokens.gold
-                                : tokens.surfaceElevated,
-                            borderRadius: BorderRadius.circular(11),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(11),
-                              onTap: () => controller.setTranslationLang(lang),
-                              child: Container(
-                                height: 42,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(11),
-                                  border: Border.all(
-                                    color:
-                                        selected ? tokens.gold : tokens.border,
-                                  ),
-                                ),
-                                child: Text(
-                                  lang.label(context.l10n),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: selected
-                                        ? tokens.onGold
-                                        : tokens.textPrimary,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
+                  _LangGrid(
+                    children: [
+                      for (final lang in TranslationLang.values)
+                        _LangOption(
+                          label: lang.label(context.l10n),
+                          selected: controller.translationLang == lang,
+                          tokens: tokens,
+                          onTap: () => controller.setTranslationLang(lang),
                         ),
-                      );
-                    }).toList(),
+                    ],
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    context.l10n.quranSourcesSaheehInternationalEn,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      color: tokens.textSecondary,
+                  if (controller.translationLang.quranSource
+                      case final source?) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      context.l10n.quranTranslationSource(source),
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        color: tokens.textSecondary,
+                      ),
                     ),
-                  ),
+                  ],
 
                   const SizedBox(height: 18),
 
@@ -813,6 +779,35 @@ class _RemindersAndWidgetCard extends StatelessWidget {
   }
 }
 
+/// Languages in rows of three.
+class _LangGrid extends StatelessWidget {
+  final List<Widget> children;
+
+  const _LangGrid({required this.children});
+
+  @override
+  Widget build(BuildContext context) => Column(
+        children: [
+          for (var row = 0; row < children.length; row += 3)
+            Padding(
+              padding: EdgeInsets.only(top: row == 0 ? 0 : 8),
+              child: Row(
+                children: [
+                  for (var i = row; i < row + 3; i++) ...[
+                    if (i > row) const SizedBox(width: 8),
+                    Expanded(
+                      child: i < children.length
+                          ? children[i]
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+        ],
+      );
+}
+
 class _LangOption extends StatelessWidget {
   final String label;
   final bool selected;
@@ -845,6 +840,8 @@ class _LangOption extends StatelessWidget {
           ),
           child: Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 14,

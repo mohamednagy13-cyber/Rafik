@@ -6,8 +6,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
 import 'app_localizations_id.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_tr.dart';
 import 'app_localizations_ur.dart';
 
 // ignore_for_file: type=lint
@@ -80,7 +85,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,14 +94,21 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('bn'),
     Locale('en'),
+    Locale('fr'),
+    Locale('hi'),
     Locale('id'),
+    Locale('ms'),
+    Locale('tr'),
     Locale('ur'),
   ];
 
@@ -206,12 +219,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favorites'**
   String get favorites;
-
-  /// No description provided for @off.
-  ///
-  /// In en, this message translates to:
-  /// **'OFF'**
-  String get off;
 
   /// No description provided for @translation.
   ///
@@ -705,11 +712,11 @@ abstract class AppLocalizations {
   /// **'Translit'**
   String get translit;
 
-  /// No description provided for @quranSourcesSaheehInternationalEn.
+  /// No description provided for @quranTranslationSource.
   ///
   /// In en, this message translates to:
-  /// **'Quran sources: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)'**
-  String get quranSourcesSaheehInternationalEn;
+  /// **'Quran translation: {source}'**
+  String quranTranslationSource(String source);
 
   /// No description provided for @autoSystem.
   ///
@@ -3126,8 +3133,17 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'id', 'ur'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'en',
+    'fr',
+    'hi',
+    'id',
+    'ms',
+    'tr',
+    'ur',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3138,10 +3154,20 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
     case 'en':
       return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
     case 'id':
       return AppLocalizationsId();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'tr':
+      return AppLocalizationsTr();
     case 'ur':
       return AppLocalizationsUr();
   }

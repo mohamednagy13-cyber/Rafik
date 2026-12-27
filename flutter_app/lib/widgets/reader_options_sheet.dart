@@ -93,7 +93,8 @@ class ReaderOptionsSheet extends StatelessWidget {
             // The reader's own language first.
             for (final e in [
               QuranEdition.forLang(lang),
-              ...QuranEdition.values.where((e) => e.lang != lang),
+              ...QuranEdition.values
+                  .where((e) => e != QuranEdition.forLang(lang)),
             ])
               choice(e.lang.nativeName, e.credit, e),
             choice(l10n.meaningOff, null, null),

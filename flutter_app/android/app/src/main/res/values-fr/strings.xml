@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rafik</string>
+    <string name="prayer_widget_label">Horaires de prière et date hégirienne</string>
+    <string name="adhkar_widget_label">Adhkar du matin et du soir</string>
+    <string name="app_widget_description">Adhkar du matin et du soir avec lecture audio continue en un geste sur votre écran d\'accueil</string>
+    <string name="prayer_widget_description">Les horaires de prière du jour hors ligne, avec les dates hégirienne et grégorienne et la prochaine prière</string>
+    <string name="default_city">La Mecque</string>
+    <string name="badge_morning">۞ Adhkar du matin ☀️</string>
+    <string name="badge_evening">۞ Adhkar du soir 🌙</string>
+    <string name="widget_repeat_progress">Répétition %1$s / %2$s</string>
+    <string name="widget_repeat_total">Répéter ×%1$s</string>
+    <string name="widget_play_all">▶ Tout lire</string>
+    <string name="widget_stop">⏹ Arrêter (%1$s/%2$s)</string>
+    <string name="widget_previous">Précédent</string>
+    <string name="widget_next">Suivant</string>
+    <string name="prayer_hijri_date">%1$s %2$s %3$s H</string>
+    <string name="prayer_next">Prochaine : %1$s</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+    <string name="morning_title">Adhkar du matin ☀️</string>
+    <string name="after_prayer_title">Adhkar après la prière 🕌</string>
+    <string name="evening_title">Adhkar du soir 🌙</string>
+    <string name="widget_pill_morning">☀️ Matin</string>
+    <string name="widget_pill_after_prayer">🕌 Après la prière</string>
+    <string name="widget_pill_evening">🌙 Soir</string>
+    <string name="autoplay_channel_name">Lecture des adhkar</string>
+    <string name="autoplay_channel_description">Lecture continue des adhkar du matin et du soir depuis le widget</string>
+    <string name="autoplay_repeat">" • Répétition %1$s/%2$s"</string>
+    <string name="autoplay_next">Suivant ›</string>
+    <string name="autoplay_stop">⏹ Arrêter</string>
+    <string name="reminder_channel_name">Rappels d\'adhkar et de douas</string>
+    <string name="reminder_channel_description">Rappels hors ligne pour les adhkar du matin et du soir et le vendredi</string>
+    <string name="reminder_morning_body">Commencez la journée par l\'évocation d\'Allah — ouvrez les adhkar du matin.</string>
+    <string name="reminder_evening_body">Gardez votre évocation du soir et un cœur apaisé — ouvrez les adhkar du soir.</string>
+    <string name="reminder_friday_title">Vendredi béni — sourate Al-Kahf et prières sur le Prophète ﷺ</string>
+    <string name="reminder_friday_body">Multipliez les prières sur le Prophète ﷺ et invoquez à l\'heure de l\'exaucement.</string>
+    <string name="reminder_test_title">Rappel Rafik ✓</string>
+    <string name="reminder_test_body">Les notifications fonctionnent hors ligne — qu\'Allah accepte votre adoration.</string>
+    <string name="azan_channel_name">Azan et appels à la prière</string>
+    <string name="azan_channel_description">Azan complet hors ligne aux heures de prière</string>
+    <string name="azan_notif_title">Heure de la prière : %1$s</string>
+    <string name="azan_test_title">Essai de l\'azan</string>
+    <string name="azan_notif_body">Muezzin : %1$s</string>
+    <string name="azan_stop_action">⏹ Arrêter l\'azan</string>
+    <string name="muadhin_makkah">La Mecque · Cheikh Ali Mulla</string>
+    <string name="muadhin_madinah">Médine · Cheikh Essam Bukhari</string>
+    <string name="muadhin_alafasy">Cheikh Mishary Alafasy</string>
+    <string name="muadhin_abdulbasit">Cheikh Abdul Basit</string>
+    <string name="muadhin_rifat">Cheikh Muhammad Rifat</string>
+    <string name="pre_prayer_channel_name">Rappels avant la prière</string>
+    <string name="pre_prayer_channel_description">Alertes avant la prochaine prière</string>
+    <string name="pre_prayer_notif_title">La prière approche : %1$s</string>
+    <string name="pre_prayer_notif_body">%1$d min avant la prière : %2$s — préparez vos ablutions.</string>
+    <string name="khatma_channel_name">Rappel quotidien de khatma</string>
+    <string name="khatma_channel_description">Objectif quotidien de lecture du Coran selon votre progression</string>
+    <string name="khatma_notif_title">Khatma du Coran · Jour %1$d sur %2$d</string>
+    <string name="khatma_notif_body_full">Objectif du jour : lire jusqu\'à %1$s (reste %2$s).</string>
+    <string name="khatma_notif_body_target">Objectif du jour : lire jusqu\'à %1$s.</string>
+    <string name="khatma_notif_body_generic">Gardez votre lecture quotidienne du Coran — touchez pour continuer.</string>
+    <string-array name="prayer_names">
+        <item>Fajr</item>
+        <item>Dhuhr</item>
+        <item>Asr</item>
+        <item>Maghrib</item>
+        <item>Isha</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Mouharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi ath-Thani</item>
+        <item>Joumada al-Oula</item>
+        <item>Joumada ath-Thania</item>
+        <item>Rajab</item>
+        <item>Cha\'ban</item>
+        <item>Ramadan</item>
+        <item>Chawwal</item>
+        <item>Dhul Qi\'da</item>
+        <item>Dhul Hijja</item>
+    </string-array>
+    <string-array name="gregorian_months">
+        <item>janvier</item>
+        <item>février</item>
+        <item>mars</item>
+        <item>avril</item>
+        <item>mai</item>
+        <item>juin</item>
+        <item>juillet</item>
+        <item>août</item>
+        <item>septembre</item>
+        <item>octobre</item>
+        <item>novembre</item>
+        <item>décembre</item>
+    </string-array>
+</resources>

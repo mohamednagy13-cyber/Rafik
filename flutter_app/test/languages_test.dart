@@ -67,7 +67,7 @@ void main() {
         'صحيح مسلم (2720)');
   });
 
-  test('guide steps are complete in all four languages', () {
+  test('guide steps are complete in every language', () {
     for (final lang in AppLang.values) {
       for (final step in kUmrahGuideSteps) {
         expect(step.rulings(lang).length, step.rulingsAr.length);

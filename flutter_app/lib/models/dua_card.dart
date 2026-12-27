@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
+import '../l10n/translations.dart';
+import 'quran_edition.dart';
 
 enum DuaSection {
   umrah,
@@ -15,79 +17,58 @@ enum DuaSection {
 
 enum AdhkarTimeMode { morning, afterPrayer, evening }
 
-enum TranslationLang { off, en, ur, id }
+/// The language of the meaning under a dua, or [off].
+enum TranslationLang {
+  off(null),
+  en(AppLang.en),
+  ur(AppLang.ur),
+  id(AppLang.id),
+  tr(AppLang.tr),
+  fr(AppLang.fr),
+  bn(AppLang.bn),
+  hi(AppLang.hi),
+  ms(AppLang.ms);
+
+  const TranslationLang(this.appLang);
+
+  final AppLang? appLang;
+
+  /// The translation that goes with an interface language. Arabic needs none.
+  static TranslationLang matching(AppLang lang) =>
+      values.firstWhere((t) => t.appLang == lang, orElse: () => off);
+}
 
 /// Guide content follows the chosen translation, else the interface language.
 AppLang guideLang(AppLang ui, TranslationLang translation) =>
-    switch (translation) {
-      TranslationLang.off => ui,
-      TranslationLang.en => AppLang.en,
-      TranslationLang.ur => AppLang.ur,
-      TranslationLang.id => AppLang.id,
-    };
+    translation.appLang ?? ui;
 
 extension TranslationLangMeta on TranslationLang {
-  String get code {
-    switch (this) {
-      case TranslationLang.off:
-        return 'off';
-      case TranslationLang.en:
-        return 'en';
-      case TranslationLang.ur:
-        return 'ur';
-      case TranslationLang.id:
-        return 'id';
-    }
-  }
+  String get code => name;
 
-  String label(AppLocalizations l10n) {
-    switch (this) {
-      case TranslationLang.off:
-        return l10n.translationOff;
-      case TranslationLang.en:
-        return 'English';
-      case TranslationLang.ur:
-        return 'اردو';
-      case TranslationLang.id:
-        return 'Indonesia';
-    }
-  }
+  String label(AppLocalizations l10n) =>
+      appLang?.nativeName ?? l10n.translationOff;
 
-  String get shortCode {
-    switch (this) {
-      case TranslationLang.off:
-        return 'OFF';
-      case TranslationLang.en:
-        return 'EN';
-      case TranslationLang.ur:
-        return 'اردو';
-      case TranslationLang.id:
-        return 'ID';
-    }
-  }
+  /// Whose translation the Quran cards quote.
+  String? get quranSource => switch (this) {
+        TranslationLang.off => null,
+        TranslationLang.en => 'Saheeh International',
+        TranslationLang.ur => 'مولانا فتح محمد جالندھری',
+        TranslationLang.id => 'Kementerian Agama RI',
+        _ => QuranEdition.forLang(appLang!).lang == appLang
+            ? '${QuranEdition.forLang(appLang!).credit} (QuranEnc.com)'
+            : TranslationLang.en.quranSource,
+      };
 
-  TextDirection get direction =>
-      this == TranslationLang.ur ? TextDirection.rtl : TextDirection.ltr;
+  String get shortCode =>
+      this == TranslationLang.ur ? 'اردو' : name.toUpperCase();
 
-  String get quranAttribution {
-    switch (this) {
-      case TranslationLang.off:
-        return '';
-      case TranslationLang.en:
-        return 'Saheeh International';
-      case TranslationLang.ur:
-        return 'مولانا فتح محمد جالندھری';
-      case TranslationLang.id:
-        return 'Kementerian Agama RI';
-    }
-  }
+  TextDirection get direction => appLang?.direction ?? TextDirection.ltr;
 
-  static TranslationLang fromCode(String? code) {
-    for (final v in TranslationLang.values) {
-      if (v.code == code) return v;
-    }
-    return TranslationLang.off;
-  }
+  static TranslationLang fromCode(String? code) =>
+      TranslationLang.values.firstWhere(
+        (v) => v.code == code,
+        orElse: () => TranslationLang.off,
+      );
 }
 
 extension DuaSectionMeta on DuaSection {
@@ -302,6 +283,14 @@ class DuaCard {
         return ur;
       case TranslationLang.id:
         return idTrans;
+      default:
+        final into = lang.appLang!;
+        // A Quran card quotes a published translation, never one of our own.
+        final ayat = hasQuranAudio
+            ? Translations.ayat(
+                into, surahNum!, startAyah!, endAyah ?? startAyah!)
+            : null;
+        return ayat ?? (en == null ? null : Translations.of(into, en!));
     }
   }
 

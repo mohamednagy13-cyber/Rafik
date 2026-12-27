@@ -69,9 +69,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favorites => 'Favorites';
 
   @override
-  String get off => 'OFF';
-
-  @override
   String get translation => 'Translation';
 
   @override
@@ -361,8 +358,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translit => 'Translit';
 
   @override
-  String get quranSourcesSaheehInternationalEn =>
-      'Quran sources: Saheeh International (EN) • Jalandhry (UR) • Kemenag RI (ID)';
+  String quranTranslationSource(String source) {
+    return 'Quran translation: $source';
+  }
 
   @override
   String get autoSystem => 'Auto System';

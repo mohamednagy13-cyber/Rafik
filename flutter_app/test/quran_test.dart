@@ -52,6 +52,10 @@ void main() {
         QuranEdition.saheeh: 'there is no deity except Him, the Ever-Living',
         QuranEdition.junagarhi: 'اللہ تعالیٰ ہی معبود برحق ہے',
         QuranEdition.kemenag: 'Yang Mahahidup, Yang terus menerus mengurus',
+        QuranEdition.ozek: "Allah, O'ndan başka ilâh yoktur",
+        QuranEdition.maach: 'Il n’est de divinité digne d’être adorée que Lui',
+        QuranEdition.rowwad: 'তিনি ছাড়া কোনো সত্য ইলাহ নেই। তিনি চিরঞ্জীব',
+        QuranEdition.omari: 'उसके सिवा कोई पूज्य नहीं। (वह) जीवित है',
         QuranEdition.muyassar: 'الله الذي لا يستحق الألوهية والعبودية إلا هو',
       };
       for (final edition in QuranEdition.values) {
@@ -76,6 +80,11 @@ void main() {
       );
       // The Urdu file joins these two letters into one character.
       expect(QuranEditionText.fold('وا\uFEFB'), 'والا');
+      expect(QuranEditionText.fold('İlâh, şefaat, ışık'), 'ilah, sefaat, isik');
+      expect(QuranEditionText.fold('Le Très Élevé'), 'le tres eleve');
+      // A dot below is one letter with it, or a sign of its own.
+      expect(QuranEditionText.fold('क़ुरआन'), QuranEditionText.fold('\u0958ुरआन'));
+      expect(QuranEditionText.fold('ছাড়া'), QuranEditionText.fold('ছা\u09DCা'));
     });
 
     test('is shipped unchanged, with the Tanzil notice', () {

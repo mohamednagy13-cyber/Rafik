@@ -1,4 +1,5 @@
 import '../l10n/app_lang.dart';
+import '../l10n/translations.dart';
 import 'dua_card.dart';
 
 class HajjInlineDua {
@@ -39,6 +40,8 @@ class HajjInlineDua {
         return ur;
       case TranslationLang.id:
         return idTrans;
+      default:
+        return Translations.of(lang.appLang!, en);
     }
   }
 }
