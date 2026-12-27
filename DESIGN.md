@@ -70,6 +70,14 @@
 
 ---
 
+## GPS lap counting (`GpsLapBar`, `LapTracker`)
+
+1. Off until asked for, each time. Tapping is the counter; GPS only helps, and the switch line says in one sentence what it is doing.
+2. Sandstone on the ring is the lap being walked, teal is a counted lap. A sandstone border on the switch line means GPS needs a tap to go on.
+3. It would rather miss a lap than add one, and the seventh is always the pilgrim's own tap.
+
+---
+
 ## "I'm lost" card (`LostCardScreen`)
 
 1. The reader is a stranger, in the sun, who may only read Arabic. So the card is Arabic and right to left in every app language, dark ink on white in every theme, with nothing on it smaller than 17 px but the pilgrim's own controls.

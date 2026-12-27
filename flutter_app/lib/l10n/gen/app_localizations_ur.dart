@@ -42,6 +42,90 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get gpsLapTitle => 'GPS سے چکر گنیں';
+
+  @override
+  String get gpsLapOptional => 'اختیاری ہے۔ دبا کر گننا ہمیشہ کام کرتا ہے۔';
+
+  @override
+  String get gpsLapHowTawaf =>
+      'اسے حجرِ اسود کی سیدھ میں پہنچ کر آن کریں۔ ہر چکر گننے پر فون تھرتھرائے گا۔';
+
+  @override
+  String get gpsLapHowSai =>
+      'اسے صفا پر، یا جہاں سے آپ کا اگلا چکر شروع ہو وہاں آن کریں۔ ہر چکر گننے پر فون تھرتھرائے گا۔';
+
+  @override
+  String get gpsLapLimit =>
+      'حرم کے اندر GPS میں دسیوں میٹر کا فرق آ سکتا ہے اور کوئی چکر چھوٹ یا غلط گنا جا سکتا ہے۔ خود بھی گنتی یاد رکھیں۔';
+
+  @override
+  String get gpsLapSeventh => 'ساتویں چکر کی تصدیق آپ خود کریں گے۔';
+
+  @override
+  String get gpsLapScreenOn =>
+      'ایپ کھلی اور اسکرین روشن رکھیں۔ آپ کا مقام اسی فون میں رہتا ہے۔';
+
+  @override
+  String get gpsLapTurnOn => 'GPS گنتی آن کریں';
+
+  @override
+  String get gpsLapNoSignal =>
+      'اچھے GPS سگنل کی تلاش ہے۔ فی الحال ہر چکر پر دبائیں۔';
+
+  @override
+  String get gpsLapAwayTawaf => 'آپ کعبہ سے دور ہیں، GPS گنتی ممکن نہیں۔';
+
+  @override
+  String get gpsLapAwaySai => 'آپ صفا و مروہ سے دور ہیں، GPS گنتی ممکن نہیں۔';
+
+  @override
+  String get gpsLapWaitTawaf => 'GPS گنتی حجرِ اسود کی سیدھ سے شروع ہوگی۔';
+
+  @override
+  String get gpsLapWaitSafa => 'GPS گنتی صفا سے شروع ہوگی۔';
+
+  @override
+  String get gpsLapWaitMarwah => 'GPS گنتی مروہ سے شروع ہوگی۔';
+
+  @override
+  String gpsLapFollowing(int lap) {
+    return 'GPS چکر $lap کو دیکھ رہا ہے۔';
+  }
+
+  @override
+  String gpsLapCounted(int lap) {
+    return 'GPS نے چکر $lap گن لیا۔ غلط ہو تو واپس کریں۔';
+  }
+
+  @override
+  String get gpsLapUnsure => 'GPS کو اس چکر کا یقین نہیں۔ مکمل ہونے پر دبائیں۔';
+
+  @override
+  String get gpsLapConfirmLast =>
+      'ساتواں چکر مکمل لگتا ہے۔ پورا کر لینے کے بعد دبائیں۔';
+
+  @override
+  String get gpsLapLocationOff =>
+      'لوکیشن بند ہے۔ اسے آن کریں یا دبا کر گنتے رہیں۔';
+
+  @override
+  String get gpsLapDenied =>
+      'اس ایپ کو لوکیشن کی اجازت نہیں۔ دبا کر گنتے رہیں۔';
+
+  @override
+  String get gpsLapUnavailable =>
+      'اس وقت GPS نہیں پڑھا جا سکا۔ دبا کر گنتے رہیں۔';
+
+  @override
+  String gpsLapAlready(int lap) {
+    return 'GPS نے ابھی چکر $lap گنا ہے۔';
+  }
+
+  @override
+  String get gpsLapCountAnyway => 'ایک اور گنیں';
+
+  @override
   String get undo => 'واپس';
 
   @override

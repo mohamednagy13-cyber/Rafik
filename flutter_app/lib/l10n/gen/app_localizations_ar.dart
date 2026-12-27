@@ -42,6 +42,90 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get gpsLapTitle => 'عدّ الأشواط بالـ GPS';
+
+  @override
+  String get gpsLapOptional => 'اختياري، ويبقى العدّ بالضغط متاحاً دائماً.';
+
+  @override
+  String get gpsLapHowTawaf =>
+      'شغّله عندما تكون بمحاذاة الحجر الأسود. يهتز الهاتف كلما احتسب شوطاً.';
+
+  @override
+  String get gpsLapHowSai =>
+      'شغّله عند الصفا، أو عند الطرف الذي يبدأ منه شوطك التالي. يهتز الهاتف كلما احتسب شوطاً.';
+
+  @override
+  String get gpsLapLimit =>
+      'قد يخطئ الـ GPS بعشرات الأمتار داخل الحرم، وقد يفوته شوط أو يخطئ في احتسابه. فتابع العدّ بنفسك أيضاً.';
+
+  @override
+  String get gpsLapSeventh => 'الشوط السابع تؤكده بنفسك.';
+
+  @override
+  String get gpsLapScreenOn =>
+      'أبقِ التطبيق مفتوحاً والشاشة مضاءة. موقعك لا يغادر هذا الهاتف.';
+
+  @override
+  String get gpsLapTurnOn => 'تشغيل العدّ بالـ GPS';
+
+  @override
+  String get gpsLapNoSignal =>
+      'جارٍ البحث عن إشارة GPS جيدة. اضغط بعد كل شوط الآن.';
+
+  @override
+  String get gpsLapAwayTawaf => 'أنت بعيد عن الكعبة، فلا يمكن العدّ بالـ GPS.';
+
+  @override
+  String get gpsLapAwaySai =>
+      'أنت بعيد عن الصفا والمروة، فلا يمكن العدّ بالـ GPS.';
+
+  @override
+  String get gpsLapWaitTawaf => 'يبدأ العدّ بالـ GPS من محاذاة الحجر الأسود.';
+
+  @override
+  String get gpsLapWaitSafa => 'يبدأ العدّ بالـ GPS من الصفا.';
+
+  @override
+  String get gpsLapWaitMarwah => 'يبدأ العدّ بالـ GPS من المروة.';
+
+  @override
+  String gpsLapFollowing(int lap) {
+    return 'يتابع الـ GPS الشوط $lap.';
+  }
+
+  @override
+  String gpsLapCounted(int lap) {
+    return 'احتسب الـ GPS الشوط $lap. إن كان خطأً فتراجع عنه.';
+  }
+
+  @override
+  String get gpsLapUnsure => 'الـ GPS غير متأكد من هذا الشوط. اضغط عند إتمامه.';
+
+  @override
+  String get gpsLapConfirmLast =>
+      'يبدو أن الشوط السابع اكتمل. اضغط بعد أن تتمّه.';
+
+  @override
+  String get gpsLapLocationOff =>
+      'خدمة الموقع متوقفة. فعّلها أو تابع العدّ بالضغط.';
+
+  @override
+  String get gpsLapDenied => 'لم يُسمح للتطبيق بالموقع. تابع العدّ بالضغط.';
+
+  @override
+  String get gpsLapUnavailable =>
+      'تعذّرت قراءة الـ GPS الآن. تابع العدّ بالضغط.';
+
+  @override
+  String gpsLapAlready(int lap) {
+    return 'احتسب الـ GPS الشوط $lap للتو.';
+  }
+
+  @override
+  String get gpsLapCountAnyway => 'احتسب شوطاً آخر';
+
+  @override
   String get undo => 'تراجع';
 
   @override

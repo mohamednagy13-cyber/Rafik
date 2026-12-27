@@ -153,6 +153,144 @@ abstract class AppLocalizations {
   /// **'Counted Lap {before} of 7'**
   String countedLapOf7(Object before);
 
+  /// No description provided for @gpsLapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Count laps with GPS'**
+  String get gpsLapTitle;
+
+  /// No description provided for @gpsLapOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Tapping always works.'**
+  String get gpsLapOptional;
+
+  /// No description provided for @gpsLapHowTawaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on when you are in line with the Black Stone. The phone vibrates each time it counts a lap.'**
+  String get gpsLapHowTawaf;
+
+  /// No description provided for @gpsLapHowSai.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on at Safa, or at the end where your next lap begins. The phone vibrates each time it counts a lap.'**
+  String get gpsLapHowSai;
+
+  /// No description provided for @gpsLapLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS can be tens of metres off inside the Haram and may miss a lap or get one wrong. Keep your own count too.'**
+  String get gpsLapLimit;
+
+  /// No description provided for @gpsLapSeventh.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirm the seventh lap yourself.'**
+  String get gpsLapSeventh;
+
+  /// No description provided for @gpsLapScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open and the screen on. Your location stays on this phone.'**
+  String get gpsLapScreenOn;
+
+  /// No description provided for @gpsLapTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on GPS counting'**
+  String get gpsLapTurnOn;
+
+  /// No description provided for @gpsLapNoSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a good GPS signal. Tap each lap for now.'**
+  String get gpsLapNoSignal;
+
+  /// No description provided for @gpsLapAwayTawaf.
+  ///
+  /// In en, this message translates to:
+  /// **'You are too far from the Kaaba for GPS counting.'**
+  String get gpsLapAwayTawaf;
+
+  /// No description provided for @gpsLapAwaySai.
+  ///
+  /// In en, this message translates to:
+  /// **'You are too far from Safa and Marwah for GPS counting.'**
+  String get gpsLapAwaySai;
+
+  /// No description provided for @gpsLapWaitTawaf.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counting begins in line with the Black Stone.'**
+  String get gpsLapWaitTawaf;
+
+  /// No description provided for @gpsLapWaitSafa.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counting begins at Safa.'**
+  String get gpsLapWaitSafa;
+
+  /// No description provided for @gpsLapWaitMarwah.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counting begins at Marwah.'**
+  String get gpsLapWaitMarwah;
+
+  /// No description provided for @gpsLapFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS is following lap {lap}.'**
+  String gpsLapFollowing(int lap);
+
+  /// No description provided for @gpsLapCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS counted lap {lap}. If that is wrong, undo it.'**
+  String gpsLapCounted(int lap);
+
+  /// No description provided for @gpsLapUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS is not sure about this lap. Tap when you finish it.'**
+  String get gpsLapUnsure;
+
+  /// No description provided for @gpsLapConfirmLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Lap 7 looks finished. Tap once you have completed it.'**
+  String get gpsLapConfirmLast;
+
+  /// No description provided for @gpsLapLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off. Turn it on, or keep tapping.'**
+  String get gpsLapLocationOff;
+
+  /// No description provided for @gpsLapDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is not allowed for this app. Keep tapping.'**
+  String get gpsLapDenied;
+
+  /// No description provided for @gpsLapUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS cannot be read right now. Keep tapping.'**
+  String get gpsLapUnavailable;
+
+  /// No description provided for @gpsLapAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS has just counted lap {lap}.'**
+  String gpsLapAlready(int lap);
+
+  /// No description provided for @gpsLapCountAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Count another'**
+  String get gpsLapCountAnyway;
+
   /// No description provided for @undo.
   ///
   /// In en, this message translates to:

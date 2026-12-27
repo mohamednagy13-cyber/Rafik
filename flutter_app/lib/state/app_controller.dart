@@ -17,6 +17,7 @@ import '../models/quran.dart';
 import '../models/wasiyya_item.dart';
 import '../services/android_widget_reminder_service.dart';
 import '../services/audio_service.dart';
+import '../services/lap_tracker.dart';
 import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
 import '../services/ramadan.dart';
@@ -36,6 +37,9 @@ class AppController extends ChangeNotifier {
 
   /// Free tasbih, counted by the day.
   final TasbihCounter tasbih = TasbihCounter();
+
+  /// Optional GPS help for the Tawaf and Sa'i counter; off until asked for.
+  late final LapTracker lapTracker = LapTracker(this);
 
   Map<DuaSection, List<DuaCard>> _sections = {};
   bool _isLoaded = false;
@@ -2158,6 +2162,7 @@ class AppController extends ChangeNotifier {
     quranProgress.dispose();
     quranLibrary.dispose();
     tasbih.dispose();
+    lapTracker.dispose();
     super.dispose();
   }
 }
