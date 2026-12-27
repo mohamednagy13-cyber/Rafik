@@ -229,6 +229,7 @@ class MainActivity : FlutterActivity() {
                         madhabKey,
                         adjustments,
                     )
+                    WatchSync.send(applicationContext)
                     result.success(true)
                 }
 

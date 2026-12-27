@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Words only the watch uses. The rest come from the phone app's strings.xml. -->
+<resources>
+    <string name="tawaf">Tawaf</string>
+    <string name="sai">Sa\'i</string>
+    <string name="count_rite">Count %1$s</string>
+    <string name="rite_progress">%1$s %2$s/7</string>
+    <string name="of_seven">of 7</string>
+    <string name="laps_spoken">%1$s, %2$s of 7</string>
+    <string name="tap_after_lap">Tap after each lap</string>
+    <string name="safa_to_marwah">Safa to Marwah</string>
+    <string name="marwah_to_safa">Marwah to Safa</string>
+    <string name="undo">Undo</string>
+    <string name="rite_complete">%1$s complete</string>
+    <string name="may_allah_accept">May Allah accept it from you.</string>
+    <string name="start_sai">Start Sa\'i</string>
+    <string name="start_again">New count</string>
+    <string name="in_hours_minutes">in %1$s h %2$s min</string>
+    <string name="in_minutes">in %1$s min</string>
+    <string name="open_phone_app">Open Rafik on your phone to use its city and language here.</string>
+    <string name="laps_channel">Lap counter</string>
+</resources>

@@ -96,6 +96,14 @@
 3. **Text is never altered.** The Quran is Tanzil's; meanings and tafsir are QuranEnc.com's (`flutter_app/tool/import_quranenc.py`). Always show the publisher and version, and keep the footnote numbers in the text.
 4. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
 
+## Watch (`wear_app`)
+
+1. Always the Basalt Night colours, on true black.
+2. One ring per screen, always at the edge. On the prayer screen it is the day: noon at the top, a sandstone point at each prayer, teal from now to the next one. On the counter it is seven laps, filled anticlockwise like Tawaf, sandstone once complete.
+3. Never mirrored for right to left: the ring is a clock and a walk, not text.
+4. One thing to press per screen, at least 48 dp. On the counter the whole screen is the button.
+5. Digits are Western in every language, as in the phone app.
+
 ## App Icon
 
 - The mark is the Kaaba with its sandstone band inside an open ring, with a sandstone point in the ring's gap: a companion on the way round. Source: `flutter_app/design/rafik_mark.svg`.

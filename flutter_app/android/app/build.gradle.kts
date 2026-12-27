@@ -67,3 +67,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Sends the prayer city and language to the watch app (wear_app).
+    implementation("com.google.android.gms:play-services-wearable:19.0.0")
+}
