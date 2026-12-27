@@ -66,21 +66,23 @@ jobs:
           mkdir -p /tmp/rafik-screens
           # The tests may have shut the simulator down.
           xcrun simctl bootstatus "$PHONE" -b
-          xcrun simctl install "$PHONE" build/ios/iphonesimulator/Runner.app
+          # Installs the app afresh with these settings already saved, opens it
+          # and takes a picture: open_app <picture> <language> [<setting> <type> <value>]
           open_app() {
-            xcrun simctl terminate "$PHONE" $app 2>/dev/null || true
+            xcrun simctl uninstall "$PHONE" $app
+            xcrun simctl install "$PHONE" build/ios/iphonesimulator/Runner.app
+            local saved
+            saved="$(xcrun simctl get_app_container "$PHONE" $app data)/Library/Preferences/$app.plist"
+            mkdir -p "$(dirname "$saved")"
+            plutil -create binary1 "$saved"
+            plutil -insert 'flutter\.umrah_app_lang' -string "$2" "$saved"
+            if [ -n "${3:-}" ]; then plutil -insert "flutter\.$3" "$4" "$5" "$saved"; fi
             xcrun simctl launch "$PHONE" $app
             sleep 25
             xcrun simctl io "$PHONE" screenshot "/tmp/rafik-screens/$1.png"
           }
-          setting() { xcrun simctl spawn "$PHONE" defaults write $app "flutter.$1" "$2" "$3"; }
-          for lang in ar en ur id; do
-            setting umrah_app_lang -string $lang
-            open_app $lang
-          done
-          setting umrah_app_lang -string en
-          setting rafik_azan_enabled_v1 -bool true
-          open_app azan-asks-permission
+          for lang in ar en ur id; do open_app $lang $lang; done
+          open_app azan-asks-permission en rafik_azan_enabled_v1 -bool true
           xcrun simctl spawn "$PHONE" launchctl list | grep $app
           # What the app handed over to the widgets and the alerts
           xcrun simctl get_app_container "$PHONE" $app groups | cut -f2 | while read -r group; do
