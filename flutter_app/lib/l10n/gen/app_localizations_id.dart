@@ -42,6 +42,92 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get gpsLapTitle => 'Hitung putaran dengan GPS';
+
+  @override
+  String get gpsLapOptional => 'Opsional. Ketukan selalu bisa dipakai.';
+
+  @override
+  String get gpsLapHowTawaf =>
+      'Nyalakan saat Anda sejajar dengan Hajar Aswad. Ponsel bergetar setiap kali menghitung satu putaran.';
+
+  @override
+  String get gpsLapHowSai =>
+      'Nyalakan di Safa, atau di ujung tempat putaran berikutnya dimulai. Ponsel bergetar setiap kali menghitung satu putaran.';
+
+  @override
+  String get gpsLapLimit =>
+      'Di dalam Masjidil Haram GPS bisa meleset puluhan meter, sehingga putaran bisa terlewat atau salah hitung. Tetap ingat hitungan Anda sendiri.';
+
+  @override
+  String get gpsLapSeventh => 'Putaran ketujuh Anda konfirmasi sendiri.';
+
+  @override
+  String get gpsLapScreenOn =>
+      'Biarkan aplikasi terbuka dan layar menyala. Lokasi Anda tetap di ponsel ini.';
+
+  @override
+  String get gpsLapTurnOn => 'Nyalakan hitungan GPS';
+
+  @override
+  String get gpsLapNoSignal =>
+      'Mencari sinyal GPS yang baik. Untuk sementara, ketuk tiap putaran.';
+
+  @override
+  String get gpsLapAwayTawaf =>
+      'Anda terlalu jauh dari Ka\'bah untuk hitungan GPS.';
+
+  @override
+  String get gpsLapAwaySai =>
+      'Anda terlalu jauh dari Safa dan Marwah untuk hitungan GPS.';
+
+  @override
+  String get gpsLapWaitTawaf => 'Hitungan GPS dimulai sejajar Hajar Aswad.';
+
+  @override
+  String get gpsLapWaitSafa => 'Hitungan GPS dimulai di Safa.';
+
+  @override
+  String get gpsLapWaitMarwah => 'Hitungan GPS dimulai di Marwah.';
+
+  @override
+  String gpsLapFollowing(int lap) {
+    return 'GPS mengikuti putaran $lap.';
+  }
+
+  @override
+  String gpsLapCounted(int lap) {
+    return 'GPS menghitung putaran $lap. Jika salah, urungkan.';
+  }
+
+  @override
+  String get gpsLapUnsure =>
+      'GPS tidak yakin tentang putaran ini. Ketuk saat selesai.';
+
+  @override
+  String get gpsLapConfirmLast =>
+      'Putaran 7 tampaknya selesai. Ketuk setelah Anda menyelesaikannya.';
+
+  @override
+  String get gpsLapLocationOff => 'Lokasi mati. Nyalakan, atau terus mengetuk.';
+
+  @override
+  String get gpsLapDenied =>
+      'Aplikasi ini tidak diizinkan memakai lokasi. Terus mengetuk.';
+
+  @override
+  String get gpsLapUnavailable =>
+      'GPS tidak dapat dibaca saat ini. Terus mengetuk.';
+
+  @override
+  String gpsLapAlready(int lap) {
+    return 'GPS baru saja menghitung putaran $lap.';
+  }
+
+  @override
+  String get gpsLapCountAnyway => 'Hitung lagi';
+
+  @override
   String get undo => 'Urungkan';
 
   @override

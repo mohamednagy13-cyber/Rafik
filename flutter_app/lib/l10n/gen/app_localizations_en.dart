@@ -42,6 +42,93 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get gpsLapTitle => 'Count laps with GPS';
+
+  @override
+  String get gpsLapOptional => 'Optional. Tapping always works.';
+
+  @override
+  String get gpsLapHowTawaf =>
+      'Turn it on when you are in line with the Black Stone. The phone vibrates each time it counts a lap.';
+
+  @override
+  String get gpsLapHowSai =>
+      'Turn it on at Safa, or at the end where your next lap begins. The phone vibrates each time it counts a lap.';
+
+  @override
+  String get gpsLapLimit =>
+      'GPS can be tens of metres off inside the Haram and may miss a lap or get one wrong. Keep your own count too.';
+
+  @override
+  String get gpsLapSeventh => 'You confirm the seventh lap yourself.';
+
+  @override
+  String get gpsLapScreenOn =>
+      'Keep the app open and the screen on. Your location stays on this phone.';
+
+  @override
+  String get gpsLapTurnOn => 'Turn on GPS counting';
+
+  @override
+  String get gpsLapNoSignal =>
+      'Looking for a good GPS signal. Tap each lap for now.';
+
+  @override
+  String get gpsLapAwayTawaf =>
+      'You are too far from the Kaaba for GPS counting.';
+
+  @override
+  String get gpsLapAwaySai =>
+      'You are too far from Safa and Marwah for GPS counting.';
+
+  @override
+  String get gpsLapWaitTawaf =>
+      'GPS counting begins in line with the Black Stone.';
+
+  @override
+  String get gpsLapWaitSafa => 'GPS counting begins at Safa.';
+
+  @override
+  String get gpsLapWaitMarwah => 'GPS counting begins at Marwah.';
+
+  @override
+  String gpsLapFollowing(int lap) {
+    return 'GPS is following lap $lap.';
+  }
+
+  @override
+  String gpsLapCounted(int lap) {
+    return 'GPS counted lap $lap. If that is wrong, undo it.';
+  }
+
+  @override
+  String get gpsLapUnsure =>
+      'GPS is not sure about this lap. Tap when you finish it.';
+
+  @override
+  String get gpsLapConfirmLast =>
+      'Lap 7 looks finished. Tap once you have completed it.';
+
+  @override
+  String get gpsLapLocationOff =>
+      'Location is off. Turn it on, or keep tapping.';
+
+  @override
+  String get gpsLapDenied =>
+      'Location is not allowed for this app. Keep tapping.';
+
+  @override
+  String get gpsLapUnavailable => 'GPS cannot be read right now. Keep tapping.';
+
+  @override
+  String gpsLapAlready(int lap) {
+    return 'GPS has just counted lap $lap.';
+  }
+
+  @override
+  String get gpsLapCountAnyway => 'Count another';
+
+  @override
   String get undo => 'Undo';
 
   @override

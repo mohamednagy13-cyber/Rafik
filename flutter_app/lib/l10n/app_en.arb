@@ -30,6 +30,50 @@
       }
     }
   },
+  "gpsLapTitle": "Count laps with GPS",
+  "gpsLapOptional": "Optional. Tapping always works.",
+  "gpsLapHowTawaf": "Turn it on when you are in line with the Black Stone. The phone vibrates each time it counts a lap.",
+  "gpsLapHowSai": "Turn it on at Safa, or at the end where your next lap begins. The phone vibrates each time it counts a lap.",
+  "gpsLapLimit": "GPS can be tens of metres off inside the Haram and may miss a lap or get one wrong. Keep your own count too.",
+  "gpsLapSeventh": "You confirm the seventh lap yourself.",
+  "gpsLapScreenOn": "Keep the app open and the screen on. Your location stays on this phone.",
+  "gpsLapTurnOn": "Turn on GPS counting",
+  "gpsLapNoSignal": "Looking for a good GPS signal. Tap each lap for now.",
+  "gpsLapAwayTawaf": "You are too far from the Kaaba for GPS counting.",
+  "gpsLapAwaySai": "You are too far from Safa and Marwah for GPS counting.",
+  "gpsLapWaitTawaf": "GPS counting begins in line with the Black Stone.",
+  "gpsLapWaitSafa": "GPS counting begins at Safa.",
+  "gpsLapWaitMarwah": "GPS counting begins at Marwah.",
+  "gpsLapFollowing": "GPS is following lap {lap}.",
+  "@gpsLapFollowing": {
+    "placeholders": {
+      "lap": {
+        "type": "int"
+      }
+    }
+  },
+  "gpsLapCounted": "GPS counted lap {lap}. If that is wrong, undo it.",
+  "@gpsLapCounted": {
+    "placeholders": {
+      "lap": {
+        "type": "int"
+      }
+    }
+  },
+  "gpsLapUnsure": "GPS is not sure about this lap. Tap when you finish it.",
+  "gpsLapConfirmLast": "Lap 7 looks finished. Tap once you have completed it.",
+  "gpsLapLocationOff": "Location is off. Turn it on, or keep tapping.",
+  "gpsLapDenied": "Location is not allowed for this app. Keep tapping.",
+  "gpsLapUnavailable": "GPS cannot be read right now. Keep tapping.",
+  "gpsLapAlready": "GPS has just counted lap {lap}.",
+  "@gpsLapAlready": {
+    "placeholders": {
+      "lap": {
+        "type": "int"
+      }
+    }
+  },
+  "gpsLapCountAnyway": "Count another",
   "undo": "Undo",
   "tawaf": "Tawaf",
   "saI": "Sa'i",

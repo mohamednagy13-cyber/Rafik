@@ -9,6 +9,7 @@ import '../models/umrah_step.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/completion_sheet.dart';
+import '../widgets/gps_lap_bar.dart';
 
 /// Tawaf / Sa'i / Jamarat counter: a ring that fills one segment per round,
 /// numbered round markers, the dua for the round, and a calm end point.
@@ -37,7 +38,8 @@ class _HaramModeTabState extends State<HaramModeTab> {
 
   @override
   void dispose() {
-    widget.controller.setHaramWakelock(false);
+    // GPS counting needs the screen on, also while a dua is read elsewhere.
+    widget.controller.setHaramWakelock(widget.controller.lapTracker.isOn);
     super.dispose();
   }
 
@@ -86,6 +88,30 @@ class _HaramModeTabState extends State<HaramModeTab> {
   }
 
   void _handleTap(BuildContext context) {
+    final c = widget.controller;
+    if (c.activeLapCount >= 7) return;
+    if (c.lapTracker.justCounted) {
+      // The pilgrim taps at the end of the lap that GPS has just counted.
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            duration: const Duration(seconds: 6),
+            content: Text(context.l10n.gpsLapAlready(c.activeLapCount)),
+            action: SnackBarAction(
+              label: context.l10n.gpsLapCountAnyway,
+              onPressed: () {
+                if (mounted) _countLap(this.context);
+              },
+            ),
+          ),
+        );
+      return;
+    }
+    _countLap(context);
+  }
+
+  void _countLap(BuildContext context) {
     final c = widget.controller;
     final before = c.activeLapCount;
     if (before >= 7) return;
@@ -191,7 +217,12 @@ class _HaramModeTabState extends State<HaramModeTab> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.controller.lapTracker,
+    builder: (context, _) => _buildCounter(context),
+  );
+
+  Widget _buildCounter(BuildContext context) {
     final c = widget.controller;
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final isTawaf = c.lapMode == 'tawaf';
@@ -267,6 +298,11 @@ class _HaramModeTabState extends State<HaramModeTab> {
             ),
           ],
 
+          if (!isJamarat && !isDone) ...[
+            const SizedBox(height: 8),
+            GpsLapBar(controller: c),
+          ],
+
           Expanded(
             child: LayoutBuilder(
               builder: (context, box) {
@@ -274,7 +310,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
                 final ring = math.min(
                   box.maxWidth - 24,
                   (box.maxHeight * (dua != null ? 0.44 : 0.62)).clamp(
-                    132.0,
+                    112.0,
                     236.0,
                   ),
                 );
@@ -296,6 +332,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
                             size: ring,
                             filled: filled,
                             count: count,
+                            walked: c.lapTracker.progress,
                             caption: isDone
                                 ? context.l10n.completed
                                 : (isJamarat
@@ -373,6 +410,9 @@ class _CounterRing extends StatelessWidget {
   final double size;
   final double filled;
   final int count;
+
+  /// How much of the current round GPS has seen walked, 0 to 1.
+  final double walked;
   final String caption;
   final AppThemeTokens tokens;
 
@@ -380,6 +420,7 @@ class _CounterRing extends StatelessWidget {
     required this.size,
     required this.filled,
     required this.count,
+    required this.walked,
     required this.caption,
     required this.tokens,
   });
@@ -393,9 +434,12 @@ class _CounterRing extends StatelessWidget {
       child: CustomPaint(
         painter: _RingPainter(
           filled: filled,
+          walkedFrom: count,
+          walked: walked,
           stroke: stroke,
           track: tokens.surfaceElevated,
           fill: tokens.emerald,
+          walkedFill: tokens.gold,
         ),
         child: Padding(
           padding: EdgeInsets.all(stroke * 1.6),
@@ -418,15 +462,17 @@ class _CounterRing extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  FittedBox(
-                    child: Text(
-                      '$count / 7',
-                      textDirection: TextDirection.ltr,
-                      style: TextStyle(
-                        fontSize: 48,
-                        fontWeight: FontWeight.w800,
-                        color: tokens.emerald,
-                        height: 1.05,
+                  Flexible(
+                    child: FittedBox(
+                      child: Text(
+                        '$count / 7',
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(
+                          fontSize: 48,
+                          fontWeight: FontWeight.w800,
+                          color: tokens.emerald,
+                          height: 1.05,
+                        ),
                       ),
                     ),
                   ),
@@ -434,7 +480,7 @@ class _CounterRing extends StatelessWidget {
                   Text(
                     caption,
                     textAlign: TextAlign.center,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: (size * 0.06).clamp(11.0, 13.5),
@@ -454,15 +500,21 @@ class _CounterRing extends StatelessWidget {
 
 class _RingPainter extends CustomPainter {
   final double filled;
+  final int walkedFrom;
+  final double walked;
   final double stroke;
   final Color track;
   final Color fill;
+  final Color walkedFill;
 
   const _RingPainter({
     required this.filled,
+    required this.walkedFrom,
+    required this.walked,
     required this.stroke,
     required this.track,
     required this.fill,
+    required this.walkedFill,
   });
 
   @override
@@ -481,6 +533,15 @@ class _RingPainter extends CustomPainter {
     for (var i = 0; i < segments; i++) {
       final start = -math.pi / 2 + gap / 2 + i * (2 * math.pi / segments);
       canvas.drawArc(rect, start, sweep, false, paint..color = track);
+      if (i == walkedFrom && walked > 0) {
+        canvas.drawArc(
+          rect,
+          start,
+          sweep * walked,
+          false,
+          paint..color = walkedFill,
+        );
+      }
       final part = (filled - i).clamp(0.0, 1.0);
       if (part > 0) {
         canvas.drawArc(rect, start, sweep * part, false, paint..color = fill);
@@ -491,9 +552,12 @@ class _RingPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _RingPainter old) =>
       old.filled != filled ||
+      old.walkedFrom != walkedFrom ||
+      old.walked != walked ||
       old.stroke != stroke ||
       old.track != track ||
-      old.fill != fill;
+      old.fill != fill ||
+      old.walkedFill != walkedFill;
 }
 
 /// Numbered rounds: done ones filled, the next one outlined.
