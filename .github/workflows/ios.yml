@@ -81,7 +81,7 @@ jobs:
             sleep 25
             xcrun simctl io "$PHONE" screenshot "/tmp/rafik-screens/$1.png"
           }
-          for lang in ar en ur id; do open_app $lang $lang; done
+          for lang in ar en ur id tr fr bn hi ms; do open_app $lang $lang; done
           open_app azan-asks-permission en rafik_azan_enabled_v1 -bool true
           xcrun simctl spawn "$PHONE" launchctl list | grep $app
           # What the app handed over to the widgets and the alerts
@@ -96,3 +96,12 @@ jobs:
           path: |
             /tmp/rafik-widgets
             /tmp/rafik-screens
+
+      # Temporary: the pictures, small, for a reviewer who can only read the log.
+      - name: Pictures
+        if: always()
+        run: |
+          for f in /tmp/rafik-widgets/*.png /tmp/rafik-screens/*.png; do
+            sips -s format jpeg -s formatOptions 60 -Z 900 "$f" --out /tmp/p.jpg > /dev/null
+            echo "PICTURE $(basename "$f" .png) $(base64 -i /tmp/p.jpg | tr -d '\n')"
+          done
