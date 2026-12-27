@@ -1180,12 +1180,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ayahCopied => 'تم نسخ الآية';
 
   @override
-  String get saveSuraAudio => 'حفظ صوت السورة';
-
-  @override
-  String get suraAudioSaved => 'حُفظ الصوت: يعمل دون إنترنت';
-
-  @override
   String get saveAudioFailed =>
       'تعذّر حفظ بعض الصوت. تحقق من الإنترنت وأعد المحاولة.';
 
@@ -1204,10 +1198,92 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranSource =>
-      'نص القرآن: مشروع تنزيل (tanzil.net) بالرسم العثماني دون تغيير. التلاوة: مشاري العفاسي (everyayah.com).';
+      'نص القرآن: مشروع تنزيل (tanzil.net) بالرسم العثماني دون تغيير.';
 
   @override
   String get readerOptions => 'خيارات القراءة';
+
+  @override
+  String get viewPages => 'المصحف';
+
+  @override
+  String get viewPagesHint =>
+      'صفحات مصحف المدينة سطرًا بسطر. المس الآية لقراءة تفسيرها. حجم الخط يخص العرضين الآخرين.';
+
+  @override
+  String get goToPage => 'الانتقال إلى صفحة';
+
+  @override
+  String get openPage => 'فتح';
+
+  @override
+  String get reciters => 'القرّاء';
+
+  @override
+  String get recitationNeedsInternet =>
+      'هذه الآية غير محفوظة بصوت هذا القارئ. اتصل بالإنترنت، أو احفظ السورة أولًا.';
+
+  @override
+  String saveThisSura(String name) {
+    return 'حفظ سورة $name';
+  }
+
+  @override
+  String get saveWholeQuran => 'حفظ القرآن كاملًا';
+
+  @override
+  String saveWholeQuranConfirm(String reciter, String size) {
+    return 'القرآن كاملًا بصوت $reciter يحتاج نحو $size. يُفضّل الاتصال عبر Wi-Fi. أبقِ رفيق مفتوحًا أثناء الحفظ، وإن توقف فسيكمل من حيث انتهى في المرة القادمة.';
+  }
+
+  @override
+  String get startSaving => 'حفظ';
+
+  @override
+  String get stopSaving => 'إيقاف';
+
+  @override
+  String savingAyat(int done, int total) {
+    return 'جارٍ الحفظ: $done من $total آية';
+  }
+
+  @override
+  String suraSaved(String name) {
+    return 'سورة $name محفوظة';
+  }
+
+  @override
+  String surasSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سورة محفوظة',
+      few: '$count سور محفوظة',
+      two: 'سورتان محفوظتان',
+      one: 'سورة واحدة محفوظة',
+      zero: 'يعمل عبر الإنترنت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wholeQuranSaved => 'القرآن كامل محفوظ';
+
+  @override
+  String get deleteAudio => 'حذف الصوت المحفوظ';
+
+  @override
+  String deleteAudioConfirm(String reciter) {
+    return 'هل تريد حذف تلاوة $reciter المحفوظة من هذا الهاتف؟';
+  }
+
+  @override
+  String get recitersNote =>
+      'التلاوات من everyayah.com. السورة المحفوظة تعمل دون إنترنت.';
+
+  @override
+  String get mushafSource =>
+      'الصفحات: مصحف المدينة، طبعة 1441هـ. النص والخط: DigitalKhatt.';
 
   @override
   String get viewContinuous => 'متصل';

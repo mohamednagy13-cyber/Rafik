@@ -14,6 +14,7 @@ import '../models/dua_card.dart';
 import '../models/guidance.dart';
 import '../models/hajj_step.dart';
 import '../models/quran.dart';
+import '../models/reciter.dart';
 import '../models/wasiyya_item.dart';
 import '../services/android_widget_reminder_service.dart';
 import '../services/audio_service.dart';
@@ -22,6 +23,7 @@ import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
 import '../services/ramadan.dart';
 import 'quran_library.dart';
+import 'recitations.dart';
 import 'quran_progress.dart';
 import 'tasbih_counter.dart';
 import '../theme/app_themes.dart';
@@ -34,6 +36,10 @@ class AppController extends ChangeNotifier {
 
   /// The reader's view, translation and saved ayat.
   final QuranLibrary quranLibrary = QuranLibrary();
+  late final Recitations recitations = Recitations(
+    _audioService.store,
+    keep: () => {for (final item in _collectAllQuranAudioItems()) item.key},
+  );
 
   /// Free tasbih, counted by the day.
   final TasbihCounter tasbih = TasbihCounter();
@@ -358,6 +364,7 @@ class AppController extends ChangeNotifier {
     await _loadPreferences();
     await quranProgress.load();
     await quranLibrary.load();
+    await recitations.load();
     await tasbih.load();
     quranProgress.addListener(_onQuranProgressChanged);
     _totalAudioCount = _collectAllQuranAudioItems().length;
@@ -399,6 +406,7 @@ class AppController extends ChangeNotifier {
     await _loadPreferences();
     await quranProgress.load();
     await quranLibrary.load();
+    await recitations.load();
     await tasbih.load();
     notifyListeners();
     unawaited(_syncNativeLanguage());
@@ -1778,54 +1786,43 @@ class AppController extends ChangeNotifier {
     await _playCard(card, forceAudio: true, allowAutoAdvance: false);
   }
 
-  // Quran reader: recitation ayah by ayah with the same Alafasy files.
+  // Quran reader: recitation ayah by ayah in the chosen reciter's voice.
   AyahRef? _quranAyah;
   AyahRef? get quranPlayingAyah => _quranAyah;
 
-  Future<void> playQuranFrom(int sura, int fromAya, int toAya) async {
+  /// Returns false when an ayah could not be played: not on this phone, and no
+  /// internet to fetch it.
+  Future<bool> playQuranFrom(int sura, int fromAya, int toAya) async {
     _stopMediaOnly();
     unawaited(AndroidWidgetReminderService.stopWidgetAutoplay());
     final session = _playbackSessionId;
+    final reciter = recitations.reciter;
+    var complete = true;
     _isPlaying = true;
     unawaited(_setWakelock(true));
     for (var aya = fromAya; aya <= toAya; aya++) {
-      if (session != _playbackSessionId) return;
+      if (session != _playbackSessionId) return true;
       _quranAyah = AyahRef(sura, aya);
       notifyListeners();
+      if (aya < toAya) _audioService.preloadAyah(sura, aya + 1, reciter);
       final played = await _audioService.playAyah(
         surah: sura,
         ayah: aya,
+        reciter: reciter,
         playbackSpeed: _playbackSpeed,
         isCancelled: () => session != _playbackSessionId,
       );
-      if (!played) break;
+      if (!played) {
+        complete = false;
+        break;
+      }
     }
-    if (session != _playbackSessionId) return;
+    if (session != _playbackSessionId) return true;
     _isPlaying = false;
     _quranAyah = null;
     unawaited(_setWakelock(_haramWakelockActive));
     notifyListeners();
-  }
-
-  /// Downloads every ayah of [sura] for listening without internet.
-  Future<void> saveSuraAudio(
-    int sura,
-    int ayahCount,
-    void Function(int done, int total) onProgress,
-  ) =>
-      _audioService.downloadBatch(
-        [
-          for (var a = 1; a <= ayahCount; a++)
-            AudioItem(key: '${sura}_$a', url: DuaAudioService.everyAyahUrl(sura, a)),
-        ],
-        onProgress: onProgress,
-      );
-
-  Future<bool> isSuraAudioSaved(int sura, int ayahCount) async {
-    for (var a = 1; a <= ayahCount; a++) {
-      if (!await _audioService.isCached('${sura}_$a')) return false;
-    }
-    return true;
+    return complete;
   }
 
   Future<void> playCurrent({bool forceAudio = false}) async {
@@ -2082,7 +2079,7 @@ class AppController extends ChangeNotifier {
             if (seen.add(key)) {
               items.add(AudioItem(
                 key: key,
-                url: DuaAudioService.everyAyahUrl(c.surahNum!, a),
+                url: Reciter.alafasy.url(c.surahNum!, a),
               ));
             }
           }
@@ -2161,6 +2158,7 @@ class AppController extends ChangeNotifier {
     unawaited(_audioService.dispose());
     quranProgress.dispose();
     quranLibrary.dispose();
+    recitations.dispose();
     tasbih.dispose();
     lapTracker.dispose();
     super.dispose();

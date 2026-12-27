@@ -37,6 +37,32 @@ class AudioCacheStore {
     }
   }
 
+  /// Size in bytes of each file directly in [folder] ('' or 'name/'), by key.
+  Future<Map<String, int>> sizes(String folder) async {
+    final out = <String, int>{};
+    try {
+      final dir = Directory('${(await _ensureDir()).path}/$folder');
+      if (!await dir.exists()) return out;
+      await for (final file in dir.list()) {
+        if (file is! File || !file.path.endsWith('.mp3')) continue;
+        final name = file.uri.pathSegments.last;
+        final size = await file.length();
+        if (size > 512) {
+          out['$folder${name.substring(0, name.length - 4)}'] = size;
+        }
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  Future<void> delete(Iterable<String> keys) async {
+    for (final key in keys) {
+      try {
+        await File('${(await _ensureDir()).path}/$key.mp3').delete();
+      } catch (_) {}
+    }
+  }
+
   Future<bool> cacheUrl(String key, String url) async {
     try {
       final dir = await _ensureDir();
@@ -48,10 +74,18 @@ class AudioCacheStore {
             const Duration(seconds: 20),
           );
       if (resp.statusCode == 200 && resp.bodyBytes.length > 512) {
-        await file.writeAsBytes(resp.bodyBytes, flush: true);
+        await file.parent.create(recursive: true);
+        // Renamed once whole, so an app closed halfway leaves no cut-off ayah
+        // that would count as saved.
+        final part = File('${file.path}.${_parts++}.part');
+        await part.writeAsBytes(resp.bodyBytes, flush: true);
+        await part.rename(file.path);
         return true;
       }
     } catch (_) {}
     return false;
   }
+
+  /// Two downloads of the same file must not write to the same place.
+  int _parts = 0;
 }

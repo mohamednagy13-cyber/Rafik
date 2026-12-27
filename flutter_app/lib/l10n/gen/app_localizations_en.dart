@@ -1190,12 +1190,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ayahCopied => 'Ayah copied';
 
   @override
-  String get saveSuraAudio => 'Save this surah\'s audio';
-
-  @override
-  String get suraAudioSaved => 'Audio saved: works without internet';
-
-  @override
   String get saveAudioFailed =>
       'Some audio could not be saved. Check the internet and try again.';
 
@@ -1214,10 +1208,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranSource =>
-      'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).';
+      'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged.';
 
   @override
   String get readerOptions => 'Reading options';
+
+  @override
+  String get viewPages => 'Mushaf';
+
+  @override
+  String get viewPagesHint =>
+      'The pages of the Madinah mushaf, line for line. Touch an ayah for its meaning. Text size applies to the other two views.';
+
+  @override
+  String get goToPage => 'Go to page';
+
+  @override
+  String get openPage => 'Open';
+
+  @override
+  String get reciters => 'Reciters';
+
+  @override
+  String get recitationNeedsInternet =>
+      'This ayah is not saved for this reciter. Connect to the internet, or save the surah first.';
+
+  @override
+  String saveThisSura(String name) {
+    return 'Save $name';
+  }
+
+  @override
+  String get saveWholeQuran => 'Save the whole Quran';
+
+  @override
+  String saveWholeQuranConfirm(String reciter, String size) {
+    return 'The whole Quran by $reciter takes about $size. Wi-Fi is best. Keep Rafik open while it saves; if it stops, it goes on from there next time.';
+  }
+
+  @override
+  String get startSaving => 'Save';
+
+  @override
+  String get stopSaving => 'Stop';
+
+  @override
+  String savingAyat(int done, int total) {
+    return 'Saving $done of $total ayat';
+  }
+
+  @override
+  String suraSaved(String name) {
+    return '$name is saved';
+  }
+
+  @override
+  String surasSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count surahs saved',
+      one: '1 surah saved',
+      zero: 'Plays over the internet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wholeQuranSaved => 'Whole Quran saved';
+
+  @override
+  String get deleteAudio => 'Delete saved audio';
+
+  @override
+  String deleteAudioConfirm(String reciter) {
+    return 'Delete the saved recitation of $reciter from this phone?';
+  }
+
+  @override
+  String get recitersNote =>
+      'Recitations: everyayah.com. A saved surah plays without internet.';
+
+  @override
+  String get mushafSource =>
+      'Pages: Madinah mushaf, 1441 AH print. Text and font: DigitalKhatt.';
 
   @override
   String get viewContinuous => 'Continuous';

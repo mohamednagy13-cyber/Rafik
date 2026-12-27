@@ -733,8 +733,6 @@
   "markStoppedHere": "I read up to here",
   "bookmarkHere": "Where you stopped",
   "ayahCopied": "Ayah copied",
-  "saveSuraAudio": "Save this surah's audio",
-  "suraAudioSaved": "Audio saved: works without internet",
   "saveAudioFailed": "Some audio could not be saved. Check the internet and try again.",
   "nextSura": "Next: {name}",
   "@nextSura": {
@@ -753,8 +751,75 @@
     }
   },
   "sajda": "Sajda",
-  "quranSource": "Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).",
+  "quranSource": "Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged.",
   "readerOptions": "Reading options",
+  "viewPages": "Mushaf",
+  "viewPagesHint": "The pages of the Madinah mushaf, line for line. Touch an ayah for its meaning. Text size applies to the other two views.",
+  "goToPage": "Go to page",
+  "openPage": "Open",
+  "reciters": "Reciters",
+  "recitationNeedsInternet": "This ayah is not saved for this reciter. Connect to the internet, or save the surah first.",
+  "saveThisSura": "Save {name}",
+  "@saveThisSura": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveWholeQuran": "Save the whole Quran",
+  "saveWholeQuranConfirm": "The whole Quran by {reciter} takes about {size}. Wi-Fi is best. Keep Rafik open while it saves; if it stops, it goes on from there next time.",
+  "@saveWholeQuranConfirm": {
+    "placeholders": {
+      "reciter": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "startSaving": "Save",
+  "stopSaving": "Stop",
+  "savingAyat": "Saving {done} of {total} ayat",
+  "@savingAyat": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "suraSaved": "{name} is saved",
+  "@suraSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "surasSaved": "{count, plural, =0{Plays over the internet} =1{1 surah saved} other{{count} surahs saved}}",
+  "@surasSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wholeQuranSaved": "Whole Quran saved",
+  "deleteAudio": "Delete saved audio",
+  "deleteAudioConfirm": "Delete the saved recitation of {reciter} from this phone?",
+  "@deleteAudioConfirm": {
+    "placeholders": {
+      "reciter": {
+        "type": "String"
+      }
+    }
+  },
+  "recitersNote": "Recitations: everyayah.com. A saved surah plays without internet.",
+  "mushafSource": "Pages: Madinah mushaf, 1441 AH print. Text and font: DigitalKhatt.",
   "viewContinuous": "Continuous",
   "viewByAyah": "Ayah by ayah",
   "meaning": "Meaning",

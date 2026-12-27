@@ -342,15 +342,15 @@ void main() {
       await library.load();
       expect(library.editionFor(AppLang.en), QuranEdition.saheeh);
       expect(library.editionFor(AppLang.ar), QuranEdition.muyassar);
-      expect(library.continuousFor(AppLang.ar), isTrue);
-      expect(library.continuousFor(AppLang.ur), isFalse);
+      expect(library.viewFor(AppLang.ar), QuranView.pages);
+      expect(library.viewFor(AppLang.ur), QuranView.ayat);
 
       await library.setEdition(QuranEdition.kemenag);
-      await library.setContinuous(true);
+      await library.setView(QuranView.continuous);
       final again = QuranLibrary();
       await again.load();
       expect(again.editionFor(AppLang.en), QuranEdition.kemenag);
-      expect(again.continuousFor(AppLang.en), isTrue);
+      expect(again.viewFor(AppLang.en), QuranView.continuous);
       await again.setEdition(null);
       expect(again.editionFor(AppLang.en), isNull);
     });
@@ -370,7 +370,7 @@ void main() {
         );
         final c = await startController(tester, {'umrah_app_lang': lang.code});
         // The same view in every language here; the continuous one is below.
-        await c.quranLibrary.setContinuous(false);
+        await c.quranLibrary.setView(QuranView.ayat);
         final t = lang.l10n;
         // The space left between the app's top bar and bottom navigation.
         await showScreen(

@@ -1176,12 +1176,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get ayahCopied => 'آیت کاپی ہو گئی';
 
   @override
-  String get saveSuraAudio => 'اس سورت کی آڈیو محفوظ کریں';
-
-  @override
-  String get suraAudioSaved => 'آڈیو محفوظ: انٹرنیٹ کے بغیر چلے گی';
-
-  @override
   String get saveAudioFailed =>
       'کچھ آڈیو محفوظ نہ ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔';
 
@@ -1200,10 +1194,90 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get quranSource =>
-      'قرآن کا متن: تنزیل پروجیکٹ (tanzil.net)، رسمِ عثمانی، بغیر تبدیلی۔ تلاوت: مشاری العفاسی (everyayah.com)۔';
+      'قرآن کا متن: تنزیل پروجیکٹ (tanzil.net)، رسمِ عثمانی، بغیر تبدیلی۔';
 
   @override
   String get readerOptions => 'پڑھنے کے اختیارات';
+
+  @override
+  String get viewPages => 'مصحف';
+
+  @override
+  String get viewPagesHint =>
+      'مدینہ مصحف کے صفحات، سطر بہ سطر۔ ترجمے کے لیے آیت کو چھوئیں۔ متن کا سائز باقی دو طریقوں کے لیے ہے۔';
+
+  @override
+  String get goToPage => 'صفحے پر جائیں';
+
+  @override
+  String get openPage => 'کھولیں';
+
+  @override
+  String get reciters => 'قراء';
+
+  @override
+  String get recitationNeedsInternet =>
+      'یہ آیت اس قاری کی آواز میں محفوظ نہیں۔ انٹرنیٹ سے جڑیں، یا پہلے سورت محفوظ کریں۔';
+
+  @override
+  String saveThisSura(String name) {
+    return 'سورۃ $name محفوظ کریں';
+  }
+
+  @override
+  String get saveWholeQuran => 'پورا قرآن محفوظ کریں';
+
+  @override
+  String saveWholeQuranConfirm(String reciter, String size) {
+    return '$reciter کی آواز میں پورا قرآن تقریباً $size لیتا ہے۔ Wi-Fi بہتر ہے۔ محفوظ ہونے تک رفیق کھلا رکھیں؛ رک جائے تو اگلی بار وہیں سے جاری ہوگا۔';
+  }
+
+  @override
+  String get startSaving => 'محفوظ کریں';
+
+  @override
+  String get stopSaving => 'روکیں';
+
+  @override
+  String savingAyat(int done, int total) {
+    return 'محفوظ ہو رہا ہے: $total میں سے $done آیات';
+  }
+
+  @override
+  String suraSaved(String name) {
+    return 'سورۃ $name محفوظ ہے';
+  }
+
+  @override
+  String surasSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سورتیں محفوظ',
+      one: '1 سورت محفوظ',
+      zero: 'انٹرنیٹ سے چلتا ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wholeQuranSaved => 'پورا قرآن محفوظ ہے';
+
+  @override
+  String get deleteAudio => 'محفوظ آڈیو حذف کریں';
+
+  @override
+  String deleteAudioConfirm(String reciter) {
+    return 'کیا $reciter کی محفوظ تلاوت اس فون سے حذف کر دیں؟';
+  }
+
+  @override
+  String get recitersNote =>
+      'تلاوتیں: everyayah.com۔ محفوظ سورت انٹرنیٹ کے بغیر چلتی ہے۔';
+
+  @override
+  String get mushafSource =>
+      'صفحات: مدینہ مصحف، طباعت 1441ھ۔ متن اور خط: DigitalKhatt۔';
 
   @override
   String get viewContinuous => 'مسلسل';

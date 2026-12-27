@@ -1185,12 +1185,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get ayahCopied => 'Ayat disalin';
 
   @override
-  String get saveSuraAudio => 'Simpan audio surah ini';
-
-  @override
-  String get suraAudioSaved => 'Audio tersimpan: bisa tanpa internet';
-
-  @override
   String get saveAudioFailed =>
       'Sebagian audio gagal disimpan. Periksa internet lalu coba lagi.';
 
@@ -1209,10 +1203,89 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get quranSource =>
-      'Teks Al-Quran: Tanzil Project (tanzil.net), rasm Utsmani, tanpa perubahan. Tilawah: Mishary Alafasy (everyayah.com).';
+      'Teks Al-Quran: Tanzil Project (tanzil.net), rasm Utsmani, tanpa perubahan.';
 
   @override
   String get readerOptions => 'Opsi bacaan';
+
+  @override
+  String get viewPages => 'Mushaf';
+
+  @override
+  String get viewPagesHint =>
+      'Halaman mushaf Madinah, baris demi baris. Sentuh ayat untuk membaca artinya. Ukuran teks berlaku untuk dua tampilan lainnya.';
+
+  @override
+  String get goToPage => 'Buka halaman';
+
+  @override
+  String get openPage => 'Buka';
+
+  @override
+  String get reciters => 'Qari';
+
+  @override
+  String get recitationNeedsInternet =>
+      'Ayat ini belum tersimpan untuk qari ini. Sambungkan internet, atau simpan surahnya dulu.';
+
+  @override
+  String saveThisSura(String name) {
+    return 'Simpan $name';
+  }
+
+  @override
+  String get saveWholeQuran => 'Simpan seluruh Al-Quran';
+
+  @override
+  String saveWholeQuranConfirm(String reciter, String size) {
+    return 'Seluruh Al-Quran oleh $reciter memerlukan sekitar $size. Sebaiknya pakai Wi-Fi. Biarkan Rafik terbuka selama menyimpan; jika terhenti, nanti dilanjutkan dari situ.';
+  }
+
+  @override
+  String get startSaving => 'Simpan';
+
+  @override
+  String get stopSaving => 'Hentikan';
+
+  @override
+  String savingAyat(int done, int total) {
+    return 'Menyimpan $done dari $total ayat';
+  }
+
+  @override
+  String suraSaved(String name) {
+    return '$name tersimpan';
+  }
+
+  @override
+  String surasSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count surah tersimpan',
+      zero: 'Diputar lewat internet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wholeQuranSaved => 'Seluruh Al-Quran tersimpan';
+
+  @override
+  String get deleteAudio => 'Hapus audio tersimpan';
+
+  @override
+  String deleteAudioConfirm(String reciter) {
+    return 'Hapus tilawah $reciter yang tersimpan dari ponsel ini?';
+  }
+
+  @override
+  String get recitersNote =>
+      'Tilawah: everyayah.com. Surah yang tersimpan diputar tanpa internet.';
+
+  @override
+  String get mushafSource =>
+      'Halaman: mushaf Madinah, cetakan 1441 H. Teks dan font: DigitalKhatt.';
 
   @override
   String get viewContinuous => 'Bersambung';

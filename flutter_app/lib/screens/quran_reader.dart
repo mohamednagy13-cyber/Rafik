@@ -1,28 +1,27 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
+import '../models/mushaf.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
 import '../state/app_controller.dart';
+import '../state/quran_library.dart';
 import '../theme/app_themes.dart';
 import '../widgets/ayah_sheet.dart';
 import '../widgets/completion_sheet.dart';
 import '../widgets/edition_builder.dart';
+import '../widgets/mushaf_page.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/reader_options_sheet.dart';
+import '../widgets/reciters_sheet.dart';
 
-const _arabicDigits = '٠١٢٣٤٥٦٧٨٩';
-
-String _arabicNumber(int n) =>
-    '$n'.split('').map((d) => _arabicDigits[int.parse(d)]).join();
-
-/// One sura, opened at [startAya], with recitation and the reading bookmark.
+/// The Quran, opened at [sura] and [startAya], with recitation and the reading
+/// bookmark: one sura at a time, or the pages of the mushaf.
 class QuranReader extends StatefulWidget {
   final AppController controller;
   final Quran quran;
@@ -44,8 +43,10 @@ class QuranReader extends StatefulWidget {
 class _QuranReaderState extends State<QuranReader> {
   late int _sura = widget.sura;
   late int _startAya = widget.startAya;
-  bool? _audioSaved;
-  double? _saving;
+  Mushaf? _mushaf = Mushaf.ready;
+  late int _page = _quran.pageOf(_quran.index(_sura, _startAya));
+  PageController? _pager;
+  AyahRef? _heard;
 
   AppController get _c => widget.controller;
   Quran get _quran => widget.quran;
@@ -54,11 +55,18 @@ class _QuranReaderState extends State<QuranReader> {
   @override
   void initState() {
     super.initState();
-    _checkAudio();
+    _c.addListener(_follow);
+    if (_mushaf == null) {
+      Mushaf.load(_quran).then((mushaf) {
+        if (mounted) setState(() => _mushaf = mushaf);
+      });
+    }
   }
 
   @override
   void dispose() {
+    _c.removeListener(_follow);
+    _pager?.dispose();
     // Recitation belongs to this screen; stop it after the frame, not while
     // the tree is being taken down.
     if (_c.quranPlayingAyah != null) {
@@ -67,28 +75,35 @@ class _QuranReaderState extends State<QuranReader> {
     super.dispose();
   }
 
-  Future<void> _checkAudio() async {
-    if (kIsWeb) return;
-    final saved = await _c.isSuraAudioSaved(_sura, _info.ayahCount);
-    if (mounted) setState(() => _audioSaved = saved);
+  /// Turns the page with the recitation, unless the reader has left the page
+  /// being recited.
+  void _follow() {
+    final before = _heard;
+    final now = _heard = _c.quranPlayingAyah;
+    final pager = _pager;
+    if (before == null || now == null || now == before) return;
+    if (pager == null || !pager.hasClients) return;
+    final from = _quran.pageOf(_quran.index(before.sura, before.aya));
+    final to = _quran.pageOf(_quran.index(now.sura, now.aya));
+    if (from == to || from != _page) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      pager.jumpToPage(to - 1);
+    } else {
+      pager.animateToPage(
+        to - 1,
+        duration: const Duration(milliseconds: 420),
+        curve: Curves.easeInOut,
+      );
+    }
   }
 
-  Future<void> _saveAudio() async {
-    final l10n = context.l10n;
+  Future<void> _play(int sura, int aya) async {
     final messenger = ScaffoldMessenger.of(context);
-    setState(() => _saving = 0);
-    await _c.saveSuraAudio(_sura, _info.ayahCount, (done, total) {
-      if (mounted) setState(() => _saving = done / total);
-    });
-    final saved = await _c.isSuraAudioSaved(_sura, _info.ayahCount);
-    if (!mounted) return;
-    setState(() {
-      _saving = null;
-      _audioSaved = saved;
-    });
-    messenger.showSnackBar(SnackBar(
-      content: Text(saved ? l10n.suraAudioSaved : l10n.saveAudioFailed),
-    ));
+    final failed = context.l10n.recitationNeedsInternet;
+    final ok = await _c.playQuranFrom(sura, aya, _quran.sura(sura).ayahCount);
+    if (!ok && mounted) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+    }
   }
 
   void _goTo(int sura) {
@@ -96,15 +111,31 @@ class _QuranReaderState extends State<QuranReader> {
     setState(() {
       _sura = sura;
       _startAya = 1;
-      _audioSaved = null;
     });
-    _checkAudio();
   }
 
-  Future<void> _markRead(int aya) async {
+  /// A new page is in view: what the title names and Play starts from.
+  void _turned(int page) {
+    final first = _quran.ref(_quran.pageStart(page));
+    setState(() {
+      _page = page;
+      _sura = first.sura;
+      _startAya = first.aya;
+    });
+  }
+
+  Future<void> _askPage() async {
+    final page = await showDialog<int>(
+      context: context,
+      builder: (_) => _PageDialog(page: _page),
+    );
+    if (page != null) _pager?.jumpToPage(page - 1);
+  }
+
+  Future<void> _markRead(AyahRef ayah) async {
     final progress = _c.quranProgress;
     final days = progress.khatma?.days;
-    final finished = await progress.setBookmark(_quran.index(_sura, aya));
+    final finished = await progress.setBookmark(_quran.index(ayah.sura, ayah.aya));
     if (!mounted) return;
     HapticFeedback.mediumImpact();
     if (!finished) return;
@@ -126,13 +157,15 @@ class _QuranReaderState extends State<QuranReader> {
     );
   }
 
-  void _openAyah(int aya) => showAyahSheet(
+  void _openAyah(int aya) => _open(AyahRef(_sura, aya));
+
+  void _open(AyahRef ayah) => showAyahSheet(
         context,
         controller: _c,
         quran: _quran,
-        ref: AyahRef(_sura, aya),
-        onPlay: () => _c.playQuranFrom(_sura, aya, _info.ayahCount),
-        onMarkRead: () => _markRead(aya),
+        ref: ayah,
+        onPlay: () => _play(ayah.sura, ayah.aya),
+        onMarkRead: () => _markRead(ayah),
       );
 
   @override
@@ -157,7 +190,7 @@ class _QuranReaderState extends State<QuranReader> {
           ListenableBuilder(
             listenable: _c,
             builder: (context, _) {
-              final playing = _c.quranPlayingAyah?.sura == _sura;
+              final playing = _c.quranPlayingAyah != null;
               return IconButton(
                 tooltip: playing ? l10n.stopAudio : l10n.playFromHere,
                 icon: Icon(
@@ -166,38 +199,11 @@ class _QuranReaderState extends State<QuranReader> {
                 ),
                 onPressed: () => playing
                     ? _c.stopAllPlayback()
-                    : _c.playQuranFrom(_sura, _startAya, info.ayahCount),
+                    : _play(_sura, _startAya),
               );
             },
           ),
-          if (!kIsWeb)
-            _saving != null
-                ? Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        value: _saving,
-                        strokeWidth: 2.5,
-                        color: tokens.onHeader,
-                      ),
-                    ),
-                  )
-                : IconButton(
-                    tooltip: _audioSaved == true
-                        ? l10n.suraAudioSaved
-                        : l10n.saveSuraAudio,
-                    icon: Icon(
-                      _audioSaved == true
-                          ? Icons.download_done_rounded
-                          : Icons.download_rounded,
-                      color: _audioSaved == true
-                          ? tokens.onHeaderMuted
-                          : tokens.onHeader,
-                    ),
-                    onPressed: _audioSaved == true ? null : _saveAudio,
-                  ),
+          _ReciterButton(controller: _c, quran: _quran, sura: () => _sura),
           IconButton(
             tooltip: l10n.readerOptions,
             icon: const Icon(Icons.text_fields_rounded),
@@ -210,12 +216,49 @@ class _QuranReaderState extends State<QuranReader> {
       ),
       body: ListenableBuilder(
         listenable: Listenable.merge([_c, _c.quranProgress, _c.quranLibrary]),
-        builder: (context, _) => EditionBuilder(
-          edition: _c.quranLibrary.editionFor(lang),
-          builder: (context, meaning, failed) =>
-              _c.quranLibrary.continuousFor(lang)
-                  ? _pages(meaning)
-                  : _ayat(meaning, failed),
+        builder: (context, _) {
+          final view = _c.quranLibrary.viewFor(lang);
+          if (view == QuranView.pages) return _mushafPages();
+          return EditionBuilder(
+            edition: _c.quranLibrary.editionFor(lang),
+            builder: (context, meaning, failed) => view == QuranView.continuous
+                ? _pages(meaning)
+                : _ayat(meaning, failed),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _mushafPages() {
+    final mushaf = _mushaf;
+    if (mushaf == null) return const SizedBox.expand();
+    var pager = _pager;
+    // Not attached: coming back from another view, which may be elsewhere now.
+    if (pager == null || !pager.hasClients) {
+      pager?.dispose();
+      _page = _quran.pageOf(_quran.index(_sura, _startAya));
+      pager = _pager = PageController(initialPage: _page - 1);
+    }
+    final marks = MushafMarks(
+      playing: _c.quranPlayingAyah,
+      bookmark: _c.quranProgress.bookmark,
+      saved: _c.quranLibrary.saved,
+    );
+    // A mushaf opens from the right in every language.
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: PageView.builder(
+        controller: pager,
+        itemCount: Quran.pageTotal,
+        onPageChanged: (i) => _turned(i + 1),
+        itemBuilder: (_, i) => MushafPage(
+          key: ValueKey('page-${i + 1}'),
+          mushaf: mushaf,
+          number: i + 1,
+          marks: marks,
+          onTapAyah: _open,
+          onTapNumber: _askPage,
         ),
       ),
     );
@@ -323,6 +366,113 @@ class _QuranReaderState extends State<QuranReader> {
   }
 }
 
+/// Opens the reciters, and shows the progress of a save.
+class _ReciterButton extends StatelessWidget {
+  final AppController controller;
+  final Quran quran;
+  final int Function() sura;
+
+  const _ReciterButton({
+    required this.controller,
+    required this.quran,
+    required this.sura,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final recitations = controller.recitations;
+    return ListenableBuilder(
+      listenable: recitations,
+      builder: (context, _) => IconButton(
+        tooltip: context.l10n.reciters,
+        icon: Stack(
+          alignment: Alignment.center,
+          children: [
+            const Icon(Icons.headphones_rounded),
+            if (recitations.saving != null)
+              SizedBox(
+                width: 32,
+                height: 32,
+                child: CircularProgressIndicator(
+                  value: recitations.total == 0
+                      ? 0
+                      : recitations.done / recitations.total,
+                  strokeWidth: 2.5,
+                  color: tokens.onHeader,
+                ),
+              ),
+          ],
+        ),
+        onPressed: () => showPilgrimSheet(
+          context,
+          RecitersSheet(controller: controller, quran: quran, sura: sura()),
+        ),
+      ),
+    );
+  }
+}
+
+/// Asks for a page of the mushaf, 1 to 604.
+class _PageDialog extends StatefulWidget {
+  final int page;
+
+  const _PageDialog({required this.page});
+
+  @override
+  State<_PageDialog> createState() => _PageDialogState();
+}
+
+class _PageDialogState extends State<_PageDialog> {
+  late final _text = TextEditingController(text: '${widget.page}')
+    ..selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: '${widget.page}'.length,
+    );
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  int? get _page {
+    final n = int.tryParse(Quran.westernDigits(_text.text.trim()));
+    return n != null && n >= 1 && n <= Quran.pageTotal ? n : null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.goToPage),
+      content: TextField(
+        controller: _text,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(
+          helperText: '1 – ${Quran.pageTotal}',
+        ),
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (_) {
+          if (_page case final page?) Navigator.pop(context, page);
+        },
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed:
+              _page == null ? null : () => Navigator.pop(context, _page),
+          child: Text(l10n.openPage),
+        ),
+      ],
+    );
+  }
+}
+
 class _SuraHeader extends StatelessWidget {
   final Quran quran;
   final int sura;
@@ -388,7 +538,7 @@ class _SuraHeader extends StatelessWidget {
 
 /// The end-of-ayah sign with the number in Arabic digits, after a no-break
 /// space so it never sits alone on a line.
-String _ayahSign(int aya) => '\u00A0۝${_arabicNumber(aya)}';
+String _ayahSign(int aya) => '\u00A0۝${arabicNumber(aya)}';
 
 /// A run of ayat as continuous text, up to where the mushaf turns the page.
 class _PageRun extends StatefulWidget {
@@ -545,7 +695,7 @@ class _PageTurn extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(
-                context.appLang.isRtl ? _arabicNumber(page) : '$page',
+                context.appLang.isRtl ? arabicNumber(page) : '$page',
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
