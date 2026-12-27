@@ -20,8 +20,7 @@ prayer, should be one glance or one tap away on the wrist.
 Apple Watch waits for the iPhone app and an Apple developer account.
 
 The screens are plain Android views and two drawn rings rather than Compose: the design is
-mostly drawing, and it could be compiled and looked at where Google's Maven repository
-cannot be reached.
+mostly drawing, and it could be looked at without a watch or an emulator.
 
 ## Decisions
 
@@ -49,7 +48,7 @@ cannot be reached.
 
 ## Open
 
-- A build with the real Android tools, and a real watch (list in `wear_app/README.md`).
+- A real watch: neither the app nor the link to the phone has run on one (list in `wear_app/README.md`).
 - Play's Data safety form: the prayer city now goes to the user's own watch through Google
   Play services. Check the form's wording before release.
 - A native Urdu and Indonesian reader for the new texts.

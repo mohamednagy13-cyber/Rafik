@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.wear.ambient.AmbientLifecycleObserver
 import com.umrahduas.umrah_duas.R
 
@@ -17,11 +16,6 @@ class CounterActivity : WatchActivity(), AmbientLifecycleObserver.AmbientLifecyc
     private lateinit var store: LapStore
     private lateinit var rite: Rite
     private var laps = Laps()
-
-    private val askToNotify =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-            OngoingLaps.update(this, rite, laps)
-        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.WatchTheme)
@@ -36,8 +30,14 @@ class CounterActivity : WatchActivity(), AmbientLifecycleObserver.AmbientLifecyc
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
         ) {
-            askToNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // The count may have gone on, or grown old, while this screen was away.
+        open(rite)
     }
 
     override fun onNewIntent(intent: Intent) {
