@@ -12,6 +12,10 @@ class AudioCacheStore {
     return _warmedKeys.length;
   }
 
+  Future<Map<String, int>> sizes(String folder) async => const {};
+
+  Future<void> delete(Iterable<String> keys) async {}
+
   Future<bool> cacheUrl(String key, String url) async {
     try {
       final resp = await http.get(Uri.parse(url)).timeout(

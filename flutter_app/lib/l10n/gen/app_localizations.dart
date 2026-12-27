@@ -80,7 +80,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,7 +89,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2011,18 +2014,6 @@ abstract class AppLocalizations {
   /// **'Ayah copied'**
   String get ayahCopied;
 
-  /// No description provided for @saveSuraAudio.
-  ///
-  /// In en, this message translates to:
-  /// **'Save this surah\'s audio'**
-  String get saveSuraAudio;
-
-  /// No description provided for @suraAudioSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio saved: works without internet'**
-  String get suraAudioSaved;
-
   /// No description provided for @saveAudioFailed.
   ///
   /// In en, this message translates to:
@@ -2050,7 +2041,7 @@ abstract class AppLocalizations {
   /// No description provided for @quranSource.
   ///
   /// In en, this message translates to:
-  /// **'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged. Recitation: Mishary Alafasy (everyayah.com).'**
+  /// **'Quran text: Tanzil Project (tanzil.net), Uthmani script, unchanged.'**
   String get quranSource;
 
   /// No description provided for @readerOptions.
@@ -2058,6 +2049,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reading options'**
   String get readerOptions;
+
+  /// No description provided for @viewPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf'**
+  String get viewPages;
+
+  /// No description provided for @viewPagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The pages of the Madinah mushaf, line for line. Touch an ayah for its meaning. Text size applies to the other two views.'**
+  String get viewPagesHint;
+
+  /// No description provided for @goToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page'**
+  String get goToPage;
+
+  /// No description provided for @openPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openPage;
+
+  /// No description provided for @reciters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciters'**
+  String get reciters;
+
+  /// No description provided for @recitationNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'This ayah is not saved for this reciter. Connect to the internet, or save the surah first.'**
+  String get recitationNeedsInternet;
+
+  /// No description provided for @saveThisSura.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {name}'**
+  String saveThisSura(String name);
+
+  /// No description provided for @saveWholeQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the whole Quran'**
+  String get saveWholeQuran;
+
+  /// No description provided for @saveWholeQuranConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole Quran by {reciter} takes about {size}. Wi-Fi is best. Keep Rafik open while it saves; if it stops, it goes on from there next time.'**
+  String saveWholeQuranConfirm(String reciter, String size);
+
+  /// No description provided for @startSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get startSaving;
+
+  /// No description provided for @stopSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopSaving;
+
+  /// No description provided for @savingAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving {done} of {total} ayat'**
+  String savingAyat(int done, int total);
+
+  /// No description provided for @suraSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is saved'**
+  String suraSaved(String name);
+
+  /// No description provided for @surasSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Plays over the internet} =1{1 surah saved} other{{count} surahs saved}}'**
+  String surasSaved(int count);
+
+  /// No description provided for @wholeQuranSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran saved'**
+  String get wholeQuranSaved;
+
+  /// No description provided for @deleteAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved audio'**
+  String get deleteAudio;
+
+  /// No description provided for @deleteAudioConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the saved recitation of {reciter} from this phone?'**
+  String deleteAudioConfirm(String reciter);
+
+  /// No description provided for @recitersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitations: everyayah.com. A saved surah plays without internet.'**
+  String get recitersNote;
+
+  /// No description provided for @mushafSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages: Madinah mushaf, 1441 AH print. Text and font: DigitalKhatt.'**
+  String get mushafSource;
 
   /// No description provided for @viewContinuous.
   ///

@@ -92,9 +92,11 @@
 ## Quran & Ramadan
 
 1. **Quran tab:** the only filled card is "Continue reading", which shows the next ayah's own opening words. Below it one khatma line, search (sura names, Arabic words, or the meaning), then Surahs / Juz / Saved.
-2. **Reader:** two views. Arabic opens as continuous text broken at the 604 Madinah pages; the other languages open ayah by ayah with the meaning. Touching anywhere in the text opens the nearest ayah's sheet: meaning and notes, play, save, share as image, copy, "I read up to here".
-3. **Text is never altered.** The Quran is Tanzil's; meanings and tafsir are QuranEnc.com's (`flutter_app/tool/import_quranenc.py`). Always show the publisher and version, and keep the footnote numbers in the text.
-4. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
+2. **Reader:** three views. Arabic opens as mushaf pages; the other languages open ayah by ayah with the meaning; the third is continuous text at a size the reader chooses. Touching anywhere in the text opens the nearest ayah's sheet: meaning and notes, play, save, share as image, copy, "I read up to here".
+3. **Mushaf pages:** the 604 pages of the 1441H Madinah print, line for line, in the DigitalKhatt New Madina font. Pages turn right to left in every language. The width sets the letter size and every line fills it: wider or narrower letter forms first, then the gaps between words. No boxes, buttons or meanings on the page; saved ayat and the bookmark are a disc behind the ayah sign (emerald and gold), the ayah being recited is a tint. Source: `flutter_app/tool/import_mushaf.py`.
+4. **Reciters:** one list behind the headphones button; choosing one and saving a surah or the whole Quran happen there. Add a reciter only when permission to use the recordings is on record (`flutter_app/lib/models/reciter.dart`).
+5. **Text is never altered.** The ayah-by-ayah text is Tanzil's, the mushaf pages' is DigitalKhatt's; meanings and tafsir are QuranEnc.com's (`flutter_app/tool/import_quranenc.py`). Always show the publisher and version, and keep the footnote numbers in the text.
+6. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
 
 ## App Icon
 

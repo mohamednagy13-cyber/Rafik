@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../models/quran_edition.dart';
 import '../state/app_controller.dart';
+import '../state/quran_library.dart';
 import '../theme/app_themes.dart';
 import 'pilgrim_sheet.dart';
 
@@ -59,16 +60,56 @@ class ReaderOptionsSheet extends StatelessWidget {
           title: l10n.readerOptions,
           icon: Icons.menu_book_rounded,
           children: [
-            SegmentedButton<bool>(
+            SegmentedButton<QuranView>(
               segments: [
-                ButtonSegment(value: true, label: Text(l10n.viewContinuous)),
-                ButtonSegment(value: false, label: Text(l10n.viewByAyah)),
+                for (final (view, name) in [
+                  (QuranView.pages, l10n.viewPages),
+                  (QuranView.continuous, l10n.viewContinuous),
+                  (QuranView.ayat, l10n.viewByAyah),
+                ])
+                  ButtonSegment(
+                    value: view,
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(name, maxLines: 1),
+                    ),
+                  ),
               ],
-              selected: {library.continuousFor(lang)},
+              selected: {library.viewFor(lang)},
               showSelectedIcon: false,
               style: segmentStyle(tokens),
-              onSelectionChanged: (s) => library.setContinuous(s.first),
+              onSelectionChanged: (s) => library.setView(s.first),
             ),
+            if (library.viewFor(lang) == QuranView.pages)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.viewPagesHint,
+                      style:
+                          TextStyle(fontSize: 13, color: tokens.textSecondary),
+                    ),
+                    InkWell(
+                      onTap: () => showLicensePage(context: context),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            l10n.mushafSource,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: tokens.emerald,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             heading(l10n.textSize),
             Row(
               children: [

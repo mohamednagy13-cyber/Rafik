@@ -46,6 +46,7 @@ flutter:
     - assets/data/guidance.json
     - assets/data/quran/
     - assets/data/quran/editions/
+    - assets/licenses/
     - assets/audio/azan/
     - assets/images/logo.png
     - assets/images/icon-512.png
@@ -56,6 +57,9 @@ flutter:
         - asset: assets/fonts/Amiri-Regular.ttf
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
+    - family: NewMadina
+      fonts:
+        - asset: assets/fonts/DigitalKhattNewMadina.ttf
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/NotoSansArabic-Regular.ttf

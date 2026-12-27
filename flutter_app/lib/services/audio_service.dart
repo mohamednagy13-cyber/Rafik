@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import '../models/reciter.dart';
 import 'audio_backend.dart';
 import 'audio_cache.dart';
 
@@ -15,11 +16,8 @@ class DuaAudioService {
   final PlatformAudioBackend _backend = PlatformAudioBackend();
   final AudioCacheStore _cacheStore = AudioCacheStore();
 
-  static String everyAyahUrl(int surah, int ayah) {
-    final s = surah.toString().padLeft(3, '0');
-    final a = ayah.toString().padLeft(3, '0');
-    return 'https://everyayah.com/data/Alafasy_128kbps/$s$a.mp3';
-  }
+  /// The audio kept on this phone.
+  AudioCacheStore get store => _cacheStore;
 
   static String duaAudioUrl(String audioId) {
     if (kIsWeb) {
@@ -38,12 +36,16 @@ class DuaAudioService {
     }
   }
 
-  void preloadAyah(int surah, int ayah) {
-    final url = everyAyahUrl(surah, ayah);
+  void preloadAyah(
+    int surah,
+    int ayah, [
+    Reciter reciter = Reciter.alafasy,
+  ]) {
+    final url = reciter.url(surah, ayah);
     if (kIsWeb) {
       _backend.preloadUrl(url);
     } else {
-      unawaited(_cacheStore.cacheUrl('${surah}_$ayah', url));
+      unawaited(_cacheStore.cacheUrl(reciter.key(surah, ayah), url));
     }
   }
 
@@ -97,12 +99,13 @@ class DuaAudioService {
   Future<bool> playAyah({
     required int surah,
     required int ayah,
+    Reciter reciter = Reciter.alafasy,
     double playbackSpeed = 1.0,
     required bool Function() isCancelled,
   }) async {
     if (isCancelled()) return false;
-    final key = '${surah}_$ayah';
-    final url = everyAyahUrl(surah, ayah);
+    final key = reciter.key(surah, ayah);
+    final url = reciter.url(surah, ayah);
     final localPath = kIsWeb ? null : await _cacheStore.getLocalAudioPath(key);
 
     if (localPath == null && !kIsWeb) {
