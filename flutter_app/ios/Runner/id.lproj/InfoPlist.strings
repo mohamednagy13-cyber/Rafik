@@ -1,0 +1,3 @@
+"NSLocationWhenInUseUsageDescription" = "Digunakan secara offline di perangkat Anda untuk menghitung waktu salat dan arah kiblat yang akurat, serta memandu Anda kembali ke tempat yang Anda simpan. Lokasi Anda tidak pernah keluar dari perangkat.";
+"NSMotionUsageDescription" = "Digunakan di perangkat Anda untuk mengarahkan kompas kiblat.";
+"NSPhotoLibraryAddUsageDescription" = "Digunakan hanya saat Anda memilih menyimpan gambar doa atau ayat ke foto Anda.";

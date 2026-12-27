@@ -80,7 +80,29 @@ class _HomeScreenState extends State<HomeScreen> {
         _openFromOutside(HomeTab.guide);
       case 'qibla':
         _openFromOutside(HomeTab.prayer);
+      case 'azan':
+        _openFromOutside(HomeTab.prayer);
+        _playAzan();
     }
+  }
+
+  /// The full azan, after a tap on its alert on iPhone, with a way to stop it.
+  Future<void> _playAzan() async {
+    final c = widget.controller;
+    final messenger = ScaffoldMessenger.of(context);
+    if (c.previewingMuadhin != null) return;
+    final bar = messenger.showSnackBar(
+      SnackBar(
+        content: Text(c.muadhin.label(context.l10n)),
+        duration: const Duration(minutes: 5),
+        action: SnackBarAction(
+          label: context.l10n.stopAzan,
+          onPressed: () => c.stopAllPlayback(silentStatus: true),
+        ),
+      ),
+    );
+    await c.toggleAzanPreview(c.muadhin);
+    bar.close();
   }
 
   /// Shows [tab] itself, closing a screen or sheet that would cover it.

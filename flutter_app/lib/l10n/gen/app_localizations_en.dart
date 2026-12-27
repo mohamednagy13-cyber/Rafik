@@ -450,8 +450,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoSystem => 'Auto System';
 
   @override
-  String get adhkarRemindersAndroidWidget =>
-      'Adhkar Reminders & Android Widget';
+  String get adhkarRemindersAndroidWidget => 'Adhkar Reminders & Widget';
 
   @override
   String get n100OfflineOnDeviceReminders =>
@@ -1507,6 +1506,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get azanTestStarted =>
       'Playing Azan test… tap Stop in the notification to silence.';
+
+  @override
+  String get azanTestStartedIphone =>
+      'The azan alert comes in 5 seconds. Lock your phone to try it as it will be.';
+
+  @override
+  String get azanIphoneNote =>
+      'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.';
 
   @override
   String get khatmaDailyReminder => 'Daily Khatma Reminder';

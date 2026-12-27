@@ -447,7 +447,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get autoSystem => 'Ikuti Sistem';
 
   @override
-  String get adhkarRemindersAndroidWidget => 'Pengingat Zikir & Widget Android';
+  String get adhkarRemindersAndroidWidget => 'Pengingat Zikir & Widget';
 
   @override
   String get n100OfflineOnDeviceReminders =>
@@ -1494,6 +1494,14 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get azanTestStarted =>
       'Memutar uji Azan… ketuk Berhenti di notifikasi untuk mematikan.';
+
+  @override
+  String get azanTestStartedIphone =>
+      'Pengingat azan muncul dalam 5 detik. Kunci ponsel Anda untuk mencobanya seperti sebenarnya.';
+
+  @override
+  String get azanIphoneNote =>
+      'Di iPhone, pengingat memutar awal azan karena Apple membatasi suara pengingat hingga 30 detik. Ketuk pengingat untuk mendengar azan lengkap. Buka Rafik setiap beberapa hari agar pengingat terus berjalan.';
 
   @override
   String get khatmaDailyReminder => 'Pengingat Khatam Harian';

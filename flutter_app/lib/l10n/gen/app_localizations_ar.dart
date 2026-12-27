@@ -1508,6 +1508,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'جاري تجربة الأذان… اضغط إيقاف من الإشعار للإسكات.';
 
   @override
+  String get azanTestStartedIphone =>
+      'يصل تنبيه الأذان بعد 5 ثوانٍ. اقفل الشاشة لتجربته كما سيكون.';
+
+  @override
+  String get azanIphoneNote =>
+      'على الآيفون يُسمَع أول الأذان مع التنبيه، لأن آبل تحدد صوت التنبيهات بـ30 ثانية. اضغط على التنبيه لسماع الأذان كاملًا، وافتح رفيق كل بضعة أيام لتستمر التنبيهات.';
+
+  @override
   String get khatmaDailyReminder => 'تذكير يومي بورد الختمة';
 
   @override

@@ -48,4 +48,23 @@ void main() {
     expect(find.byType(Scaffold), findsWidgets);
     expect(find.text(AppLang.en.l10n.forRightNow), findsOneWidget);
   });
+
+  testWidgets('the clock is dark on the language choice, light on the header',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.padding = const FakeViewPadding(top: 90);
+    addTearDown(tester.view.reset);
+    await start(tester);
+    expect(
+      SystemChrome.latestStyle?.statusBarIconBrightness,
+      Brightness.dark,
+    );
+    await tester.tap(find.text(AppLang.en.nativeName));
+    await tester.pumpAndSettle();
+    expect(
+      SystemChrome.latestStyle?.statusBarIconBrightness,
+      Brightness.light,
+    );
+    expect(SystemChrome.latestStyle?.statusBarBrightness, Brightness.dark);
+  });
 }
