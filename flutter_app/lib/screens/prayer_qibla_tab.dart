@@ -12,6 +12,8 @@ import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../widgets/mosque_scene.dart';
 import '../widgets/pilgrim_sheet.dart';
+import 'hijri_calendar_screen.dart';
+import 'prayer_tracker_screen.dart';
 import 'ramadan_screen.dart';
 
 class PrayerQiblaTab extends StatefulWidget {
@@ -418,6 +420,34 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
             builder: (_) => RamadanScreen(controller: c),
           )),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: _TimesAction(
+                icon: Icons.task_alt_rounded,
+                label: context.l10n.trackerTitle,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PrayerTrackerScreen(controller: c),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _TimesAction(
+                icon: Icons.nightlight_outlined,
+                label: context.l10n.hijriCalendar,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => HijriCalendarScreen(controller: c),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
 
         const SizedBox(height: 12),

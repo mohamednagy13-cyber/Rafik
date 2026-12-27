@@ -20,6 +20,8 @@ import '../services/audio_service.dart';
 import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
 import '../services/ramadan.dart';
+import 'fasting_reminders.dart';
+import 'prayer_log.dart';
 import 'quran_library.dart';
 import 'quran_progress.dart';
 import 'tasbih_counter.dart';
@@ -36,6 +38,11 @@ class AppController extends ChangeNotifier {
 
   /// Free tasbih, counted by the day.
   final TasbihCounter tasbih = TasbihCounter();
+
+  /// The five prayers of each day, and those to make up.
+  final PrayerLog prayerLog = PrayerLog();
+
+  final FastingReminders fastingReminders = FastingReminders();
 
   Map<DuaSection, List<DuaCard>> _sections = {};
   bool _isLoaded = false;
@@ -284,6 +291,28 @@ class AppController extends ChangeNotifier {
     );
   }
 
+  /// The day whose prayers are being prayed: from Fajr to the next Fajr, so
+  /// that Isha can still be marked after midnight.
+  DateTime get prayerDay {
+    final now = selectedCityNow;
+    DateTime day(int offset) =>
+        DateTime(now.year, now.month, now.day + offset);
+    // In a northern summer Fajr can come just before midnight.
+    if (!now.isBefore(prayerScheduleFor(day(1)).fajr)) return day(1);
+    return now.isBefore(prayerScheduleFor(day(0)).fajr) ? day(-1) : day(0);
+  }
+
+  /// Whether [prayer] (0 to 4) of [day] can have been prayed by now. Asr
+  /// counts from Dhuhr and Isha from Maghrib, since travellers combine them.
+  bool canMarkPrayer(DateTime day, int prayer) {
+    final today = prayerDay;
+    if (day != today) return day.isBefore(today);
+    final opens = switch (prayer) { 2 => 1, 4 => 3, _ => prayer };
+    return !selectedCityNow.isBefore(
+      prayerScheduleFor(day).fivePrayers[opens].$2,
+    );
+  }
+
   /// The Hijri date of the calendar day in the chosen city.
   HijriDate get hijriToday => PrayerCalculator.gregorianToHijri(
         selectedCityNow,
@@ -355,6 +384,8 @@ class AppController extends ChangeNotifier {
     await quranProgress.load();
     await quranLibrary.load();
     await tasbih.load();
+    await prayerLog.load();
+    await fastingReminders.load();
     quranProgress.addListener(_onQuranProgressChanged);
     _totalAudioCount = _collectAllQuranAudioItems().length;
     _statusMessage = _isMuted ? strings.mutedStatus : strings.readyStatus;
@@ -365,6 +396,7 @@ class AppController extends ChangeNotifier {
     unawaited(AndroidWidgetReminderService.setWidgetFontSize(_duaFontSize));
     unawaited(_syncAzanReminders());
     unawaited(syncKhatmaReminder());
+    unawaited(_scheduleFasting());
     AndroidWidgetReminderService.setWidgetHandoffListener(applyWidgetHandoff);
     AndroidWidgetReminderService.setOpenTabListener(
       (tab) => onNavigateToTab?.call(tab),
@@ -396,11 +428,14 @@ class AppController extends ChangeNotifier {
     await quranProgress.load();
     await quranLibrary.load();
     await tasbih.load();
+    await prayerLog.load();
+    await fastingReminders.load();
     notifyListeners();
     unawaited(_syncNativeLanguage());
     unawaited(AndroidWidgetReminderService.setWidgetFontSize(_duaFontSize));
     unawaited(_syncAzanReminders());
     unawaited(_scheduleReminders());
+    unawaited(_scheduleFasting());
   }
 
   Future<void> _loadData() async {
@@ -1219,7 +1254,11 @@ class AppController extends ChangeNotifier {
     // Isha moves with Ramadan (Umm al-Qura), so the alarms do too.
     await _updatePrayerWidget();
     await _syncAzanReminders();
+    await _scheduleFasting();
   }
+
+  Future<void> _scheduleFasting() =>
+      fastingReminders.schedule(hijriAdjustment: _hijriAdjustment);
 
   Future<void> setShowImsak(bool show) async {
     _showImsak = show;
@@ -2158,6 +2197,8 @@ class AppController extends ChangeNotifier {
     quranProgress.dispose();
     quranLibrary.dispose();
     tasbih.dispose();
+    prayerLog.dispose();
+    fastingReminders.dispose();
     super.dispose();
   }
 }

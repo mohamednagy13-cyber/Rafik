@@ -2407,6 +2407,402 @@ abstract class AppLocalizations {
   /// **'Playing Azan test… tap Stop in the notification to silence.'**
   String get azanTestStarted;
 
+  /// No description provided for @trackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My prayers'**
+  String get trackerTitle;
+
+  /// No description provided for @trackerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch a prayer once you have prayed it'**
+  String get trackerHint;
+
+  /// No description provided for @trackerPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept only on this phone.'**
+  String get trackerPrivate;
+
+  /// No description provided for @trackerPrayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayed'**
+  String get trackerPrayed;
+
+  /// No description provided for @trackerMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get trackerMissed;
+
+  /// No description provided for @trackerNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet time'**
+  String get trackerNotYet;
+
+  /// No description provided for @trackerNotRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not required'**
+  String get trackerNotRequired;
+
+  /// No description provided for @trackerNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get trackerNotMarked;
+
+  /// No description provided for @trackerDayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer is not required of me on this day'**
+  String get trackerDayOff;
+
+  /// No description provided for @trackerDayOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example during menstruation. The rest of the day\'s prayers are not added to make up.'**
+  String get trackerDayOffHint;
+
+  /// No description provided for @trackerPreviousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get trackerPreviousWeek;
+
+  /// No description provided for @trackerNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get trackerNextWeek;
+
+  /// No description provided for @qadaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers to make up'**
+  String get qadaTitle;
+
+  /// No description provided for @qadaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing now. A prayer you mark as missed is added here.'**
+  String get qadaEmpty;
+
+  /// No description provided for @qadaMadeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Made up one'**
+  String get qadaMadeUp;
+
+  /// No description provided for @qadaAddPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a period'**
+  String get qadaAddPeriod;
+
+  /// No description provided for @qadaAddPeriodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days? Each day adds one of each of the five prayers. A Hijri year has about 354 days.'**
+  String get qadaAddPeriodHint;
+
+  /// No description provided for @qadaCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the number'**
+  String get qadaCorrect;
+
+  /// No description provided for @qadaAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholars differ on making up the prayers of a long period. Ask a scholar about your own case.'**
+  String get qadaAdvice;
+
+  /// No description provided for @hijriCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri calendar'**
+  String get hijriCalendar;
+
+  /// No description provided for @calendarToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// No description provided for @calendarPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPreviousMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended fast'**
+  String get calendarFast;
+
+  /// No description provided for @calendarOccasion.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion'**
+  String get calendarOccasion;
+
+  /// No description provided for @calendarComingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get calendarComingUp;
+
+  /// No description provided for @calendarTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get calendarTomorrow;
+
+  /// No description provided for @calendarInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{In {n} day} other{In {n} days}}'**
+  String calendarInDays(int n);
+
+  /// No description provided for @calendarCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the Hijri date'**
+  String get calendarCorrection;
+
+  /// No description provided for @calendarDayForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the date one day on'**
+  String get calendarDayForward;
+
+  /// No description provided for @calendarDayBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the date one day back'**
+  String get calendarDayBack;
+
+  /// No description provided for @sourceMuslim.
+  ///
+  /// In en, this message translates to:
+  /// **'Sahih Muslim {n}'**
+  String sourceMuslim(int n);
+
+  /// No description provided for @sourceBukhari.
+  ///
+  /// In en, this message translates to:
+  /// **'Sahih al-Bukhari {n}'**
+  String sourceBukhari(int n);
+
+  /// No description provided for @sourceTirmidhi.
+  ///
+  /// In en, this message translates to:
+  /// **'Jami\' at-Tirmidhi {n}'**
+  String sourceTirmidhi(int n);
+
+  /// No description provided for @dayNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri new year'**
+  String get dayNewYear;
+
+  /// No description provided for @dayNewYearNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The first day of the Hijri year.'**
+  String get dayNewYearNote;
+
+  /// No description provided for @dayTasua.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasu\'a'**
+  String get dayTasua;
+
+  /// No description provided for @dayTasuaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet ﷺ intended to fast the 9th in the year to come.'**
+  String get dayTasuaNote;
+
+  /// No description provided for @dayAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashura'**
+  String get dayAshura;
+
+  /// No description provided for @dayAshuraNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting it is hoped to wipe out the sins of the year before.'**
+  String get dayAshuraNote;
+
+  /// No description provided for @dayRamadanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The month of fasting.'**
+  String get dayRamadanNote;
+
+  /// No description provided for @dayLastTen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last ten nights of Ramadan'**
+  String get dayLastTen;
+
+  /// No description provided for @dayLastTenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Night of Qadr is sought in them. The first begins on the evening of the 20th.'**
+  String get dayLastTenNote;
+
+  /// No description provided for @dayEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get dayEidFitr;
+
+  /// No description provided for @dayEidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting is not allowed on the day of Eid.'**
+  String get dayEidNote;
+
+  /// No description provided for @daySixShawwal.
+  ///
+  /// In en, this message translates to:
+  /// **'Six days of Shawwal'**
+  String get daySixShawwal;
+
+  /// No description provided for @daySixShawwalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever fasts Ramadan and follows it with six days of Shawwal is as if they fasted always. They need not be in a row.'**
+  String get daySixShawwalNote;
+
+  /// No description provided for @dayDhulHijjah.
+  ///
+  /// In en, this message translates to:
+  /// **'First ten days of Dhu al-Hijjah'**
+  String get dayDhulHijjah;
+
+  /// No description provided for @dayDhulHijjahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Good deeds in them are better than on any other days.'**
+  String get dayDhulHijjahNote;
+
+  /// No description provided for @dayTarwiyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Tarwiyah'**
+  String get dayTarwiyah;
+
+  /// No description provided for @dayTarwiyahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilgrims go to Mina.'**
+  String get dayTarwiyahNote;
+
+  /// No description provided for @dayArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Arafah'**
+  String get dayArafah;
+
+  /// No description provided for @dayArafahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting it is hoped to wipe out the sins of the year before and the year after. The Prophet ﷺ did not fast it while standing at Arafah.'**
+  String get dayArafahNote;
+
+  /// No description provided for @dayEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get dayEidAdha;
+
+  /// No description provided for @dayTashriq.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of Tashriq'**
+  String get dayTashriq;
+
+  /// No description provided for @dayTashriqNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of eating and drinking. Only a pilgrim who has no sacrificial animal may fast them.'**
+  String get dayTashriqNote;
+
+  /// No description provided for @fastWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Mondays and Thursdays'**
+  String get fastWeekly;
+
+  /// No description provided for @fastWeeklyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet ﷺ used to seek out fasting on Mondays and Thursdays.'**
+  String get fastWeeklyNote;
+
+  /// No description provided for @fastWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White days'**
+  String get fastWhite;
+
+  /// No description provided for @fastWhiteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The 13th, 14th and 15th of the Hijri month.'**
+  String get fastWhiteNote;
+
+  /// No description provided for @fastSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Arafah, Ashura and Shawwal'**
+  String get fastSpecial;
+
+  /// No description provided for @fastSpecialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Before Arafah, Tasu\'a and Ashura, and on the evening of Eid al-Fitr for the six days.'**
+  String get fastSpecialNote;
+
+  /// No description provided for @fastReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting reminders'**
+  String get fastReminders;
+
+  /// No description provided for @fastRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the evening before, so you can intend the fast and plan suhoor.'**
+  String get fastRemindersHint;
+
+  /// No description provided for @fastRemindersPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders arrive in the Android app.'**
+  String get fastRemindersPhone;
+
+  /// No description provided for @fastReminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get fastReminderTime;
+
   /// No description provided for @khatmaDailyReminder.
   ///
   /// In en, this message translates to:

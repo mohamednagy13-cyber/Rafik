@@ -12,6 +12,7 @@ import '../widgets/mosque_scene.dart';
 import '../widgets/playback_dock.dart';
 import '../widgets/rafik_nav_icons.dart';
 import '../widgets/settings_sheet.dart';
+import 'hijri_calendar_screen.dart';
 import 'prayer_qibla_tab.dart';
 import 'quran_tab.dart';
 import 'today_tab.dart';
@@ -70,6 +71,11 @@ class _HomeScreenState extends State<HomeScreen> {
         _openFromOutside(HomeTab.guide);
       case 'qibla':
         _openFromOutside(HomeTab.prayer);
+      case 'hijri':
+        _openFromOutside(HomeTab.today);
+        Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => HijriCalendarScreen(controller: c),
+        ));
     }
   }
 

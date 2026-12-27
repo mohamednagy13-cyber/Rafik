@@ -845,6 +845,100 @@
   "stopAzan": "Stop",
   "testAzanBtn": "Test Azan",
   "azanTestStarted": "Playing Azan test… tap Stop in the notification to silence.",
+  "trackerTitle": "My prayers",
+  "trackerHint": "Touch a prayer once you have prayed it",
+  "trackerPrivate": "Kept only on this phone.",
+  "trackerPrayed": "Prayed",
+  "trackerMissed": "Missed",
+  "trackerNotYet": "Not yet time",
+  "trackerNotRequired": "Not required",
+  "trackerNotMarked": "Not marked",
+  "trackerDayOff": "Prayer is not required of me on this day",
+  "trackerDayOffHint": "For example during menstruation. The rest of the day's prayers are not added to make up.",
+  "trackerPreviousWeek": "Previous week",
+  "trackerNextWeek": "Next week",
+  "qadaTitle": "Prayers to make up",
+  "qadaEmpty": "Nothing now. A prayer you mark as missed is added here.",
+  "qadaMadeUp": "Made up one",
+  "qadaAddPeriod": "Add a period",
+  "qadaAddPeriodHint": "How many days? Each day adds one of each of the five prayers. A Hijri year has about 354 days.",
+  "qadaCorrect": "Correct the number",
+  "qadaAdvice": "Scholars differ on making up the prayers of a long period. Ask a scholar about your own case.",
+  "hijriCalendar": "Hijri calendar",
+  "calendarToday": "Today",
+  "calendarPreviousMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarFast": "Recommended fast",
+  "calendarOccasion": "Occasion",
+  "calendarComingUp": "Coming up",
+  "calendarTomorrow": "Tomorrow",
+  "calendarInDays": "{n, plural, =1{In {n} day} other{In {n} days}}",
+  "@calendarInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarCorrection": "Correct the Hijri date",
+  "calendarDayForward": "Move the date one day on",
+  "calendarDayBack": "Move the date one day back",
+  "sourceMuslim": "Sahih Muslim {n}",
+  "@sourceMuslim": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceBukhari": "Sahih al-Bukhari {n}",
+  "@sourceBukhari": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceTirmidhi": "Jami' at-Tirmidhi {n}",
+  "@sourceTirmidhi": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayNewYear": "Hijri new year",
+  "dayNewYearNote": "The first day of the Hijri year.",
+  "dayTasua": "Tasu'a",
+  "dayTasuaNote": "The Prophet ﷺ intended to fast the 9th in the year to come.",
+  "dayAshura": "Ashura",
+  "dayAshuraNote": "Fasting it is hoped to wipe out the sins of the year before.",
+  "dayRamadanNote": "The month of fasting.",
+  "dayLastTen": "Last ten nights of Ramadan",
+  "dayLastTenNote": "The Night of Qadr is sought in them. The first begins on the evening of the 20th.",
+  "dayEidFitr": "Eid al-Fitr",
+  "dayEidNote": "Fasting is not allowed on the day of Eid.",
+  "daySixShawwal": "Six days of Shawwal",
+  "daySixShawwalNote": "Whoever fasts Ramadan and follows it with six days of Shawwal is as if they fasted always. They need not be in a row.",
+  "dayDhulHijjah": "First ten days of Dhu al-Hijjah",
+  "dayDhulHijjahNote": "Good deeds in them are better than on any other days.",
+  "dayTarwiyah": "Day of Tarwiyah",
+  "dayTarwiyahNote": "Pilgrims go to Mina.",
+  "dayArafah": "Day of Arafah",
+  "dayArafahNote": "Fasting it is hoped to wipe out the sins of the year before and the year after. The Prophet ﷺ did not fast it while standing at Arafah.",
+  "dayEidAdha": "Eid al-Adha",
+  "dayTashriq": "Days of Tashriq",
+  "dayTashriqNote": "Days of eating and drinking. Only a pilgrim who has no sacrificial animal may fast them.",
+  "fastWeekly": "Mondays and Thursdays",
+  "fastWeeklyNote": "The Prophet ﷺ used to seek out fasting on Mondays and Thursdays.",
+  "fastWhite": "White days",
+  "fastWhiteNote": "The 13th, 14th and 15th of the Hijri month.",
+  "fastSpecial": "Arafah, Ashura and Shawwal",
+  "fastSpecialNote": "Before Arafah, Tasu'a and Ashura, and on the evening of Eid al-Fitr for the six days.",
+  "fastReminders": "Fasting reminders",
+  "fastRemindersHint": "On the evening before, so you can intend the fast and plan suhoor.",
+  "fastRemindersPhone": "Reminders arrive in the Android app.",
+  "fastReminderTime": "Reminder time",
   "khatmaDailyReminder": "Daily Khatma Reminder",
   "khatmaReminderHint": "Reminds you of today's Quran target if not completed yet.",
   "khatmaRemainingJuz": "{juz} Juz",

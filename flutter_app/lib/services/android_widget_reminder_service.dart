@@ -323,6 +323,26 @@ class AndroidWidgetReminderService {
     }
   }
 
+  /// Reminders on the evening before each of [fasts], given as "2027-02-08
+  /// weekly": the day of the fast and the name of its FastKind.
+  static Future<bool> scheduleFastingReminders({
+    required int hour,
+    required int minute,
+    required List<String> fasts,
+  }) async {
+    if (!isSupported) return false;
+    try {
+      await _channel.invokeMethod<bool>('scheduleFastingReminders', {
+        'hour': hour,
+        'minute': minute,
+        'fasts': fasts,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<bool> sendTestNotification() async {
     if (!isSupported) return false;
     try {
