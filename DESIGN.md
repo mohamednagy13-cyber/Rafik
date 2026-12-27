@@ -50,7 +50,7 @@
 
 1. **Sanctuary Top Header (`HomeScreen`):**
    - Full-bleed `tokens.headerBg` behind Android transparent status bar (`Brightness.light` status bar icons in both Light and Dark modes).
-   - Primary row: section picker pill on Duas, tab title elsewhere, then the circular controls: translation cycle (Duas and Guide only, where it changes something), Light/Basalt Night toggle, Settings.
+   - Primary row: tab title (on an open dua section, a back button and the section's name), then the circular controls: translation cycle (Duas and Guide only, where it changes something), Light/Basalt Night toggle, Settings.
    - Live context strip (tap to open Prayer & Qibla): next prayer with its countdown in `FontFeature.tabularFigures()`, and the city. On the Prayer tab itself, where the countdown is already on the page, it shows the Hijri date and the city.
    - On Today the header also holds the **prayer day arc** (`PrayerDayArc`): five prayers on one arc, passed ones filled, the next one ringed, the sun (the moon at night) at the current time.
    - Behind it, and behind the next prayer card, stands the **mosque scene** (`MosqueScene`), drawn, not a photo. Each prayer has its own sky (`PrayerSky`), and the scene is always that of the prayer named in front of it: Fajr dawn in lavender and peach, Dhuhr clear blue with white clouds, Asr honey light, Maghrib violet to gold sunset, Isha a starry night with lamps lit. The upper half keeps white text above 4.5:1; the light gathers low, behind the mosque. The ground is the header teal, so it joins the sheet below.
@@ -78,6 +78,15 @@
 4. It is useful before it is filled in, and never asks for a room number.
 
 ---
+
+## Duas (`DuasHome`, `DuaReadingCard`, `DuaAboutSheet`)
+
+- **Home first.** The tab opens on `DuasHome`: search and saved duas, one large card for this hour, the three daily adhkar, then the sections. The large card is the only `MosqueScene`; `DuaMoment` chooses it (suhoor and iftar on fasting days, sleep late in the evening, else the adhkar of the hour).
+- **Four drawn tiles** (`DuaMomentArt`): a town going to sleep, a coach on the road, dates and tea, a Ramadan lantern. Each moves once for 2.6 s and then rests; none moves with reduced motion. They mirror in Arabic and Urdu.
+- Everything else is quiet: other sections are rows on one surface parted by hairlines, not more cards.
+- **Reader.** Back (header, or the phone's own) returns home and stops playback. Changing tabs keeps the open cards; touching Duas again leaves them.
+- **Note and source.** The card shows two lines of the note; touching it opens the whole note and the source, with links to quran.com and sunnah.com.
+- **Drafts.** Unreviewed duas, notes and sources are marked in test builds and hidden in release builds, like the guidance below.
 
 ## Hajj & Umrah guidance (`GuidanceScreen`, `GuidanceTopicScreen`)
 

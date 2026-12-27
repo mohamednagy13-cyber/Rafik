@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
+import 'dua_about.dart';
 
 enum DuaSection {
   umrah,
@@ -11,6 +12,10 @@ enum DuaSection {
   kinship,
   friends,
   ummahDeceased,
+  sleep,
+  travel,
+  food,
+  fasting,
 }
 
 enum AdhkarTimeMode { morning, afterPrayer, evening }
@@ -109,6 +114,14 @@ extension DuaSectionMeta on DuaSection {
         return 'friends';
       case DuaSection.ummahDeceased:
         return 'ummahDeceased';
+      case DuaSection.sleep:
+        return 'sleep';
+      case DuaSection.travel:
+        return 'travel';
+      case DuaSection.food:
+        return 'food';
+      case DuaSection.fasting:
+        return 'fasting';
     }
   }
 
@@ -130,6 +143,14 @@ extension DuaSectionMeta on DuaSection {
         return Icons.handshake_outlined;
       case DuaSection.ummahDeceased:
         return Icons.public_rounded;
+      case DuaSection.sleep:
+        return Icons.bedtime_outlined;
+      case DuaSection.travel:
+        return Icons.luggage_outlined;
+      case DuaSection.food:
+        return Icons.restaurant_rounded;
+      case DuaSection.fasting:
+        return Icons.nights_stay_outlined;
     }
   }
 
@@ -151,8 +172,26 @@ extension DuaSectionMeta on DuaSection {
         return Icons.handshake_rounded;
       case DuaSection.ummahDeceased:
         return Icons.public_rounded;
+      case DuaSection.sleep:
+        return Icons.bedtime_rounded;
+      case DuaSection.travel:
+        return Icons.luggage_rounded;
+      case DuaSection.food:
+        return Icons.restaurant_rounded;
+      case DuaSection.fasting:
+        return Icons.nights_stay_rounded;
     }
   }
+
+  /// Added in December 2026 from daily_duas.json. Its cards stay out of
+  /// release builds until they are reviewed.
+  bool get isDaily => switch (this) {
+    DuaSection.sleep ||
+    DuaSection.travel ||
+    DuaSection.food ||
+    DuaSection.fasting => true,
+    _ => false,
+  };
 
   static DuaSection? fromKey(String? key) {
     for (final s in DuaSection.values) {
@@ -222,6 +261,9 @@ class DuaCard {
   /// One of `quran`, `hadith`, `athar`, `general`.
   final String? sourceType;
   final String? reference;
+
+  /// Source and translated notes; null only for a placeholder.
+  final DuaAbout? about;
   final bool isEmptyPlaceholder;
 
   const DuaCard({
@@ -262,6 +304,7 @@ class DuaCard {
     this.transSource,
     this.sourceType,
     this.reference,
+    this.about,
     this.isEmptyPlaceholder = false,
   });
 
@@ -269,21 +312,81 @@ class DuaCard {
     'quran',
     'hadith',
     'athar',
+    'adapted',
     'general',
   ];
 
+  /// Whether a reviewer has approved what is shown in [lang].
+  bool approvedIn(AppLang lang) => about?.approvedIn(lang) ?? true;
+
+  /// New cards wait for their reviewer; the older ones have always been shown.
+  bool visibleIn(AppLang lang) =>
+      !section.isDaily || DuaAbout.showDrafts || approvedIn(lang);
+
+  /// The note under the dua, and the language it is in: Arabic when the
+  /// translation has not been approved yet.
+  (String, AppLang) noteIn(AppLang lang) {
+    final note = about?.notes[lang.code];
+    return note != null && (DuaAbout.showDrafts || approvedIn(lang))
+        ? (note, lang)
+        : (hint, AppLang.ar);
+  }
+
+  /// Where the dua comes from. A Quran card names its verses even before the
+  /// review, since they come from the sura and ayah it recites.
+  List<DuaReference> get shownReferences {
+    final about = this.about;
+    if (about == null) return const [];
+    if (DuaAbout.showDrafts || approvedIn(AppLang.ar)) return about.references;
+    return hasQuranAudio
+        ? about.references.where((r) => r.isQuran).toList()
+        : const [];
+  }
+
   /// "Type · reference" line, or null while the dua has not been reviewed.
   String? sourceLine(AppLocalizations l10n) {
-    final label = switch (sourceType) {
+    final about = this.about;
+    if (about != null && (DuaAbout.showDrafts || approvedIn(AppLang.ar))) {
+      return _line(
+        l10n,
+        about.type,
+        _refs(l10n, about.references),
+        about.weak,
+      );
+    }
+    if (sourceType != null) {
+      return _line(l10n, sourceType!, reference?.trim() ?? '', false);
+    }
+    final verses = shownReferences;
+    return verses.isEmpty ? null : _refs(l10n, verses);
+  }
+
+  static String _refs(AppLocalizations l10n, List<DuaReference> refs) {
+    final lang = AppLang.fromCode(l10n.localeName);
+    return refs.map((r) => r.label(lang)).join(lang.isRtl ? '، ' : ', ');
+  }
+
+  static String? _line(
+    AppLocalizations l10n,
+    String type,
+    String refs,
+    bool weak,
+  ) {
+    final label = switch (type) {
       'quran' => l10n.sourceQuran,
       'hadith' => l10n.sourceHadith,
       'athar' => l10n.sourceAthar,
+      'adapted' => l10n.sourceAdapted,
       'general' => l10n.sourceGeneral,
       _ => null,
     };
     if (label == null) return null;
-    final ref = reference?.trim() ?? '';
-    return ref.isEmpty ? label : '$label · $ref';
+    return [
+      // "Quran 2:201" already says what it is.
+      if (type != 'quran' || !refs.startsWith(label)) label,
+      if (refs.isNotEmpty) refs,
+      if (weak) l10n.sourceWeak,
+    ].join(' · ');
   }
 
   /// The id used by versions up to 3.6.2, needed to migrate saved favorites.
@@ -292,25 +395,22 @@ class DuaCard {
   bool get hasQuranAudio => surahNum != null && startAyah != null;
   bool get hasDuaAudio => audioId != null && audioId!.isNotEmpty;
 
+  String? translationIn(AppLang lang) =>
+      lang.pick(ar: null, en: en, ur: ur, id: idTrans);
+
   String? translationFor(TranslationLang lang) {
-    switch (lang) {
-      case TranslationLang.off:
-        return null;
-      case TranslationLang.en:
-        return en;
-      case TranslationLang.ur:
-        return ur;
-      case TranslationLang.id:
-        return idTrans;
-    }
+    if (lang == TranslationLang.off) return null;
+    final language = guideLang(AppLang.ar, lang);
+    return visibleIn(language) ? translationIn(language) : null;
   }
 
   factory DuaCard.fromJson(
     Map<String, dynamic> json,
-    DuaSection section,
-  ) {
+    DuaSection section, {
+    DuaAbout? about,
+  }) {
     final title = (json['title'] ?? '').toString();
-    return DuaCard(
+    final card = DuaCard(
       // Quran cards repeat a surah name as title, so the ayah is part of the id.
       keyId: section == DuaSection.quran && json['startAyah'] != null
           ? '${section.jsonKey}::$title::${json['startAyah']}'
@@ -351,7 +451,10 @@ class DuaCard {
       transSource: json['transSource']?.toString(),
       sourceType: json['sourceType']?.toString(),
       reference: json['reference']?.toString(),
+      about: about,
     );
+    about?.check(card);
+    return card;
   }
 
   DuaCard resolveForTime(AdhkarTimeMode mode) {
@@ -397,6 +500,7 @@ class DuaCard {
       transSource: transSource,
       sourceType: sourceType,
       reference: reference,
+      about: about,
       isEmptyPlaceholder: isEmptyPlaceholder,
     );
   }

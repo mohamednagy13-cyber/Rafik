@@ -126,7 +126,8 @@ class _RiteDrawingState extends State<RiteDrawing>
   @override
   void dispose() {
     _scroll?.removeListener(_startWhenSeen);
-    _walk.dispose();
+    // A still drawing never made one, and it is too late to make it here.
+    if (_moves) _walk.dispose();
     super.dispose();
   }
 

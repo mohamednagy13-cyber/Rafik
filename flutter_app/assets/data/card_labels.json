@@ -904,6 +904,221 @@
       "Dua for Help in Remembrance & Gratitude",
       "ذکر، شکر اور حسنِ عبادت کی دعا",
       "Doa Memohon Pertolongan dalam Zikir & Syukur"
+    ],
+    "سُورَةُ الإِخْلَاصِ قَبْلَ النَّوْمِ": [
+      "Surah Al-Ikhlas before sleep",
+      "سونے سے پہلے سورۃ الاخلاص",
+      "Surah Al-Ikhlas sebelum tidur"
+    ],
+    "سُورَةُ الفَلَقِ قَبْلَ النَّوْمِ": [
+      "Surah Al-Falaq before sleep",
+      "سونے سے پہلے سورۃ الفلق",
+      "Surah Al-Falaq sebelum tidur"
+    ],
+    "سُورَةُ النَّاسِ قَبْلَ النَّوْمِ": [
+      "Surah An-Nas before sleep",
+      "سونے سے پہلے سورۃ الناس",
+      "Surah An-Nas sebelum tidur"
+    ],
+    "آيَةُ الكُرْسِيِّ قَبْلَ النَّوْمِ": [
+      "Ayat al-Kursi before sleep",
+      "سونے سے پہلے آیت الکرسی",
+      "Ayat Kursi sebelum tidur"
+    ],
+    "خَوَاتِيمُ سُورَةِ البَقَرَةِ": [
+      "The last two verses of Al-Baqarah",
+      "سورۃ البقرہ کی آخری دو آیات",
+      "Dua ayat terakhir Al-Baqarah"
+    ],
+    "وَضْعُ الجَنْبِ عَلَى الفِرَاشِ": [
+      "Lying down",
+      "بستر پر لیٹتے وقت",
+      "Saat berbaring"
+    ],
+    "بِاسْمِكَ أَمُوتُ وَأَحْيَا": [
+      "In Your name I die and I live",
+      "تیرے نام سے مرتا اور جیتا ہوں",
+      "Dengan nama-Mu aku mati dan hidup"
+    ],
+    "اللَّهُمَّ قِنِي عَذَابَكَ": [
+      "Protect me from Your punishment",
+      "مجھے اپنے عذاب سے بچا",
+      "Lindungi aku dari azab-Mu"
+    ],
+    "التَّسْبِيحُ عِنْدَ النَّوْمِ": [
+      "SubhanAllah at bedtime",
+      "سوتے وقت تسبیح",
+      "Tasbih sebelum tidur"
+    ],
+    "التَّحْمِيدُ عِنْدَ النَّوْمِ": [
+      "Alhamdulillah at bedtime",
+      "سوتے وقت تحمید",
+      "Tahmid sebelum tidur"
+    ],
+    "التَّكْبِيرُ عِنْدَ النَّوْمِ": [
+      "Allahu akbar at bedtime",
+      "سوتے وقت تکبیر",
+      "Takbir sebelum tidur"
+    ],
+    "حَمْدُ اللهِ عِنْدَ النَّوْمِ": [
+      "Thanking Allah at bedtime",
+      "سوتے وقت اللہ کا شکر",
+      "Bersyukur sebelum tidur"
+    ],
+    "قَضَاءُ الدَّيْنِ وَالغِنَى مِنَ الفَقْرِ": [
+      "Relief from debt and poverty",
+      "قرض اور تنگ دستی سے نجات",
+      "Lepas dari utang dan kefakiran"
+    ],
+    "آخِرُ مَا يُقَالُ قَبْلَ النَّوْمِ": [
+      "The last words before sleep",
+      "سونے سے پہلے آخری کلمات",
+      "Ucapan terakhir sebelum tidur"
+    ],
+    "الذِّكْرُ عِنْدَ التَّقَلُّبِ فِي اللَّيْلِ": [
+      "Waking in the night",
+      "رات کو آنکھ کھلنے پر",
+      "Saat terbangun di malam hari"
+    ],
+    "عِنْدَ الفَزَعِ فِي النَّوْمِ": [
+      "Fear or a bad dream at night",
+      "نیند میں گھبراہٹ کے وقت",
+      "Saat takut dalam tidur"
+    ],
+    "عِنْدَ الِاسْتِيقَاظِ مِنَ النَّوْمِ": [
+      "On waking up",
+      "بیدار ہونے کی دعا",
+      "Doa bangun tidur"
+    ],
+    "عِنْدَ الخُرُوجِ مِنَ البَيْتِ": [
+      "Leaving home",
+      "گھر سے نکلتے وقت",
+      "Saat keluar rumah"
+    ],
+    "الِاسْتِعَاذَةُ عِنْدَ الخُرُوجِ": [
+      "Seeking refuge on the way out",
+      "نکلتے وقت پناہ کی دعا",
+      "Memohon perlindungan saat keluar"
+    ],
+    "دُعَاءُ المُسَافِرِ لِلْمُقِيمِ": [
+      "The traveller to those staying behind",
+      "مسافر کی اہلِ خانہ کے لیے دعا",
+      "Doa musafir untuk yang ditinggalkan"
+    ],
+    "دُعَاءُ المُقِيمِ لِلْمُسَافِرِ": [
+      "For someone setting out",
+      "مسافر کو رخصت کرتے وقت",
+      "Doa untuk orang yang bepergian"
+    ],
+    "دُعَاءُ رُكُوبِ وَسِيلَةِ السَّفَرِ": [
+      "Boarding a car, bus or plane",
+      "سواری پر بیٹھنے کی دعا",
+      "Doa naik kendaraan"
+    ],
+    "دُعَاءُ السَّفَرِ": [
+      "The travel dua",
+      "سفر کی دعا",
+      "Doa safar"
+    ],
+    "التَّكْبِيرُ وَالتَّسْبِيحُ فِي الطَّرِيقِ": [
+      "Going up and coming down",
+      "چڑھائی اور اترائی پر",
+      "Saat naik dan turun"
+    ],
+    "ذِكْرُ المُسَافِرِ وَقْتَ السَّحَرِ": [
+      "The traveller before dawn",
+      "سحر کے وقت مسافر کا ذکر",
+      "Zikir musafir menjelang fajar"
+    ],
+    "دُعَاءُ دُخُولِ البَلَدِ": [
+      "On reaching a town",
+      "کسی شہر میں داخل ہوتے وقت",
+      "Saat memasuki sebuah kota"
+    ],
+    "عِنْدَ النُّزُولِ فِي مَكَانٍ": [
+      "Arriving at a hotel or stop",
+      "کسی جگہ قیام کرتے وقت",
+      "Saat singgah atau tiba di hotel"
+    ],
+    "دُعَاءُ الرُّجُوعِ مِنَ السَّفَرِ": [
+      "Returning home",
+      "سفر سے واپسی کی دعا",
+      "Doa pulang dari safar"
+    ],
+    "قَبْلَ الأَكْلِ وَالشُّرْبِ": [
+      "Before eating or drinking",
+      "کھانے پینے سے پہلے",
+      "Sebelum makan dan minum"
+    ],
+    "مَنْ نَسِيَ التَّسْمِيَةَ": [
+      "If you forgot to say Bismillah",
+      "اگر بسم اللہ بھول جائیں",
+      "Jika lupa membaca basmalah"
+    ],
+    "سُؤَالُ البَرَكَةِ فِي الطَّعَامِ": [
+      "Asking for blessing in food",
+      "کھانے میں برکت کی دعا",
+      "Memohon berkah pada makanan"
+    ],
+    "الحَمْدُ بَعْدَ الطَّعَامِ": [
+      "Thanks after eating",
+      "کھانے کے بعد کی دعا",
+      "Doa sesudah makan"
+    ],
+    "عِنْدَ رَفْعِ المَائِدَةِ": [
+      "When the food is cleared away",
+      "دسترخوان اٹھاتے وقت",
+      "Saat hidangan diangkat"
+    ],
+    "دُعَاءُ الضَّيْفِ لِأَهْلِ الطَّعَامِ": [
+      "A guest's dua for the hosts",
+      "میزبان کے لیے مہمان کی دعا",
+      "Doa tamu untuk tuan rumah"
+    ],
+    "لِمَنْ قَدَّمَ طَعَامًا أَوْ شَرَابًا": [
+      "For whoever gives you food or drink",
+      "کھلانے اور پلانے والے کے لیے",
+      "Untuk yang memberi makan atau minum"
+    ],
+    "الِاسْتِغْفَارُ وَقْتَ السَّحَرِ": [
+      "Asking forgiveness before dawn",
+      "سحر کے وقت استغفار",
+      "Istigfar pada waktu sahur"
+    ],
+    "دُعَاءُ ثُلُثِ اللَّيْلِ الآخِرِ": [
+      "Dua in the last third of the night",
+      "رات کے آخری تہائی حصے کی دعا",
+      "Doa sepertiga malam terakhir"
+    ],
+    "إِذَا سُبَّ الصَّائِمُ": [
+      "If someone insults you while fasting",
+      "روزے دار کو کوئی برا کہے",
+      "Jika dicaci saat berpuasa"
+    ],
+    "الدُّعَاءُ عِنْدَ الإِفْطَارِ": [
+      "On breaking the fast",
+      "افطار کی دعا",
+      "Doa berbuka puasa"
+    ],
+    "اللَّهُمَّ لَكَ صُمْتُ": [
+      "O Allah, for You I fasted",
+      "اے اللہ! میں نے تیرے لیے روزہ رکھا",
+      "Ya Allah, untuk-Mu aku berpuasa"
+    ],
+    "لِمَنْ أَفْطَرْتَ عِنْدَهُمْ": [
+      "For those who give you iftar",
+      "افطار کرانے والوں کے لیے",
+      "Untuk yang menjamu berbuka"
+    ],
+    "رُؤْيَةُ هِلَالِ الشَّهْرِ": [
+      "On seeing the new moon",
+      "نیا چاند دیکھنے کی دعا",
+      "Doa melihat hilal"
+    ],
+    "دُعَاءُ لَيْلَةِ القَدْرِ": [
+      "Laylat al-Qadr",
+      "شبِ قدر کی دعا",
+      "Doa Lailatulqadar"
     ]
   },
   "badgeParts": {
@@ -1366,6 +1581,71 @@
       "Sunan Abi Dawud (#)",
       "سنن ابی داؤد (#)",
       "Sunan Abu Dawud (#)"
+    ],
+    "قبل النوم": [
+      "Before sleep",
+      "سونے سے پہلے",
+      "Sebelum tidur"
+    ],
+    "أثناء الليل": [
+      "During the night",
+      "رات کے دوران",
+      "Di tengah malam"
+    ],
+    "عند الاستيقاظ": [
+      "On waking",
+      "بیدار ہونے پر",
+      "Saat bangun"
+    ],
+    "عند الخروج": [
+      "Setting out",
+      "روانگی",
+      "Saat berangkat"
+    ],
+    "في الطريق": [
+      "On the way",
+      "راستے میں",
+      "Di perjalanan"
+    ],
+    "عند النزول والرجوع": [
+      "Arriving and returning",
+      "قیام اور واپسی",
+      "Saat singgah dan pulang"
+    ],
+    "قبل الطعام": [
+      "Before eating",
+      "کھانے سے پہلے",
+      "Sebelum makan"
+    ],
+    "بعد الطعام": [
+      "After eating",
+      "کھانے کے بعد",
+      "Sesudah makan"
+    ],
+    "للضيف": [
+      "As a guest",
+      "مہمان کے لیے",
+      "Saat bertamu"
+    ],
+    "السحور": [
+      "Suhoor",
+      "سحری",
+      "Sahur"
+    ],
+    "نهار الصائم": [
+      "While fasting",
+      "روزے کے دوران",
+      "Saat berpuasa"
+    ],
+    "الإفطار": [
+      "Iftar",
+      "افطار",
+      "Berbuka"
+    ],
+    "ليالي رمضان": [
+      "Ramadan nights",
+      "رمضان کی راتیں",
+      "Malam Ramadan"
     ]
   }
 }

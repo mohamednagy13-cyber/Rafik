@@ -90,11 +90,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get qibla => 'Kiblat';
 
   @override
-  String chooseDuaSection(int count) {
-    return 'Pilih Kategori Doa ($count)';
-  }
-
-  @override
   String get search => 'Cari';
 
   @override
@@ -1735,4 +1730,74 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drawingReplay => 'Sentuh gambar untuk mengulang gerakan';
+
+  @override
+  String get sectionSleep => 'Tidur';
+
+  @override
+  String get sectionTravel => 'Perjalanan';
+
+  @override
+  String get sectionFood => 'Makan & minum';
+
+  @override
+  String get sectionFasting => 'Sahur & berbuka';
+
+  @override
+  String get duaMomentSuhoor => 'Waktu sahur';
+
+  @override
+  String get duaMomentIftar => 'Saat berbuka';
+
+  @override
+  String get duaMomentSleep => 'Sebelum tidur';
+
+  @override
+  String get duaDailyAdhkar => 'Zikir harian';
+
+  @override
+  String get duaTimes => 'Untuk setiap saat';
+
+  @override
+  String get duaGroupWorship => 'Umrah, Al-Qur\'an, dan Sunnah';
+
+  @override
+  String get duaGroupPeople => 'Doakan orang lain';
+
+  @override
+  String duaCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n doa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duaContinue => 'Lanjutkan dari tempat berhenti';
+
+  @override
+  String get duaAllSections => 'Semua doa';
+
+  @override
+  String get duaList => 'Daftar';
+
+  @override
+  String get duaAbout => 'Tentang doa ini';
+
+  @override
+  String get duaAboutSource => 'Sumber';
+
+  @override
+  String get duaWasiyyaHint => 'Doa titipan keluarga dan teman';
+
+  @override
+  String get duaRamadanLink => 'Doa sahur dan berbuka';
+
+  @override
+  String get sourceAdapted => 'Disadur';
+
+  @override
+  String get sourceWeak => 'sanad lemah';
 }

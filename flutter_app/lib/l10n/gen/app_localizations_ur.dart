@@ -90,11 +90,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get qibla => 'قبلہ';
 
   @override
-  String chooseDuaSection(int count) {
-    return 'دعاؤں کا حصہ منتخب کریں ($count)';
-  }
-
-  @override
   String get search => 'تلاش';
 
   @override
@@ -1729,4 +1724,76 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get drawingReplay => 'حرکت دوبارہ دیکھنے کے لیے تصویر کو چھوئیں';
+
+  @override
+  String get sectionSleep => 'سونے کے اذکار';
+
+  @override
+  String get sectionTravel => 'سفر کی دعائیں';
+
+  @override
+  String get sectionFood => 'کھانے کی دعائیں';
+
+  @override
+  String get sectionFasting => 'سحری اور افطار';
+
+  @override
+  String get duaMomentSuhoor => 'سحری کا وقت';
+
+  @override
+  String get duaMomentIftar => 'افطار کے وقت';
+
+  @override
+  String get duaMomentSleep => 'سونے سے پہلے';
+
+  @override
+  String get duaDailyAdhkar => 'روزانہ کے اذکار';
+
+  @override
+  String get duaTimes => 'موقع کے اذکار';
+
+  @override
+  String get duaGroupWorship => 'عمرہ، قرآن اور سنت';
+
+  @override
+  String get duaGroupPeople => 'دوسروں کے لیے دعا';
+
+  @override
+  String duaCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دعائیں',
+      one: '1 دعا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duaContinue => 'جہاں رکے تھے وہیں سے جاری رکھیں';
+
+  @override
+  String get duaAllSections => 'تمام دعائیں';
+
+  @override
+  String get duaList => 'فہرست';
+
+  @override
+  String get duaAbout => 'اس دعا کے بارے میں';
+
+  @override
+  String get duaAboutSource => 'ماخذ';
+
+  @override
+  String get duaWasiyyaHint =>
+      'وہ دعائیں جن کی گھر والوں اور دوستوں نے آپ سے درخواست کی';
+
+  @override
+  String get duaRamadanLink => 'سحری اور افطار کی دعائیں';
+
+  @override
+  String get sourceAdapted => 'ماخوذ';
+
+  @override
+  String get sourceWeak => 'سند ضعیف';
 }

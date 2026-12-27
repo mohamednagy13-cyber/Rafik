@@ -1,36 +1,27 @@
-# دليل مراجعة أدعية التطبيق
+# دليل مراجعة محتوى التطبيق
 
-الملف المطلوب مراجعته: `dua_review_sheet.csv` (201 دعاء). يُفتح في Google Sheets أو Excel.
-
-## ما المطلوب في كل صف
-
-| العمود | ماذا تكتب |
-|---|---|
-| `REVIEW_type` | **قرآن** أو **حديث** أو **أثر** أو **دعاء عام** |
-| `REVIEW_reference` | المصدر (اسم الكتاب ورقم الحديث، أو السورة والآية). يمكن تركه فارغاً إذا كان المقترح `proposed_reference` صحيحاً ونوعه مطابقاً. وهو اختياري للدعاء العام |
-| `REVIEW_text_ok` | **نعم** أو **لا**: هل النص والتشكيل صحيحان؟ (راجع `evening_text` أيضاً إن وُجد) |
-| `REVIEW_note_ok` | **نعم** أو **لا**: هل الملاحظة تحت الدعاء `current_note` صحيحة، خاصة ما فيها من فضائل؟ |
-| `REVIEW_audio_ok` | **نعم** أو **لا**: هل نطق الصوت صحيح؟ |
-| `REVIEW_comments` | درجة الحديث، أو التصحيح المقترح، أو أي ملاحظة |
-| `reviewer` و `review_date` | اسم المراجع وتاريخ المراجعة |
-
-## تنبيهات
-
-- القيم المقترحة **منقولة من التطبيق كما هي ولم يُتحقق منها**. راجعها كلها.
-- لا تعدّل أعمدة `id` و `arabic_text`. اكتب التصحيح في `REVIEW_comments`.
-- لا يظهر المصدر في التطبيق إلا للصف الذي فيه `REVIEW_type` واسم المراجع.
-- احفظ الملف بصيغة **CSV UTF-8**.
+تصل المراجعة في ملفّي Excel: واحد للأدعية وواحد لإرشادات الحج والعمرة. في أول ورقة من كل ملف شرح المطلوب بالعربية. اكتب اسمك وتاريخ المراجعة في كل سطر، ولا تعدّل النصوص نفسها: التصحيح يُكتب في عمود `REVIEW_comments`.
 
 ---
 
 # For the developer
 
-1. Send the reviewer `dua_review_sheet.csv` with this guide. The audio files are in `flutter_app/web/audio/duas/`, named by each dua's `audioId`; checking in the app is easier.
-2. Preview the returned sheet: `python content_review/import_review.py path/to/sheet.csv`
-3. Apply it: add `--write`, then run `flutter test` and rebuild.
-4. Fix anything listed under "To fix by hand".
+Both workbooks need `pip install openpyxl pillow`. Never build a store release with `GUIDANCE_DRAFTS=true`: it shows what nobody has approved.
 
-`export_review_sheet.py` rebuilds a blank sheet. It will not overwrite an existing one without `--force`.
+## Duas
+
+The texts are in `flutter_app/assets/data/duas.json` and `daily_duas.json` (sleep, travel, food, fasting). Sources, translated notes and approvals are in `dua_notes.json`, one entry for each card.
+
+Until a line is approved, a release build hides:
+
+- the source of a hadith (Quran verses always show theirs, since the app holds the mushaf to check them against)
+- the note in English, Urdu or Indonesian (the Arabic note shows instead)
+- every card of the four new sections, and so the sections themselves
+
+1. Build it: `python content_review/export_dua_sheet.py duas.xlsx`. Questions for the reviewer are in `dua_questions.json`; those rows are coloured.
+2. A scholar fills in the Arabic sheet; a native reader fills in each translation's sheet. A card shows in a language when both have approved it.
+3. Preview: `python content_review/import_dua_review.py returned.xlsx`. Apply: add `--write`, then run `flutter test`.
+4. Make the listed corrections by hand. A changed text needs approval again, and the next export holds only what is still open.
 
 ## Hajj and Umrah guidance
 

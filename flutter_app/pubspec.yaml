@@ -43,6 +43,8 @@ flutter:
   assets:
     - assets/data/duas.json
     - assets/data/card_labels.json
+    - assets/data/daily_duas.json
+    - assets/data/dua_notes.json
     - assets/data/guidance.json
     - assets/data/quran/
     - assets/data/quran/editions/

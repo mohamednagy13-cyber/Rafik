@@ -46,14 +46,6 @@
   "umrah": "Umrah",
   "counter": "Counter",
   "qibla": "Qibla",
-  "chooseDuaSection": "Choose Dua Section ({count})",
-  "@chooseDuaSection": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "search": "Search",
   "saved": "Saved ({favoritesCount})",
   "@saved": {
@@ -1055,5 +1047,33 @@
   "guidanceLinkCopied": "Link copied",
   "hajjTypeQuestion": "Which Hajj are you doing?",
   "hajjTypeCompare": "Compare the three kinds",
-  "drawingReplay": "Touch the drawing to see the walk again"
+  "drawingReplay": "Touch the drawing to see the walk again",
+  "sectionSleep": "Sleep",
+  "sectionTravel": "Travel",
+  "sectionFood": "Food",
+  "sectionFasting": "Suhoor & iftar",
+  "duaMomentSuhoor": "Suhoor time",
+  "duaMomentIftar": "Breaking the fast",
+  "duaMomentSleep": "Before you sleep",
+  "duaDailyAdhkar": "Daily adhkar",
+  "duaTimes": "Through your day",
+  "duaGroupWorship": "Umrah, Quran and Sunnah",
+  "duaGroupPeople": "Pray for others",
+  "duaCount": "{n, plural, one{1 dua} other{{n} duas}}",
+  "@duaCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "duaContinue": "Continue where you stopped",
+  "duaAllSections": "All duas",
+  "duaList": "List",
+  "duaAbout": "About this dua",
+  "duaAboutSource": "Source",
+  "duaWasiyyaHint": "Duas that family and friends asked you to make",
+  "duaRamadanLink": "Duas for suhoor and iftar",
+  "sourceAdapted": "Adapted",
+  "sourceWeak": "weak chain"
 }
