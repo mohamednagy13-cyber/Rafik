@@ -5,7 +5,7 @@ name: iPhone build
 on:
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-lqogiu]
+    branches: [main]
     paths: ['flutter_app/**', '.github/workflows/ios.yml']
   pull_request:
     paths: ['flutter_app/ios/**', 'flutter_app/pubspec.*', '.github/workflows/ios.yml']
@@ -19,8 +19,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
-    timeout-minutes: 60
+    # The Intel machines have shorter queues than macos-latest.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: flutter_app

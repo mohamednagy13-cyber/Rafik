@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
-import '../models/azan_settings.dart';
 import '../models/dua_card.dart';
 import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
