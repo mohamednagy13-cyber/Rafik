@@ -1704,7 +1704,7 @@ class AppController extends ChangeNotifier {
     _audioService.stopSync();
   }
 
-  /// Seamlessly continues playback from the Android Adhkar Home-Screen Widget
+  /// Seamlessly continues playback from the Adhkar Home-Screen Widget
   /// at the exact Morning/Evening card and repetition where the widget left off.
   void applyWidgetHandoff(WidgetHandoff handoff) {
     if (!_isLoaded) return;

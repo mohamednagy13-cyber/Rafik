@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.umrahduas.umrahDuas.refresh</string>
+	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -10,6 +14,8 @@
 	<array>
 		<string>ar</string>
 		<string>en</string>
+		<string>ur</string>
+		<string>id</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Rafik</string>
@@ -29,16 +35,23 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>fetch</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Used offline on your device to calculate accurate Prayer Times and Qibla direction, and to guide you back to places you save. Your location never leaves your device.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Used on your device to orient the live Qibla compass.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Used only when you choose to save a dua or ayah image to your photos.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

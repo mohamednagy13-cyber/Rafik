@@ -64,6 +64,17 @@ class AzanSettingsCard extends StatelessWidget {
               height: 1.45,
             ),
           ),
+          if (AndroidWidgetReminderService.isIPhone) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.azanIphoneNote,
+              style: TextStyle(
+                fontSize: 11.5,
+                color: tokens.textSecondary,
+                height: 1.45,
+              ),
+            ),
+          ],
           const SizedBox(height: 10),
 
           // Master Azan switch
@@ -210,7 +221,13 @@ class AzanSettingsCard extends StatelessWidget {
                 final messenger = ScaffoldMessenger.of(context);
                 await controller.testAzan();
                 messenger.showSnackBar(
-                  SnackBar(content: Text(l10n.azanTestStarted)),
+                  SnackBar(
+                    content: Text(
+                      AndroidWidgetReminderService.isIPhone
+                          ? l10n.azanTestStartedIphone
+                          : l10n.azanTestStarted,
+                    ),
+                  ),
                 );
               },
               icon: const Icon(Icons.volume_up_rounded, size: 17),

@@ -8,9 +8,9 @@ import '../services/card_exporter.dart';
 
 enum ShareImageResult { shared, saved, failed }
 
-/// Turns the RepaintBoundary under [boundary] into a PNG. On Android 10 and
-/// later it goes to the gallery and the share chooser; elsewhere it is saved
-/// (or downloaded, on the web) as [filename].
+/// Turns the RepaintBoundary under [boundary] into a PNG. On iPhone
+/// and on Android 10 and later it goes to the share chooser; elsewhere it is
+/// saved (or downloaded, on the web) as [filename].
 Future<ShareImageResult> shareBoundaryImage(
   GlobalKey boundary,
   String filename,

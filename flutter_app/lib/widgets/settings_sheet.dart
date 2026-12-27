@@ -519,14 +519,17 @@ class SettingsSheet extends StatelessWidget {
                           onPressed: () async {
                             final l10n = context.l10n;
                             final messenger = ScaffoldMessenger.of(context);
+                            final message = _shareMessage(
+                              l10n.shareAppMessage(controller.totalDuaCount),
+                            );
                             final shared =
                                 await AndroidWidgetReminderService.shareText(
-                              text: l10n.shareAppMessage(controller.totalDuaCount),
+                              text: message,
                               subject: l10n.zikrUmrahDuas,
                             );
                             if (!shared) {
                               await Clipboard.setData(
-                                ClipboardData(text: l10n.shareAppMessage(controller.totalDuaCount)),
+                                ClipboardData(text: message),
                               );
                               messenger.showSnackBar(
                                 SnackBar(content: Text(l10n.shareAppCopied)),
@@ -553,6 +556,15 @@ class SettingsSheet extends StatelessWidget {
     );
   }
 }
+
+/// Apple does not allow an iPhone app to point to Google Play, so that line is
+/// left out there. Add the App Store link once the app has one.
+String _shareMessage(String message) => AndroidWidgetReminderService.isIPhone
+    ? message
+        .split('\n')
+        .where((line) => !line.contains('play.google.com'))
+        .join('\n')
+    : message;
 
 class _RemindersAndWidgetCard extends StatelessWidget {
   final AppController controller;

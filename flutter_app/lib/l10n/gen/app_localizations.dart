@@ -80,7 +80,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,7 +89,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -720,7 +723,7 @@ abstract class AppLocalizations {
   /// No description provided for @adhkarRemindersAndroidWidget.
   ///
   /// In en, this message translates to:
-  /// **'Adhkar Reminders & Android Widget'**
+  /// **'Adhkar Reminders & Widget'**
   String get adhkarRemindersAndroidWidget;
 
   /// No description provided for @n100OfflineOnDeviceReminders.
@@ -2406,6 +2409,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playing Azan test… tap Stop in the notification to silence.'**
   String get azanTestStarted;
+
+  /// No description provided for @azanTestStartedIphone.
+  ///
+  /// In en, this message translates to:
+  /// **'The azan alert comes in 5 seconds. Lock your phone to try it as it will be.'**
+  String get azanTestStartedIphone;
+
+  /// No description provided for @azanIphoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.'**
+  String get azanIphoneNote;
 
   /// No description provided for @khatmaDailyReminder.
   ///

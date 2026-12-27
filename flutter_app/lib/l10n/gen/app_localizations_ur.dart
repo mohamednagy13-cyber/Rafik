@@ -1334,6 +1334,14 @@ class AppLocalizationsUr extends AppLocalizations {
       'اذان چل رہی ہے… روکنے کے لیے نوٹیفکیشن میں روکیں دبائیں۔';
 
   @override
+  String get azanTestStartedIphone =>
+      'اذان کا الرٹ 5 سیکنڈ میں آئے گا۔ اصل کی طرح آزمانے کے لیے فون لاک کریں۔';
+
+  @override
+  String get azanIphoneNote =>
+      'آئی فون پر الرٹ کے ساتھ اذان کا ابتدائی حصہ چلتا ہے، کیونکہ ایپل الرٹ کی آواز 30 سیکنڈ تک محدود رکھتا ہے۔ مکمل اذان سننے کے لیے الرٹ پر ٹیپ کریں، اور الرٹ جاری رکھنے کے لیے ہر چند دن بعد رفیق کھولیں۔';
+
+  @override
   String get khatmaDailyReminder => 'روزانہ ختمِ قرآن یاد دہانی';
 
   @override
