@@ -128,6 +128,13 @@ void main() {
         lang: lang,
         size: const Size(320, 640),
       );
+      await tester.scrollUntilVisible(
+        find.text(Reciter.hudhaify.label(lang)),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text(Reciter.hudhaify.label(lang)));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(Reciter.hudhaify.label(lang)));
       await tester.pumpAndSettle();
       expect(c.recitations.reciter, Reciter.hudhaify);
@@ -140,7 +147,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(lang.l10n.saveWholeQuran));
       await tester.pumpAndSettle();
-      expect(find.textContaining('0.8 GB'), findsOneWidget);
+      expect(find.textContaining('0.9 GB'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

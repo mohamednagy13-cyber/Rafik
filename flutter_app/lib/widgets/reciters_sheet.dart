@@ -54,8 +54,7 @@ class _RecitersSheetState extends State<RecitersSheet> {
       context,
       message: l10n.saveWholeQuranConfirm(
         reciter.label(context.appLang),
-        // About 29 hours of recitation.
-        '${(reciter.kbps * 125 * 3600 * 29 / 1e9).toStringAsFixed(1)} GB',
+        '${reciter.gigabytes} GB',
       ),
       action: l10n.startSaving,
     );
@@ -141,49 +140,58 @@ class _RecitersSheetState extends State<RecitersSheet> {
           title: l10n.reciters,
           icon: Icons.headphones_rounded,
           children: [
-            for (final r in Reciter.values) choice(r),
-            if (!kIsWeb) ...[
-              const SizedBox(height: 6),
-              if (_r.saving != null)
-                _progress(tokens, l10n)
-              else ...[
-                if (_problem case final problem?)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Text(problem, style: TextStyle(color: tokens.danger)),
-                  ),
-                if (_r.isSaved(reciter, widget.sura))
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.download_done_rounded,
-                            size: 20, color: tokens.emerald),
-                        const SizedBox(width: 8),
-                        Flexible(child: Text(l10n.suraSaved(name))),
-                      ],
+            for (final r in Reciter.values) ...[
+              choice(r),
+              // Saving belongs to the chosen reciter, so it stays beside them.
+              if (!kIsWeb && r == (_r.saving ?? reciter)) ...[
+                if (_r.saving != null)
+                  _progress(tokens, l10n)
+                else ...[
+                  if (_problem case final problem?)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Text(
+                        problem,
+                        style: TextStyle(color: tokens.danger),
+                      ),
                     ),
-                  )
-                else
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: tokens.emerald,
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size.fromHeight(50),
+                  if (_r.isSaved(reciter, widget.sura))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.download_done_rounded,
+                            size: 20,
+                            color: tokens.emerald,
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(child: Text(l10n.suraSaved(name))),
+                        ],
+                      ),
+                    )
+                  else
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: tokens.emerald,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(50),
+                      ),
+                      onPressed: () => _save([widget.sura]),
+                      icon: const Icon(Icons.download_rounded),
+                      label: Text(l10n.saveThisSura(name)),
                     ),
-                    onPressed: () => _save([widget.sura]),
-                    icon: const Icon(Icons.download_rounded),
-                    label: Text(l10n.saveThisSura(name)),
-                  ),
-                if (_r.saved(reciter).suras.length < 114)
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
+                  if (_r.saved(reciter).suras.length < 114)
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      onPressed: _saveAll,
+                      child: Text(l10n.saveWholeQuran),
                     ),
-                    onPressed: _saveAll,
-                    child: Text(l10n.saveWholeQuran),
-                  ),
+                ],
+                const SizedBox(height: 10),
               ],
             ],
             const SizedBox(height: 10),
@@ -195,25 +203,25 @@ class _RecitersSheetState extends State<RecitersSheet> {
   }
 
   Widget _progress(AppThemeTokens tokens, AppLocalizations l10n) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            '${_r.saving!.label(context.appLang)}\n'
-            '${l10n.savingAyat(_r.done, _r.total)}',
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 10),
-          LinearProgressIndicator(
-            value: _r.total == 0 ? 0 : _r.done / _r.total,
-            color: tokens.emerald,
-            backgroundColor: tokens.surfaceSubtle,
-          ),
-          const SizedBox(height: 6),
-          TextButton(
-            style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            onPressed: _r.stopSaving,
-            child: Text(l10n.stopSaving),
-          ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(
+        '${_r.saving!.label(context.appLang)}\n'
+        '${l10n.savingAyat(_r.done, _r.total)}',
+        textAlign: TextAlign.center,
+      ),
+      const SizedBox(height: 10),
+      LinearProgressIndicator(
+        value: _r.total == 0 ? 0 : _r.done / _r.total,
+        color: tokens.emerald,
+        backgroundColor: tokens.surfaceSubtle,
+      ),
+      const SizedBox(height: 6),
+      TextButton(
+        style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+        onPressed: _r.stopSaving,
+        child: Text(l10n.stopSaving),
+      ),
+    ],
+  );
 }

@@ -37,11 +37,13 @@ to hear a reciter they like, and keep the recitation on the phone.
 
 ## Reciters: approaches
 
-1. **Only reciters whose recordings were offered for use in apps (chosen).** King
+1. **Only reciters whose recordings were offered for use in apps.** King
    Fahd Complex's site offered its recordings for free general use, apps
    included: Al-Hudhaify, Muhammad Ayyub, Abdullah Basfar, Ibrahim Al-Akhdar.
-2. The best known ones too (Husary, Minshawi, Abdul Basit, Sudais...). The files
-   are easy to reach, but no permission was found.
+2. **The best known ones too (chosen by the owner, 27 December 2026):** Al-Husary,
+   Al-Minshawi, Abdul Basit, As-Sudais and Maher Al-Muaiqly. People look for these
+   voices, but no written permission was found, so a rights holder may complain.
+   Each is one line in `lib/models/reciter.dart` and can be taken out.
 
 Not settled: the files come from everyayah.com, which states no licence and does
 not say that these are King Fahd's recordings. No written permission was found
@@ -51,6 +53,7 @@ for Mishary Alafasy either, who was in the app before.
 
 - One reciter for the whole app, chosen behind the headphones button.
 - A surah, or the whole Quran after its size is shown, can be saved and deleted.
+  The buttons sit under the chosen reciter, as the list is long.
   What was saved for Alafasy before stays.
 - A file counts as saved only once it is complete.
 - With no internet and nothing saved, the reader is told so.
