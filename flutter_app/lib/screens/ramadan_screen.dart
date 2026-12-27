@@ -550,9 +550,7 @@ class RamadanTodayCard extends StatelessWidget {
             children: [
               Expanded(child: body),
               Icon(
-                context.appLang.isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+                Icons.chevron_right_rounded,
                 color: tokens.textSecondary,
               ),
             ],

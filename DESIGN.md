@@ -126,7 +126,7 @@
 ## Prayer tracker & Hijri calendar
 
 1. **Prayer tracker (`PrayerTrackerScreen`):** each prayer is prayed, missed, or left blank once its time comes. No points, streaks, percentages or red marks, and a blank is never counted as missed. A missed prayer adds one to the prayers to make up; "Made up one" takes one off. A day when prayer is not required adds nothing.
-2. **Hijri calendar (`HijriCalendarScreen`):** a month grid with one dot for a recommended fast and one for an occasion. The moon in the header follows the chosen day. It is calculated and follows the user's own Hijri correction; days when fasting is forbidden never carry a fast dot.
+2. **Hijri calendar (`HijriCalendarScreen`):** a month grid with one dot for a recommended fast and one for an occasion. The moon in the header follows the chosen day. It is the Umm al-Qura calendar, listed to 1500 AH, and follows the user's own Hijri correction; days when fasting is forbidden never carry a fast dot.
 3. **Occasions** carry their hadith source where one is cited. Mawlid, 27 Rajab and 15 Sha'ban are left out on purpose, because scholars differ on marking them: the religious reviewer decides.
 4. **Fasting reminders** are off by default and come the evening before, at a time the user picks.
 

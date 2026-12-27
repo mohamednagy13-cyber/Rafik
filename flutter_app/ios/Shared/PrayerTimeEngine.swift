@@ -106,6 +106,37 @@ enum PrayerTimeEngine {
     return now < times[1] ? .morning : .afterPrayer
   }
 
+  /// The Umm al-Qura calendar from 1 Muharram 1440. Each number is a year, with
+  /// Muharram in the highest of its 12 bits and a set bit for a month of 30 days.
+  /// The same list as umm_al_qura.dart, which says where it comes from.
+  private static let ummAlQuraFirstYear = 1440
+  private static let ummAlQuraFirstDay = 2458373
+  private static let ummAlQuraLongMonths: [Int] = [
+    0x5D4, 0xADA, 0x55A, 0xAAB, 0x595, 0x749, 0x764, 0xBAA,
+    0x5B5, 0x2B6, 0xA56, 0xE4D, 0xB25, 0xB52, 0xB6A, 0x5AD,
+    0x2AE, 0x92F, 0x497, 0x64B, 0x6A5, 0x6AC, 0xAD6, 0x55D,
+    0x49D, 0xA4D, 0xD16, 0xD95, 0x5AA, 0x5B5, 0x2DA, 0x95B,
+    0x4AD, 0x595, 0x6CA, 0x6E4, 0xAEA, 0x4F5, 0x2B6, 0x956,
+    0xAAA, 0xB54, 0xBD2, 0x5D9, 0x2EA, 0x96D, 0x4AD, 0xA95,
+    0xB4A, 0xBA5, 0x5B2, 0x9B5, 0x4D6, 0xA97, 0x547, 0x693,
+    0x749, 0xB55, 0x56A, 0xA6B, 0x52B,
+  ]
+
+  /// The Umm al-Qura date of a Julian day number, or nil outside the list.
+  private static func ummAlQuraDate(_ jdn: Int) -> (year: Int, month: Int, day: Int)? {
+    var day = jdn - ummAlQuraFirstDay + 1
+    if day < 1 { return nil }
+    for (i, months) in ummAlQuraLongMonths.enumerated() {
+      for month in 1...12 {
+        let length = 29 + ((months >> (12 - month)) & 1)
+        if day <= length { return (ummAlQuraFirstYear + i, month, day) }
+        day -= length
+      }
+    }
+    return nil
+  }
+
+  /// The Umm al-Qura date, or the arithmetic one for years outside its list.
   static func hijriDate(
     _ y: Int, _ m: Int, _ d: Int, adjustment: Int
   ) -> (year: Int, month: Int, day: Int) {
@@ -113,6 +144,7 @@ enum PrayerTimeEngine {
     let jd =
       (1461 * (y + 4800 + a)) / 4 + (367 * (m - 2 - 12 * a)) / 12
       - (3 * ((y + 4900 + a) / 100)) / 4 + d - 32075 + adjustment
+    if let listed = ummAlQuraDate(jd) { return listed }
     var l = jd - 1948440 + 10632
     let n = (l - 1) / 10631
     l = l - 10631 * n + 354

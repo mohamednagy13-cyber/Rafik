@@ -222,6 +222,40 @@ void main() {
     expect(find.text(l10n.nearTheKaaba), findsOneWidget);
   });
 
+  testWidgets('the arrows of cards point to the reading direction', (
+    tester,
+  ) async {
+    // Flutter mirrors this icon in right-to-left text by itself, so choosing
+    // the left one there turns it back to the right.
+    expect(Icons.chevron_right_rounded.matchTextDirection, isTrue);
+    final c = await startController(tester, {'umrah_app_lang': 'ar'});
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        lang: AppLang.ar, inScaffold: false, size: const Size(360, 1200));
+    expect(find.byIcon(Icons.chevron_right_rounded), findsWidgets);
+    expect(find.byIcon(Icons.chevron_left_rounded), findsNothing);
+  });
+
+  testWidgets('the qibla card gives no direction until there is a location', (
+    tester,
+  ) async {
+    final c = await startController(tester);
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        inScaffold: false, size: const Size(360, 2400));
+    c.onNavigateToTab!('qibla');
+    await tester.pump(const Duration(milliseconds: 400));
+    final l10n = AppLang.en.l10n;
+    expect(find.text(l10n.youAreInMakkahMay), findsNothing);
+    expect(find.text(l10n.nearTheKaaba), findsNothing);
+    expect(find.text(l10n.setLocation), findsOneWidget);
+    await c.selectCityPreset(kCityPresets.first);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(l10n.youAreInMakkahMay), findsOneWidget);
+    expect(find.text(l10n.setLocation), findsNothing);
+    // Leaves the tab, so that its compass stops.
+    c.onNavigateToTab!('today');
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('links from notifications open their tab, over any open screen', (
     tester,
   ) async {

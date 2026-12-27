@@ -723,9 +723,7 @@ class HijriTodayCard extends StatelessWidget {
                 ),
               ),
               Icon(
-                context.appLang.isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+                Icons.chevron_right_rounded,
                 color: tokens.textSecondary,
               ),
             ],

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +10,7 @@ import 'package:umrah_duas/models/islamic_days.dart';
 import 'package:umrah_duas/screens/hijri_calendar_screen.dart';
 import 'package:umrah_duas/screens/home_screen.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
+import 'package:umrah_duas/services/umm_al_qura.dart';
 import 'package:umrah_duas/state/app_controller.dart';
 import 'package:umrah_duas/state/fasting_reminders.dart';
 
@@ -18,10 +21,10 @@ void main() {
   setUpAll(() => loadFonts(robotoPath));
 
   group('the month', () {
-    test('agrees with the app\'s Hijri date on every day for 60 years', () {
+    test('agrees with the app\'s Hijri date in every year of the list', () {
       for (final adjust in [-2, 0, 2]) {
         var month = HijriMonth.of(DateTime(2020), adjustment: adjust);
-        while (month.firstDay.year < 2080) {
+        while (month.year < 1500) {
           expect(month.length, anyOf(29, 30));
           for (final d in [1, 2, 15, month.length]) {
             final h = PrayerCalculator.gregorianToHijri(
@@ -34,6 +37,43 @@ void main() {
           expect(month.next.previous.firstDay, month.firstDay);
           month = month.next;
         }
+      }
+    });
+  });
+
+  group('the Umm al-Qura calendar', () {
+    test('gives the dates that Saudi Arabia published', () {
+      for (final (date, year, month, day) in [
+        (DateTime(2024, 3, 11), 1445, 9, 1),
+        (DateTime(2025, 3, 1), 1446, 9, 1),
+        (DateTime(2025, 6, 6), 1446, 12, 10),
+        (DateTime(2026, 2, 18), 1447, 9, 1),
+        (DateTime(2026, 6, 16), 1448, 1, 1),
+        (DateTime(2026, 12, 28), 1448, 7, 19),
+        (DateTime(2027, 2, 8), 1448, 9, 1),
+      ]) {
+        final h = PrayerCalculator.gregorianToHijri(date);
+        expect((h.year, h.month, h.day), (year, month, day), reason: '$date');
+      }
+    });
+
+    test('is the same list on Android, iPhone and the watch', () {
+      for (final (path, start) in [
+        (
+          'android/app/src/main/kotlin/com/umrahduas/umrah_duas/'
+              'PrayerTimeEngine.kt',
+          'UMM_AL_QURA_LONG_MONTHS = intArrayOf(',
+        ),
+        ('ios/Shared/PrayerTimeEngine.swift', 'ummAlQuraLongMonths: [Int] = ['),
+      ]) {
+        final source = File(path).readAsStringSync();
+        expect(source, contains('= ${UmmAlQura.firstDay}'), reason: path);
+        expect(source, contains('= ${UmmAlQura.firstYear}'), reason: path);
+        final list = source.substring(source.indexOf(start) + start.length);
+        final years = RegExp('0x([0-9A-F]{3}),')
+            .allMatches(list)
+            .map((m) => int.parse(m[1]!, radix: 16));
+        expect(years, UmmAlQura.longMonths, reason: path);
       }
     });
   });
