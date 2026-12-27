@@ -1,0 +1,34 @@
+name: iPhone build
+
+# Builds and tests the iPhone app on a Mac without an Apple account, so nothing
+# here is signed or uploaded.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-lqogiu]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: flutter_app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.5
+          cache: true
+      - run: xcodebuild -version && xcrun simctl list devices available | tail -30
+      - run: flutter build ios --simulator --debug
+      - run: git status --short && git diff
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-project
+          path: flutter_app/ios/Runner.xcodeproj
