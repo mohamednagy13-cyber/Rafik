@@ -32,6 +32,14 @@ struct KhatmaConfig: Codable {
   var savedAt = Date()
 }
 
+struct FastingConfig: Codable {
+  var hour = 20
+  var minute = 0
+  /// Lines such as "2027-02-08 weekly", in order: the day of the fast and its
+  /// kind. The app works them out more than a year ahead.
+  var fasts: [String] = []
+}
+
 struct PlannedNotification {
   enum Moment {
     case at(Date)
@@ -56,6 +64,8 @@ enum NotificationPlan {
   /// Left free for the two "test" buttons.
   static let slots = limit - 2
   private static let khatmaDays = 7
+  /// Fasting reminders that go before the azan. More are set if there is room.
+  private static let sureFasts = 4
 
   static func azanLink(_ date: Date) -> String { "azan@\(Int(date.timeIntervalSince1970))" }
 
@@ -65,14 +75,18 @@ enum NotificationPlan {
     azan: AzanConfig,
     adhkar: AdhkarReminderConfig,
     khatma: KhatmaConfig?,
+    fasting: FastingConfig = .init(),
     text: NativeText,
     calendar: Calendar = .current
   ) -> [PlannedNotification] {
     var plan = adhkarReminders(adhkar, text)
     if let khatma { plan += khatmaReminders(khatma, now: now, text, calendar) }
+    let fasts = fastingReminders(fasting, now: now, text, calendar)
+    plan += fasts.prefix(sureFasts)
     plan += prayerAlerts(
       now: now, prayer: prayer, azan: azan, text: text, room: slots - plan.count
     )
+    plan += fasts.dropFirst(sureFasts).prefix(slots - plan.count)
     return plan
   }
 
@@ -134,6 +148,35 @@ enum NotificationPlan {
       return PlannedNotification(
         title: text("khatma_notif_title", number, config.totalDays), body: body,
         moment: .at(date), link: "quran")
+    }
+  }
+
+  /// On the evening before each fast.
+  private static func fastingReminders(
+    _ config: FastingConfig, now: Date, _ text: NativeText, _ calendar: Calendar
+  ) -> [PlannedNotification] {
+    var gregorian = Calendar(identifier: .gregorian)
+    gregorian.timeZone = calendar.timeZone
+    return config.fasts.compactMap { line in
+      let parts = line.split(whereSeparator: { $0 == "-" || $0 == " " })
+      guard
+        parts.count == 4,
+        let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2]),
+        let date = gregorian.date(
+          from: DateComponents(
+            year: year, month: month, day: day - 1, hour: config.hour, minute: config.minute)),
+        date > now.addingTimeInterval(5)
+      else { return nil }
+      var kind = String(parts[3])
+      if kind == "weekly" {
+        // The evening before Monday is a Sunday, which is weekday 1.
+        kind = gregorian.component(.weekday, from: date) == 1 ? "monday" : "thursday"
+      }
+      let title = text("fasting_title_\(kind)")
+      if title.isEmpty { return nil }
+      return PlannedNotification(
+        title: title, body: text(kind == "arafah" ? "fasting_body_arafah" : "fasting_body"),
+        moment: .at(date), link: "hijri")
     }
   }
 

@@ -36,7 +36,9 @@ void main() {
     }
   });
   // Dates use the same digits as the times, counts and Hijri dates beside them.
-  DateFormat.useNativeDigitsByDefaultFor('ar', false);
+  for (final code in ['ar', 'bn']) {
+    DateFormat.useNativeDigitsByDefaultFor(code, false);
+  }
   runApp(const UmrahDuasApp());
 }
 

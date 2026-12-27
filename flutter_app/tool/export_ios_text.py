@@ -2,7 +2,8 @@
 """Writes ios/Shared/native_text.json, the text of the iPhone's notifications
 and widgets, from the Android string resources so that both say the same.
 
-Run it after changing a strings.xml, AppLanguage.kt or tool/ios_text.json:
+Run it after changing a strings.xml, AppLanguage.kt, tool/ios_text.json or the
+titles of the adhkar:
 
     python3 tool/export_ios_text.py
 
@@ -39,6 +40,19 @@ def read(code):
     return out
 
 
+def dua_titles():
+    """The English titles of the adhkar on the widget."""
+    data = APP / 'assets/data'
+    labels = json.loads((data / 'card_labels.json').read_text('utf-8'))['titles']
+    out = set()
+    for dhikr in json.loads((data / 'duas.json').read_text('utf-8'))['adhkar']:
+        for key in ('title', 'titleMorning', 'titleEvening'):
+            arabic = re.sub(r'^[٠-٩0-9]+\.\s*', '', dhikr.get(key) or '')
+            if arabic in labels:
+                out.add(labels[arabic][0])
+    return sorted(out)
+
+
 def main():
     kotlin = (MAIN / 'kotlin/com/umrahduas/umrah_duas/AppLanguage.kt').read_text('utf-8')
     # Arabic, then the lists in the order in which "supported" adds them up.
@@ -53,6 +67,11 @@ def main():
         text[code] = {**english, **read(code)}
         for key, row in only_ios.items():
             text[code][key] = row.get(code, row['en'])
+        # Languages with a file of their own have no column in card_labels.json.
+        file = APP / f'assets/data/lang/{code}.json'
+        if file.exists():
+            texts = json.loads(file.read_text('utf-8'))['texts']
+            text[code]['dua_titles'] = {t: texts[t] for t in dua_titles() if t in texts}
     out = APP / 'ios/Shared/native_text.json'
     out.write_text(
         json.dumps({'languages': languages, 'text': text}, ensure_ascii=False, indent=1) + '\n',

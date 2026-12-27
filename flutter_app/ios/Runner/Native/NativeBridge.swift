@@ -195,6 +195,16 @@ final class NativeBridge {
       scheduler.rescheduleSoon()
       result(true)
 
+    case "scheduleFastingReminders":
+      var config = FastingConfig()
+      config.hour = min(23, max(0, int("hour", 20)))
+      config.minute = min(59, max(0, int("minute", 0)))
+      config.fasts = args["fasts"] as? [String] ?? []
+      SharedStore.save(config, as: "fasting")
+      if !config.fasts.isEmpty { scheduler.askPermission() }
+      scheduler.rescheduleSoon()
+      result(true)
+
     case "testAzan":
       scheduler.testAzan(muadhin: args["muadhinId"] as? String ?? "makkah")
       result(true)

@@ -54,6 +54,7 @@ final class NotificationScheduler {
       azan: SharedStore.load(AzanConfig.self, from: "azan") ?? .init(),
       adhkar: SharedStore.load(AdhkarReminderConfig.self, from: "adhkar_reminders") ?? .init(),
       khatma: SharedStore.load(KhatmaConfig.self, from: "khatma"),
+      fasting: SharedStore.load(FastingConfig.self, from: "fasting") ?? .init(),
       text: .current
     )
     center.removePendingNotificationRequests(withIdentifiers: Self.slotIds)

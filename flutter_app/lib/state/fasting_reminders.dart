@@ -12,7 +12,7 @@ class FastingReminders extends ChangeNotifier {
   static const _hourKey = 'rafik_fast_rem_h_v1';
   static const _minuteKey = 'rafik_fast_rem_m_v1';
 
-  /// Android gets the fasts this far ahead, and again whenever the app opens.
+  /// The phone gets the fasts this far ahead, and again whenever the app opens.
   static const daysAhead = 400;
 
   bool _weekly = false;
@@ -40,7 +40,7 @@ class FastingReminders extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The fasts to remind of. Today's is included; Android skips what is past.
+  /// The fasts to remind of. Today's is included; the phone skips what is past.
   List<({DateTime date, FastKind kind})> upcoming(
     DateTime today, {
     int hijriAdjustment = 0,

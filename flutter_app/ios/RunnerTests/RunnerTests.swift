@@ -125,6 +125,37 @@ final class NotificationPlanTests: XCTestCase {
     XCTAssertEqual(plan(.init(), .init(), done).count, 1)
   }
 
+  func testFastingRemindersComeTheEveningBefore() {
+    let fasting = FastingConfig(
+      hour: 20, minute: 30,
+      fasts: [
+        "2026-12-27 weekly", "2026-12-28 weekly", "2026-12-31 weekly", "2027-01-01 white",
+        "2027-05-15 arafah", "2027-05-16 unknown",
+      ])
+    func build(_ azan: AzanConfig, _ fasting: FastingConfig) -> [PlannedNotification] {
+      NotificationPlan.build(
+        now: now, prayer: .init(), azan: azan, adhkar: .init(), khatma: nil, fasting: fasting,
+        text: text, calendar: makkah)
+    }
+    let alerts = build(.init(), fasting)
+    XCTAssertEqual(
+      alerts.map(\.title),
+      [
+        "Tomorrow is Monday, a recommended fast", "Tomorrow is Thursday, a recommended fast",
+        "Tomorrow is one of the white days", "Tomorrow is the Day of Arafah",
+      ])
+    XCTAssertEqual(moment(alerts[0]), date(2026, 12, 27, 20).addingTimeInterval(30 * 60))
+    XCTAssertEqual(moment(alerts[2]), date(2026, 12, 31, 20).addingTimeInterval(30 * 60))
+    XCTAssertTrue(alerts[3].body.contains("Hajj"))
+    XCTAssertTrue(alerts.allSatisfy { $0.link == "hijri" })
+
+    let many = FastingConfig(fasts: (0..<100).map { "2027-02-\($0 % 28 + 1) white" })
+    XCTAssertEqual(build(.init(), many).count, NotificationPlan.slots)
+    let both = build(AzanConfig(enabled: true), many)
+    XCTAssertEqual(both.count, NotificationPlan.slots)
+    XCTAssertEqual(both.filter { $0.link == "hijri" }.count, 4)
+  }
+
   func testTheAppHasEveryAzanSound() {
     for voice in ["makkah", "madinah", "alafasy", "abdulbasit", "rifat"] {
       XCTAssertNotNil(Bundle.main.url(forResource: "azan_\(voice)", withExtension: "caf"), voice)
@@ -141,6 +172,12 @@ final class WidgetTests: XCTestCase {
     let first = AdhkarLibrary.entries(for: .morning)[0].title
     XCTAssertEqual(AdhkarLibrary.title(first, language: "ar"), first)
     XCTAssertTrue(AdhkarLibrary.title(first, language: "en").hasPrefix("1. "))
+    let english = AdhkarLibrary.title(first, language: "en")
+    for code in NativeText.languages where code != "ar" {
+      let title = AdhkarLibrary.title(first, language: code)
+      XCTAssertTrue(title.hasPrefix("1. "), code)
+      if code != "en" { XCTAssertNotEqual(title, english, code) }
+    }
   }
 
   func testAChoiceLastsUntilTheNextPrayer() {
