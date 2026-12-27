@@ -86,16 +86,24 @@ class RiteDrawing extends StatefulWidget {
 
 class _RiteDrawingState extends State<RiteDrawing>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _walk = AnimationController(
-    vsync: this,
-    duration: widget.kind == RiteDrawingKind.sai
-        ? const Duration(seconds: 9)
-        : const Duration(seconds: 6),
-  );
+  late final AnimationController _walk;
   ScrollPosition? _scroll;
   bool _started = false;
 
   bool get _moves => widget.kind != RiteDrawingKind.miqats;
+
+  @override
+  void initState() {
+    super.initState();
+    // Made here, not on first use: the miqats never move, so first use would
+    // be in dispose(), where a ticker can no longer be made.
+    _walk = AnimationController(
+      vsync: this,
+      duration: widget.kind == RiteDrawingKind.sai
+          ? const Duration(seconds: 9)
+          : const Duration(seconds: 6),
+    );
+  }
 
   @override
   void didChangeDependencies() {
