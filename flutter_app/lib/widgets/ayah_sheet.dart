@@ -8,6 +8,7 @@ import '../models/quran_edition.dart';
 import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'edition_builder.dart';
 import 'pilgrim_sheet.dart';
 import 'share_image.dart';
@@ -140,7 +141,7 @@ class _AyahSheet extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: l10n.close,
-                    icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
+                    icon: Icon(RafikIcons.close, color: tokens.textSecondary),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -210,7 +211,7 @@ class _AyahSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _Action(
-                            icon: Icons.play_arrow_rounded,
+                            icon: RafikIcons.playArrow,
                             label: l10n.playFromHere,
                             onTap: () {
                               Navigator.of(context).pop();
@@ -219,8 +220,8 @@ class _AyahSheet extends StatelessWidget {
                           ),
                           _Action(
                             icon: saved
-                                ? Icons.bookmark_rounded
-                                : Icons.bookmark_add_outlined,
+                                ? RafikIcons.bookmark
+                                : RafikIcons.bookmarkAdd,
                             label: saved ? l10n.unsaveAyah : l10n.saveAyah,
                             onTap: () {
                               HapticFeedback.selectionClick();
@@ -228,7 +229,7 @@ class _AyahSheet extends StatelessWidget {
                             },
                           ),
                           _Action(
-                            icon: Icons.ios_share_rounded,
+                            icon: RafikIcons.iosShare,
                             label: l10n.shareAsImage,
                             onTap: () => showPilgrimSheet(
                               context,
@@ -241,7 +242,7 @@ class _AyahSheet extends StatelessWidget {
                             ),
                           ),
                           _Action(
-                            icon: Icons.copy_rounded,
+                            icon: RafikIcons.copy,
                             label: l10n.copyText,
                             onTap: () => _copy(context, meaning, index),
                           ),
@@ -261,7 +262,7 @@ class _AyahSheet extends StatelessWidget {
                       Navigator.of(context).pop();
                       onMarkRead();
                     },
-                    icon: const Icon(Icons.flag_rounded),
+                    icon: const Icon(RafikIcons.flag),
                     label: Text(l10n.markStoppedHere),
                   ),
                 ],
@@ -309,7 +310,7 @@ class _Action extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           child: Column(
             children: [
-              Icon(icon, color: tokens.emerald),
+              Icon(icon, color: tokens.goldStrong),
               const SizedBox(height: 4),
               Text(
                 label,
@@ -390,7 +391,7 @@ class _AyahImageSheetState extends State<AyahImageSheet> {
     const paper = AppThemeTokens.warmParchment;
     return PilgrimSheet(
       title: l10n.shareAsImage,
-      icon: Icons.ios_share_rounded,
+      icon: RafikIcons.iosShare,
       children: [
         FilledButton.icon(
           style: FilledButton.styleFrom(
@@ -400,7 +401,7 @@ class _AyahImageSheetState extends State<AyahImageSheet> {
             ),
           ),
           onPressed: _busy ? null : _share,
-          icon: const Icon(Icons.image_outlined),
+          icon: const Icon(RafikIcons.image),
           label: Text(kIsWeb ? l10n.saveImagePng : l10n.shareAsImage),
         ),
         const SizedBox(height: 14),

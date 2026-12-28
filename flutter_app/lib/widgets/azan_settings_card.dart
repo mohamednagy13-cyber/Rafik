@@ -5,6 +5,7 @@ import '../models/azan_settings.dart';
 import '../services/android_widget_reminder_service.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 /// Offline Azan alerts, pre-prayer lead time, and 5-Muadhin voice selector.
 class AzanSettingsCard extends StatelessWidget {
@@ -41,7 +42,7 @@ class AzanSettingsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.mosque_outlined, color: tokens.emerald),
+              Icon(RafikIcons.mosque, color: tokens.goldStrong),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -92,7 +93,7 @@ class AzanSettingsCard extends StatelessWidget {
               ),
               Switch.adaptive(
                 value: controller.azanEnabled,
-                activeThumbColor: tokens.emerald,
+                activeThumbColor: tokens.goldStrong,
                 onChanged: controller.setAzanEnabled,
               ),
             ],
@@ -121,17 +122,17 @@ class AzanSettingsCard extends StatelessWidget {
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
                       color: controller.azanPrayers[i]
-                          ? tokens.emerald
+                          ? tokens.goldStrong
                           : tokens.textSecondary,
                     ),
                   ),
                   selected: controller.azanPrayers[i],
-                  selectedColor: tokens.emeraldSurface,
-                  checkmarkColor: tokens.emerald,
+                  selectedColor: tokens.primarySurface,
+                  checkmarkColor: tokens.goldStrong,
                   backgroundColor: tokens.surface,
                   side: BorderSide(
                     color: controller.azanPrayers[i]
-                        ? tokens.emerald
+                        ? tokens.goldStrong
                         : tokens.border,
                   ),
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -211,8 +212,8 @@ class AzanSettingsCard extends StatelessWidget {
             const SizedBox(height: 4),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: tokens.emerald,
-                side: BorderSide(color: tokens.emerald),
+                foregroundColor: tokens.goldStrong,
+                side: BorderSide(color: tokens.goldStrong),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(11),
                 ),
@@ -230,7 +231,7 @@ class AzanSettingsCard extends StatelessWidget {
                   ),
                 );
               },
-              icon: const Icon(Icons.volume_up_rounded, size: 17),
+              icon: const Icon(RafikIcons.volumeUp, size: 17),
               label: Text(l10n.testAzanBtn),
             ),
           ],
@@ -261,7 +262,7 @@ class _MuadhinTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Material(
-      color: selected ? tokens.emeraldSurface : tokens.surface,
+      color: selected ? tokens.primarySurface : tokens.surface,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -271,7 +272,7 @@ class _MuadhinTile extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? tokens.emerald : tokens.border,
+              color: selected ? tokens.goldStrong : tokens.border,
               width: selected ? 1.4 : 1,
             ),
           ),
@@ -279,10 +280,10 @@ class _MuadhinTile extends StatelessWidget {
             children: [
               Icon(
                 selected
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_off_rounded,
+                    ? RafikIcons.radioButtonChecked
+                    : RafikIcons.radioButtonOff,
                 size: 18,
-                color: selected ? tokens.emerald : tokens.textSecondary,
+                color: selected ? tokens.goldStrong : tokens.textSecondary,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -299,8 +300,8 @@ class _MuadhinTile extends StatelessWidget {
                 tooltip: previewing ? l10n.stopAzan : l10n.previewAzan,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(
-                  previewing ? Icons.stop_circle_rounded : Icons.play_circle_outline_rounded,
-                  color: previewing ? tokens.danger : tokens.emerald,
+                  previewing ? RafikIcons.stopCircle : RafikIcons.playCircle,
+                  color: previewing ? tokens.danger : tokens.goldStrong,
                   size: 22,
                 ),
                 onPressed: onPreview,

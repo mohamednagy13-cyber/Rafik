@@ -2,13 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
 
-// DIRECTION CONTRACT (Impeccable — seed 2a88fa18; mode: operate; approved comp: .impeccable/mocks/sunstone-opt2.png)
-// THESIS: Al-Mataf Sunstone replaces generic green-and-gold Islamic UI clutter with Makkah's sunlit Thassos marble and Kaaba basalt shade.
-// OWN-WORLD: Deep Haram teal-slate sanctuary header (#165E52 / #0E2925) curving into cool Thassos marble (#F2F4F3) or Kaaba basalt (#0F1418), crisp stone cards (#FEFEFE / #162127), warm sandstone (#C3965B / #D7AE76) focal accents, and bespoke 5-tab vector icons.
-// STORY: Pilgrims and daily worshippers instantly read prayer countdowns, Duas, Quran, and vertical Umrah/Hajj stops under blazing sunlight or dim Fajr light.
-// FIRST VIEWPORT: Deep teal sanctuary header with live prayer/Khatma context and Light/Dark switch curving smoothly into a 24px marble sheet and 5-tab Material 3 bar featuring the Holy Mosque Guide icon.
-// FORM: Grounded #1 (Al-Mataf Sunstone, Impeccable's Pick) + Option 2 Sanctuary Header composition; seed 2a88fa18.
-// FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+// Black and gold, after the Kaaba's own cloth: warm black and antique gold by
+// night, white marble under a black band by day, and real photographs of the
+// Prophet's Mosque behind the prayer times. DESIGN.md has the whole of it.
 
 enum AppThemeId {
   darkGold,
@@ -63,16 +59,23 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
   final Color onHeader;
   final Color onHeaderMuted;
   final Color gold;
+
+  /// Gold that stays readable as text and as thin icons.
   final Color goldStrong;
   final Color onGold;
-  final Color emerald;
-  final Color emeraldSurface;
-  final Color onEmeraldSurface;
+  /// Filled buttons, and marks that are done.
+  final Color primary;
+  final Color onPrimary;
+  final Color primarySurface;
+  final Color onPrimarySurface;
   final Color textPrimary;
   final Color textDua;
   final Color textSecondary;
   final Color border;
   final Color borderStrong;
+
+  /// Only for the Qibla once the phone points to it.
+  final Color success;
   final Color danger;
   final Color dangerSurface;
   final Brightness brightness;
@@ -89,125 +92,130 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
     required this.gold,
     required this.goldStrong,
     required this.onGold,
-    required this.emerald,
-    required this.emeraldSurface,
-    required this.onEmeraldSurface,
+    required this.primary,
+    required this.onPrimary,
+    required this.primarySurface,
+    required this.onPrimarySurface,
     required this.textPrimary,
     required this.textDua,
     required this.textSecondary,
     required this.border,
     required this.borderStrong,
+    required this.success,
     required this.danger,
     required this.dangerSurface,
     required this.brightness,
   });
 
-  /// Al-Mataf Sunstone — Kaaba Basalt Night (Default Dark).
-  /// Sampled from approved dark/ruled-stone comp: #0F1418 canvas, #162127 cards,
-  /// #38B2A0 luminous Haram sea-teal, #D7AE76 warm sandstone.
+  /// Black and gold by night, the default dark.
   static const AppThemeTokens darkGold = AppThemeTokens(
-    canvas: Color(0xFF0F1418),
-    surface: Color(0xFF162127),
-    surfaceElevated: Color(0xFF1D2C34),
-    surfaceSubtle: Color(0xFF121A20),
-    headerBg: Color(0xFF0E2925),
-    headerSurface: Color(0xFF163B36),
-    onHeader: Color(0xFFEEF4F3),
-    onHeaderMuted: Color(0xFFA7CFC8),
-    gold: Color(0xFFD7AE76),
-    goldStrong: Color(0xFFEBD0A4),
-    onGold: Color(0xFF0F1418),
-    emerald: Color(0xFF38B2A0),
-    emeraldSurface: Color(0xFF133834),
-    onEmeraldSurface: Color(0xFFC6F3EC),
-    textPrimary: Color(0xFFEEF4F3),
-    textDua: Color(0xFFFFFFFF),
-    textSecondary: Color(0xFF90ACA8),
-    border: Color(0xFF24353D),
-    borderStrong: Color(0xFF354D58),
-    danger: Color(0xFFE57373),
-    dangerSurface: Color(0xFF2E1618),
+    canvas: Color(0xFF100E0B),
+    surface: Color(0xFF1C1813),
+    surfaceElevated: Color(0xFF29231A),
+    surfaceSubtle: Color(0xFF17130F),
+    headerBg: Color(0xFF0B0907),
+    headerSurface: Color(0xFF2A2317),
+    onHeader: Color(0xFFF7F0E1),
+    onHeaderMuted: Color(0xFFD8C9A6),
+    gold: Color(0xFFCFA45A),
+    goldStrong: Color(0xFFE3BF7C),
+    onGold: Color(0xFF1B1309),
+    primary: Color(0xFFDDB669),
+    onPrimary: Color(0xFF1B1309),
+    primarySurface: Color(0xFF30271A),
+    onPrimarySurface: Color(0xFFF5E0AE),
+    textPrimary: Color(0xFFF7F0E1),
+    textDua: Color(0xFFFFFBF0),
+    textSecondary: Color(0xFFB3A892),
+    border: Color(0xFF3D3324),
+    borderStrong: Color(0xFF5C4D34),
+    success: Color(0xFF86CFA0),
+    danger: Color(0xFFEE8A7C),
+    dangerSurface: Color(0xFF351A16),
     brightness: Brightness.dark,
   );
 
-  /// Deep Haram Sanctuary Night (alternate dark emerald-basalt variant).
+  /// The green of the Prophet's Mosque dome with the same gold.
   static const AppThemeTokens islamicGreen = AppThemeTokens(
-    canvas: Color(0xFF071A16),
-    surface: Color(0xFF0C2721),
-    surfaceElevated: Color(0xFF13372F),
-    surfaceSubtle: Color(0xFF09201B),
-    headerBg: Color(0xFF0B352C),
-    headerSurface: Color(0xFF12493D),
-    onHeader: Color(0xFFECFDF5),
-    onHeaderMuted: Color(0xFFA7E3CA),
-    gold: Color(0xFFD7AE76),
-    goldStrong: Color(0xFFF3DC9B),
-    onGold: Color(0xFF071A16),
-    emerald: Color(0xFF34D399),
-    emeraldSurface: Color(0xFF104235),
-    onEmeraldSurface: Color(0xFFD1FAE5),
-    textPrimary: Color(0xFFECFDF5),
+    canvas: Color(0xFF071A12),
+    surface: Color(0xFF0E291D),
+    surfaceElevated: Color(0xFF15392A),
+    surfaceSubtle: Color(0xFF0A2118),
+    headerBg: Color(0xFF04120C),
+    headerSurface: Color(0xFF15392A),
+    onHeader: Color(0xFFF1F6EE),
+    onHeaderMuted: Color(0xFFC5D8CB),
+    gold: Color(0xFFD3B068),
+    goldStrong: Color(0xFFE8D08E),
+    onGold: Color(0xFF0A2418),
+    primary: Color(0xFFDCBD78),
+    onPrimary: Color(0xFF0A2418),
+    primarySurface: Color(0xFF1A4332),
+    onPrimarySurface: Color(0xFFF4E4B2),
+    textPrimary: Color(0xFFF1F6EE),
     textDua: Color(0xFFFFFFFF),
-    textSecondary: Color(0xFF98C9B6),
-    border: Color(0xFF1D4A3E),
-    borderStrong: Color(0xFF2E6B5B),
-    danger: Color(0xFFF87171),
-    dangerSurface: Color(0xFF301618),
+    textSecondary: Color(0xFFA3BDAE),
+    border: Color(0xFF225040),
+    borderStrong: Color(0xFF34705A),
+    success: Color(0xFF8BE0AE),
+    danger: Color(0xFFF28B82),
+    dangerSurface: Color(0xFF351A18),
     brightness: Brightness.dark,
   );
 
-  /// Pure Daylight High-Contrast Marble (alternate glare-shielded bright variant).
+  /// White and black at full contrast, for reading in the sun.
   static const AppThemeTokens lightWhite = AppThemeTokens(
-    canvas: Color(0xFFF7F9F8),
+    canvas: Color(0xFFFFFFFF),
     surface: Color(0xFFFFFFFF),
-    surfaceElevated: Color(0xFFEDF2F0),
-    surfaceSubtle: Color(0xFFF1F5F4),
-    headerBg: Color(0xFF124D43),
-    headerSurface: Color(0xFF1B6155),
+    surfaceElevated: Color(0xFFF0EEE9),
+    surfaceSubtle: Color(0xFFF7F6F3),
+    headerBg: Color(0xFF000000),
+    headerSurface: Color(0xFF2B2418),
     onHeader: Color(0xFFFFFFFF),
-    onHeaderMuted: Color(0xFFD4ECE8),
-    gold: Color(0xFFAF8042),
-    goldStrong: Color(0xFF8A6028),
+    onHeaderMuted: Color(0xFFE7DBBD),
+    gold: Color(0xFF94691F),
+    goldStrong: Color(0xFF73500F),
     onGold: Color(0xFFFFFFFF),
-    emerald: Color(0xFF124D43),
-    emeraldSurface: Color(0xFFE1EFEC),
-    onEmeraldSurface: Color(0xFF0B3A32),
-    textPrimary: Color(0xFF0B1416),
-    textDua: Color(0xFF060C0E),
-    textSecondary: Color(0xFF475B58),
-    border: Color(0xFFD0DCDA),
-    borderStrong: Color(0xFFAABEB9),
-    danger: Color(0xFFB91C1C),
-    dangerSurface: Color(0xFFFEE2E2),
+    primary: Color(0xFF000000),
+    onPrimary: Color(0xFFFFE3A3),
+    primarySurface: Color(0xFFF5EDD9),
+    onPrimarySurface: Color(0xFF2E2107),
+    textPrimary: Color(0xFF000000),
+    textDua: Color(0xFF000000),
+    textSecondary: Color(0xFF4A4438),
+    border: Color(0xFFC9C2B3),
+    borderStrong: Color(0xFF8F8673),
+    success: Color(0xFF14593A),
+    danger: Color(0xFFA31515),
+    dangerSurface: Color(0xFFFDE8E6),
     brightness: Brightness.light,
   );
 
-  /// Al-Mataf Sunstone — Cool Thassos Marble Day (Default Light).
-  /// Sampled directly from approved Option 2 comp: #165E52 sanctuary header,
-  /// #F2F4F3 Thassos marble sheet, #FEFEFE cards, #E5EFEE celadon nav pill,
-  /// #C3965B warm sandstone accent.
+  /// Black and gold by day, the default light: marble, and one black band.
   static const AppThemeTokens warmParchment = AppThemeTokens(
-    canvas: Color(0xFFF2F4F3),
-    surface: Color(0xFFFEFEFE),
-    surfaceElevated: Color(0xFFE8EEEC),
-    surfaceSubtle: Color(0xFFEDF2F0),
-    headerBg: Color(0xFF165E52),
-    headerSurface: Color(0xFF216E61),
-    onHeader: Color(0xFFFFFFFF),
-    onHeaderMuted: Color(0xFFCDE6E1),
-    gold: Color(0xFFC3965B),
-    goldStrong: Color(0xFF9E7238),
-    onGold: Color(0xFFFFFFFF),
-    emerald: Color(0xFF165E52),
-    emeraldSurface: Color(0xFFE5EFEE),
-    onEmeraldSurface: Color(0xFF0E453C),
-    textPrimary: Color(0xFF0F191C),
-    textDua: Color(0xFF0B1416),
-    textSecondary: Color(0xFF4E615E),
-    border: Color(0xFFD5DFDC),
-    borderStrong: Color(0xFFB5C8C3),
-    danger: Color(0xFFB8423B),
-    dangerSurface: Color(0xFFFCEAE8),
+    canvas: Color(0xFFEFEEEB),
+    surface: Color(0xFFFFFFFF),
+    surfaceElevated: Color(0xFFEFECE5),
+    surfaceSubtle: Color(0xFFF7F5F1),
+    headerBg: Color(0xFF14110C),
+    headerSurface: Color(0xFF30281A),
+    onHeader: Color(0xFFF7F0E1),
+    onHeaderMuted: Color(0xFFD8C9A6),
+    gold: Color(0xFFB98A3B),
+    goldStrong: Color(0xFF80591A),
+    onGold: Color(0xFF17130D),
+    primary: Color(0xFF17130D),
+    onPrimary: Color(0xFFF0D59B),
+    primarySurface: Color(0xFFF4EBD7),
+    onPrimarySurface: Color(0xFF3A2A0B),
+    textPrimary: Color(0xFF17130D),
+    textDua: Color(0xFF0F0C07),
+    textSecondary: Color(0xFF625949),
+    border: Color(0xFFDCD7CC),
+    borderStrong: Color(0xFFBDB4A2),
+    success: Color(0xFF1E6B43),
+    danger: Color(0xFFA93226),
+    dangerSurface: Color(0xFFFBE9E6),
     brightness: Brightness.light,
   );
 
@@ -237,14 +245,16 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
     Color? gold,
     Color? goldStrong,
     Color? onGold,
-    Color? emerald,
-    Color? emeraldSurface,
-    Color? onEmeraldSurface,
+    Color? primary,
+    Color? onPrimary,
+    Color? primarySurface,
+    Color? onPrimarySurface,
     Color? textPrimary,
     Color? textDua,
     Color? textSecondary,
     Color? border,
     Color? borderStrong,
+    Color? success,
     Color? danger,
     Color? dangerSurface,
     Brightness? brightness,
@@ -261,14 +271,16 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       gold: gold ?? this.gold,
       goldStrong: goldStrong ?? this.goldStrong,
       onGold: onGold ?? this.onGold,
-      emerald: emerald ?? this.emerald,
-      emeraldSurface: emeraldSurface ?? this.emeraldSurface,
-      onEmeraldSurface: onEmeraldSurface ?? this.onEmeraldSurface,
+      primary: primary ?? this.primary,
+      onPrimary: onPrimary ?? this.onPrimary,
+      primarySurface: primarySurface ?? this.primarySurface,
+      onPrimarySurface: onPrimarySurface ?? this.onPrimarySurface,
       textPrimary: textPrimary ?? this.textPrimary,
       textDua: textDua ?? this.textDua,
       textSecondary: textSecondary ?? this.textSecondary,
       border: border ?? this.border,
       borderStrong: borderStrong ?? this.borderStrong,
+      success: success ?? this.success,
       danger: danger ?? this.danger,
       dangerSurface: dangerSurface ?? this.dangerSurface,
       brightness: brightness ?? this.brightness,
@@ -290,20 +302,42 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       gold: Color.lerp(gold, other.gold, t)!,
       goldStrong: Color.lerp(goldStrong, other.goldStrong, t)!,
       onGold: Color.lerp(onGold, other.onGold, t)!,
-      emerald: Color.lerp(emerald, other.emerald, t)!,
-      emeraldSurface: Color.lerp(emeraldSurface, other.emeraldSurface, t)!,
-      onEmeraldSurface:
-          Color.lerp(onEmeraldSurface, other.onEmeraldSurface, t)!,
+      primary: Color.lerp(primary, other.primary, t)!,
+      onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
+      primarySurface: Color.lerp(primarySurface, other.primarySurface, t)!,
+      onPrimarySurface:
+          Color.lerp(onPrimarySurface, other.onPrimarySurface, t)!,
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textDua: Color.lerp(textDua, other.textDua, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       border: Color.lerp(border, other.border, t)!,
       borderStrong: Color.lerp(borderStrong, other.borderStrong, t)!,
+      success: Color.lerp(success, other.success, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       dangerSurface: Color.lerp(dangerSurface, other.dangerSurface, t)!,
       brightness: t < 0.5 ? brightness : other.brightness,
     );
   }
+}
+
+/// The gilded surface that marks the prayer now due, over a photograph as well
+/// as on the page.
+abstract final class Gilt {
+  static const gradient = LinearGradient(
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+    colors: [Color(0xFFF0D498), Color(0xFFCB9C50)],
+  );
+  static const ink = Color(0xFF1B1309);
+
+  /// The dark cloth the gold lies on, the same by day and by night.
+  static const cloth = LinearGradient(
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
+    colors: [Color(0xFF382D1B), Color(0xFF17120C)],
+  );
+  static const onCloth = Color(0xFFF7F0E1);
+  static const onClothGold = Color(0xFFF1D79D);
 }
 
 class AppThemes {
@@ -320,16 +354,16 @@ class AppThemes {
 
     final scheme = ColorScheme(
       brightness: tokens.brightness,
-      primary: tokens.emerald,
-      onPrimary: tokens.brightness == Brightness.dark
-          ? tokens.canvas
-          : Colors.white,
+      primary: tokens.primary,
+      onPrimary: tokens.onPrimary,
       secondary: tokens.gold,
       onSecondary: tokens.onGold,
-      secondaryContainer: tokens.emeraldSurface,
-      onSecondaryContainer: tokens.onEmeraldSurface,
+      secondaryContainer: tokens.primarySurface,
+      onSecondaryContainer: tokens.onPrimarySurface,
       error: tokens.danger,
-      onError: Colors.white,
+      onError: tokens.brightness == Brightness.dark
+          ? tokens.canvas
+          : Colors.white,
       surface: tokens.surface,
       onSurface: tokens.textPrimary,
       onSurfaceVariant: tokens.textSecondary,
@@ -348,19 +382,26 @@ class AppThemes {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: tokens.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: tokens.emeraldSurface,
-        indicatorShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        indicatorColor: Colors.transparent,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return baseTextTheme.labelMedium?.copyWith(
             fontSize: 11.5,
             fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-            color: isSelected ? tokens.emerald : tokens.textSecondary,
+            color: isSelected ? tokens.goldStrong : tokens.textSecondary,
           );
         }),
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: tokens.primary,
+          foregroundColor: tokens.onPrimary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: tokens.gold),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: tokens.surfaceElevated,
         contentTextStyle: baseTextTheme.bodyMedium?.copyWith(
@@ -375,6 +416,18 @@ class AppThemes {
       ),
     );
   }
+
+  /// Headings: El Messiri, drawn for Arabic and Latin together. Hindi and
+  /// Bengali fall back to the phone's own font.
+  static TextStyle heading(Color color, double size, {double height = 1.25}) =>
+      TextStyle(
+        fontFamily: 'ElMessiri',
+        fontFamilyFallback: const ['NotoSansArabic'],
+        fontSize: size,
+        height: height,
+        fontWeight: FontWeight.w700,
+        color: color,
+      );
 
   static TextStyle duaTextStyle(AppThemeTokens tokens, double fontSize) {
     return TextStyle(

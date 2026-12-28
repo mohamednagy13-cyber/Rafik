@@ -7,9 +7,10 @@ import '../services/dua_moment.dart';
 import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
-import '../widgets/dua_moment_art.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
-import '../widgets/mosque_scene.dart';
+import '../widgets/ornament.dart';
+import '../widgets/prayer_photo.dart';
 
 /// Where the Duas tab opens: what fits this hour, four moments of the day with
 /// a drawing each, then the other sections as a list. While something is
@@ -91,12 +92,12 @@ class _DuasHomeState extends State<DuasHome> {
                 hintText: l10n.searchAllDuas(_c.totalDuaCount),
                 hintMaxLines: 1,
                 hintStyle: TextStyle(fontSize: 14, color: tokens.textSecondary),
-                prefixIcon: Icon(Icons.search_rounded, color: tokens.emerald),
+                prefixIcon: Icon(RafikIcons.search, color: tokens.goldStrong),
                 suffixIcon: _c.searchQuery.isEmpty
                     ? null
                     : IconButton(
                         tooltip: l10n.close,
-                        icon: const Icon(Icons.close_rounded, size: 20),
+                        icon: const Icon(RafikIcons.close, size: 20),
                         onPressed: () {
                           _search.clear();
                           _c.setSearchQuery('');
@@ -108,7 +109,7 @@ class _DuasHomeState extends State<DuasHome> {
                 border: outline,
                 enabledBorder: outline,
                 focusedBorder: outline.copyWith(
-                  borderSide: BorderSide(color: tokens.emerald, width: 1.6),
+                  borderSide: BorderSide(color: tokens.goldStrong, width: 1.6),
                 ),
               ),
             ),
@@ -135,7 +136,7 @@ class _DuasHomeState extends State<DuasHome> {
                   height: 46,
                   child: Row(
                     children: [
-                      Icon(Icons.star_rounded, size: 21, color: tokens.gold),
+                      Icon(RafikIcons.star, size: 21, color: tokens.goldStrong),
                       if (_c.favoritesCount > 0) ...[
                         const SizedBox(width: 4),
                         Text(
@@ -217,7 +218,7 @@ class _DuasHomeState extends State<DuasHome> {
           _plain(tokens, [
             _row(
               tokens,
-              icon: Icons.history_rounded,
+              icon: RafikIcons.history,
               title: l10n.duaContinue,
               subtitle: '${_c.strings.sectionLabel(
                 stopped,
@@ -272,7 +273,7 @@ class _DuasHomeState extends State<DuasHome> {
             _sectionRow(context, tokens, s),
           _row(
             tokens,
-            icon: Icons.volunteer_activism_outlined,
+            icon: RafikIcons.volunteerActivism,
             title: l10n.wasiyya,
             subtitle: l10n.duaWasiyyaHint,
             onTap: widget.onOpenWasiyya,
@@ -282,7 +283,7 @@ class _DuasHomeState extends State<DuasHome> {
     );
   }
 
-  /// The one large card: the mosque under the sky of the hour, and what to
+  /// The one large card: the mosque at this hour, and what to
   /// read now.
   Widget _nowCard(BuildContext context, AppThemeTokens tokens) {
     final l10n = context.l10n;
@@ -307,6 +308,7 @@ class _DuasHomeState extends State<DuasHome> {
     final count = moment == DuaMoment.adhkar
         ? l10n.adhkarCount(_c.adhkarCount(mode))
         : l10n.duaCount(_c.sectionCount(moment.section));
+    const shadow = [Shadow(color: Color(0xB3000000), blurRadius: 12)];
     const shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(22)),
     );
@@ -316,61 +318,37 @@ class _DuasHomeState extends State<DuasHome> {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => _open(() => _c.openDuaMoment(moment)),
-        child: MosqueScene(
+        child: PrayerPhoto(
           prayer: sky,
-          ground: tokens.headerBg,
-          groundHeight: MediaQuery.textScalerOf(context).scale(22) + 34,
-          showSun: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   l10n.forRightNow,
                   style: const TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
                     color: Colors.white,
+                    shadows: shadow,
                   ),
                 ),
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontFamily: 'Amiri',
-                    fontSize: 30,
-                    height: 1.4,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    title,
+                    style: AppThemes.heading(
+                      Colors.white,
+                      31,
+                    ).copyWith(shadows: shadow),
                   ),
                 ),
-                const SizedBox(height: 74),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: MediaQuery.textScalerOf(context).scale(22) + 34,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.play_circle_fill_rounded,
-                        color: tokens.gold,
-                        size: 28,
-                      ),
-                      const SizedBox(width: 9),
-                      Expanded(
-                        child: Text(
-                          '${l10n.startAdhkar} · $count',
-                          style: TextStyle(
-                            fontSize: 15.5,
-                            fontWeight: FontWeight.w800,
-                            color: tokens.onHeader,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                const SizedBox(height: 56),
+                GiltButton(
+                  icon: RafikIcons.playArrow,
+                  label: '${l10n.startAdhkar} · $count',
+                  onPressed: () => _open(() => _c.openDuaMoment(moment)),
                 ),
               ],
             ),
@@ -404,7 +382,7 @@ class _DuasHomeState extends State<DuasHome> {
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 11),
             child: Column(
               children: [
-                Icon(icon, size: 23, color: tokens.emerald),
+                Icon(icon, size: 23, color: tokens.goldStrong),
                 const SizedBox(height: 5),
                 Text(
                   label,
@@ -429,19 +407,19 @@ class _DuasHomeState extends State<DuasHome> {
         children: [
           time(
             AdhkarTimeMode.morning,
-            Icons.wb_twilight_rounded,
+            RafikIcons.wbTwilight,
             l10n.sectionMorningAdhkar,
           ),
           const SizedBox(width: 8),
           time(
             AdhkarTimeMode.afterPrayer,
-            Icons.mosque_outlined,
+            RafikIcons.mosque,
             l10n.sectionAfterPrayerAdhkar,
           ),
           const SizedBox(width: 8),
           time(
             AdhkarTimeMode.evening,
-            Icons.nights_stay_outlined,
+            RafikIcons.nightsStay,
             l10n.sectionEveningAdhkar,
           ),
         ],
@@ -465,7 +443,16 @@ class _DuasHomeState extends State<DuasHome> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: 92, child: DuaMomentArt(section: section)),
+          Container(
+            height: 96,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(gradient: Gilt.cloth),
+            child: StarPlate(
+              size: 74,
+              outlined: true,
+              child: Icon(section.icon, size: 36, color: Gilt.onClothGold),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 9, 12, 11),
             child: Column(
@@ -473,12 +460,7 @@ class _DuasHomeState extends State<DuasHome> {
               children: [
                 Text(
                   _c.strings.sectionLabel(section),
-                  style: TextStyle(
-                    fontSize: 15,
-                    height: 1.3,
-                    fontWeight: FontWeight.w800,
-                    color: tokens.textPrimary,
-                  ),
+                  style: AppThemes.heading(tokens.textPrimary, 17),
                 ),
                 Text(
                   context.l10n.duaCount(_c.sectionCount(section)),
@@ -510,11 +492,7 @@ class _DuasHomeState extends State<DuasHome> {
       header: true,
       child: Text(
         text,
-        style: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w800,
-          color: tokens.emerald,
-        ),
+        style: AppThemes.heading(tokens.textPrimary, 19),
       ),
     ),
   );
@@ -550,7 +528,7 @@ class _DuasHomeState extends State<DuasHome> {
       child: Row(
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 24, color: tokens.emerald),
+            Icon(icon, size: 24, color: tokens.goldStrong),
             const SizedBox(width: 14),
           ],
           Expanded(
@@ -579,7 +557,7 @@ class _DuasHomeState extends State<DuasHome> {
           ),
           const SizedBox(width: 8),
           // Mirrors itself in Arabic and Urdu.
-          Icon(Icons.chevron_right_rounded, color: tokens.textSecondary),
+          Icon(RafikIcons.chevronRight, color: tokens.textSecondary),
         ],
       ),
     ),

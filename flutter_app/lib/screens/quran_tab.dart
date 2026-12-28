@@ -9,8 +9,10 @@ import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../state/quran_progress.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/edition_builder.dart';
 import '../widgets/khatma_sheet.dart';
+import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/reader_options_sheet.dart';
 import 'quran_reader.dart';
@@ -97,7 +99,7 @@ class _QuranTabState extends State<QuranTab> {
         onChanged: (v) => setState(() => _query = v),
         decoration: InputDecoration(
           hintText: l10n.searchQuran,
-          prefixIcon: Icon(Icons.search_rounded, color: tokens.emerald),
+          prefixIcon: Icon(RafikIcons.search, color: tokens.goldStrong),
           filled: true,
           fillColor: tokens.surface,
           isDense: true,
@@ -294,28 +296,23 @@ class _QuranTabState extends State<QuranTab> {
     return PilgrimCard(
       child: ListTile(
         onTap: onTap,
-        leading: Container(
-          width: 36,
-          height: 36,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: tokens.emeraldSurface,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            '$number',
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              color: tokens.emerald,
+        leading: StarPlate(
+          size: 42,
+          outlined: true,
+          child: FittedBox(
+            child: Text(
+              '$number',
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w700,
+                color: tokens.goldStrong,
+              ),
             ),
           ),
         ),
         title: Text(
           title,
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            color: tokens.textPrimary,
-          ),
+          style: AppThemes.heading(tokens.textPrimary, 17.5),
         ),
         subtitle: Text(
           subtitle,
@@ -348,10 +345,15 @@ class _ContinueCard extends StatelessWidget {
     final l10n = context.l10n;
     final next = progress.nextToRead(quran);
     return Material(
-      color: tokens.headerBg,
       clipBehavior: Clip.antiAlias,
       borderRadius: BorderRadius.circular(20),
-      child: InkWell(
+      child: Ink(
+        decoration: BoxDecoration(
+          gradient: Gilt.cloth,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0x4DCFA45A)),
+        ),
+        child: InkWell(
         onTap: () => onOpen(next),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
@@ -362,10 +364,10 @@ class _ContinueCard extends StatelessWidget {
                 progress.bookmark == null
                     ? l10n.startReading
                     : l10n.continueReading,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: tokens.onHeaderMuted,
+                  color: Gilt.onClothGold,
                 ),
               ),
               Text(
@@ -375,7 +377,7 @@ class _ContinueCard extends StatelessWidget {
                 textDirection: TextDirection.rtl,
                 style: writing
                     .style(tokens, 25)
-                    .copyWith(color: tokens.onHeader),
+                    .copyWith(color: Gilt.onCloth),
               ),
               Row(
                 children: [
@@ -385,19 +387,20 @@ class _ContinueCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: tokens.onHeader,
+                        color: Gilt.onCloth,
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     l10n.pageN(quran.pageOf(quran.index(next.sura, next.aya))),
-                    style: TextStyle(fontSize: 13.5, color: tokens.onHeaderMuted),
+                    style: TextStyle(fontSize: 13.5, color: Gilt.onClothGold),
                   ),
                 ],
               ),
             ],
           ),
+        ),
         ),
       ),
     );
@@ -503,8 +506,8 @@ class _KhatmaRow extends StatelessWidget {
               const SizedBox(width: 8),
               Icon(
                 context.appLang.isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+                    ? RafikIcons.chevronLeft
+                    : RafikIcons.chevronRight,
                 color: tokens.textSecondary,
               ),
             ],

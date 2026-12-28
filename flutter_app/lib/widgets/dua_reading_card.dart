@@ -5,6 +5,7 @@ import '../models/dua_about.dart';
 import '../models/dua_card.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'dua_about_sheet.dart';
 import 'dua_index_sheet.dart';
 import 'pilgrim_sheet.dart';
@@ -102,7 +103,7 @@ class DuaReadingCard extends StatelessWidget {
                                 children: [
                                   if (card.hasQuranAudio) ...[
                                     Icon(
-                                      Icons.graphic_eq_rounded,
+                                      RafikIcons.graphicEq,
                                       size: 13,
                                       color: tokens.goldStrong,
                                     ),
@@ -140,7 +141,7 @@ class DuaReadingCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           _QuietIconBtn(
-                            icon: Icons.ios_share_rounded,
+                            icon: RafikIcons.iosShare,
                             tooltip: context.l10n.share,
                             tokens: tokens,
                             onTap: () {
@@ -362,10 +363,10 @@ class DuaReadingCard extends StatelessWidget {
                             if (!card.isEmptyPlaceholder) ...[
                               const SizedBox(width: 8),
                               Icon(
-                                Icons.info_outline_rounded,
+                                RafikIcons.infoOutline,
                                 semanticLabel: context.l10n.duaAbout,
                                 size: 19,
-                                color: tokens.emerald,
+                                color: tokens.goldStrong,
                               ),
                             ],
                           ],
@@ -411,16 +412,16 @@ class DuaReadingCard extends StatelessWidget {
                             minHeight: 4,
                             backgroundColor: tokens.surfaceElevated,
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              tokens.emerald,
+                              tokens.goldStrong,
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Icon(
-                        Icons.format_list_bulleted_rounded,
+                        RafikIcons.formatListBulleted,
                         size: 18,
-                        color: tokens.emerald,
+                        color: tokens.goldStrong,
                       ),
                       const SizedBox(width: 5),
                       Text(
@@ -428,7 +429,7 @@ class DuaReadingCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
-                          color: tokens.emerald,
+                          color: tokens.goldStrong,
                         ),
                       ),
                     ],
@@ -459,7 +460,7 @@ class _QuietPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: active ? tokens.emeraldSurface : Colors.transparent,
+      color: active ? tokens.primarySurface : Colors.transparent,
       borderRadius: BorderRadius.circular(99),
       child: InkWell(
         borderRadius: BorderRadius.circular(99),
@@ -479,7 +480,7 @@ class _QuietPill extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: active ? tokens.emerald : tokens.textSecondary,
+              color: active ? tokens.goldStrong : tokens.textSecondary,
             ),
           ),
         ),
@@ -546,7 +547,7 @@ class _TasbihPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final completed = current >= target;
     return Material(
-      color: completed ? tokens.emerald : tokens.emeraldSurface,
+      color: completed ? tokens.primary : tokens.primarySurface,
       borderRadius: BorderRadius.circular(99),
       child: InkWell(
         borderRadius: BorderRadius.circular(99),
@@ -558,10 +559,10 @@ class _TasbihPill extends StatelessWidget {
             children: [
               Icon(
                 completed
-                    ? Icons.check_circle_rounded
-                    : Icons.touch_app_rounded,
+                    ? RafikIcons.checkCircle
+                    : RafikIcons.touchApp,
                 size: 16,
-                color: completed ? Colors.white : tokens.onEmeraldSurface,
+                color: completed ? tokens.onPrimary : tokens.onPrimarySurface,
               ),
               const SizedBox(width: 6),
               Flexible(
@@ -570,7 +571,7 @@ class _TasbihPill extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
-                    color: completed ? Colors.white : tokens.onEmeraldSurface,
+                    color: completed ? tokens.onPrimary : tokens.onPrimarySurface,
                   ),
                 ),
               ),

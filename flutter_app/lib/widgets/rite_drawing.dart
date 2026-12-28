@@ -264,7 +264,7 @@ abstract class _RitePainter extends CustomPainter {
 
   void walker(Canvas canvas, Offset at) {
     canvas.drawCircle(at, 9, fill(tokens.surface));
-    canvas.drawCircle(at, 7, fill(tokens.emerald));
+    canvas.drawCircle(at, 7, fill(tokens.goldStrong));
     canvas.drawCircle(at, 2.6, fill(tokens.gold));
   }
 
@@ -315,7 +315,7 @@ class _TawafPainter extends _RitePainter {
         -math.cos(angle) * orbit.height,
         math.sin(angle) * orbit.width,
       );
-      arrow(canvas, on(angle), tangent, tokens.emerald, 9);
+      arrow(canvas, on(angle), tangent, tokens.goldStrong, 9);
     }
     arrow(canvas, on(math.pi / 2), 0, tokens.goldStrong, 9);
 
@@ -323,7 +323,7 @@ class _TawafPainter extends _RitePainter {
     canvas.drawLine(
       stone,
       Offset.lerp(stone, on(startAngle), 1.28)!,
-      line(tokens.emerald, 3),
+      line(tokens.goldStrong, 3),
     );
 
     // The Hijr, a low curved wall that belongs to the Kaaba.
@@ -333,8 +333,8 @@ class _TawafPainter extends _RitePainter {
         Offset(kaaba.right - 5, kaaba.top - 5),
         radius: Radius.circular((kaaba.width - 10) / 2),
       );
-    canvas.drawPath(hijr, fill(tokens.emeraldSurface));
-    canvas.drawPath(hijr, line(tokens.emerald, 3.5));
+    canvas.drawPath(hijr, fill(tokens.primarySurface));
+    canvas.drawPath(hijr, line(tokens.goldStrong, 3.5));
 
     const cloth = Color(0xFF14181B);
     canvas.drawRect(kaaba, fill(cloth));
@@ -370,14 +370,14 @@ class _TawafPainter extends _RitePainter {
       _start.of(lang),
       Offset.lerp(stone, on(startAngle), 1.38)!,
       anchor: Alignment.topLeft,
-      color: tokens.emerald,
+      color: tokens.goldStrong,
       weight: FontWeight.w800,
     );
 
     // Anticlockwise: angles on a screen grow clockwise, so this one falls.
     final turned = 2 * math.pi * Curves.easeInOut.transform(walk!.value);
     canvas.drawArc(orbit, startAngle, -turned, false,
-        line(tokens.emerald.withValues(alpha: 0.75), 4));
+        line(tokens.goldStrong.withValues(alpha: 0.75), 4));
     walker(canvas, on(startAngle - turned));
   }
 }
@@ -424,13 +424,13 @@ class _SaiPainter extends _RitePainter {
       final done = (progress - i).clamp(0.0, 1.0);
       if (done > 0) {
         canvas.drawLine(
-            from, Offset.lerp(from, to, done)!, line(tokens.emerald, 3));
+            from, Offset.lerp(from, to, done)!, line(tokens.goldStrong, 3));
       }
       arrow(canvas, to, forward ? 0 : math.pi,
-          done == 1 ? tokens.emerald : tokens.textSecondary);
+          done == 1 ? tokens.goldStrong : tokens.textSecondary);
       // The lap's number stands where the lap begins.
       canvas.drawCircle(from, 9.5,
-          fill(done > 0 ? tokens.emerald : tokens.surfaceElevated));
+          fill(done > 0 ? tokens.goldStrong : tokens.surfaceElevated));
       label(canvas, size, '${i + 1}', from.translate(0, 1.5),
           fontSize: 11.5,
           weight: FontWeight.w800,
@@ -456,7 +456,7 @@ class _MiqatPainter extends _RitePainter {
     final unit = size.height * 0.52 / math.sqrt(420);
 
     canvas.drawCircle(
-        makkah, size.shortestSide * 0.085, fill(tokens.emeraldSurface));
+        makkah, size.shortestSide * 0.085, fill(tokens.primarySurface));
     final kaaba = Rect.fromCenter(center: makkah, width: 17, height: 17);
 
     for (final m in _miqats) {
@@ -465,7 +465,7 @@ class _MiqatPainter extends _RitePainter {
       final at = makkah + way * math.sqrt(m.km) * unit;
       canvas.drawLine(
           at, makkah + way * 26, line(tokens.borderStrong, 2));
-      arrow(canvas, makkah + way * 24, angle + math.pi, tokens.emerald);
+      arrow(canvas, makkah + way * 24, angle + math.pi, tokens.goldStrong);
       canvas.drawCircle(at, 6, fill(tokens.gold));
       canvas.drawCircle(at, 6, line(tokens.surface, 1.5));
       final (anchor, shift) = switch (m.bearing) {
@@ -483,7 +483,7 @@ class _MiqatPainter extends _RitePainter {
         kaaba.topRight.translate(0, 5), line(tokens.gold, 2));
     label(canvas, size, _makkah.of(lang), makkah.translate(-22, 16),
         anchor: Alignment.centerRight,
-        color: tokens.emerald,
+        color: tokens.goldStrong,
         fontSize: 14,
         weight: FontWeight.w800);
   }

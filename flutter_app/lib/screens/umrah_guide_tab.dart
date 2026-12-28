@@ -8,9 +8,9 @@ import '../models/hajj_step.dart';
 import '../models/umrah_step.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/completion_sheet.dart';
 import '../widgets/pilgrim_tools_bar.dart';
-import '../widgets/rafik_nav_icons.dart';
 import '../widgets/umrah_step_illustration.dart';
 import 'guidance_screen.dart';
 import 'haram_mode_tab.dart';
@@ -130,7 +130,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
         actions: [
           CompletionAction(
             l10n.guideClearTicks,
-            Icons.restart_alt_rounded,
+            RafikIcons.restartAlt,
             isHajj ? c.resetHajjSteps : c.resetUmrahSteps,
           ),
         ],
@@ -220,7 +220,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
               children: [
                 Expanded(
                   child: _GuideSegmentBtn(
-                    icon: Icons.mosque_rounded,
+                    icon: RafikIcons.kaaba,
                     label: context.l10n.umrah,
                     selected: !isHajj && !isCounter,
                     tokens: tokens,
@@ -233,7 +233,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                 const SizedBox(width: 3),
                 Expanded(
                   child: _GuideSegmentBtn(
-                    icon: Icons.landscape_rounded,
+                    icon: RafikIcons.festival,
                     label: context.l10n.hajjLabel,
                     selected: isHajj,
                     tokens: tokens,
@@ -246,13 +246,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                 const SizedBox(width: 3),
                 Expanded(
                   child: _GuideSegmentBtn(
-                    iconWidget: RafikNavIcon(
-                      kind: RafikNavIconKind.counter,
-                      selected: isCounter,
-                      color: isCounter ? tokens.emerald : tokens.textSecondary,
-                      accentColor: tokens.gold,
-                      size: 14,
-                    ),
+                    icon: RafikIcons.counter,
                     label: context.l10n.counter,
                     selected: isCounter,
                     tokens: tokens,
@@ -295,7 +289,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                       minHeight: 5,
                       backgroundColor: tokens.surfaceElevated,
                       valueColor:
-                          AlwaysStoppedAnimation<Color>(tokens.emerald),
+                          AlwaysStoppedAnimation<Color>(tokens.goldStrong),
                     ),
                   ),
                 ),
@@ -359,7 +353,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
           child: Row(
             children: [
               const SizedBox(width: 13),
-              Icon(Icons.menu_book_rounded, size: 19, color: tokens.emerald),
+              Icon(RafikIcons.menuBook, size: 19, color: tokens.goldStrong),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -373,7 +367,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                   ),
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: tokens.textSecondary),
+              Icon(RafikIcons.chevronRight, color: tokens.textSecondary),
               const SizedBox(width: 8),
             ],
           ),
@@ -416,13 +410,13 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     button: true,
                     child: Material(
                       color: path == chosen
-                          ? tokens.emeraldSurface
+                          ? tokens.primarySurface
                           : tokens.surface,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                         side: BorderSide(
                           color:
-                              path == chosen ? tokens.emerald : tokens.border,
+                              path == chosen ? tokens.goldStrong : tokens.border,
                           width: path == chosen ? 1.6 : 1,
                         ),
                       ),
@@ -444,7 +438,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
                                 color: path == chosen
-                                    ? tokens.onEmeraldSurface
+                                    ? tokens.onPrimarySurface
                                     : tokens.textPrimary,
                               ),
                             ),
@@ -472,7 +466,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
               alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 style: TextButton.styleFrom(
-                  foregroundColor: tokens.emerald,
+                  foregroundColor: tokens.goldStrong,
                   minimumSize: const Size(0, 44),
                   padding: EdgeInsets.zero,
                 ),
@@ -511,7 +505,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
           for (final topic in topics)
             TextButton.icon(
               style: TextButton.styleFrom(
-                foregroundColor: tokens.emerald,
+                foregroundColor: tokens.goldStrong,
                 minimumSize: const Size(0, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 8),
               ),
@@ -565,7 +559,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         : Center(
                             child: Container(
                               width: 2.5,
-                              color: prevDone ? tokens.emerald : tokens.border,
+                              color: prevDone ? tokens.gold : tokens.border,
                             ),
                           ),
                   ),
@@ -580,22 +574,22 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: isDone
-                            ? tokens.emerald
+                            ? tokens.primary
                             : (isExpanded
-                                ? tokens.emeraldSurface
+                                ? tokens.primarySurface
                                 : tokens.surface),
                         border: Border.all(
                           color: isDone
-                              ? tokens.emerald
+                              ? tokens.goldStrong
                               : (isExpanded ? tokens.gold : tokens.border),
                           width: isExpanded ? 2.2 : 1.4,
                         ),
                       ),
                       child: isDone
-                          ? const Icon(
-                              Icons.check_rounded,
+                          ? Icon(
+                              RafikIcons.check,
                               size: 14,
-                              color: Colors.white,
+                              color: tokens.onPrimary,
                             )
                           : Text(
                               '${idx + 1}',
@@ -603,7 +597,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                                 fontSize: isExpanded ? 12 : 11,
                                 fontWeight: FontWeight.w800,
                                 color: isExpanded
-                                    ? tokens.emerald
+                                    ? tokens.goldStrong
                                     : tokens.textSecondary,
                               ),
                             ),
@@ -616,7 +610,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         : Center(
                             child: Container(
                               width: 2.5,
-                              color: isDone ? tokens.emerald : tokens.border,
+                              color: isDone ? tokens.gold : tokens.border,
                             ),
                           ),
                   ),
@@ -681,7 +675,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
 
     return Material(
       color: isDone
-          ? tokens.emeraldSurface.withValues(alpha: 0.45)
+          ? tokens.primarySurface.withValues(alpha: 0.45)
           : tokens.surface,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
@@ -693,7 +687,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isDone
-                  ? tokens.emerald.withValues(alpha: 0.45)
+                  ? tokens.goldStrong.withValues(alpha: 0.45)
                   : tokens.border,
             ),
           ),
@@ -714,14 +708,14 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: tokens.emeraldSurface,
+                    color: tokens.primarySurface,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   alignment: Alignment.center,
                   child: Icon(
-                    Icons.landscape_rounded,
+                    RafikIcons.landscape,
                     size: 18,
-                    color: tokens.emerald,
+                    color: tokens.goldStrong,
                   ),
                 ),
                 const SizedBox(width: 9),
@@ -740,7 +734,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            color: tokens.emerald,
+                            color: tokens.goldStrong,
                           ),
                         ),
                         const SizedBox(height: 1),
@@ -750,8 +744,10 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w800,
+                          fontFamily: 'ElMessiri',
+                          fontSize: 16.5,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
                           color: tokens.textPrimary,
                         ),
                       ),
@@ -761,7 +757,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12.5,
                           color: tokens.textSecondary,
                         ),
                       ),
@@ -776,15 +772,15 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                 tooltip: isDone ? context.l10n.done : context.l10n.mark,
                 icon: Icon(
                   isDone
-                      ? Icons.check_circle_rounded
-                      : Icons.radio_button_unchecked_rounded,
+                      ? RafikIcons.checkCircle
+                      : RafikIcons.radioButtonOff,
                   size: 20,
-                  color: isDone ? tokens.emerald : tokens.textSecondary,
+                  color: isDone ? tokens.goldStrong : tokens.textSecondary,
                 ),
                 onPressed: () => _toggleStep(stepId, isHajj: isHajj),
               ),
               Icon(
-                Icons.expand_more_rounded,
+                RafikIcons.expandMore,
                 size: 18,
                 color: tokens.textSecondary,
               ),
@@ -824,7 +820,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
         color: tokens.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: isDone ? tokens.emerald : tokens.gold.withValues(alpha: 0.65),
+          color: isDone ? tokens.goldStrong : tokens.gold.withValues(alpha: 0.65),
           width: 1.3,
         ),
         boxShadow: [
@@ -854,7 +850,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                       colors: [
                         Color(0x44000000),
                         Color(0x22000000),
-                        Color(0xDA0E2925),
+                        Color(0xE6100C08),
                       ],
                       stops: [0.0, 0.42, 1.0],
                     ),
@@ -894,7 +890,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                       children: [
                         if (step.lapModeLink != null) ...[
                           _BannerPillBtn(
-                            icon: Icons.add_circle_outline_rounded,
+                            icon: RafikIcons.addCircleOutline,
                             label: context.l10n.counter7,
                             filled: false,
                             onTap: () =>
@@ -904,8 +900,8 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         ],
                         _BannerPillBtn(
                           icon: isDone
-                              ? Icons.check_circle_rounded
-                              : Icons.check_circle_outline_rounded,
+                              ? RafikIcons.checkCircle
+                              : RafikIcons.checkCircleOutline,
                           label: isDone ? context.l10n.done : context.l10n.mark,
                           filled: isDone,
                           onTap: () => _toggleStep(step.id, isHajj: false),
@@ -929,8 +925,10 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
+                          fontFamily: 'ElMessiri',
+                          fontSize: 21,
+                          height: 1.2,
+                          fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),
                       ),
@@ -940,8 +938,8 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFFDDEEE7),
+                          fontSize: 12.5,
+                          color: Color(0xFFF1E6CC),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -982,9 +980,9 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 6),
                                     child: Icon(
-                                      Icons.circle,
+                                      RafikIcons.circle,
                                       size: 5,
-                                      color: tokens.emerald,
+                                      color: tokens.goldStrong,
                                     ),
                                   ),
                                   const SizedBox(width: 7),
@@ -1041,7 +1039,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                               ),
                               decoration: BoxDecoration(
                                 color: sel
-                                    ? tokens.emerald
+                                    ? tokens.primary
                                     : tokens.surfaceElevated,
                                 borderRadius: BorderRadius.circular(99),
                               ),
@@ -1051,7 +1049,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w700,
                                   color: sel
-                                      ? Colors.white
+                                      ? tokens.onPrimary
                                       : tokens.textSecondary,
                                 ),
                               ),
@@ -1099,7 +1097,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                           vertical: 7,
                         ),
                         decoration: BoxDecoration(
-                          color: tokens.emeraldSurface.withValues(alpha: 0.5),
+                          color: tokens.primarySurface.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(11),
                         ),
                         child: Text(
@@ -1119,8 +1117,10 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                   FilledButton.icon(
                     style: FilledButton.styleFrom(
                       backgroundColor:
-                          c.isPlaying ? tokens.danger : tokens.emerald,
-                      foregroundColor: Colors.white,
+                          c.isPlaying ? tokens.danger : tokens.primary,
+                      foregroundColor: c.isPlaying
+                          ? Theme.of(context).colorScheme.onError
+                          : tokens.onPrimary,
                       minimumSize: const Size(0, 42),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(99),
@@ -1135,8 +1135,8 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                     },
                     icon: Icon(
                       c.isPlaying
-                          ? Icons.stop_rounded
-                          : Icons.play_arrow_rounded,
+                          ? RafikIcons.stop
+                          : RafikIcons.playArrow,
                       size: 19,
                     ),
                     label: Text(
@@ -1189,7 +1189,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
         color: tokens.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: isDone ? tokens.emerald : tokens.gold.withValues(alpha: 0.65),
+          color: isDone ? tokens.goldStrong : tokens.gold.withValues(alpha: 0.65),
           width: 1.3,
         ),
         boxShadow: [
@@ -1209,7 +1209,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
           Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
             decoration: BoxDecoration(
-              color: tokens.emeraldSurface.withValues(alpha: 0.65),
+              color: tokens.primarySurface.withValues(alpha: 0.65),
               border: Border(bottom: BorderSide(color: tokens.border)),
             ),
             child: Column(
@@ -1226,15 +1226,15 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: tokens.emerald,
+                        color: tokens.primary,
                         borderRadius: BorderRadius.circular(99),
                       ),
                       child: Text(
                         step.dayBadge(stepLang),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          color: tokens.onPrimary,
                         ),
                       ),
                     ),
@@ -1253,7 +1253,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                           decoration: BoxDecoration(
                             color: tokens.surface,
                             borderRadius: BorderRadius.circular(99),
-                            border: Border.all(color: tokens.emerald),
+                            border: Border.all(color: tokens.goldStrong),
                           ),
                           child: Text(
                             step.counterModeLink == 'jamarat'
@@ -1262,7 +1262,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
-                              color: tokens.emerald,
+                              color: tokens.goldStrong,
                             ),
                           ),
                         ),
@@ -1300,19 +1300,19 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: isDone ? tokens.emerald : tokens.surface,
+                          color: isDone ? tokens.primary : tokens.surface,
                           borderRadius: BorderRadius.circular(99),
-                          border: Border.all(color: tokens.emerald),
+                          border: Border.all(color: tokens.goldStrong),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
                               isDone
-                                  ? Icons.check_circle_rounded
-                                  : Icons.check_circle_outline_rounded,
+                                  ? RafikIcons.checkCircle
+                                  : RafikIcons.checkCircleOutline,
                               size: 13,
-                              color: isDone ? Colors.white : tokens.emerald,
+                              color: isDone ? tokens.onPrimary : tokens.goldStrong,
                             ),
                             const SizedBox(width: 4),
                             Text(
@@ -1320,7 +1320,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: isDone ? Colors.white : tokens.emerald,
+                                color: isDone ? tokens.onPrimary : tokens.goldStrong,
                               ),
                             ),
                           ],
@@ -1346,7 +1346,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                       Text(
                         step.location(stepLang),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12.5,
                           color: tokens.textSecondary,
                         ),
                       ),
@@ -1376,9 +1376,9 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 6),
                                   child: Icon(
-                                    Icons.circle,
+                                    RafikIcons.circle,
                                     size: 5,
-                                    color: tokens.emerald,
+                                    color: tokens.goldStrong,
                                   ),
                                 ),
                                 const SizedBox(width: 7),
@@ -1507,7 +1507,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
               ),
             ),
             onPressed: () => _selectStep(stepIdx - 1, isHajj),
-            icon: const Icon(Icons.arrow_upward_rounded, size: 15),
+            icon: const Icon(RafikIcons.arrowUpward, size: 15),
             label: Text(
               l10n.guidePrevStop,
               maxLines: 1,
@@ -1521,8 +1521,8 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
           Expanded(
             child: OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: tokens.emerald,
-                side: BorderSide(color: tokens.emerald),
+                foregroundColor: tokens.goldStrong,
+                side: BorderSide(color: tokens.goldStrong),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 minimumSize: const Size(0, 36),
@@ -1535,7 +1535,7 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
                 isHajj: isHajj,
                 advanceToNext: true,
               ),
-              icon: const Icon(Icons.arrow_downward_rounded, size: 15),
+              icon: const Icon(RafikIcons.arrowDownward, size: 15),
               label: Text(
                 isDone ? l10n.guideNextStop : l10n.guideDoneNext,
                 maxLines: 1,
@@ -1553,16 +1553,14 @@ class _UmrahGuideTabState extends State<UmrahGuideTab> {
 }
 
 class _GuideSegmentBtn extends StatelessWidget {
-  final IconData? icon;
-  final Widget? iconWidget;
+  final IconData icon;
   final String label;
   final bool selected;
   final AppThemeTokens tokens;
   final VoidCallback onTap;
 
   const _GuideSegmentBtn({
-    this.icon,
-    this.iconWidget,
+    required this.icon,
     required this.label,
     required this.selected,
     required this.tokens,
@@ -1572,35 +1570,31 @@ class _GuideSegmentBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? tokens.surface : Colors.transparent,
+      color: selected ? tokens.primary : Colors.transparent,
       borderRadius: BorderRadius.circular(99),
-      elevation: selected ? 1 : 0,
       child: InkWell(
         borderRadius: BorderRadius.circular(99),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 6),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (iconWidget != null)
-                iconWidget!
-              else if (icon != null)
-                Icon(
-                  icon,
-                  size: 13.5,
-                  color: selected ? tokens.emerald : tokens.textSecondary,
-                ),
-              const SizedBox(width: 4),
+              Icon(
+                icon,
+                size: 19,
+                color: selected ? tokens.onPrimary : tokens.textSecondary,
+              ),
+              const SizedBox(width: 6),
               Flexible(
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: selected ? tokens.emerald : tokens.textSecondary,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? tokens.onPrimary : tokens.textSecondary,
                   ),
                 ),
               ),
@@ -1628,7 +1622,7 @@ class _BannerPillBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: filled ? const Color(0xFF165E52) : const Color(0x55000000),
+      color: filled ? const Color(0xFF17130D) : const Color(0x66000000),
       borderRadius: BorderRadius.circular(99),
       child: InkWell(
         borderRadius: BorderRadius.circular(99),
@@ -1639,7 +1633,7 @@ class _BannerPillBtn extends StatelessWidget {
             borderRadius: BorderRadius.circular(99),
             border: Border.all(
               color: filled
-                  ? const Color(0xFF38B2A0)
+                  ? const Color(0xFFCFA45A)
                   : const Color(0x66FFFFFF),
             ),
           ),

@@ -6,6 +6,7 @@ import '../services/compass_service.dart';
 import '../services/live_location.dart';
 import '../services/pilgrim_store.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/live_direction.dart';
 import '../widgets/pilgrim_sheet.dart';
 
@@ -126,7 +127,7 @@ class _WayBackSheetState extends State<WayBackSheet> with LiveDirection {
             Row(
               children: [
                 Icon(
-                  id == 'hotel' ? Icons.hotel_rounded : Icons.festival_rounded,
+                  id == 'hotel' ? RafikIcons.hotel : RafikIcons.festival,
                   color: tokens.goldStrong,
                 ),
                 const SizedBox(width: 10),
@@ -143,12 +144,12 @@ class _WayBackSheetState extends State<WayBackSheet> with LiveDirection {
                 if (place != null) ...[
                   IconButton(
                     tooltip: l10n.copyText,
-                    icon: const Icon(Icons.copy_rounded, size: 20),
+                    icon: const Icon(RafikIcons.copy, size: 20),
                     onPressed: () => _copy(place),
                   ),
                   IconButton(
                     tooltip: l10n.delete,
-                    icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                    icon: const Icon(RafikIcons.deleteOutline, size: 20),
                     onPressed: () => _delete(id),
                   ),
                 ],
@@ -167,10 +168,10 @@ class _WayBackSheetState extends State<WayBackSheet> with LiveDirection {
               const SizedBox(height: 10),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
-                    backgroundColor: tokens.emerald,
-                    foregroundColor: Colors.white),
+                    backgroundColor: tokens.primary,
+                    foregroundColor: tokens.onPrimary),
                 onPressed: () => _directions(place),
-                icon: const Icon(Icons.directions_walk_rounded),
+                icon: const Icon(RafikIcons.directionsWalk),
                 label: Text(l10n.walkingDirections),
               ),
             ],
@@ -178,15 +179,15 @@ class _WayBackSheetState extends State<WayBackSheet> with LiveDirection {
             place == null
                 ? FilledButton.icon(
                     style: FilledButton.styleFrom(
-                        backgroundColor: tokens.emerald,
-                        foregroundColor: Colors.white),
+                        backgroundColor: tokens.primary,
+                        foregroundColor: tokens.onPrimary),
                     onPressed: fix == null ? null : () => _save(id),
-                    icon: const Icon(Icons.add_location_alt_rounded),
+                    icon: const Icon(RafikIcons.addLocation),
                     label: Text(l10n.saveThisPlace),
                   )
                 : OutlinedButton.icon(
                     onPressed: fix == null ? null : () => _save(id),
-                    icon: const Icon(Icons.edit_location_alt_rounded),
+                    icon: const Icon(RafikIcons.editLocation),
                     label: Text(l10n.updatePlace),
                   ),
           ],
@@ -201,7 +202,7 @@ class _WayBackSheetState extends State<WayBackSheet> with LiveDirection {
     final l10n = context.l10n;
     return PilgrimSheet(
       title: l10n.wayBackTitle,
-      icon: Icons.near_me_rounded,
+      icon: RafikIcons.nearMe,
       children: [
         Text(
           l10n.wayBackHint,

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart' show Bidi;
 
 import '../l10n/app_lang.dart';
 import '../services/pilgrim_store.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/my_contacts.dart';
 import '../widgets/pilgrim_sheet.dart';
 import 'lost_card_editor.dart';
@@ -115,7 +116,7 @@ class _LostCardScreenState extends State<LostCardScreen> {
                                     _call('هاتف الفندق', _card.hotelPhone),
                                   if (_hotelPlace case final place?)
                                     _action(
-                                      Icons.map_rounded,
+                                      RafikIcons.map,
                                       'الطريق إلى الفندق على الخريطة',
                                       () => _openMap(place),
                                     ),
@@ -170,14 +171,14 @@ class _LostCardScreenState extends State<LostCardScreen> {
               IconButton(
                 tooltip: l10n.close,
                 color: Colors.white,
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(RafikIcons.close),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               const Spacer(),
               IconButton(
                 tooltip: l10n.lostCardEdit,
                 color: Colors.white,
-                icon: const Icon(Icons.edit_rounded),
+                icon: const Icon(RafikIcons.edit),
                 onPressed: _edit,
               ),
             ],
@@ -343,7 +344,7 @@ class _LostCardScreenState extends State<LostCardScreen> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Icon(Icons.call_rounded, size: 30, color: Colors.white),
+                const Icon(RafikIcons.call, size: 30, color: Colors.white),
               ],
             ),
           ),

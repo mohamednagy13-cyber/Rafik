@@ -9,13 +9,14 @@ import '../models/umrah_step.dart';
 import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
-import '../widgets/lost_card_button.dart';
+import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/pilgrim_tools_bar.dart';
-import '../widgets/prayer_day_arc.dart';
 import '../widgets/prayer_marks.dart';
-import '../widgets/rafik_nav_icons.dart';
+import '../widgets/prayer_photo.dart';
+import '../widgets/prayer_strip.dart';
 import '../widgets/umrah_step_illustration.dart';
 import 'doors_sheet.dart';
 import 'hijri_calendar_screen.dart';
@@ -33,86 +34,115 @@ String remainingLabel(AppLocalizations l10n, Duration remaining) {
       : l10n.inMinutes(minutes);
 }
 
-/// The next prayer and the day's arc, inside the sanctuary header.
+/// The photograph of the next prayer's hour, with its name and the day's five
+/// times.
 class TodayHeader extends StatelessWidget {
   final AppController controller;
   final VoidCallback onOpenPrayer;
+
+  /// The city, the date and the buttons.
+  final Widget topRow;
 
   const TodayHeader({
     super.key,
     required this.controller,
     required this.onOpenPrayer,
+    required this.topRow,
   });
 
-  /// The prayer names and times at the bottom, which stand on plain ground.
-  static double groundHeight(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(35) + 18;
+  /// About half the phone, so that the page below it is seen to go on.
+  static double heightFor(BuildContext context) =>
+      (MediaQuery.sizeOf(context).height * 0.47).clamp(290, 430);
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
+    const shadow = [Shadow(color: Color(0x99000000), blurRadius: 14)];
     return LiveClock(
       builder: (context) {
         final schedule = controller.todayPrayerSchedule;
         final now = controller.selectedCityNow;
         final next = schedule.nextPrayerStatus(now);
-        return InkWell(
-          onTap: onOpenPrayer,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 6, 18, 14),
-            child: Column(
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+        return PrayerPhoto(
+          prayer: next.nextPrayer,
+          tall: true,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onOpenPrayer,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: heightFor(context)),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: Text(
-                        next.nextPrayer.label(l10n),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Amiri',
-                          fontSize: 36,
-                          height: 1.25,
-                          fontWeight: FontWeight.w700,
-                          color: tokens.onHeader,
-                        ),
+                    SafeArea(
+                      bottom: false,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          topRow,
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    next.nextPrayer.label(l10n),
+                                    style: AppThemes.heading(
+                                      Colors.white,
+                                      52,
+                                      height: 1.2,
+                                    ).copyWith(shadows: shadow),
+                                  ),
+                                ),
+                                Wrap(
+                                  spacing: 12,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    Text(
+                                      PrayerCalculator.formatTime12h(
+                                        next.nextTime,
+                                        context.appLang,
+                                      ),
+                                      style: const TextStyle(
+                                        fontSize: 20,
+                                        height: 1.35,
+                                        fontWeight: FontWeight.w800,
+                                        fontFeatures: [
+                                          FontFeature.tabularFigures(),
+                                        ],
+                                        color: Colors.white,
+                                        shadows: shadow,
+                                      ),
+                                    ),
+                                    Text(
+                                      remainingLabel(l10n, next.remaining),
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        height: 1.35,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        shadows: shadow,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          PrayerCalculator.formatTime12h(
-                            next.nextTime,
-                            context.appLang,
-                          ),
-                          style: TextStyle(
-                            fontSize: 20,
-                            height: 1.3,
-                            fontWeight: FontWeight.w800,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                            color: tokens.onHeader,
-                          ),
-                        ),
-                        Text(
-                          remainingLabel(l10n, next.remaining),
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w700,
-                            color: tokens.onHeader,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                      ],
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                      child: PrayerStrip(schedule: schedule, now: now),
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
-                PrayerDayArc(schedule: schedule, now: now),
-              ],
+              ),
             ),
           ),
         );
@@ -129,9 +159,13 @@ class TodayTab extends StatefulWidget {
   final void Function({required bool hajj, String? stepId}) onOpenGuide;
   final VoidCallback onOpenPrayer;
 
+  /// The city, the date and the buttons, for the header.
+  final Widget topRow;
+
   const TodayTab({
     super.key,
     required this.controller,
+    required this.topRow,
     required this.onOpenAdhkar,
     required this.onOpenGuide,
     required this.onOpenPrayer,
@@ -143,6 +177,13 @@ class TodayTab extends StatefulWidget {
 
 class _TodayTabState extends State<TodayTab> {
   late final Future<Quran> _quran = Quran.load();
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   AppController get _c => widget.controller;
 
@@ -168,45 +209,82 @@ class _TodayTabState extends State<TodayTab> {
     );
     const gap = SizedBox(height: 12);
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+    final page = [
+      // Lost or in trouble, nobody should have to scroll or search.
+      const PilgrimPlates(),
+      gap,
+      if (!_c.hasPrayerLocation) ...[_locationCard(context), gap],
+      // A pilgrim mid-rite needs the next step before anything else.
+      if (onJourney) ...[guide, gap],
+      if (RamadanTodayCard.isDue(_c)) ...[
+        RamadanTodayCard(controller: _c),
+        gap,
+      ],
+      _adhkarCard(context),
+      gap,
+      _quranCard(),
+      gap,
+      TodayPrayersCard(controller: _c),
+      gap,
+      IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: _tasbihTile()),
+            const SizedBox(width: 12),
+            Expanded(child: _qiblaTile()),
+          ],
+        ),
+      ),
+      gap,
+      HijriTodayCard(
+        controller: _c,
+        skipRamadan: RamadanTodayCard.isDue(_c),
+      ),
+      gap,
+      _holyMosqueTiles(context),
+      if (!onJourney) ...[gap, guide],
+    ];
+
+    final statusBar = MediaQuery.paddingOf(context).top;
+    return Stack(
       children: [
-        // Lost or in trouble, nobody should have to scroll or search.
-        const LostCardButton(),
-        const SizedBox(height: 8),
-        const PilgrimToolsBar(),
-        gap,
-        if (!_c.hasPrayerLocation) ...[_locationCard(context), gap],
-        // A pilgrim mid-rite needs the next step before anything else.
-        if (onJourney) ...[guide, gap],
-        if (RamadanTodayCard.isDue(_c)) ...[
-          RamadanTodayCard(controller: _c),
-          gap,
-        ],
-        _adhkarCard(context),
-        gap,
-        TodayPrayersCard(controller: _c),
-        gap,
-        _quranCard(),
-        gap,
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _tasbihTile()),
-              const SizedBox(width: 12),
-              Expanded(child: _qiblaTile()),
-            ],
+        ListView(
+          controller: _scroll,
+          padding: EdgeInsets.zero,
+          children: [
+            TodayHeader(
+              controller: _c,
+              onOpenPrayer: widget.onOpenPrayer,
+              topRow: widget.topRow,
+            ),
+            const GoldBand(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: page,
+              ),
+            ),
+          ],
+        ),
+        // Once the photograph has gone, the clock and the battery keep a dark
+        // ground of their own.
+        if (statusBar > 0)
+          ListenableBuilder(
+            listenable: _scroll,
+            builder: (context, _) =>
+                _scroll.hasClients &&
+                    _scroll.offset >
+                        TodayHeader.heightFor(context) - statusBar
+                ? Container(
+                    height: statusBar,
+                    color: Theme.of(
+                      context,
+                    ).extension<AppThemeTokens>()!.headerBg,
+                  )
+                : const SizedBox.shrink(),
           ),
-        ),
-        gap,
-        HijriTodayCard(
-          controller: _c,
-          skipRamadan: RamadanTodayCard.isDue(_c),
-        ),
-        gap,
-        _holyMosqueTiles(context),
-        if (!onJourney) ...[gap, guide],
       ],
     );
   }
@@ -218,16 +296,14 @@ class _TodayTabState extends State<TodayTab> {
     return _TodayCard(
       onTap: widget.onOpenPrayer,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(
           children: [
-            _IconPlate(
-              child: Icon(
-                Icons.location_on_outlined,
+            Icon(
+                RafikIcons.locationOn,
                 size: 24,
-                color: tokens.emerald,
+                color: tokens.goldStrong,
               ),
-            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -245,67 +321,60 @@ class _TodayTabState extends State<TodayTab> {
     );
   }
 
+  /// The one dark card on the page, by day as well: gold on black cloth.
   Widget _adhkarCard(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     final l10n = context.l10n;
     final mode = _c.autoAdhkarMode;
-    return _TodayCard(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: Gilt.cloth,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0x4DCFA45A)),
+      ),
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            end: 10,
+            top: 0,
+            bottom: 0,
+            child: Icon(
+              RafikIcons.counter,
+              size: 96,
+              color: Gilt.onClothGold.withValues(alpha: 0.2),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _IconPlate(
-                  child: Icon(
-                    switch (mode) {
-                      AdhkarTimeMode.morning => Icons.wb_twilight_rounded,
-                      AdhkarTimeMode.afterPrayer => Icons.mosque_outlined,
-                      AdhkarTimeMode.evening => Icons.nights_stay_outlined,
-                    },
-                    size: 24,
-                    color: tokens.emerald,
+                Text(
+                  l10n.forRightNow,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                    color: Gilt.onClothGold,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l10n.forRightNow, style: _caption(tokens)),
-                      Text(
-                        _c.strings.sectionLabel(
-                          DuaSection.adhkar,
-                          adhkarMode: mode,
-                        ),
-                        style: _title(tokens, 18),
-                      ),
-                    ],
+                Text(
+                  _c.strings.sectionLabel(
+                    DuaSection.adhkar,
+                    adhkarMode: mode,
                   ),
+                  style: AppThemes.heading(Gilt.onCloth, 25),
+                ),
+                const SizedBox(height: 12),
+                GiltButton(
+                  icon: RafikIcons.playArrow,
+                  label:
+                      '${l10n.startAdhkar} · ${l10n.adhkarCount(_c.adhkarCount(mode))}',
+                  onPressed: widget.onOpenAdhkar,
                 ),
               ],
             ),
-            const SizedBox(height: 14),
-            FilledButton(
-              onPressed: widget.onOpenAdhkar,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                textStyle: const TextStyle(
-                  fontFamily: 'NotoSansArabic',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              child: Text(
-                '${l10n.startAdhkar} · ${l10n.adhkarCount(_c.adhkarCount(mode))}',
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -360,14 +429,8 @@ class _TodayTabState extends State<TodayTab> {
           children: [
             Row(
               children: [
-                _IconPlate(
-                  child: RafikNavIcon(
-                    kind: RafikNavIconKind.quran,
-                    selected: true,
-                    color: tokens.emerald,
-                    accentColor: tokens.gold,
-                    size: 26,
-                  ),
+                StarPlate(
+                  child: Icon(RafikIcons.menuBook, size: 26, color: tokens.goldStrong),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -426,9 +489,9 @@ class _TodayTabState extends State<TodayTab> {
           Expanded(
             child: _Tile(
               icon: Icon(
-                Icons.door_front_door_outlined,
+                RafikIcons.door,
                 size: 24,
-                color: tokens.emerald,
+                color: tokens.goldStrong,
               ),
               title: l10n.findDoor,
               detail: l10n.todayDoorDetail,
@@ -438,7 +501,7 @@ class _TodayTabState extends State<TodayTab> {
           const SizedBox(width: 12),
           Expanded(
             child: _Tile(
-              icon: Icon(Icons.place_outlined, size: 24, color: tokens.emerald),
+              icon: Icon(RafikIcons.place, size: 24, color: tokens.goldStrong),
               title: l10n.placesToVisit,
               detail: l10n.todayPlacesDetail,
               onTap: () => showPilgrimSheet(context, const PlacesSheet()),
@@ -455,13 +518,7 @@ class _TodayTabState extends State<TodayTab> {
       builder: (context, _) {
         final tokens = Theme.of(context).extension<AppThemeTokens>()!;
         return _Tile(
-          icon: RafikNavIcon(
-            kind: RafikNavIconKind.counter,
-            selected: true,
-            color: tokens.emerald,
-            accentColor: tokens.gold,
-            size: 26,
-          ),
+          icon: Icon(RafikIcons.counter, size: 26, color: tokens.goldStrong),
           title: context.l10n.tasbihTitle,
           detail: context.l10n.tasbihToday(_c.tasbih.todayTotal),
           onTap: () => Navigator.of(context).push(
@@ -479,13 +536,7 @@ class _TodayTabState extends State<TodayTab> {
     final l10n = context.l10n;
     final schedule = _c.todayPrayerSchedule;
     return _Tile(
-      icon: RafikNavIcon(
-        kind: RafikNavIconKind.qibla,
-        selected: true,
-        color: tokens.emerald,
-        accentColor: tokens.gold,
-        size: 26,
-      ),
+      icon: Icon(RafikIcons.explore, size: 26, color: tokens.goldStrong),
       title: l10n.qibla,
       // Same limit as the compass: a bearing means little beside the Kaaba.
       detail: !_c.hasPrayerLocation
@@ -504,12 +555,8 @@ class _TodayTabState extends State<TodayTab> {
   }
 }
 
-TextStyle _title(AppThemeTokens tokens, double size) => TextStyle(
-  fontSize: size,
-  height: 1.35,
-  fontWeight: FontWeight.w800,
-  color: tokens.textPrimary,
-);
+TextStyle _title(AppThemeTokens tokens, double size) =>
+    AppThemes.heading(tokens.textPrimary, size + 1.5, height: 1.35);
 
 TextStyle _caption(AppThemeTokens tokens) => TextStyle(
   fontSize: 13,
@@ -539,27 +586,6 @@ class _TodayCard extends StatelessWidget {
   }
 }
 
-class _IconPlate extends StatelessWidget {
-  final Widget child;
-
-  const _IconPlate({required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    return Container(
-      width: 46,
-      height: 46,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: tokens.emeraldSurface,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: child,
-    );
-  }
-}
-
 class _Chevron extends StatelessWidget {
   final Color color;
 
@@ -568,8 +594,8 @@ class _Chevron extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Icon(
     context.appLang.isRtl
-        ? Icons.chevron_left_rounded
-        : Icons.chevron_right_rounded,
+        ? RafikIcons.chevronLeft
+        : RafikIcons.chevronRight,
     color: color,
   );
 }
@@ -597,7 +623,7 @@ class _Tile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _IconPlate(child: icon),
+            StarPlate(child: icon),
             const SizedBox(height: 10),
             Text(title, style: _title(tokens, 15.5)),
             Text(detail, style: _caption(tokens)),

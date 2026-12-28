@@ -9,6 +9,7 @@ import 'package:umrah_duas/main.dart';
 import 'package:umrah_duas/models/hajj_step.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/screens/duas_home.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 
 /// Real fonts, so that overflows match what a phone would show. The test
 /// default draws every letter as a wide square.
@@ -78,7 +79,7 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
     await tester.tap(find.text(l10n.tasbihTap));
     await settle();
     expect(find.text(l10n.tasbihToday(1)), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.palette_outlined));
+    await tester.tap(find.byIcon(RafikIcons.palette));
     await settle();
     expect(find.text(l10n.sebhaShape), findsOneWidget);
     await closeSheet();
@@ -108,7 +109,7 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
       Directionality.of(tester.element(find.text(l10n.wasiyya))),
       lang.direction,
     );
-    await tester.tap(find.byIcon(Icons.search_rounded));
+    await tester.tap(find.byIcon(RafikIcons.search));
     await tester.enterText(find.byType(TextField), 'السفر');
     await settle();
     await tester.enterText(find.byType(TextField), '');
@@ -122,17 +123,17 @@ void checkScreens(AppLang lang, {Size size = const Size(360, 740)}) {
     await tester.tap(find.text(l10n.duaList));
     await settle();
     await closeSheet();
-    await tester.tap(find.byIcon(Icons.info_outline_rounded));
+    await tester.tap(find.byIcon(RafikIcons.infoOutline));
     await settle();
     expect(find.text(l10n.duaAboutSource), findsOneWidget);
     await closeSheet();
 
-    await tester.tap(find.byIcon(Icons.ios_share_rounded));
+    await tester.tap(find.byIcon(RafikIcons.iosShare));
     await settle();
     expect(find.text(l10n.shareDuaCard), findsOneWidget);
     await closeSheet();
 
-    await tester.tap(find.byIcon(Icons.tune_rounded));
+    await tester.tap(find.byIcon(RafikIcons.settings));
     await settle();
     for (final other in AppLang.values) {
       expect(find.text(other.nativeName), findsWidgets);

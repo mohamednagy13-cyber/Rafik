@@ -6,6 +6,7 @@ import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../state/quran_library.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'pilgrim_sheet.dart';
 
 /// View, translation and text size of the Quran reader.
@@ -42,7 +43,7 @@ class ReaderOptionsSheet extends StatelessWidget {
           return PilgrimCard(
             child: ListTile(
               selected: selected,
-              selectedColor: tokens.emerald,
+              selectedColor: tokens.goldStrong,
               title: Text(
                 title,
                 style: const TextStyle(fontWeight: FontWeight.w700),
@@ -51,7 +52,7 @@ class ReaderOptionsSheet extends StatelessWidget {
                   ? null
                   : Text(detail, style: TextStyle(color: tokens.textSecondary)),
               trailing:
-                  selected ? Icon(Icons.check_rounded, color: tokens.emerald) : null,
+                  selected ? Icon(RafikIcons.check, color: tokens.goldStrong) : null,
               onTap: () => library.setEdition(value),
             ),
           );
@@ -59,7 +60,7 @@ class ReaderOptionsSheet extends StatelessWidget {
 
         return PilgrimSheet(
           title: l10n.readerOptions,
-          icon: Icons.menu_book_rounded,
+          icon: RafikIcons.menuBook,
           children: [
             SegmentedButton<QuranView>(
               segments: [
@@ -102,7 +103,7 @@ class ReaderOptionsSheet extends StatelessWidget {
                             l10n.mushafSource,
                             style: TextStyle(
                               fontSize: 12.5,
-                              color: tokens.emerald,
+                              color: tokens.goldStrong,
                             ),
                           ),
                         ),
@@ -138,7 +139,7 @@ class ReaderOptionsSheet extends StatelessWidget {
                       alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         l10n.indopakSource,
-                        style: TextStyle(fontSize: 12.5, color: tokens.emerald),
+                        style: TextStyle(fontSize: 12.5, color: tokens.goldStrong),
                       ),
                     ),
                   ),
@@ -157,7 +158,7 @@ class ReaderOptionsSheet extends StatelessWidget {
                     semanticFormatterCallback: (v) =>
                         '${l10n.textSize} ${v.round()}',
                     value: controller.duaFontSize,
-                    activeColor: tokens.emerald,
+                    activeColor: tokens.goldStrong,
                     onChanged: controller.setFontSize,
                   ),
                 ),
@@ -184,9 +185,9 @@ class ReaderOptionsSheet extends StatelessWidget {
 ButtonStyle segmentStyle(AppThemeTokens tokens) => SegmentedButton.styleFrom(
       backgroundColor: tokens.surface,
       foregroundColor: tokens.textPrimary,
-      selectedBackgroundColor: tokens.emerald,
+      selectedBackgroundColor: tokens.primary,
       selectedForegroundColor: tokens.brightness == Brightness.dark
           ? tokens.canvas
-          : Colors.white,
+          : tokens.onPrimary,
       side: BorderSide(color: tokens.border),
     );

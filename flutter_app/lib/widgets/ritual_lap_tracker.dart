@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 /// Compact single-line 7-lap tracker bar (~38px height) for the Duas tab.
 class RitualLapTracker extends StatelessWidget {
@@ -40,7 +41,7 @@ class RitualLapTracker extends StatelessWidget {
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: tokens.danger,
-              foregroundColor: Colors.white,
+              foregroundColor: tokens.onPrimary,
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(context.l10n.reset),
@@ -93,7 +94,7 @@ class RitualLapTracker extends StatelessWidget {
         color: tokens.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isComplete ? tokens.emerald : tokens.border,
+          color: isComplete ? tokens.goldStrong : tokens.border,
         ),
       ),
       child: Row(
@@ -123,7 +124,7 @@ class RitualLapTracker extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 1.5),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(99),
-                      color: done ? tokens.emerald : tokens.surfaceElevated,
+                      color: done ? tokens.primary : tokens.surfaceElevated,
                     ),
                   ),
                 );
@@ -133,7 +134,7 @@ class RitualLapTracker extends StatelessWidget {
           const SizedBox(width: 6),
           // +1 Lap Button
           Material(
-            color: isComplete ? tokens.emerald : tokens.emeraldSurface,
+            color: isComplete ? tokens.primary : tokens.primarySurface,
             borderRadius: BorderRadius.circular(8),
             child: InkWell(
               borderRadius: BorderRadius.circular(8),
@@ -142,7 +143,7 @@ class RitualLapTracker extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: tokens.emerald),
+                  border: Border.all(color: tokens.goldStrong),
                 ),
                 child: Text(
                   isComplete
@@ -152,7 +153,7 @@ class RitualLapTracker extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     color:
-                        isComplete ? Colors.white : tokens.onEmeraldSurface,
+                        isComplete ? tokens.onPrimary : tokens.onPrimarySurface,
                   ),
                 ),
               ),
@@ -166,7 +167,7 @@ class RitualLapTracker extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(4),
               child: Icon(
-                Icons.lock_reset_rounded,
+                RafikIcons.lockReset,
                 size: 17,
                 color: count > 0
                     ? tokens.textSecondary

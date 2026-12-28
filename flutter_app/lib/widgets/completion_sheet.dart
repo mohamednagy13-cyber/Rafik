@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 class CompletionAction {
   final String label;
@@ -65,12 +66,12 @@ Future<void> showCompletionSheet(
                       height: 76,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: tokens.emeraldSurface,
+                        color: tokens.primarySurface,
                       ),
                       child: Icon(
-                        Icons.check_rounded,
+                        RafikIcons.check,
                         size: 44,
-                        color: tokens.emerald,
+                        color: tokens.goldStrong,
                       ),
                     ),
                   ),
@@ -107,8 +108,8 @@ Future<void> showCompletionSheet(
                   action.primary
                       ? FilledButton.icon(
                           style: FilledButton.styleFrom(
-                            backgroundColor: tokens.emerald,
-                            foregroundColor: Colors.white,
+                            backgroundColor: tokens.primary,
+                            foregroundColor: tokens.onPrimary,
                             minimumSize: const Size(0, 46),
                           ),
                           onPressed: () => run(action.onTap),

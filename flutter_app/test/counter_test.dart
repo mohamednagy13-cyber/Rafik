@@ -5,6 +5,7 @@ import 'package:umrah_duas/models/umrah_step.dart';
 import 'package:umrah_duas/screens/haram_mode_tab.dart';
 import 'package:umrah_duas/screens/umrah_guide_tab.dart';
 import 'package:umrah_duas/state/app_controller.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 
 import 'support/app_host.dart';
 
@@ -88,7 +89,7 @@ void main() {
       'hajj_jamarat_pillar': 'sughra',
     });
     await show(tester, c, () => HaramModeTab(controller: c));
-    expect(find.byIcon(Icons.play_arrow_rounded), findsNothing);
+    expect(find.byIcon(RafikIcons.playArrow), findsNothing);
     await countTo(tester, 7);
     await tester.tap(find.text(l10n.nextPillar(l10n.middle)));
     await tester.pumpAndSettle();

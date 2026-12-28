@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 class WasiyyaTab extends StatefulWidget {
   final AppController controller;
@@ -41,7 +42,7 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
         ),
         title: Row(
           children: [
-            Icon(Icons.volunteer_activism_rounded, color: tokens.goldStrong),
+            Icon(RafikIcons.volunteerActivism, color: tokens.goldStrong),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -170,12 +171,12 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: tokens.emeraldSurface,
+                        color: tokens.primarySurface,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
-                        Icons.volunteer_activism_rounded,
-                        color: tokens.emerald,
+                        RafikIcons.volunteerActivism,
+                        color: tokens.goldStrong,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -217,7 +218,7 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                           ),
                         ),
                         onPressed: _showAddDialog,
-                        icon: const Icon(Icons.add_rounded, size: 20),
+                        icon: const Icon(RafikIcons.add, size: 20),
                         label: Text(
                           context.l10n.addPrayerRequest2,
                           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -232,7 +233,7 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                           side: BorderSide(color: tokens.borderStrong),
                           minimumSize: const Size(44, 44),
                         ),
-                        icon: Icon(Icons.refresh_rounded, color: tokens.textSecondary),
+                        icon: Icon(RafikIcons.refresh, color: tokens.textSecondary),
                         onPressed: c.resetAllWasiyyaStatus,
                       ),
                     ],
@@ -278,7 +279,7 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.favorite_border_rounded,
+                          RafikIcons.favoriteBorder,
                           size: 48,
                           color: tokens.gold.withValues(alpha: 0.45),
                         ),
@@ -318,7 +319,7 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: item.isPrayed
-                                  ? tokens.emerald
+                                  ? tokens.goldStrong
                                   : tokens.border,
                               width: item.isPrayed ? 1.4 : 1.1,
                             ),
@@ -327,10 +328,10 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                             children: [
                               Icon(
                                 item.isPrayed
-                                    ? Icons.check_circle_rounded
-                                    : Icons.radio_button_unchecked_rounded,
+                                    ? RafikIcons.checkCircle
+                                    : RafikIcons.radioButtonOff,
                                 color: item.isPrayed
-                                    ? tokens.emerald
+                                    ? tokens.goldStrong
                                     : tokens.goldStrong,
                                 size: 24,
                               ),
@@ -345,7 +346,7 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                                         fontWeight: FontWeight.w700,
                                         fontSize: 14.5,
                                         color: item.isPrayed
-                                            ? tokens.emerald
+                                            ? tokens.goldStrong
                                             : tokens.textPrimary,
                                         decoration: item.isPrayed
                                             ? TextDecoration.lineThrough
@@ -367,7 +368,7 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                               IconButton(
                                 tooltip: context.l10n.delete,
                                 icon: Icon(
-                                  Icons.delete_outline_rounded,
+                                  RafikIcons.deleteOutline,
                                   size: 20,
                                   color: tokens.textSecondary,
                                 ),

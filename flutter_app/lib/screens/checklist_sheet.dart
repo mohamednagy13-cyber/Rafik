@@ -5,6 +5,7 @@ import '../l10n/app_lang.dart';
 import '../models/pilgrim_tools_data.dart';
 import '../services/pilgrim_store.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/pilgrim_sheet.dart';
 
 class ChecklistSheet extends StatefulWidget {
@@ -51,7 +52,7 @@ class _ChecklistSheetState extends State<ChecklistSheet> {
 
     return PilgrimSheet(
       title: l10n.checklistTitle,
-      icon: Icons.checklist_rounded,
+      icon: RafikIcons.checklist,
       children: [
         Row(
           children: [
@@ -62,7 +63,7 @@ class _ChecklistSheetState extends State<ChecklistSheet> {
                   value: ticked / items.length,
                   minHeight: 8,
                   backgroundColor: tokens.surfaceElevated,
-                  color: tokens.emerald,
+                  color: tokens.goldStrong,
                 ),
               ),
             ),
@@ -95,7 +96,7 @@ class _ChecklistSheetState extends State<ChecklistSheet> {
                     value: _done.contains(item.id),
                     onChanged: (v) => _toggle(item.id, v ?? false),
                     controlAffinity: ListTileControlAffinity.leading,
-                    activeColor: tokens.emerald,
+                    activeColor: tokens.primary,
                     dense: true,
                     title: Text(
                       item.label(l10n),
@@ -115,7 +116,7 @@ class _ChecklistSheetState extends State<ChecklistSheet> {
                           copy: nusukUri().toString(),
                           copiedMessage: l10n.linkCopied,
                         ),
-                        icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                        icon: const Icon(RafikIcons.openInNew, size: 16),
                         label: Text(l10n.openNusuk),
                       ),
                     ),
@@ -126,7 +127,7 @@ class _ChecklistSheetState extends State<ChecklistSheet> {
         ],
         TextButton.icon(
           onPressed: ticked == 0 ? null : _reset,
-          icon: const Icon(Icons.restart_alt_rounded),
+          icon: const Icon(RafikIcons.restartAlt),
           label: Text(l10n.reset),
         ),
       ],

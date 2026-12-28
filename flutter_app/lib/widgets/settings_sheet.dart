@@ -6,6 +6,7 @@ import '../services/android_widget_reminder_service.dart';
 import '../services/backup_files.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'azan_settings_card.dart';
 import 'backup_card.dart';
 
@@ -51,7 +52,7 @@ class SettingsSheet extends StatelessWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      Icon(Icons.tune_rounded, color: tokens.goldStrong),
+                      Icon(RafikIcons.tune, color: tokens.goldStrong),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -66,7 +67,7 @@ class SettingsSheet extends StatelessWidget {
                       IconButton(
                         tooltip: context.l10n.close,
                         icon: Icon(
-                          Icons.close_rounded,
+                          RafikIcons.close,
                           color: tokens.textSecondary,
                         ),
                         onPressed: () => Navigator.of(context).pop(),
@@ -248,7 +249,7 @@ class SettingsSheet extends StatelessWidget {
                                     ),
                                     child: selected
                                         ? Icon(
-                                            Icons.check_rounded,
+                                            RafikIcons.check,
                                             size: 14,
                                             color: preview.gold,
                                           )
@@ -336,10 +337,10 @@ class SettingsSheet extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: tokens.emeraldSurface.withValues(alpha: 0.55),
+                      color: tokens.primarySurface.withValues(alpha: 0.55),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: tokens.emerald.withValues(alpha: 0.45),
+                        color: tokens.goldStrong.withValues(alpha: 0.45),
                       ),
                     ),
                     child: Column(
@@ -349,9 +350,9 @@ class SettingsSheet extends StatelessWidget {
                           children: [
                             Icon(
                               controller.isAudioCached
-                                  ? Icons.offline_pin_rounded
-                                  : Icons.cloud_download_outlined,
-                              color: tokens.emerald,
+                                  ? RafikIcons.offlinePin
+                                  : RafikIcons.cloudDownload,
+                              color: tokens.goldStrong,
                             ),
                             const SizedBox(width: 8),
                             Expanded(
@@ -360,7 +361,7 @@ class SettingsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 13.5,
-                                  color: tokens.onEmeraldSurface,
+                                  color: tokens.onPrimarySurface,
                                 ),
                               ),
                             ),
@@ -384,7 +385,7 @@ class SettingsSheet extends StatelessWidget {
                               minHeight: 7,
                               backgroundColor: tokens.surface,
                               valueColor: AlwaysStoppedAnimation<Color>(
-                                tokens.emerald,
+                                tokens.goldStrong,
                               ),
                             ),
                           ),
@@ -395,15 +396,15 @@ class SettingsSheet extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: tokens.onEmeraldSurface,
+                              color: tokens.onPrimarySurface,
                             ),
                           ),
                         ],
                         const SizedBox(height: 12),
                         FilledButton.icon(
                           style: FilledButton.styleFrom(
-                            backgroundColor: tokens.emerald,
-                            foregroundColor: Colors.white,
+                            backgroundColor: tokens.primary,
+                            foregroundColor: tokens.onPrimary,
                             minimumSize: const Size.fromHeight(48),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(13),
@@ -414,8 +415,8 @@ class SettingsSheet extends StatelessWidget {
                               : controller.downloadAllQuranAudio,
                           icon: Icon(
                             controller.isAudioCached
-                                ? Icons.check_circle_rounded
-                                : Icons.download_rounded,
+                                ? RafikIcons.checkCircle
+                                : RafikIcons.download,
                           ),
                           label: Text(
                             controller.isAudioCached
@@ -449,7 +450,7 @@ class SettingsSheet extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.share_rounded, color: tokens.goldStrong),
+                            Icon(RafikIcons.share, color: tokens.goldStrong),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
@@ -475,8 +476,8 @@ class SettingsSheet extends StatelessWidget {
                         const SizedBox(height: 10),
                         OutlinedButton.icon(
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: tokens.emerald,
-                            side: BorderSide(color: tokens.emerald),
+                            foregroundColor: tokens.goldStrong,
+                            side: BorderSide(color: tokens.goldStrong),
                             minimumSize: const Size.fromHeight(44),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -502,7 +503,7 @@ class SettingsSheet extends StatelessWidget {
                               );
                             }
                           },
-                          icon: const Icon(Icons.send_rounded, size: 17),
+                          icon: const Icon(RafikIcons.send, size: 17),
                           label: Text(
                             context.l10n.shareAppBtn,
                             maxLines: 1,
@@ -567,7 +568,7 @@ class _RemindersAndWidgetCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.notifications_active_outlined, color: tokens.emerald),
+              Icon(RafikIcons.notificationsActive, color: tokens.goldStrong),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -632,13 +633,13 @@ class _RemindersAndWidgetCard extends StatelessWidget {
                   ),
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: tokens.emerald,
+                    color: tokens.goldStrong,
                   ),
                 ),
               ),
               Switch.adaptive(
                 value: controller.morningReminderEnabled,
-                activeThumbColor: tokens.emerald,
+                activeThumbColor: tokens.goldStrong,
                 onChanged: (v) => controller.setMorningReminder(enabled: v),
               ),
             ],
@@ -682,13 +683,13 @@ class _RemindersAndWidgetCard extends StatelessWidget {
                   ),
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: tokens.emerald,
+                    color: tokens.goldStrong,
                   ),
                 ),
               ),
               Switch.adaptive(
                 value: controller.eveningReminderEnabled,
-                activeThumbColor: tokens.emerald,
+                activeThumbColor: tokens.goldStrong,
                 onChanged: (v) => controller.setEveningReminder(enabled: v),
               ),
             ],
@@ -709,7 +710,7 @@ class _RemindersAndWidgetCard extends StatelessWidget {
               ),
               Switch.adaptive(
                 value: controller.fridayReminderEnabled,
-                activeThumbColor: tokens.emerald,
+                activeThumbColor: tokens.goldStrong,
                 onChanged: (v) => controller.setFridayReminder(v),
               ),
             ],
@@ -735,13 +736,13 @@ class _RemindersAndWidgetCard extends StatelessWidget {
                       );
                     },
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: tokens.emerald,
+                      foregroundColor: tokens.goldStrong,
                       side: BorderSide(color: tokens.borderStrong),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(11),
                       ),
                     ),
-                    icon: const Icon(Icons.widgets_outlined, size: 16),
+                    icon: const Icon(RafikIcons.widgets, size: 16),
                     label: Text(
                       context.l10n.syncWidget,
                       style: const TextStyle(
@@ -772,7 +773,7 @@ class _RemindersAndWidgetCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(11),
                       ),
                     ),
-                    icon: const Icon(Icons.notifications_none_rounded, size: 16),
+                    icon: const Icon(RafikIcons.notificationsNone, size: 16),
                     label: Text(
                       context.l10n.testAlert,
                       style: const TextStyle(

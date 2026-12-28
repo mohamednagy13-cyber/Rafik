@@ -6,6 +6,7 @@ import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
 import '../models/dua_card.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'share_image.dart';
 
 class ShareCardSheet extends StatefulWidget {
@@ -103,7 +104,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  Icon(Icons.share_rounded, color: tokens.goldStrong),
+                  Icon(RafikIcons.share, color: tokens.goldStrong),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -116,7 +117,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                   ),
                   IconButton(
                     tooltip: context.l10n.close,
-                    icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
+                    icon: Icon(RafikIcons.close, color: tokens.textSecondary),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -277,7 +278,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                                 color: tokens.onGold,
                               ),
                             )
-                          : const Icon(Icons.image_outlined),
+                          : const Icon(RafikIcons.image),
                       label: Text(
                         context.l10n.saveImagePng,
                         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -296,7 +297,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         ),
                       ),
                       onPressed: _copyFormatted,
-                      icon: const Icon(Icons.content_copy_rounded),
+                      icon: const Icon(RafikIcons.copy),
                       label: Text(
                         context.l10n.copyText,
                         style: const TextStyle(fontWeight: FontWeight.w700),

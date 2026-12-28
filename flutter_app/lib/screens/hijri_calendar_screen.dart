@@ -8,6 +8,7 @@ import '../services/android_widget_reminder_service.dart';
 import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/moon_phase.dart';
 import '../widgets/pilgrim_sheet.dart';
 
@@ -204,7 +205,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
       children: [
         IconButton(
           tooltip: l10n.calendarPreviousMonth,
-          icon: const Icon(Icons.chevron_left_rounded),
+          icon: const Icon(RafikIcons.chevronLeft),
           onPressed: () => go(month.previous),
         ),
         Expanded(
@@ -229,7 +230,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
         ),
         IconButton(
           tooltip: l10n.calendarNextMonth,
-          icon: const Icon(Icons.chevron_right_rounded),
+          icon: const Icon(RafikIcons.chevronRight),
           onPressed: () => go(month.next),
         ),
       ],
@@ -325,10 +326,10 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
           constraints: const BoxConstraints(minHeight: 52),
           padding: const EdgeInsets.symmetric(vertical: 4),
           decoration: BoxDecoration(
-            color: selected ? tokens.emeraldSurface : null,
+            color: selected ? tokens.primarySurface : null,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: today ? tokens.emerald : Colors.transparent,
+              color: today ? tokens.goldStrong : Colors.transparent,
               width: 1.5,
             ),
           ),
@@ -342,7 +343,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                   height: 1.2,
                   fontWeight: FontWeight.w800,
                   color: selected
-                      ? tokens.onEmeraldSurface
+                      ? tokens.onPrimarySurface
                       : tokens.textPrimary,
                 ),
               ),
@@ -352,7 +353,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                   fontSize: 11,
                   height: 1.25,
                   color: selected
-                      ? tokens.onEmeraldSurface
+                      ? tokens.onPrimarySurface
                       : tokens.textSecondary,
                 ),
               ),
@@ -362,7 +363,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (fast != null) dot(tokens.emerald),
+                    if (fast != null) dot(tokens.goldStrong),
                     if (occasions.isNotEmpty) dot(tokens.gold),
                   ],
                 ),
@@ -394,7 +395,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
         alignment: WrapAlignment.center,
         spacing: 18,
         children: [
-          entry(tokens.emerald, l10n.calendarFast),
+          entry(tokens.goldStrong, l10n.calendarFast),
           entry(tokens.gold, l10n.calendarOccasion),
         ],
       ),
@@ -517,7 +518,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
       ValueChanged<bool> onChanged,
     ) => SwitchListTile.adaptive(
       value: value,
-      activeThumbColor: tokens.emerald,
+      activeThumbColor: tokens.goldStrong,
       onChanged: onChanged,
       title: Text(title, style: _strong(tokens)),
       subtitle: Text(note, style: _caption(tokens)),
@@ -568,7 +569,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: tokens.emerald,
+                      color: tokens.goldStrong,
                     ),
                   ),
                   onTap: () async {
@@ -623,14 +624,14 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                 children: [
                   IconButton(
                     tooltip: l10n.calendarDayForward,
-                    icon: const Icon(Icons.add_rounded),
+                    icon: const Icon(RafikIcons.add),
                     onPressed: adjust >= limit
                         ? null
                         : () => _c.setHijriAdjustment(adjust + 1),
                   ),
                   IconButton(
                     tooltip: l10n.calendarDayBack,
-                    icon: const Icon(Icons.remove_rounded),
+                    icon: const Icon(RafikIcons.remove),
                     onPressed: adjust <= -limit
                         ? null
                         : () => _c.setHijriAdjustment(adjust - 1),
@@ -724,8 +725,8 @@ class HijriTodayCard extends StatelessWidget {
               ),
               Icon(
                 context.appLang.isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+                    ? RafikIcons.chevronLeft
+                    : RafikIcons.chevronRight,
                 color: tokens.textSecondary,
               ),
             ],

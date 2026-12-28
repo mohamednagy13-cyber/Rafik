@@ -80,7 +80,7 @@ class _UmrahDuasAppState extends State<UmrahDuasApp>
     final platformDark =
         WidgetsBinding.instance.platformDispatcher.platformBrightness ==
             Brightness.dark;
-    return platformDark ? AppThemeId.darkGold : AppThemeId.lightWhite;
+    return platformDark ? AppThemeId.darkGold : AppThemeId.warmParchment;
   }
 
   @override

@@ -473,7 +473,7 @@ class _SheetPainter extends CustomPainter {
               row.bottom - row.height * 0.03,
               const Radius.circular(6),
             ),
-            Paint()..color = tokens.emeraldSurface,
+            Paint()..color = tokens.primarySurface,
           );
         }
       }
@@ -482,7 +482,7 @@ class _SheetPainter extends CustomPainter {
       final color = marks.bookmark == part.index
           ? tokens.gold
           : marks.saved.contains(part.index)
-          ? tokens.emerald
+          ? tokens.goldStrong
           : null;
       if (color == null) continue;
       final end = text.indexOf(' ', sign);

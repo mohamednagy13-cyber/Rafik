@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../l10n/app_lang.dart';
 import '../services/android_widget_reminder_service.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 /// Opens a tall bottom sheet with the app's usual handle, title and close button.
 Future<void> showPilgrimSheet(BuildContext context, Widget child) {
@@ -51,7 +52,7 @@ class PilgrimSheet extends StatelessWidget {
             padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 4),
             child: Row(
               children: [
-                Icon(icon, color: tokens.emerald),
+                Icon(icon, color: tokens.goldStrong),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -65,7 +66,7 @@ class PilgrimSheet extends StatelessWidget {
                 ),
                 IconButton(
                   tooltip: context.l10n.close,
-                  icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
+                  icon: Icon(RafikIcons.close, color: tokens.textSecondary),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],

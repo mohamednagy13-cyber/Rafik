@@ -9,6 +9,7 @@ import 'package:umrah_duas/screens/home_screen.dart';
 import 'package:umrah_duas/services/dua_moment.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
 import 'package:umrah_duas/state/app_controller.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 
 import 'support/app_host.dart';
 import 'support/render_check.dart';
@@ -90,7 +91,7 @@ void main() {
     expect(find.byType(DuasHome), findsOneWidget);
 
     // Another tab and back keeps the cards open; Duas again leaves them.
-    await tester.tap(find.byIcon(Icons.play_circle_fill_rounded));
+    await tester.tap(find.byIcon(RafikIcons.playArrow));
     await tester.pumpAndSettle();
     expect(find.byType(DuasHome), findsNothing);
     await tester.tap(find.text('Today').last);
@@ -124,11 +125,11 @@ void main() {
     await c.toggleCurrentFavorite();
     await tester.enterText(find.byType(TextField), 'travel');
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.star_rounded));
+    await tester.tap(find.byIcon(RafikIcons.star));
     await tester.pumpAndSettle();
     expect(c.isFavoritesMode, isTrue);
     expect(c.activeList, hasLength(1));
-    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.tap(find.byIcon(RafikIcons.arrowBack));
     await tester.pumpAndSettle();
     expect(c.isFavoritesMode, isFalse);
     expect(find.byType(DuasHome), findsOneWidget);
@@ -151,10 +152,10 @@ void main() {
     c.openSectionAndCard(DuaSection.quran, 0);
     c.onNavigateToDuasTab!();
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.info_outline_rounded));
+    await tester.tap(find.byIcon(RafikIcons.infoOutline));
     await tester.pumpAndSettle();
     expect(find.text('About this dua'), findsOneWidget);
-    expect(find.byIcon(Icons.open_in_new_rounded), findsWidgets);
+    expect(find.byIcon(RafikIcons.openInNew), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

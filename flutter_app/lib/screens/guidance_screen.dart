@@ -4,6 +4,7 @@ import '../l10n/app_lang.dart';
 import '../models/guidance.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/draft_notice.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/rite_drawing.dart';
@@ -11,14 +12,14 @@ import 'doors_sheet.dart';
 import 'places_sheet.dart';
 
 IconData guidanceIcon(String topicId) => switch (topicId) {
-      'hajj_types' => Icons.alt_route_rounded,
-      'miqat' => Icons.pin_drop_outlined,
-      'ihram' => Icons.do_not_touch_outlined,
-      'tawaf_sai' => Icons.rotate_left_rounded,
-      'mistakes' => Icons.rule_rounded,
-      'women' => Icons.woman_rounded,
-      'madinah' => Icons.mosque_outlined,
-      _ => Icons.menu_book_rounded,
+      'hajj_types' => RafikIcons.altRoute,
+      'miqat' => RafikIcons.pinDrop,
+      'ihram' => RafikIcons.doNotTouch,
+      'tawaf_sai' => RafikIcons.rotateLeft,
+      'mistakes' => RafikIcons.rule,
+      'women' => RafikIcons.woman,
+      'madinah' => RafikIcons.mosque,
+      _ => RafikIcons.menuBook,
     };
 
 /// The topics that help at a step of the guide.
@@ -74,7 +75,7 @@ class GuidanceScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 15),
               child: Row(
                 children: [
-                  Icon(guidanceIcon(topic.id), size: 26, color: tokens.emerald),
+                  Icon(guidanceIcon(topic.id), size: 26, color: tokens.goldStrong),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -101,7 +102,7 @@ class GuidanceScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Icon(Icons.chevron_right_rounded, color: tokens.textSecondary),
+                  Icon(RafikIcons.chevronRight, color: tokens.textSecondary),
                 ],
               ),
             ),
@@ -155,9 +156,9 @@ class GuidanceTopicScreen extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _sheetButton(context, tokens, Icons.door_front_door_outlined,
+              _sheetButton(context, tokens, RafikIcons.door,
                   l10n.findDoor, () => const DoorsSheet()),
-              _sheetButton(context, tokens, Icons.place_outlined,
+              _sheetButton(context, tokens, RafikIcons.place,
                   l10n.placesToVisit, () => const PlacesSheet()),
             ],
           ),
@@ -186,7 +187,7 @@ class GuidanceTopicScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 18.5,
               fontWeight: FontWeight.w800,
-              color: tokens.emerald,
+              color: tokens.goldStrong,
             ),
           ),
         ),
@@ -201,7 +202,7 @@ class GuidanceTopicScreen extends StatelessWidget {
   ) =>
       OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
-          foregroundColor: tokens.emerald,
+          foregroundColor: tokens.goldStrong,
           side: BorderSide(color: tokens.borderStrong),
           minimumSize: const Size(0, 48),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -238,7 +239,7 @@ class GuidanceTopicScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Icon(Icons.open_in_new_rounded,
+              Icon(RafikIcons.openInNew,
                   size: 17, color: tokens.textSecondary),
             ],
           ),
@@ -275,18 +276,18 @@ class _GuidanceRow extends StatelessWidget {
 
     final content = switch (item.kind) {
       GuidanceKind.doIt =>
-        line(Icons.check_rounded, tokens.emerald, '', text),
+        line(RafikIcons.check, tokens.goldStrong, '', text),
       GuidanceKind.avoid =>
-        line(Icons.block_rounded, tokens.danger, l10n.guidanceAvoid, text),
+        line(RafikIcons.block, tokens.danger, l10n.guidanceAvoid, text),
       GuidanceKind.note =>
-        line(Icons.info_outline_rounded, tokens.textSecondary, '', text),
+        line(RafikIcons.infoOutline, tokens.textSecondary, '', text),
       GuidanceKind.mistake => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            line(Icons.close_rounded, tokens.danger, l10n.guidanceMistake,
+            line(RafikIcons.close, tokens.danger, l10n.guidanceMistake,
                 text),
             const SizedBox(height: 6),
-            line(Icons.check_rounded, tokens.emerald, l10n.guidanceInstead,
+            line(RafikIcons.check, tokens.goldStrong, l10n.guidanceInstead,
                 item.fix!.of(lang)),
           ],
         ),

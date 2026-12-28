@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/main.dart';
 import 'package:umrah_duas/models/dua_card.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 
 void main() {
   testWidgets(
@@ -38,8 +39,8 @@ void main() {
     expect(find.text('1 من 12'), findsOneWidget);
     expect(find.text('استماع'), findsOneWidget);
 
-    final leftArrow = find.byIcon(Icons.chevron_left_rounded);
-    final rightArrow = find.byIcon(Icons.chevron_right_rounded);
+    final leftArrow = find.byIcon(RafikIcons.chevronLeft);
+    final rightArrow = find.byIcon(RafikIcons.chevronRight);
     expect(leftArrow, findsOneWidget);
     expect(rightArrow, findsOneWidget);
     expect(
@@ -71,7 +72,7 @@ void main() {
     }
 
     await translateTo(
-        find.byIcon(Icons.translate_rounded), TranslationLang.en);
+        find.byIcon(RafikIcons.translate), TranslationLang.en);
     expect(find.textContaining('Here I am, O Allah, for Umrah'), findsOneWidget);
 
     await translateTo(find.text('EN'), TranslationLang.ur);

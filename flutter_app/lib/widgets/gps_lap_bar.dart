@@ -6,6 +6,7 @@ import '../services/lap_tracker.dart';
 import '../services/live_location.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'pilgrim_sheet.dart';
 
 /// The switch for GPS lap counting, and one line on what GPS is doing.
@@ -63,16 +64,16 @@ class GpsLapBar extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 52),
       padding: const EdgeInsetsDirectional.fromSTEB(12, 2, 4, 2),
       decoration: BoxDecoration(
-        color: on ? tokens.emeraldSurface : tokens.surface,
+        color: on ? tokens.primarySurface : tokens.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: needsTap ? tokens.gold : tokens.border),
       ),
       child: Row(
         children: [
           Icon(
-            needsTap ? Icons.touch_app_rounded : Icons.my_location_rounded,
+            needsTap ? RafikIcons.touchApp : RafikIcons.myLocation,
             size: 20,
-            color: on ? tokens.onEmeraldSurface : tokens.textSecondary,
+            color: on ? tokens.onPrimarySurface : tokens.textSecondary,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -84,7 +85,7 @@ class GpsLapBar extends StatelessWidget {
                   fontSize: 12.5,
                   height: 1.35,
                   fontWeight: FontWeight.w700,
-                  color: on ? tokens.onEmeraldSurface : tokens.textPrimary,
+                  color: on ? tokens.onPrimarySurface : tokens.textPrimary,
                 ),
               ),
             ),
@@ -93,14 +94,14 @@ class GpsLapBar extends StatelessWidget {
             IconButton(
               tooltip: l10n.tryAgain,
               onPressed: tracker.listen,
-              icon: const Icon(Icons.refresh_rounded, size: 20),
-              color: tokens.onEmeraldSurface,
+              icon: const Icon(RafikIcons.refresh, size: 20),
+              color: tokens.onPrimarySurface,
             ),
           Semantics(
             label: l10n.gpsLapTitle,
             child: Switch(
               value: on,
-              activeTrackColor: tokens.emerald,
+              activeTrackColor: tokens.goldStrong,
               onChanged: (value) =>
                   value ? _turnOn(context) : tracker.stop(),
             ),
@@ -127,7 +128,7 @@ class _GpsLapIntro extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 22, color: tokens.emerald),
+          Icon(icon, size: 22, color: tokens.goldStrong),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -145,20 +146,20 @@ class _GpsLapIntro extends StatelessWidget {
 
     return PilgrimSheet(
       title: l10n.gpsLapTitle,
-      icon: Icons.my_location_rounded,
+      icon: RafikIcons.myLocation,
       children: [
-        line(Icons.touch_app_rounded, l10n.gpsLapOptional),
+        line(RafikIcons.touchApp, l10n.gpsLapOptional),
         line(
-          Icons.flag_rounded,
+          RafikIcons.flag,
           isSai ? l10n.gpsLapHowSai : l10n.gpsLapHowTawaf,
         ),
-        line(Icons.gps_not_fixed_rounded, l10n.gpsLapLimit),
-        line(Icons.done_all_rounded, l10n.gpsLapSeventh),
-        line(Icons.lock_outline_rounded, l10n.gpsLapScreenOn),
+        line(RafikIcons.gpsNotFixed, l10n.gpsLapLimit),
+        line(RafikIcons.doneAll, l10n.gpsLapSeventh),
+        line(RafikIcons.lockOutline, l10n.gpsLapScreenOn),
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: tokens.emerald,
-            foregroundColor: Colors.white,
+            backgroundColor: tokens.primary,
+            foregroundColor: tokens.onPrimary,
             minimumSize: const Size.fromHeight(52),
           ),
           onPressed: () {

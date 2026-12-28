@@ -6,6 +6,7 @@ import '../models/dhikr_phrase.dart';
 import '../models/sebha_style.dart';
 import '../state/tasbih_counter.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/sebha.dart';
 
@@ -66,7 +67,7 @@ class TasbihScreen extends StatelessWidget {
             ),
             IconButton(
               tooltip: l10n.sebhaCustomize,
-              icon: const Icon(Icons.palette_outlined),
+              icon: const Icon(RafikIcons.palette),
               onPressed: () =>
                   showPilgrimSheet(context, _SebhaSheet(counter: counter)),
             ),
@@ -118,11 +119,11 @@ class TasbihScreen extends StatelessWidget {
             selected: selected,
             button: true,
             child: Material(
-              color: selected ? tokens.emeraldSurface : tokens.surface,
+              color: selected ? tokens.primarySurface : tokens.surface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(
-                  color: selected ? tokens.emerald : tokens.border,
+                  color: selected ? tokens.goldStrong : tokens.border,
                 ),
               ),
               clipBehavior: Clip.antiAlias,
@@ -247,7 +248,7 @@ class TasbihScreen extends StatelessWidget {
                           height: 1.1,
                           fontWeight: FontWeight.w800,
                           fontFeatures: const [FontFeature.tabularFigures()],
-                          color: tokens.emerald,
+                          color: tokens.goldStrong,
                         ),
                       ),
                       if (counter.target != 0)
@@ -305,8 +306,8 @@ class TasbihScreen extends StatelessWidget {
                   minimumSize: const Size(0, 48),
                   backgroundColor: tokens.surface,
                   foregroundColor: tokens.textPrimary,
-                  selectedBackgroundColor: tokens.emeraldSurface,
-                  selectedForegroundColor: tokens.onEmeraldSurface,
+                  selectedBackgroundColor: tokens.primarySurface,
+                  selectedForegroundColor: tokens.onPrimarySurface,
                   side: BorderSide(color: tokens.border),
                 ),
               ),
@@ -316,13 +317,13 @@ class TasbihScreen extends StatelessWidget {
           IconButton.outlined(
             tooltip: l10n.undo,
             onPressed: hasCount ? counter.undo : null,
-            icon: const Icon(Icons.undo_rounded),
+            icon: const Icon(RafikIcons.undo),
           ),
           const SizedBox(width: 4),
           IconButton.outlined(
             tooltip: l10n.reset,
             onPressed: hasCount ? () => _reset(context) : null,
-            icon: const Icon(Icons.restart_alt_rounded),
+            icon: const Icon(RafikIcons.restartAlt),
           ),
         ],
       ),
@@ -355,7 +356,7 @@ class _SebhaSheet extends StatelessWidget {
       listenable: counter,
       builder: (context, _) => PilgrimSheet(
         title: l10n.sebhaCustomize,
-        icon: Icons.palette_outlined,
+        icon: RafikIcons.palette,
         children: [
           ExcludeSemantics(
             child: SizedBox(
@@ -432,11 +433,11 @@ class _SebhaOption extends StatelessWidget {
         button: true,
         selected: selected,
         child: Material(
-          color: selected ? tokens.emeraldSurface : tokens.surface,
+          color: selected ? tokens.primarySurface : tokens.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
             side: BorderSide(
-              color: selected ? tokens.emerald : tokens.border,
+              color: selected ? tokens.goldStrong : tokens.border,
               width: selected ? 1.6 : 1,
             ),
           ),

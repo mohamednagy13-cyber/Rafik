@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 /// Shown once on first launch, so nobody has to find Settings in a language
 /// they cannot read. Every label is in its own language.
@@ -84,9 +85,9 @@ class LanguagePickerScreen extends StatelessWidget {
                                 ),
                                 Icon(
                                   lang.isRtl
-                                      ? Icons.chevron_left_rounded
-                                      : Icons.chevron_right_rounded,
-                                  color: tokens.emerald,
+                                      ? RafikIcons.chevronLeft
+                                      : RafikIcons.chevronRight,
+                                  color: tokens.goldStrong,
                                 ),
                               ],
                             ),

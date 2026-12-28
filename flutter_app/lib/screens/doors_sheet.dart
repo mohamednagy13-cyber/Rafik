@@ -6,6 +6,7 @@ import '../models/pilgrim_tools_data.dart';
 import '../services/compass_service.dart';
 import '../services/live_location.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/city_switch.dart';
 import '../widgets/live_direction.dart';
 import '../widgets/pilgrim_sheet.dart';
@@ -79,7 +80,7 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
         constraints: const BoxConstraints(minWidth: 148),
         padding: const EdgeInsets.fromLTRB(28, 16, 28, 10),
         decoration: BoxDecoration(
-          color: tokens.emerald,
+          color: tokens.primary,
           borderRadius: const BorderRadius.vertical(
             top: Radius.circular(40),
             bottom: Radius.circular(10),
@@ -89,12 +90,12 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
         child: Text(
           _doorName(door),
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 24,
             height: 1.35,
             fontWeight: FontWeight.w800,
             fontFeatures: [FontFeature.tabularFigures()],
-            color: Colors.white,
+            color: tokens.onPrimary,
           ),
         ),
       );
@@ -172,7 +173,7 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
                 copy: nusukUri().toString(),
                 copiedMessage: l10n.linkCopied,
               ),
-              icon: const Icon(Icons.open_in_new_rounded, size: 18),
+              icon: const Icon(RafikIcons.openInNew, size: 18),
               label: Text(l10n.openNusuk),
             ),
           ],
@@ -185,7 +186,7 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(
           children: [
-            Icon(Icons.door_front_door_outlined,
+            Icon(RafikIcons.door,
                 size: 20, color: tokens.goldStrong),
             const SizedBox(width: 10),
             Expanded(
@@ -314,7 +315,7 @@ class _DoorsSheetState extends State<DoorsSheet> with LiveDirection {
     final l10n = context.l10n;
     return PilgrimSheet(
       title: l10n.findDoor,
-      icon: Icons.door_front_door_outlined,
+      icon: RafikIcons.door,
       children: [
         CitySwitch(
           city: _city,

@@ -3,6 +3,7 @@ import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 class DuaIndexSheet extends StatelessWidget {
   final AppController controller;
@@ -50,7 +51,7 @@ class DuaIndexSheet extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
               child: Row(
                 children: [
-                  Icon(Icons.format_list_numbered_rounded,
+                  Icon(RafikIcons.formatListNumbered,
                       color: tokens.goldStrong),
                   const SizedBox(width: 10),
                   Expanded(
@@ -66,7 +67,7 @@ class DuaIndexSheet extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: context.l10n.close,
-                    icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
+                    icon: Icon(RafikIcons.close, color: tokens.textSecondary),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -163,14 +164,14 @@ class DuaIndexSheet extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 4),
                                 child: Icon(
-                                  Icons.graphic_eq_rounded,
+                                  RafikIcons.graphicEq,
                                   size: 16,
-                                  color: tokens.emerald,
+                                  color: tokens.goldStrong,
                                 ),
                               ),
                             if (isFav)
                               Icon(
-                                Icons.star_rounded,
+                                RafikIcons.star,
                                 size: 17,
                                 color: tokens.gold,
                               ),

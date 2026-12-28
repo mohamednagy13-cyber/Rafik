@@ -43,7 +43,7 @@ class UmrahStepIllustration extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topRight,
               end: Alignment.bottomLeft,
-              colors: [Color(0xFF165E52), Color(0xFF0E2925)],
+              colors: [Color(0xFF382D1B), Color(0xFF17120C)],
             ),
           ),
         ),

@@ -5,6 +5,7 @@ import '../models/holy_places.dart';
 import '../services/compass_service.dart';
 import '../services/live_location.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/city_switch.dart';
 import '../widgets/live_direction.dart';
 import '../widgets/pilgrim_sheet.dart';
@@ -83,7 +84,7 @@ class _PlacesSheetState extends State<PlacesSheet> with LiveDirection {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: tokens.emerald,
+                    color: tokens.goldStrong,
                   ),
                 ),
               ],
@@ -105,7 +106,7 @@ class _PlacesSheetState extends State<PlacesSheet> with LiveDirection {
                     copy: map.toString(),
                     copiedMessage: l10n.mapLinkCopied,
                   ),
-                  icon: const Icon(Icons.map_outlined, size: 18),
+                  icon: const Icon(RafikIcons.map, size: 18),
                   label: Text(l10n.openInMaps),
                 ),
               ],
@@ -123,7 +124,7 @@ class _PlacesSheetState extends State<PlacesSheet> with LiveDirection {
     final note = TextStyle(fontSize: 12.5, color: tokens.textSecondary);
     return PilgrimSheet(
       title: l10n.placesToVisit,
-      icon: Icons.place_outlined,
+      icon: RafikIcons.place,
       children: [
         CitySwitch(
           city: _city,

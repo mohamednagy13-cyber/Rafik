@@ -14,6 +14,7 @@ import 'package:umrah_duas/services/live_location.dart';
 import 'package:umrah_duas/services/pilgrim_store.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
 import 'package:umrah_duas/theme/app_themes.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 
 class FakeCompass implements CompassBackend {
   final controller = StreamController<double>.broadcast();
@@ -159,7 +160,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(l10n.metersAway(500)), findsOneWidget);
     final arrow = tester.widget<Transform>(find.ancestor(
-        of: find.byIcon(Icons.navigation_rounded),
+        of: find.byIcon(RafikIcons.navigation),
         matching: find.byType(Transform)).first);
     // Pointing down: the cosine of the rotation is -1.
     expect(arrow.transform.entry(0, 0), closeTo(-1, 0.01));

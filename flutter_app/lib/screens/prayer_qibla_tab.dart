@@ -10,7 +10,9 @@ import '../services/location_service.dart';
 import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
-import '../widgets/mosque_scene.dart';
+import '../theme/rafik_icons.dart';
+import '../widgets/prayer_photo.dart';
+import '../widgets/prayer_strip.dart';
 import '../widgets/pilgrim_sheet.dart';
 import 'hijri_calendar_screen.dart';
 import 'prayer_tracker_screen.dart';
@@ -130,98 +132,85 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
     final suggestMorning =
         cityNow.isAfter(schedule.fajr) && cityNow.isBefore(schedule.dhuhr);
 
+    const shadow = [Shadow(color: Color(0xB3000000), blurRadius: 12)];
     return ListView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
         // 1. Next Prayer Hero Countdown Card
         ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: MosqueScene(
+          borderRadius: BorderRadius.circular(22),
+          child: PrayerPhoto(
             prayer: nextInfo.nextPrayer,
-            ground: tokens.headerBg,
-            groundHeight: 26,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.nextPrayer,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: tokens.onHeader,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        nextInfo.nextPrayer.label(context.l10n),
-                        style: TextStyle(
-                          fontFamily: 'Amiri',
-                          fontSize: 32,
-                          fontWeight: FontWeight.w700,
-                          color: tokens.onHeader,
-                          height: 1.15,
-                        ),
-                      ),
-                    ],
+                  Text(
+                    context.l10n.nextPrayer,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                      shadows: shadow,
+                    ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                  Row(
                     children: [
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            nextInfo.nextPrayer.label(context.l10n),
+                            style: AppThemes.heading(
+                              Colors.white,
+                              38,
+                            ).copyWith(shadows: shadow),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
                       Text(
                         PrayerCalculator.formatTime12h(
                           nextInfo.nextTime,
                           context.appLang,
                         ),
-                        style: TextStyle(
-                          fontSize: 18,
+                        style: const TextStyle(
+                          fontSize: 21,
                           fontWeight: FontWeight.w800,
-                          color: tokens.onHeader,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.28),
-                          borderRadius: BorderRadius.circular(99),
-                        ),
-                        child: Text(
-                          '${context.l10n.inLabel} ${PrayerCalculator.formatCountdown(nextInfo.remaining)}',
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w800,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                            color: tokens.onHeader,
-                          ),
+                          color: Colors.white,
+                          shadows: shadow,
                         ),
                       ),
                     ],
                   ),
+                  const SizedBox(height: 56),
+                  Text(
+                    '${context.l10n.inLabel} ${PrayerCalculator.formatCountdown(nextInfo.remaining)}',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                      color: Colors.white,
+                      shadows: shadow,
+                    ),
+                  ),
+                  const SizedBox(height: 7),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      value: nextInfo.progress,
+                      minHeight: 5,
+                      backgroundColor: const Color(0x59FFFFFF),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        Color(0xFFF0D498),
+                      ),
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 74),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(99),
-                child: LinearProgressIndicator(
-                  value: nextInfo.progress,
-                  minHeight: 6,
-                  backgroundColor: tokens.onHeader.withValues(alpha: 0.2),
-                  valueColor: AlwaysStoppedAnimation<Color>(tokens.gold),
-                ),
-              ),
-            ],
-          ),
             ),
           ),
         ),
@@ -246,11 +235,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                 children: [
                   Text(
                     context.l10n.todaySPrayerTimes,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: tokens.textPrimary,
-                    ),
+                    style: AppThemes.heading(tokens.textPrimary, 19),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(8),
@@ -277,7 +262,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                 children: [
                   Expanded(
                     child: _TimesAction(
-                      icon: Icons.location_on_outlined,
+                      icon: RafikIcons.locationOn,
                       label: c.prayerWidgetCity,
                       onTap: _openCityAndMethodSheet,
                     ),
@@ -285,7 +270,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: _TimesAction(
-                      icon: Icons.more_time_rounded,
+                      icon: RafikIcons.moreTime,
                       label: context.l10n.adjustTimes,
                       onTap: () => showPilgrimSheet(
                         context,
@@ -299,84 +284,59 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
               ...schedule.entries.entries.map((entry) {
                 final isNext = entry.key == nextInfo.nextPrayer;
                 final adjusted = _adjustmentOf(c, entry.key);
+                final ink = isNext ? tokens.onPrimary : tokens.textPrimary;
                 return Container(
-                  margin: const EdgeInsets.only(bottom: 6),
+                  constraints: const BoxConstraints(minHeight: 50),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
-                    vertical: 10,
+                    vertical: 6,
                   ),
-                  decoration: BoxDecoration(
-                    color: isNext
-                        ? tokens.gold.withValues(alpha: 0.14)
-                        : tokens.surfaceSubtle,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: isNext
-                          ? tokens.gold.withValues(alpha: 0.65)
-                          : tokens.border.withValues(alpha: 0.5),
-                    ),
-                  ),
+                  decoration: isNext
+                      ? BoxDecoration(
+                          color: tokens.primary,
+                          borderRadius: BorderRadius.circular(15),
+                        )
+                      : null,
                   child: Row(
                     children: [
                       Icon(
-                        _prayerIcon(entry.key),
-                        size: 18,
-                        color: isNext ? tokens.goldStrong : tokens.textSecondary,
+                        prayerIcon(entry.key),
+                        size: 23,
+                        color: isNext ? tokens.onPrimary : tokens.goldStrong,
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 13),
                       Expanded(
                         child: Text(
                           entry.key.label(context.l10n),
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight:
-                                isNext ? FontWeight.w800 : FontWeight.w600,
-                            color: isNext
-                                ? tokens.goldStrong
-                                : tokens.textPrimary,
-                          ),
+                          style: AppThemes.heading(ink, 17.5),
                         ),
                       ),
-                      if (isNext)
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 8),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: tokens.gold,
-                            borderRadius: BorderRadius.circular(99),
-                          ),
-                          child: Text(
-                            context.l10n.next,
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              color: tokens.onGold,
-                            ),
-                          ),
-                        ),
                       if (adjusted != 0) ...[
                         Text(
                           _signedMinutes(context, adjusted),
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 12.5,
                             fontWeight: FontWeight.w600,
-                            color: tokens.textSecondary,
+                            color: isNext
+                                ? tokens.onPrimary
+                                : tokens.textSecondary,
                           ),
                         ),
                         const SizedBox(width: 8),
                       ],
                       Text(
-                        PrayerCalculator.formatTime12h(entry.value, context.appLang),
+                        PrayerCalculator.formatTime12h(
+                          entry.value,
+                          context.appLang,
+                        ),
+                        semanticsLabel: isNext
+                            ? '${PrayerCalculator.formatTime12h(entry.value, context.appLang)}, ${context.l10n.next}'
+                            : null,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800,
                           fontFeatures: const [FontFeature.tabularFigures()],
-                          color: isNext
-                              ? tokens.goldStrong
-                              : tokens.textPrimary,
+                          color: ink,
                         ),
                       ),
                     ],
@@ -415,7 +375,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
 
         const SizedBox(height: 12),
         _TimesAction(
-          icon: Icons.calendar_month_outlined,
+          icon: RafikIcons.calendarMonth,
           label: context.l10n.ramadanTimetable,
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
             builder: (_) => RamadanScreen(controller: c),
@@ -426,7 +386,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
           children: [
             Expanded(
               child: _TimesAction(
-                icon: Icons.task_alt_rounded,
+                icon: RafikIcons.taskAlt,
                 label: context.l10n.trackerTitle,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -438,7 +398,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
             const SizedBox(width: 8),
             Expanded(
               child: _TimesAction(
-                icon: Icons.nightlight_outlined,
+                icon: RafikIcons.nightlight,
                 label: context.l10n.hijriCalendar,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -459,7 +419,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
             color: tokens.surface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: isAligned ? tokens.emerald : tokens.border,
+              color: isAligned ? tokens.success : tokens.border,
               width: isAligned ? 1.8 : 1.0,
             ),
           ),
@@ -471,8 +431,8 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                     child: Row(
                       children: [
                         Icon(
-                          Icons.explore_rounded,
-                          color: isAligned ? tokens.emerald : tokens.goldStrong,
+                          RafikIcons.explore,
+                          color: isAligned ? tokens.success : tokens.goldStrong,
                           size: 20,
                         ),
                         const SizedBox(width: 8),
@@ -481,11 +441,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                             context.l10n.qiblaCompass,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                              color: tokens.textPrimary,
-                            ),
+                            style: AppThemes.heading(tokens.textPrimary, 19),
                           ),
                         ),
                       ],
@@ -500,11 +456,11 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                       ),
                       decoration: BoxDecoration(
                         color: isAligned
-                            ? tokens.emeraldSurface
+                            ? tokens.primarySurface
                             : tokens.surfaceElevated,
                         borderRadius: BorderRadius.circular(99),
                         border: Border.all(
-                          color: isAligned ? tokens.emerald : tokens.border,
+                          color: isAligned ? tokens.success : tokens.border,
                         ),
                       ),
                       child: Text(
@@ -517,7 +473,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,
                           color: isAligned
-                              ? tokens.onEmeraldSurface
+                              ? tokens.onPrimarySurface
                               : tokens.goldStrong,
                         ),
                       ),
@@ -529,13 +485,13 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
 
               // Compass Rose Dial
               SizedBox(
-                width: 224,
-                height: 224,
+                width: 252,
+                height: 252,
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
                     CustomPaint(
-                      size: const Size(224, 224),
+                      size: const Size(252, 252),
                       painter: _QiblaCompassPainter(
                         headingDeg: effectiveHeading,
                         qiblaDeg: schedule.qiblaBearing,
@@ -546,29 +502,29 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                     ),
                     // Center Kaaba emblem
                     Container(
-                      width: 48,
-                      height: 48,
+                      width: 58,
+                      height: 58,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: isAligned
-                            ? tokens.emerald
+                            ? tokens.success
                             : tokens.surfaceElevated,
                         border: Border.all(
-                          color: isAligned ? tokens.emerald : tokens.gold,
+                          color: isAligned ? tokens.success : tokens.gold,
                           width: 2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: (isAligned ? tokens.emerald : tokens.gold)
+                            color: (isAligned ? tokens.success : tokens.gold)
                                 .withValues(alpha: 0.25),
                             blurRadius: 12,
                           ),
                         ],
                       ),
                       child: Icon(
-                        Icons.mosque_rounded,
-                        size: 22,
-                        color: isAligned ? Colors.white : tokens.goldStrong,
+                        RafikIcons.kaaba,
+                        size: 28,
+                        color: isAligned ? tokens.surface : tokens.goldStrong,
                       ),
                     ),
                   ],
@@ -585,7 +541,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
-                    color: tokens.emerald,
+                    color: tokens.goldStrong,
                   ),
                 )
               else if (_liveHeading != null) ...[
@@ -598,7 +554,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
-                    color: isAligned ? tokens.emerald : tokens.goldStrong,
+                    color: isAligned ? tokens.success : tokens.goldStrong,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -689,8 +645,8 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                     ),
                     child: Icon(
                       c.isUsingGpsLocation
-                          ? Icons.my_location_rounded
-                          : Icons.location_city_rounded,
+                          ? RafikIcons.myLocation
+                          : RafikIcons.locationCity,
                       color: tokens.goldStrong,
                       size: 20,
                     ),
@@ -728,19 +684,19 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: tokens.emeraldSurface,
+                      color: tokens.primarySurface,
                       borderRadius: BorderRadius.circular(99),
                       border: Border.all(
-                        color: tokens.emerald.withValues(alpha: 0.4),
+                        color: tokens.goldStrong.withValues(alpha: 0.4),
                       ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.shield_outlined,
+                          RafikIcons.shield,
                           size: 13,
-                          color: tokens.emerald,
+                          color: tokens.goldStrong,
                         ),
                         const SizedBox(width: 4),
                         Text(
@@ -748,7 +704,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                           style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
-                            color: tokens.onEmeraldSurface,
+                            color: tokens.onPrimarySurface,
                           ),
                         ),
                       ],
@@ -763,11 +719,11 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                     child: FilledButton.icon(
                       onPressed: c.isLocating ? null : _requestGps,
                       style: FilledButton.styleFrom(
-                        backgroundColor: tokens.gold,
-                        foregroundColor: tokens.onGold,
+                        backgroundColor: tokens.primary,
+                        foregroundColor: tokens.onPrimary,
                         // Stay readable while locating instead of greying out.
-                        disabledBackgroundColor: tokens.gold,
-                        disabledForegroundColor: tokens.onGold,
+                        disabledBackgroundColor: tokens.primary,
+                        disabledForegroundColor: tokens.onPrimary,
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -779,10 +735,10 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                               height: 15,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: tokens.onGold,
+                                color: tokens.onPrimary,
                               ),
                             )
-                          : const Icon(Icons.gps_fixed_rounded, size: 17),
+                          : const Icon(RafikIcons.gpsFixed, size: 19),
                       label: Text(
                         c.isLocating
                             ? (context.l10n.locating)
@@ -807,7 +763,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                         ),
                       ),
                       icon: Icon(
-                        Icons.tune_rounded,
+                        RafikIcons.tune,
                         size: 17,
                         color: tokens.goldStrong,
                       ),
@@ -839,7 +795,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
 
         // 5. Contextual Adhkar Shortcut
         Material(
-          color: tokens.emeraldSurface,
+          color: tokens.primarySurface,
           borderRadius: BorderRadius.circular(16),
           child: InkWell(
             borderRadius: BorderRadius.circular(16),
@@ -851,16 +807,16 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: tokens.emerald.withValues(alpha: 0.45),
+                  color: tokens.goldStrong.withValues(alpha: 0.45),
                 ),
               ),
               child: Row(
                 children: [
                   Icon(
                     suggestMorning
-                        ? Icons.wb_sunny_rounded
-                        : Icons.nights_stay_rounded,
-                    color: tokens.emerald,
+                        ? RafikIcons.wbSunny
+                        : RafikIcons.nightsStay,
+                    color: tokens.goldStrong,
                     size: 22,
                   ),
                   const SizedBox(width: 10),
@@ -875,7 +831,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
-                            color: tokens.onEmeraldSurface,
+                            color: tokens.onPrimarySurface,
                           ),
                         ),
                         Text(
@@ -883,7 +839,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                           style: TextStyle(
                             fontSize: 11.5,
                             color:
-                                tokens.onEmeraldSurface.withValues(alpha: 0.8),
+                                tokens.onPrimarySurface.withValues(alpha: 0.8),
                           ),
                         ),
                       ],
@@ -891,9 +847,9 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                   ),
                   Icon(
                     context.appLang.isRtl
-                        ? Icons.chevron_left_rounded
-                        : Icons.chevron_right_rounded,
-                    color: tokens.emerald,
+                        ? RafikIcons.chevronLeft
+                        : RafikIcons.chevronRight,
+                    color: tokens.goldStrong,
                   ),
                 ],
               ),
@@ -902,23 +858,6 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
         ),
       ],
     );
-  }
-
-  IconData _prayerIcon(PrayerName p) {
-    switch (p) {
-      case PrayerName.fajr:
-        return Icons.wb_twilight_rounded;
-      case PrayerName.sunrise:
-        return Icons.wb_sunny_outlined;
-      case PrayerName.dhuhr:
-        return Icons.wb_sunny_rounded;
-      case PrayerName.asr:
-        return Icons.light_mode_outlined;
-      case PrayerName.maghrib:
-        return Icons.nights_stay_outlined;
-      case PrayerName.isha:
-        return Icons.bedtime_rounded;
-    }
   }
 }
 
@@ -968,7 +907,7 @@ class _TimesAction extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 18, color: tokens.emerald),
+          Icon(icon, size: 18, color: tokens.goldStrong),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
@@ -1002,7 +941,7 @@ class _AdjustTimesSheet extends StatelessWidget {
         final minutes = controller.prayerAdjustments;
         return PilgrimSheet(
           title: l10n.adjustTimes,
-          icon: Icons.more_time_rounded,
+          icon: RafikIcons.moreTime,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
@@ -1048,14 +987,14 @@ class _AdjustTimesSheet extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: '${prayer.label(l10n)}: ${l10n.minutesEarlier}',
-                        color: tokens.emerald,
+                        color: tokens.goldStrong,
                         onPressed: minutes[i] <= -PrayerCalculator.maxAdjustment
                             ? null
                             : () => controller.setPrayerAdjustment(
                                   i,
                                   minutes[i] - 1,
                                 ),
-                        icon: const Icon(Icons.remove_circle_outline_rounded),
+                        icon: const Icon(RafikIcons.removeCircleOutline),
                       ),
                       SizedBox(
                         width: 64,
@@ -1073,14 +1012,14 @@ class _AdjustTimesSheet extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: '${prayer.label(l10n)}: ${l10n.minutesLater}',
-                        color: tokens.emerald,
+                        color: tokens.goldStrong,
                         onPressed: minutes[i] >= PrayerCalculator.maxAdjustment
                             ? null
                             : () => controller.setPrayerAdjustment(
                                   i,
                                   minutes[i] + 1,
                                 ),
-                        icon: const Icon(Icons.add_circle_outline_rounded),
+                        icon: const Icon(RafikIcons.addCircleOutline),
                       ),
                     ],
                   ),
@@ -1168,16 +1107,24 @@ class _QiblaCompassPainter extends CustomPainter {
     // Outer subtle ring
     final ringPaint = Paint()
       ..color = isAligned
-          ? tokens.emerald.withValues(alpha: 0.7)
-          : tokens.borderStrong
+          ? tokens.success
+          : tokens.gold
       ..style = PaintingStyle.stroke
-      ..strokeWidth = isAligned ? 2.5 : 1.6;
+      ..strokeWidth = 2.5;
     canvas.drawCircle(center, radius, ringPaint);
 
     final innerFill = Paint()
       ..color = tokens.surfaceSubtle
       ..style = PaintingStyle.fill;
     canvas.drawCircle(center, radius - 2, innerFill);
+    canvas.drawCircle(
+      center,
+      radius * 0.7,
+      Paint()
+        ..color = tokens.border
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1,
+    );
 
     // Fixed top phone-heading notch
     final topNotch = Path()
@@ -1187,7 +1134,7 @@ class _QiblaCompassPainter extends CustomPainter {
       ..close();
     canvas.drawPath(
       topNotch,
-      Paint()..color = isAligned ? tokens.emerald : tokens.gold,
+      Paint()..color = isAligned ? tokens.success : tokens.gold,
     );
 
     // Rotate compass rose counter-clockwise by device heading
@@ -1249,7 +1196,7 @@ class _QiblaCompassPainter extends CustomPainter {
 
     // Qibla directional pointer arrow
     final qiblaRad = (qiblaDeg - 90) * math.pi / 180.0;
-    final pointerColor = isAligned ? tokens.emerald : tokens.gold;
+    final pointerColor = isAligned ? tokens.success : tokens.gold;
 
     final lineEnd = Offset(
       math.cos(qiblaRad) * (radius - 16),
@@ -1363,7 +1310,7 @@ class _CityMethodSheetState extends State<_CityMethodSheet> {
                       ),
                     ),
                     IconButton(
-                      icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
+                      icon: Icon(RafikIcons.close, color: tokens.textSecondary),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ],
@@ -1456,7 +1403,7 @@ class _CityMethodSheetState extends State<_CityMethodSheet> {
                       decoration: InputDecoration(
                         hintText: context.l10n.searchCityMakkahCairoJakarta,
                         prefixIcon: Icon(
-                          Icons.search_rounded,
+                          RafikIcons.search,
                           color: tokens.gold,
                         ),
                         filled: true,
@@ -1533,7 +1480,7 @@ class _CityMethodSheetState extends State<_CityMethodSheet> {
                               if (selected) ...[
                                 const SizedBox(width: 8),
                                 Icon(
-                                  Icons.check_circle_rounded,
+                                  RafikIcons.checkCircle,
                                   size: 18,
                                   color: tokens.goldStrong,
                                 ),

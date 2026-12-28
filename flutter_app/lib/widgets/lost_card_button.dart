@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../screens/lost_card_screen.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 /// Opens the "I'm lost" card in one tap.
 class LostCardButton extends StatelessWidget {
@@ -16,11 +17,11 @@ class LostCardButton extends StatelessWidget {
     final l10n = context.l10n;
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     return Material(
-      color: tokens.emeraldSurface,
+      color: tokens.primarySurface,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: tokens.emerald),
+        side: BorderSide(color: tokens.goldStrong),
       ),
       child: InkWell(
         onTap: () {
@@ -34,7 +35,7 @@ class LostCardButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           child: Row(
             children: [
-              Icon(Icons.pan_tool_rounded, size: 24, color: tokens.emerald),
+              Icon(RafikIcons.panTool, size: 24, color: tokens.goldStrong),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -46,7 +47,7 @@ class LostCardButton extends StatelessWidget {
                         fontSize: 16,
                         height: 1.35,
                         fontWeight: FontWeight.w800,
-                        color: tokens.onEmeraldSurface,
+                        color: tokens.onPrimarySurface,
                       ),
                     ),
                     Text(
@@ -54,7 +55,7 @@ class LostCardButton extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12.5,
                         height: 1.4,
-                        color: tokens.onEmeraldSurface,
+                        color: tokens.onPrimarySurface,
                       ),
                     ),
                   ],
