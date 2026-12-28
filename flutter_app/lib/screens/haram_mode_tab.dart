@@ -116,30 +116,15 @@ class _HaramModeTabState extends State<HaramModeTab> {
     final before = c.activeLapCount;
     if (before >= 7) return;
     c.incrementLap();
+    // The ring shows the new count, and Undo is right below it. A bar here would
+    // cover Undo and Reset.
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
     if (before == 6) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
       // Let the ring finish filling before the sheet rises.
       Future<void>.delayed(const Duration(milliseconds: 450), () {
         if (mounted && c.activeLapCount == 7) _showCompletion();
       });
-      return;
     }
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 4),
-          content: Text(
-            c.lapMode == 'jamarat'
-                ? (context.l10n.allahuAkbarPebbleOf7(before + 1))
-                : (context.l10n.countedLapOf7(before + 1)),
-          ),
-          action: SnackBarAction(
-            label: context.l10n.undo,
-            onPressed: c.decrementLap,
-          ),
-        ),
-      );
   }
 
   /// The guide step after the one this counter belongs to.

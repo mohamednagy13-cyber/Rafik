@@ -8,6 +8,9 @@ class AudioCacheStore {
     return null;
   }
 
+  /// The browser reports a dead line by itself.
+  Future<bool> canReach(String url) async => true;
+
   Future<int> countCachedItems() async {
     return _warmedKeys.length;
   }

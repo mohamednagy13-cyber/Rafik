@@ -1,4 +1,5 @@
 import '../services/prayer_calculator.dart';
+import '../services/umm_al_qura.dart';
 
 /// One month of the app's calculated Hijri calendar, moved by the user's
 /// correction. Agrees with [PrayerCalculator.gregorianToHijri] on every day.
@@ -14,17 +15,16 @@ class HijriMonth {
     return HijriMonth(h.year, h.month, adjustment: adjustment);
   }
 
-  /// 1 Muharram 1 is day 0.
-  static int _dayCount(int year, int month) =>
-      (year - 1) * 354 +
-      (11 * year + 3) ~/ 30 +
-      29 * (month - 1) +
-      month ~/ 2;
+  /// 1 January 1970 is Julian day number 2440588.
+  DateTime get firstDay => DateTime(
+        1970,
+        1,
+        1 + UmmAlQura.monthStart(year, month) - 2440588 - adjustment,
+      );
 
-  DateTime get firstDay =>
-      DateTime(622, 7, 19 + _dayCount(year, month) - adjustment);
-
-  int get length => _dayCount(next.year, next.month) - _dayCount(year, month);
+  int get length =>
+      UmmAlQura.monthStart(next.year, next.month) -
+      UmmAlQura.monthStart(year, month);
 
   DateTime date(int day) {
     final first = firstDay;

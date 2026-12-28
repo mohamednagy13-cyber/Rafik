@@ -27,6 +27,21 @@ class AudioCacheStore {
     return null;
   }
 
+  /// Whether the server of [url] can be found. Without internet this says no at
+  /// once, and after [wait] on a network that leads nowhere.
+  Future<bool> canReach(
+    String url, {
+    Duration wait = const Duration(seconds: 8),
+    Future<List<InternetAddress>> Function(String host) lookup =
+        InternetAddress.lookup,
+  }) async {
+    try {
+      return (await lookup(Uri.parse(url).host).timeout(wait)).isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<int> countCachedItems() async {
     try {
       final dir = await _ensureDir();

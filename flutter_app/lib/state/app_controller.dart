@@ -122,6 +122,7 @@ class AppController extends ChangeNotifier {
   int _prePrayerMinutes = 0;
   MuadhinVoice _muadhin = MuadhinVoice.makkah;
   MuadhinVoice? _previewingMuadhin;
+  bool _testingAzan = false;
   bool _khatmaReminderEnabled = true;
   int _khatmaReminderHour = 20;
   int _khatmaReminderMinute = 0;
@@ -260,6 +261,9 @@ class AppController extends ChangeNotifier {
   int get prePrayerMinutes => _prePrayerMinutes;
   MuadhinVoice get muadhin => _muadhin;
   MuadhinVoice? get previewingMuadhin => _previewingMuadhin;
+
+  /// Whether the full azan is playing as a test (Android only).
+  bool get testingAzan => _testingAzan;
   bool get khatmaReminderEnabled => _khatmaReminderEnabled;
   int get khatmaReminderHour => _khatmaReminderHour;
   int get khatmaReminderMinute => _khatmaReminderMinute;
@@ -1479,10 +1483,21 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Plays the azan as it will sound. On Android this ends when the azan does;
+  /// on iPhone the alert is only set, and comes a few seconds later.
   Future<bool> testAzan() async {
     HapticFeedback.mediumImpact();
     stopAllPlayback(silentStatus: true);
-    return AndroidWidgetReminderService.testAzan(_muadhin.id);
+    if (AndroidWidgetReminderService.isIPhone) {
+      return AndroidWidgetReminderService.testAzan(_muadhin.id);
+    }
+    _testingAzan = true;
+    notifyListeners();
+    final ok = await AndroidWidgetReminderService.testAzan(_muadhin.id);
+    if (_disposed) return ok;
+    _testingAzan = false;
+    notifyListeners();
+    return ok;
   }
 
   Future<bool> stopNativeAzan() => AndroidWidgetReminderService.stopAzan();
