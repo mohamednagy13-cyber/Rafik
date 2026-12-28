@@ -6,6 +6,7 @@ import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/dua_card.dart';
 import 'package:umrah_duas/models/mosque_times.dart';
 import 'package:umrah_duas/models/umrah_step.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 import 'package:umrah_duas/screens/doors_sheet.dart';
 import 'package:umrah_duas/screens/home_screen.dart';
 import 'package:umrah_duas/screens/places_sheet.dart';
@@ -237,6 +238,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(l10n.setLocationHint), findsNothing);
     expect(find.text(l10n.nearTheKaaba), findsOneWidget);
+  });
+
+  testWidgets('the arrows of cards point to the reading direction', (
+    tester,
+  ) async {
+    // Flutter mirrors this icon in right-to-left text by itself, so choosing
+    // the left one there turns it back to the right.
+    expect(RafikIcons.chevronRight.matchTextDirection, isTrue);
+    final c = await startController(tester, {'umrah_app_lang': 'ar'});
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        lang: AppLang.ar, inScaffold: false, size: const Size(360, 1200));
+    expect(find.byIcon(RafikIcons.chevronRight), findsWidgets);
+    expect(find.byIcon(RafikIcons.chevronLeft), findsNothing);
+  });
+
+  testWidgets('the qibla card gives no direction until there is a location', (
+    tester,
+  ) async {
+    final c = await startController(tester);
+    await showScreen(tester, c, () => HomeScreen(controller: c),
+        inScaffold: false, size: const Size(360, 2400));
+    c.onNavigateToTab!('qibla');
+    await tester.pump(const Duration(milliseconds: 400));
+    final l10n = AppLang.en.l10n;
+    expect(find.text(l10n.youAreInMakkahMay), findsNothing);
+    expect(find.text(l10n.nearTheKaaba), findsNothing);
+    expect(find.text(l10n.setLocation), findsOneWidget);
+    await c.selectCityPreset(kCityPresets.first);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(l10n.youAreInMakkahMay), findsOneWidget);
+    expect(find.text(l10n.setLocation), findsNothing);
+    // Leaves the tab, so that its compass stops.
+    c.onNavigateToTab!('today');
+    await tester.pumpAndSettle();
   });
 
   testWidgets('links from notifications open their tab, over any open screen', (

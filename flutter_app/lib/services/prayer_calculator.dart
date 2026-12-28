@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../l10n/app_lang.dart';
+import 'umm_al_qura.dart';
 
 enum PrayerMethod {
   ummAlQura,
@@ -750,7 +751,8 @@ class PrayerCalculator {
   /// Largest correction of the calculated Hijri date, in days either way.
   static const int maxHijriAdjustment = 2;
 
-  /// Kuwaiti/tabular Hijri calendar conversion for civil Gregorian date.
+  /// The Umm al-Qura date of a civil Gregorian date. Outside the years that
+  /// [UmmAlQura] lists it is the arithmetic (tabular) one.
   /// [adjustment] days are added, for countries that sight the moon earlier or
   /// later than the calculation.
   static HijriDate gregorianToHijri(DateTime date, {int adjustment = 0}) {
@@ -764,6 +766,15 @@ class PrayerCalculator {
         d -
         32075 +
         adjustment;
+
+    final listed = UmmAlQura.dateOf(jd);
+    if (listed != null) {
+      return HijriDate(
+        year: listed.year,
+        month: listed.month,
+        day: listed.day,
+      );
+    }
 
     var l = jd - 1948440 + 10632;
     final n = (l - 1) ~/ 10631;

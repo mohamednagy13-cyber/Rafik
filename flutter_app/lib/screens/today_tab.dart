@@ -593,9 +593,7 @@ class _Chevron extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Icon(
-    context.appLang.isRtl
-        ? RafikIcons.chevronLeft
-        : RafikIcons.chevronRight,
+    RafikIcons.chevronRight,
     color: color,
   );
 }

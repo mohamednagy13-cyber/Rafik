@@ -26,8 +26,8 @@ abstract final class RafikIcons {
   static const checkCircle = IconData(0xe011, fontFamily: _family);
   static const checkCircleOutline = IconData(0xe012, fontFamily: _family);
   static const checklist = IconData(0xe013, fontFamily: _family);
-  static const chevronLeft = IconData(0xe014, fontFamily: _family);
-  static const chevronRight = IconData(0xe015, fontFamily: _family);
+  static const chevronLeft = IconData(0xe014, fontFamily: _family, matchTextDirection: true);
+  static const chevronRight = IconData(0xe015, fontFamily: _family, matchTextDirection: true);
   static const circle = IconData(0xe016, fontFamily: _family);
   static const close = IconData(0xe017, fontFamily: _family);
   static const cloudDownload = IconData(0xe018, fontFamily: _family);

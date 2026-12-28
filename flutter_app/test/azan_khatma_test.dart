@@ -1,6 +1,7 @@
+import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
@@ -111,5 +112,35 @@ void main() {
     expect(find.text(c.l10n.muadhinMakkah), findsOneWidget);
     expect(find.text(c.l10n.shareAppBtn), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a test azan can be stopped where it was started', (tester) async {
+    const channel = MethodChannel('com.umrahduas/native_android');
+    final ended = Completer<bool>();
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'testAzan') return ended.future;
+      if (call.method == 'stopAzan' && !ended.isCompleted) ended.complete(true);
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    final c = await startController(tester, {'umrah_app_lang': 'en'});
+    await showScreen(tester, c, () => SettingsSheet(controller: c));
+
+    final start = find.text(c.l10n.testAzanBtn);
+    await tester.ensureVisible(start);
+    await tester.tap(start);
+    await tester.pump();
+    expect(c.testingAzan, isTrue);
+    expect(start, findsNothing);
+
+    await tester.tap(find.text(c.l10n.stopAzan));
+    await tester.pump();
+    await tester.pump();
+    expect(ended.isCompleted, isTrue);
+    expect(c.testingAzan, isFalse);
+    expect(start, findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
   });
 }

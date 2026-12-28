@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/models/reciter.dart';
 import 'package:umrah_duas/services/audio_cache.dart';
+import 'package:umrah_duas/services/audio_cache_io.dart' as phone_store;
 import 'package:umrah_duas/state/recitations.dart';
 import 'package:umrah_duas/widgets/reciters_sheet.dart';
 
@@ -109,6 +111,31 @@ void main() {
     await r.delete(quran, Reciter.alafasy);
     expect(store.files.keys.where((k) => !k.contains('/')), {'112_1', 'dua_x'});
     expect(r.isSaved(Reciter.hudhaify, 112), isTrue);
+  });
+
+  test('no internet is noticed before the player starts to wait', () async {
+    const url = 'https://everyayah.com/data/Alafasy_128kbps/002255.mp3';
+    final phone = phone_store.AudioCacheStore();
+    expect(
+      await phone.canReach(url, lookup: (host) async {
+        expect(host, 'everyayah.com');
+        return [InternetAddress('192.0.2.1')];
+      }),
+      isTrue,
+    );
+    expect(
+      await phone.canReach(url,
+          lookup: (_) async => throw const SocketException('no network')),
+      isFalse,
+    );
+    expect(
+      await phone.canReach(
+        url,
+        wait: const Duration(milliseconds: 10),
+        lookup: (_) => Completer<List<InternetAddress>>().future,
+      ),
+      isFalse,
+    );
   });
 
   test('the chosen reciter is remembered', () async {

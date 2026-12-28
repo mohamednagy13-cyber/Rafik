@@ -408,6 +408,7 @@ class AppThemes {
           color: tokens.textPrimary,
           fontWeight: FontWeight.w600,
         ),
+        actionTextColor: tokens.goldStrong,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),

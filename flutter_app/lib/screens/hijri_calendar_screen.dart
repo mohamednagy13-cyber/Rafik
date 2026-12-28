@@ -724,9 +724,7 @@ class HijriTodayCard extends StatelessWidget {
                 ),
               ),
               Icon(
-                context.appLang.isRtl
-                    ? RafikIcons.chevronLeft
-                    : RafikIcons.chevronRight,
+                RafikIcons.chevronRight,
                 color: tokens.textSecondary,
               ),
             ],

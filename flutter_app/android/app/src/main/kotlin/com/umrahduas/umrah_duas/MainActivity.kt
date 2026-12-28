@@ -280,8 +280,10 @@ class MainActivity : FlutterActivity() {
                 "testAzan" -> {
                     requestNotificationPermissionIfNeeded()
                     val muadhinId = call.argument<String>("muadhinId") ?: "makkah"
-                    AzanPlaybackService.startAzan(applicationContext, 0, muadhinId, isTest = true)
-                    result.success(true)
+                    // Answered when the azan ends, so the app knows when to drop its Stop button.
+                    AzanPlaybackService.startAzan(applicationContext, 0, muadhinId, isTest = true) {
+                        result.success(true)
+                    }
                 }
 
                 "stopAzan" -> {

@@ -38,6 +38,15 @@ class AzanPlaybackService : Service() {
         @Volatile
         private var activeInstance: AzanPlaybackService? = null
 
+        /** Told once when the azan played as a test is over, however it ends. */
+        private var onTestEnded: (() -> Unit)? = null
+
+        private fun endTest() {
+            val ended = onTestEnded
+            onTestEnded = null
+            ended?.invoke()
+        }
+
         fun stopIfRunning(context: Context) {
             activeInstance?.stopAndFinish()
         }
@@ -68,6 +77,7 @@ class AzanPlaybackService : Service() {
             prayerIndex: Int,
             muadhinId: String,
             isTest: Boolean = false,
+            onEnded: (() -> Unit)? = null,
         ) {
             val intent = Intent(context, AzanPlaybackService::class.java).apply {
                 action = ACTION_PLAY
@@ -80,6 +90,9 @@ class AzanPlaybackService : Service() {
             } else {
                 context.startService(intent)
             }
+            // Whatever starts now takes over from a test that is still playing.
+            endTest()
+            onTestEnded = onEnded
         }
     }
 
@@ -263,12 +276,16 @@ class AzanPlaybackService : Service() {
             stopForeground(true)
         }
         stopSelf()
+        endTest()
     }
 
     override fun onDestroy() {
         releasePlayer()
         abandonAudioFocus()
-        if (activeInstance === this) activeInstance = null
+        if (activeInstance === this) {
+            activeInstance = null
+            endTest()
+        }
         super.onDestroy()
     }
 }

@@ -218,10 +218,13 @@ class AzanSettingsCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(11),
                 ),
               ),
-              onPressed: () async {
-                final messenger = ScaffoldMessenger.of(context);
-                await controller.testAzan();
-                messenger.showSnackBar(
+              onPressed: () {
+                if (controller.testingAzan) {
+                  controller.stopNativeAzan();
+                  return;
+                }
+                controller.testAzan();
+                ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
                       AndroidWidgetReminderService.isIPhone
@@ -231,8 +234,15 @@ class AzanSettingsCard extends StatelessWidget {
                   ),
                 );
               },
-              icon: const Icon(RafikIcons.volumeUp, size: 17),
-              label: Text(l10n.testAzanBtn),
+              icon: Icon(
+                controller.testingAzan
+                    ? RafikIcons.stop
+                    : RafikIcons.volumeUp,
+                size: 17,
+              ),
+              label: Text(
+                controller.testingAzan ? l10n.stopAzan : l10n.testAzanBtn,
+              ),
             ),
           ],
         ],

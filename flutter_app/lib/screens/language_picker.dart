@@ -84,9 +84,7 @@ class LanguagePickerScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Icon(
-                                  lang.isRtl
-                                      ? RafikIcons.chevronLeft
-                                      : RafikIcons.chevronRight,
+                                  RafikIcons.chevronRight,
                                   color: tokens.goldStrong,
                                 ),
                               ],

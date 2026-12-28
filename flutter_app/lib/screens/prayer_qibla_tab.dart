@@ -61,7 +61,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
       if (!mounted) return;
       final qibla = widget.controller.todayPrayerSchedule.qiblaBearing;
       final delta = PrayerCalculator.signedAngularDelta(heading, qibla).abs();
-      final aligned = delta <= 5.0;
+      final aligned = widget.controller.hasPrayerLocation && delta <= 5.0;
       if (aligned && !_wasAligned) {
         HapticFeedback.mediumImpact();
       }
@@ -119,14 +119,18 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
     final schedule = c.todayPrayerSchedule;
     final cityNow = c.selectedCityNow;
     final nextInfo = schedule.nextPrayerStatus(cityNow);
-    final isNearKaaba = schedule.distanceToKaabaKm < 15.0;
+    // Until there is a location the times are Makkah's, but the phone may be
+    // anywhere, so there is no qibla to show.
+    final hasLocation = c.hasPrayerLocation;
+    final isNearKaaba = hasLocation && schedule.distanceToKaabaKm < 15.0;
 
     final effectiveHeading = _liveHeading ?? _manualNorthDeg;
     final deltaToQibla = PrayerCalculator.signedAngularDelta(
       effectiveHeading,
       schedule.qiblaBearing,
     );
-    final isAligned = _liveHeading != null && deltaToQibla.abs() <= 5.0;
+    final isAligned =
+        hasLocation && _liveHeading != null && deltaToQibla.abs() <= 5.0;
 
     // Suggest Morning Adhkar between Fajr and Dhuhr, Evening Adhkar after Asr
     final suggestMorning =
@@ -448,7 +452,8 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Flexible(
+                  if (hasLocation)
+                    Flexible(
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
@@ -494,7 +499,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                       size: const Size(252, 252),
                       painter: _QiblaCompassPainter(
                         headingDeg: effectiveHeading,
-                        qiblaDeg: schedule.qiblaBearing,
+                        qiblaDeg: hasLocation ? schedule.qiblaBearing : null,
                         isAligned: isAligned,
                         lang: context.appLang,
                         tokens: tokens,
@@ -534,9 +539,11 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
               const SizedBox(height: 12),
 
               // Live Alignment Status or Distance
-              if (isNearKaaba)
+              if (!hasLocation || isNearKaaba)
                 Text(
-                  context.l10n.youAreInMakkahMay,
+                  hasLocation
+                      ? context.l10n.youAreInMakkahMay
+                      : context.l10n.setLocation,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12.5,
@@ -846,9 +853,7 @@ class _PrayerQiblaTabState extends State<PrayerQiblaTab> {
                     ),
                   ),
                   Icon(
-                    context.appLang.isRtl
-                        ? RafikIcons.chevronLeft
-                        : RafikIcons.chevronRight,
+                    RafikIcons.chevronRight,
                     color: tokens.goldStrong,
                   ),
                 ],
@@ -1086,7 +1091,9 @@ class _SunnahTimeChip extends StatelessWidget {
 
 class _QiblaCompassPainter extends CustomPainter {
   final double headingDeg;
-  final double qiblaDeg;
+
+  /// Null while the location is unknown, which leaves the pointer out.
+  final double? qiblaDeg;
   final bool isAligned;
   final AppLang lang;
   final AppThemeTokens tokens;
@@ -1195,6 +1202,11 @@ class _QiblaCompassPainter extends CustomPainter {
     }
 
     // Qibla directional pointer arrow
+    final qiblaDeg = this.qiblaDeg;
+    if (qiblaDeg == null) {
+      canvas.restore();
+      return;
+    }
     final qiblaRad = (qiblaDeg - 90) * math.pi / 180.0;
     final pointerColor = isAligned ? tokens.success : tokens.gold;
 

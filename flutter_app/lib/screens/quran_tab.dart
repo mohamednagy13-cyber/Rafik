@@ -505,9 +505,7 @@ class _KhatmaRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Icon(
-                context.appLang.isRtl
-                    ? RafikIcons.chevronLeft
-                    : RafikIcons.chevronRight,
+                RafikIcons.chevronRight,
                 color: tokens.textSecondary,
               ),
             ],

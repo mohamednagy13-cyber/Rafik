@@ -35,6 +35,16 @@ void main() {
 
   final l10n = AppLang.en.l10n;
 
+  testWidgets('a counted round leaves Undo and Reset in reach', (tester) async {
+    final c = await controller(tester, {});
+    await show(tester, c, () => HaramModeTab(controller: c));
+    await countTo(tester, 2);
+    expect(find.byType(SnackBar), findsNothing);
+    await tester.tap(find.text(l10n.undo2));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 7'), findsOneWidget);
+  });
+
   testWidgets('Tawaf: the round dua shows, and 7 rounds lead on to Sa\'i', (
     tester,
   ) async {
