@@ -104,7 +104,7 @@ val copyPhoneRes = tasks.register<CopyFromPhone>("copyPhoneRes") {
     patterns.set(
         listOf(
             "values*/strings.xml",
-            "values/colors.xml",
+            "drawable/ic_launcher_*.xml",
             "mipmap-*/ic_launcher.*",
             "drawable-*/ic_launcher_foreground.png",
         ),
