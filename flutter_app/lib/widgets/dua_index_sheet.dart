@@ -3,6 +3,7 @@ import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 class DuaIndexSheet extends StatelessWidget {
   final AppController controller;
@@ -50,7 +51,7 @@ class DuaIndexSheet extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
               child: Row(
                 children: [
-                  Icon(Icons.format_list_numbered_rounded,
+                  Icon(RafikIcons.formatListNumbered,
                       color: tokens.goldStrong),
                   const SizedBox(width: 10),
                   Expanded(
@@ -58,15 +59,12 @@ class DuaIndexSheet extends StatelessWidget {
                       context.l10n.index(sectionTitle, list.length),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: tokens.goldStrong,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      style: AppThemes.heading(tokens.textPrimary, 20),
                     ),
                   ),
                   IconButton(
                     tooltip: context.l10n.close,
-                    icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
+                    icon: Icon(RafikIcons.close, color: tokens.textSecondary),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -102,7 +100,7 @@ class DuaIndexSheet extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: selected ? tokens.gold : tokens.border,
+                            color: selected ? tokens.primary : tokens.border,
                             width: selected ? 1.5 : 1.0,
                           ),
                         ),
@@ -113,7 +111,7 @@ class DuaIndexSheet extends StatelessWidget {
                               height: 30,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: selected ? tokens.gold : tokens.surface,
+                                color: selected ? tokens.primary : tokens.surface,
                                 borderRadius: BorderRadius.circular(9),
                               ),
                               child: Text(
@@ -122,7 +120,7 @@ class DuaIndexSheet extends StatelessWidget {
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
                                   color: selected
-                                      ? tokens.onGold
+                                      ? tokens.onPrimary
                                       : tokens.goldStrong,
                                 ),
                               ),
@@ -163,14 +161,14 @@ class DuaIndexSheet extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 4),
                                 child: Icon(
-                                  Icons.graphic_eq_rounded,
+                                  RafikIcons.graphicEq,
                                   size: 16,
-                                  color: tokens.emerald,
+                                  color: tokens.goldStrong,
                                 ),
                               ),
                             if (isFav)
                               Icon(
-                                Icons.star_rounded,
+                                RafikIcons.star,
                                 size: 17,
                                 color: tokens.gold,
                               ),

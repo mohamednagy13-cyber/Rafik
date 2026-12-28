@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 class UmrahTopBar extends StatelessWidget {
   final AppController controller;
@@ -56,7 +57,7 @@ class UmrahTopBar extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             _HeaderIconButton(
-              icon: isSearchOpen ? Icons.close_rounded : Icons.search_rounded,
+              icon: isSearchOpen ? RafikIcons.close : RafikIcons.search,
               tooltip: t.searchHint(controller.totalDuaCount),
               isActive: isSearchOpen || controller.searchQuery.isNotEmpty,
               tokens: tokens,
@@ -65,8 +66,8 @@ class UmrahTopBar extends StatelessWidget {
             const SizedBox(width: 6),
             _HeaderIconButton(
               icon: controller.isFavoritesMode
-                  ? Icons.star_rounded
-                  : Icons.star_outline_rounded,
+                  ? RafikIcons.star
+                  : RafikIcons.starOutline,
               tooltip: '${t.favorites} (${controller.favoritesCount})',
               isActive: controller.isFavoritesMode,
               badgeCount: controller.favoritesCount,
@@ -75,7 +76,7 @@ class UmrahTopBar extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             _HeaderIconButton(
-              icon: Icons.tune_rounded,
+              icon: RafikIcons.tune,
               tooltip: t.settingsTitle,
               isActive: false,
               tokens: tokens,
@@ -146,7 +147,7 @@ class _HeaderIconButton extends StatelessWidget {
                           vertical: 0.5,
                         ),
                         decoration: BoxDecoration(
-                          color: isActive ? tokens.onGold : tokens.emerald,
+                          color: isActive ? tokens.onGold : tokens.primary,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -154,7 +155,7 @@ class _HeaderIconButton extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 8.5,
                             fontWeight: FontWeight.w800,
-                            color: isActive ? tokens.gold : Colors.white,
+                            color: isActive ? tokens.gold : tokens.onPrimary,
                             height: 1.1,
                           ),
                         ),

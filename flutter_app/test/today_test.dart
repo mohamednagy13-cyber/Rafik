@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/dua_card.dart';
 import 'package:umrah_duas/models/mosque_times.dart';
 import 'package:umrah_duas/models/umrah_step.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 import 'package:umrah_duas/screens/doors_sheet.dart';
 import 'package:umrah_duas/screens/home_screen.dart';
 import 'package:umrah_duas/screens/places_sheet.dart';
@@ -12,8 +14,7 @@ import 'package:umrah_duas/screens/tasbih_screen.dart';
 import 'package:umrah_duas/screens/today_tab.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
 import 'package:umrah_duas/state/app_controller.dart';
-import 'package:umrah_duas/widgets/mosque_scene.dart';
-import 'package:umrah_duas/widgets/prayer_day_arc.dart';
+import 'package:umrah_duas/widgets/prayer_photo.dart';
 
 import 'support/app_host.dart';
 import 'support/render_check.dart';
@@ -55,40 +56,6 @@ void main() {
       expect(next.nextTime, s.dhuhr);
     });
 
-    test('the arc runs forward all day and meets each prayer', () {
-      final s = _makkah();
-      for (final (i, p) in s.fivePrayers.indexed) {
-        expect(
-          PrayerDayArc.positionOf(s, p.$2),
-          closeTo(0.1 + 0.2 * i, 0.001),
-          reason: p.$1.name,
-        );
-      }
-      var last = -1.0;
-      for (var m = 0; m < 24 * 60; m += 7) {
-        final at = PrayerDayArc.positionOf(
-          s,
-          DateTime(2026, 12, 26).add(Duration(minutes: m)),
-        );
-        expect(at, inInclusiveRange(0, 1));
-        expect(at, greaterThanOrEqualTo(last));
-        last = at;
-      }
-    });
-
-    test('white text stays readable on every prayer sky', () {
-      for (final prayer in PrayerName.values) {
-        final sky = PrayerSky.of(prayer);
-        for (final c in [sky.top, sky.middle]) {
-          expect(
-            1.05 / (c.computeLuminance() + 0.05),
-            greaterThan(4.5),
-            reason: prayer.name,
-          );
-        }
-      }
-    });
-
     test('the time left never reads as zero minutes', () {
       final l10n = AppLang.en.l10n;
       expect(remainingLabel(l10n, const Duration(seconds: 20)), 'in 1 min');
@@ -98,6 +65,57 @@ void main() {
         'in 1 h 22 min',
       );
     });
+  });
+
+  testWidgets('white text stays readable on every photograph', (tester) async {
+    for (final prayer in PrayerName.values) {
+      final key = GlobalKey();
+      tester.view.physicalSize = const Size(393, 418);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: RepaintBoundary(
+              key: key,
+              child: PrayerPhoto(
+                prayer: prayer,
+                tall: true,
+                child: const SizedBox.expand(),
+              ),
+            ),
+          ),
+        );
+        await precacheImage(
+          AssetImage(PrayerPhoto.asset(prayer)),
+          key.currentContext!,
+        );
+        await tester.pumpAndSettle();
+        final image =
+            await (key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary)
+                .toImage();
+        final bytes = (await image.toByteData())!;
+        // The prayer's name and time: large text, which needs 3 to 1.
+        var sum = 0.0;
+        var count = 0;
+        for (var y = 95; y < 172; y++) {
+          for (var x = 20; x < 260; x++) {
+            final i = (y * 393 + x) * 4;
+            sum += Color.fromARGB(
+              255,
+              bytes.getUint8(i),
+              bytes.getUint8(i + 1),
+              bytes.getUint8(i + 2),
+            ).computeLuminance();
+            count++;
+          }
+        }
+        final contrast = 1.05 / (sum / count + 0.05);
+        debugPrint('${prayer.name}: ${contrast.toStringAsFixed(1)}');
+        expect(contrast, greaterThan(4.5), reason: prayer.name);
+      });
+    }
   });
 
   testWidgets('adjustments are kept, limited and reset', (tester) async {
@@ -191,12 +209,12 @@ void main() {
     });
   });
 
-  testWidgets('the scene is the one of the prayer shown', (tester) async {
+  testWidgets('the photograph is the one of the prayer shown', (tester) async {
     final c = await startController(tester);
     await showScreen(tester, c, () => HomeScreen(controller: c),
         inScaffold: false);
     PrayerName scene() =>
-        tester.widget<MosqueScene>(find.byType(MosqueScene)).prayer;
+        tester.widget<PrayerPhoto>(find.byType(PrayerPhoto)).prayer;
     PrayerName next() =>
         c.todayPrayerSchedule.nextPrayerStatus(c.selectedCityNow).nextPrayer;
     expect(scene(), next());
@@ -227,12 +245,12 @@ void main() {
   ) async {
     // Flutter mirrors this icon in right-to-left text by itself, so choosing
     // the left one there turns it back to the right.
-    expect(Icons.chevron_right_rounded.matchTextDirection, isTrue);
+    expect(RafikIcons.chevronRight.matchTextDirection, isTrue);
     final c = await startController(tester, {'umrah_app_lang': 'ar'});
     await showScreen(tester, c, () => HomeScreen(controller: c),
         lang: AppLang.ar, inScaffold: false, size: const Size(360, 1200));
-    expect(find.byIcon(Icons.chevron_right_rounded), findsWidgets);
-    expect(find.byIcon(Icons.chevron_left_rounded), findsNothing);
+    expect(find.byIcon(RafikIcons.chevronRight), findsWidgets);
+    expect(find.byIcon(RafikIcons.chevronLeft), findsNothing);
   });
 
   testWidgets('the qibla card gives no direction until there is a location', (
@@ -309,7 +327,10 @@ void main() {
     );
     await showScreen(tester, c, () => HomeScreen(controller: c),
         inScaffold: false);
-    await tester.tap(find.textContaining(AppLang.en.l10n.startAdhkar).first);
+    final start = find.textContaining(AppLang.en.l10n.startAdhkar).first;
+    await tester.ensureVisible(start);
+    await tester.pumpAndSettle();
+    await tester.tap(start);
     await tester.pumpAndSettle();
     expect(c.currentSection, DuaSection.adhkar);
     expect(c.effectiveAdhkarMode, c.autoAdhkarMode);

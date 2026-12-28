@@ -9,6 +9,7 @@ import '../services/ramadan.dart';
 import '../state/app_controller.dart';
 import '../state/quran_progress.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'pilgrim_sheet.dart';
 
 /// Chooses the length of a khatma, or shows the one under way.
@@ -51,7 +52,7 @@ class _KhatmaSheetState extends State<KhatmaSheet> {
         final khatma = _progress.khatma;
         return PilgrimSheet(
           title: context.l10n.khatmaTitle,
-          icon: Icons.auto_stories_rounded,
+          icon: RafikIcons.autoStories,
           children: khatma == null ? _plan(tokens) : _underWay(khatma, tokens),
         );
       },
@@ -80,7 +81,7 @@ class _KhatmaSheetState extends State<KhatmaSheet> {
     Widget chip(String label, int days) => ChoiceChip(
           label: Text(label),
           selected: _days == days,
-          selectedColor: tokens.emeraldSurface,
+          selectedColor: tokens.primarySurface,
           onSelected: (_) => setState(() => _days = days),
         );
 
@@ -88,7 +89,7 @@ class _KhatmaSheetState extends State<KhatmaSheet> {
       const SizedBox(height: 8),
       Row(
         children: [
-          step(Icons.remove_rounded, l10n.oneDayLess, _days - 1),
+          step(RafikIcons.remove, l10n.oneDayLess, _days - 1),
           Expanded(
             child: Text(
               l10n.khatmaDays(_days),
@@ -100,7 +101,7 @@ class _KhatmaSheetState extends State<KhatmaSheet> {
               ),
             ),
           ),
-          step(Icons.add_rounded, l10n.oneDayMore, _days + 1),
+          step(RafikIcons.add, l10n.oneDayMore, _days + 1),
         ],
       ),
       const SizedBox(height: 8),
@@ -234,10 +235,10 @@ class _KhatmaSheetState extends State<KhatmaSheet> {
           child: Row(
             children: [
               Icon(
-                Icons.notifications_active_outlined,
+                RafikIcons.notificationsActive,
                 size: 16,
                 color: c.khatmaReminderEnabled
-                    ? tokens.emerald
+                    ? tokens.goldStrong
                     : tokens.textSecondary,
               ),
               const SizedBox(width: 6),
@@ -287,7 +288,7 @@ class _KhatmaSheetState extends State<KhatmaSheet> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: tokens.emerald,
+                        color: tokens.goldStrong,
                       ),
                     ),
                   ),
@@ -298,7 +299,7 @@ class _KhatmaSheetState extends State<KhatmaSheet> {
                 child: Switch.adaptive(
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   value: c.khatmaReminderEnabled,
-                  activeThumbColor: tokens.emerald,
+                  activeThumbColor: tokens.goldStrong,
                   onChanged: (v) => c.setKhatmaReminder(enabled: v),
                 ),
               ),

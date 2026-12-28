@@ -560,7 +560,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'تمام تلاوتیں محفوظ ہو گئیں! آف لائن سننے کے لیے تیار۔';
 
   @override
-  String get darkGold => 'گہرا سنہری';
+  String get darkGold => 'سیاہ و سنہری (رات)';
 
   @override
   String get haramEmerald => 'حرم سبز';
@@ -569,7 +569,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pureDaylight => 'روشن سفید';
 
   @override
-  String get warmParchment => 'نرم کاغذی';
+  String get warmParchment => 'سیاہ و سنہری (دن)';
 
   @override
   String get ummAlQuraMakkah => 'ام القریٰ (مکہ مکرمہ)';

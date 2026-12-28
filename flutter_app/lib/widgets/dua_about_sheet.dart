@@ -6,6 +6,7 @@ import '../models/dua_about.dart';
 import '../models/dua_card.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'draft_notice.dart';
 import 'pilgrim_sheet.dart';
 
@@ -25,7 +26,7 @@ class DuaAboutSheet extends StatelessWidget {
     final source = card.sourceLine(l10n);
     return PilgrimSheet(
       title: l10n.duaAbout,
-      icon: Icons.info_outline_rounded,
+      icon: RafikIcons.infoOutline,
       children: [
         Text(
           CardLabels.title(card.title, context.appLang),
@@ -56,7 +57,7 @@ class DuaAboutSheet extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
-              color: tokens.emerald,
+              color: tokens.goldStrong,
             ),
           ),
           const SizedBox(height: 4),
@@ -91,12 +92,12 @@ class DuaAboutSheet extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 14.5,
                               fontWeight: FontWeight.w700,
-                              color: tokens.emerald,
+                              color: tokens.goldStrong,
                             ),
                           ),
                         ),
                         Icon(
-                          Icons.open_in_new_rounded,
+                          RafikIcons.openInNew,
                           size: 18,
                           color: tokens.textSecondary,
                         ),

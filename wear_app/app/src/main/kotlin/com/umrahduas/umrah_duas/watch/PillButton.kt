@@ -16,10 +16,10 @@ class PillButton(context: Context, filled: Boolean) : Button(context, null, 0, 0
         val inset = context.dp(4f).toInt()
         val shape = GradientDrawable().apply {
             cornerRadius = context.dp(48f)
-            setColor(if (filled) Palette.TEAL_DEEP else Palette.SURFACE)
+            setColor(if (filled) Palette.GOLD_DEEP else Palette.SURFACE)
         }
         background = RippleDrawable(
-            ColorStateList.valueOf(Palette.TEAL),
+            ColorStateList.valueOf(Palette.GOLD),
             InsetDrawable(shape, 0, inset, 0, inset),
             null,
         )

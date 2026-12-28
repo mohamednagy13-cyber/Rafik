@@ -8,6 +8,7 @@ import '../services/prayer_calculator.dart';
 import '../services/ramadan.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/pilgrim_sheet.dart';
 import 'quran_reader.dart';
@@ -80,8 +81,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
             scrolledUnderElevation: 0,
             title: Text(
               '${context.l10n.ramadan} ${month.hijriYear}',
-              style:
-                  const TextStyle(fontSize: 18.5, fontWeight: FontWeight.w800),
+              style: AppThemes.heading(tokens.onHeader, 20),
             ),
           ),
           body: Column(
@@ -154,7 +154,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
       PilgrimCard(
         child: SwitchListTile.adaptive(
           value: _c.showImsak,
-          activeThumbColor: tokens.emerald,
+          activeThumbColor: tokens.goldStrong,
           onChanged: _c.setShowImsak,
           title: Text(
             l10n.showImsakTitle,
@@ -200,13 +200,13 @@ class _RamadanScreenState extends State<RamadanScreen> {
 
   Widget _duasLink(AppThemeTokens tokens) => OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
-          foregroundColor: tokens.emerald,
+          foregroundColor: tokens.goldStrong,
           side: BorderSide(color: tokens.borderStrong),
           minimumSize: const Size(0, 48),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
         onPressed: () => _c.onNavigateToTab?.call('fasting'),
-        icon: const Icon(Icons.nights_stay_outlined, size: 19),
+        icon: const Icon(RafikIcons.nightsStay, size: 19),
         label: Text(context.l10n.duaRamadanLink),
       );
 
@@ -320,14 +320,14 @@ class _RamadanScreenState extends State<RamadanScreen> {
               children: [
                 IconButton(
                   tooltip: l10n.oneDayLater,
-                  icon: const Icon(Icons.add_rounded),
+                  icon: const Icon(RafikIcons.add),
                   onPressed: adjust <= -limit
                       ? null
                       : () => _c.setHijriAdjustment(adjust - 1),
                 ),
                 IconButton(
                   tooltip: l10n.oneDayEarlier,
-                  icon: const Icon(Icons.remove_rounded),
+                  icon: const Icon(RafikIcons.remove),
                   onPressed: adjust >= limit
                       ? null
                       : () => _c.setHijriAdjustment(adjust + 1),
@@ -362,7 +362,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
       rows.add(Container(
         key: isToday ? _todayRow : ValueKey('ramadan-$day'),
         decoration: BoxDecoration(
-          color: isToday ? tokens.emeraldSurface : null,
+          color: isToday ? tokens.primarySurface : null,
           border: day == 1
               ? null
               : Border(top: BorderSide(color: tokens.border)),
@@ -381,7 +381,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
                         '$day',
                         style: time.copyWith(
                           fontWeight: FontWeight.w800,
-                          color: isToday ? tokens.emerald : tokens.goldStrong,
+                          color: isToday ? tokens.goldStrong : tokens.goldStrong,
                         ),
                       ),
                     ),
@@ -414,7 +414,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
                 style: TextButton.styleFrom(
                   minimumSize: const Size(0, 52),
                   padding: EdgeInsets.zero,
-                  foregroundColor: tokens.emerald,
+                  foregroundColor: tokens.goldStrong,
                 ),
                 onPressed: () => _openJuz(day),
                 child: Text(
@@ -550,7 +550,7 @@ class RamadanTodayCard extends StatelessWidget {
             children: [
               Expanded(child: body),
               Icon(
-                Icons.chevron_right_rounded,
+                RafikIcons.chevronRight,
                 color: tokens.textSecondary,
               ),
             ],

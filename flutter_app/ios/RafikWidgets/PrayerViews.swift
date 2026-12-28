@@ -4,7 +4,6 @@ import SwiftUI
 struct PrayerSnapshot {
   let text: NativeText
   let hijri: String
-  let gregorianAndCity: String
   let city: String
   /// Name, time and moment of the five prayers.
   let prayers: [(name: String, time: String, date: Date)]
@@ -22,8 +21,6 @@ struct PrayerSnapshot {
     hijri = text(
       "prayer_hijri_date", today.hijri.day,
       text.item("hijri_months", today.hijri.month - 1), today.hijri.year)
-    gregorianAndCity =
-      "\(today.day) \(text.item("gregorian_months", today.month - 1)) \(today.year) · \(city)"
     prayers = (0..<5).map {
       (text.item("prayer_names", $0), text.time(minutes: active.minutes[$0]), active.dates[$0])
     }
@@ -34,55 +31,70 @@ struct PrayerSnapshot {
   }
 }
 
-/// The whole day, for the medium size.
+/// The next prayer and the whole day, for the medium size.
 struct PrayerDayView: View {
   let snapshot: PrayerSnapshot
 
+  private static let symbols = ["sunrise", "sun.max.fill", "sun.max", "sunset", "moon"]
+
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
+    VStack(alignment: .leading, spacing: 6) {
       HStack(alignment: .top) {
-        VStack(alignment: .leading, spacing: 1) {
+        VStack(alignment: .leading, spacing: 0) {
           Text(snapshot.hijri)
-            .font(.system(size: 15, weight: .bold))
-            .foregroundStyle(WidgetStyle.gold)
-          Text(snapshot.gregorianAndCity)
-            .font(.system(size: 11, weight: .medium))
-            .foregroundStyle(WidgetStyle.mist)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(WidgetStyle.paleGold)
+          Text(snapshot.next.name)
+            .font(WidgetStyle.heading(28))
+            .foregroundStyle(WidgetStyle.cream)
         }
         Spacer(minLength: 6)
-        VStack(alignment: .trailing, spacing: 1) {
-          Text(snapshot.text("prayer_next", snapshot.next.name))
-            .font(.system(size: 12, weight: .bold))
-            .foregroundStyle(WidgetStyle.cream)
+        VStack(alignment: .trailing, spacing: 0) {
+          Text(snapshot.next.time)
+            .font(.system(size: 20, weight: .bold).monospacedDigit())
+            .foregroundStyle(.white)
           Text(snapshot.nextDate, style: .timer)
             .font(.system(size: 12, weight: .semibold).monospacedDigit())
             .multilineTextAlignment(.trailing)
-            .foregroundStyle(WidgetStyle.gold)
-            .frame(maxWidth: 70, alignment: .trailing)
+            .foregroundStyle(WidgetStyle.paleGold)
+            .frame(maxWidth: 90, alignment: .trailing)
         }
       }
+      .shadow(color: .black.opacity(0.6), radius: 4, y: 1)
       .lineLimit(1)
       .minimumScaleFactor(0.7)
 
-      HStack(spacing: 5) {
+      Spacer(minLength: 0)
+
+      HStack(spacing: 2) {
         ForEach(0..<5, id: \.self) { i in
           let isNext = i == snapshot.nextIndex
-          VStack(spacing: 4) {
+          VStack(spacing: 2) {
+            Image(systemName: Self.symbols[i])
+              .font(.system(size: 11, weight: .semibold))
+              .accessibilityHidden(true)
             Text(snapshot.prayers[i].name)
-              .font(.system(size: 11, weight: .bold))
-              .foregroundStyle(isNext ? WidgetStyle.ink : WidgetStyle.mist)
+              .font(.system(size: 11, weight: .medium))
             Text(snapshot.prayers[i].time)
               .font(.system(size: 12.5, weight: .bold).monospacedDigit())
-              .foregroundStyle(isNext ? WidgetStyle.ink : .white)
           }
+          .foregroundStyle(isNext ? WidgetStyle.ink : .white)
           .lineLimit(1)
           .minimumScaleFactor(0.6)
           .padding(.horizontal, 3)
-          .frame(maxWidth: .infinity, maxHeight: .infinity)
-          .cell(active: isNext)
+          .padding(.vertical, 5)
+          .frame(maxWidth: .infinity)
+          .background {
+            if isNext {
+              RoundedRectangle(cornerRadius: 10, style: .continuous).fill(WidgetStyle.highlight)
+            }
+          }
           .accessibilityElement(children: .combine)
         }
       }
+      .padding(3)
+      .background(
+        .black.opacity(0.72), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
     }
     .language(snapshot.text)
   }
@@ -93,25 +105,22 @@ struct NextPrayerView: View {
   let snapshot: PrayerSnapshot
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 3) {
-      Text(snapshot.hijri)
-        .font(.system(size: 11, weight: .semibold))
-        .foregroundStyle(WidgetStyle.gold)
+    VStack(alignment: .leading, spacing: 1) {
+      Text(snapshot.city)
+        .font(.system(size: 12, weight: .semibold))
+        .foregroundStyle(WidgetStyle.paleGold)
       Spacer(minLength: 0)
       Text(snapshot.next.name)
-        .font(.system(size: 22, weight: .bold))
+        .font(WidgetStyle.heading(27))
         .foregroundStyle(WidgetStyle.cream)
       Text(snapshot.next.time)
         .font(.system(size: 20, weight: .bold).monospacedDigit())
-        .foregroundStyle(WidgetStyle.paleGold)
+        .foregroundStyle(.white)
       Text(snapshot.nextDate, style: .timer)
         .font(.system(size: 13, weight: .semibold).monospacedDigit())
-        .foregroundStyle(WidgetStyle.mist)
-      Spacer(minLength: 0)
-      Text(snapshot.city)
-        .font(.system(size: 11, weight: .medium))
-        .foregroundStyle(WidgetStyle.mist)
+        .foregroundStyle(WidgetStyle.paleGold)
     }
+    .shadow(color: .black.opacity(0.6), radius: 4, y: 1)
     .lineLimit(1)
     .minimumScaleFactor(0.6)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

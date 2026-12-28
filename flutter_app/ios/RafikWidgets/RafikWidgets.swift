@@ -49,8 +49,9 @@ struct PrayerWidget: Widget {
   var body: some WidgetConfiguration {
     let text = NativeText.current
     return StaticConfiguration(kind: "prayer", provider: MomentProvider()) { entry in
-      PrayerWidgetView(date: entry.date)
-        .containerBackground(for: .widget) { WidgetStyle.background }
+      let snapshot = PrayerSnapshot(config: .current, text: .current, now: entry.date)
+      PrayerWidgetView(snapshot: snapshot)
+        .containerBackground(for: .widget) { PrayerPhoto(prayer: snapshot.nextIndex) }
         .widgetURL(URL(string: "rafik://tab?name=qibla"))
     }
     .configurationDisplayName(Text(verbatim: text("prayer_widget_label")))
@@ -61,10 +62,9 @@ struct PrayerWidget: Widget {
 
 private struct PrayerWidgetView: View {
   @Environment(\.widgetFamily) private var family
-  let date: Date
+  let snapshot: PrayerSnapshot
 
   var body: some View {
-    let snapshot = PrayerSnapshot(config: .current, text: .current, now: date)
     switch family {
     case .systemSmall: NextPrayerView(snapshot: snapshot)
     case .accessoryRectangular: LockScreenPrayerView(snapshot: snapshot)

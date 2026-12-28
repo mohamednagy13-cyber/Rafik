@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 /// Sakina Minimal — Simple, calm 3-button thumb control bar: [ Prev ]  [ Play / Stop ]  [ Next ]
 class PlaybackDock extends StatelessWidget {
@@ -23,7 +24,7 @@ class PlaybackDock extends StatelessWidget {
           children: [
             // Physical LEFT: Back / Previous Dua
             _CircleNavBtn(
-              icon: Icons.chevron_left_rounded,
+              icon: RafikIcons.chevronLeft,
               tooltip: controller.strings.prevBtn,
               tokens: tokens,
               onTap: () => controller.prevCard(autoPlay: false),
@@ -39,10 +40,10 @@ class PlaybackDock extends StatelessWidget {
                     ? (context.l10n.stopAudio)
                     : (context.l10n.listen),
                 child: Material(
-                  color: isPlaying ? tokens.danger : tokens.emerald,
+                  color: isPlaying ? tokens.danger : tokens.primary,
                   borderRadius: BorderRadius.circular(99),
                   elevation: 4,
-                  shadowColor: (isPlaying ? tokens.danger : tokens.emerald)
+                  shadowColor: (isPlaying ? tokens.danger : tokens.primary)
                       .withValues(alpha: 0.35),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(99),
@@ -64,10 +65,12 @@ class PlaybackDock extends StatelessWidget {
                           children: [
                             Icon(
                               isPlaying
-                                  ? Icons.stop_rounded
-                                  : Icons.play_arrow_rounded,
+                                  ? RafikIcons.stop
+                                  : RafikIcons.playArrow,
                               size: 24,
-                              color: Colors.white,
+                              color: isPlaying
+                                ? Theme.of(context).colorScheme.onError
+                                : tokens.onPrimary,
                             ),
                             const SizedBox(width: 8),
                             Flexible(
@@ -84,10 +87,14 @@ class PlaybackDock extends StatelessWidget {
                                             : (context.l10n.stop2))
                                       : (context.l10n.listen),
                                   maxLines: 1,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w800,
-                                    color: Colors.white,
+                                    color: isPlaying
+                                ? Theme.of(context).colorScheme.onError
+                                : isPlaying
+                                    ? Theme.of(context).colorScheme.onError
+                                    : tokens.onPrimary,
                                   ),
                                 ),
                               ),
@@ -104,7 +111,7 @@ class PlaybackDock extends StatelessWidget {
 
             // Physical RIGHT: Next Dua
             _CircleNavBtn(
-              icon: Icons.chevron_right_rounded,
+              icon: RafikIcons.chevronRight,
               tooltip: context.l10n.nextDua,
               tokens: tokens,
               onTap: () => controller.nextCard(autoPlay: true),

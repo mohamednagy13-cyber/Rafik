@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Rafik</string>
     <string name="prayer_widget_label">नमाज़ के समय और हिजरी तारीख़</string>
+    <string name="next_prayer_widget_label">अगली नमाज़</string>
     <string name="adhkar_widget_label">सुबह और शाम के अज़कार</string>
     <string name="app_widget_description">आपकी होम स्क्रीन पर सुबह और शाम के अज़कार, एक टैप में लगातार ऑडियो के साथ</string>
     <string name="prayer_widget_description">आज के ऑफ़लाइन नमाज़ के समय, हिजरी व ईसवी तारीख़ और अगली नमाज़ के साथ</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ शाम के अज़कार 🌙</string>
     <string name="widget_repeat_progress">दोहराव %1$s / %2$s</string>
     <string name="widget_repeat_total">दोहराएँ ×%1$s</string>
-    <string name="widget_play_all">▶ सब चलाएँ</string>
-    <string name="widget_stop">⏹ रोकें (%1$s/%2$s)</string>
+    <string name="widget_play_all">सब चलाएँ</string>
+    <string name="widget_stop">रोकें (%1$s/%2$s)</string>
     <string name="widget_previous">पिछला</string>
     <string name="widget_next">अगला</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s हि.</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">सुबह के अज़कार ☀️</string>
     <string name="after_prayer_title">नमाज़ के बाद के अज़कार 🕌</string>
     <string name="evening_title">शाम के अज़कार 🌙</string>
-    <string name="widget_pill_morning">☀️ सुबह</string>
-    <string name="widget_pill_after_prayer">🕌 नमाज़ के बाद</string>
-    <string name="widget_pill_evening">🌙 शाम</string>
+    <string name="widget_pill_morning">सुबह</string>
+    <string name="widget_pill_after_prayer">नमाज़ के बाद</string>
+    <string name="widget_pill_evening">शाम</string>
     <string name="autoplay_channel_name">अज़कार चलाना</string>
     <string name="autoplay_channel_description">विजेट से सुबह और शाम के अज़कार लगातार चलाना</string>
     <string name="autoplay_repeat">" • दोहराव %1$s/%2$s"</string>

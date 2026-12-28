@@ -6,6 +6,7 @@ import '../services/app_backup.dart';
 import '../services/backup_files.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'pilgrim_sheet.dart';
 
 /// Saves the user's data to a file and restores it, for a new phone.
@@ -115,7 +116,7 @@ class _BackupCardState extends State<BackupCard> {
         children: [
           Row(
             children: [
-              Icon(Icons.save_alt_rounded, color: tokens.goldStrong),
+              Icon(RafikIcons.saveAlt, color: tokens.goldStrong),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -144,8 +145,8 @@ class _BackupCardState extends State<BackupCard> {
               Expanded(
                 child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: tokens.emerald,
-                    foregroundColor: Colors.white,
+                    backgroundColor: tokens.primary,
+                    foregroundColor: tokens.onPrimary,
                     minimumSize: const Size.fromHeight(48),
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     shape: shape,
@@ -158,8 +159,8 @@ class _BackupCardState extends State<BackupCard> {
               Expanded(
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: tokens.emerald,
-                    side: BorderSide(color: tokens.emerald),
+                    foregroundColor: tokens.goldStrong,
+                    side: BorderSide(color: tokens.goldStrong),
                     minimumSize: const Size.fromHeight(48),
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     shape: shape,
@@ -179,10 +180,10 @@ class _BackupCardState extends State<BackupCard> {
                 children: [
                   Icon(
                     _failed
-                        ? Icons.error_outline_rounded
-                        : Icons.check_circle_rounded,
+                        ? RafikIcons.errorOutline
+                        : RafikIcons.checkCircle,
                     size: 18,
-                    color: _failed ? tokens.goldStrong : tokens.emerald,
+                    color: _failed ? tokens.goldStrong : tokens.goldStrong,
                   ),
                   const SizedBox(width: 8),
                   Expanded(

@@ -562,7 +562,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم حفظ جميع التلاوات أوفلاين بنجاح! التطبيق جاهز للعمل بدون إنترنت.';
 
   @override
-  String get darkGold => 'ليلي ذهبي';
+  String get darkGold => 'أسود وذهبي (ليلي)';
 
   @override
   String get haramEmerald => 'أخضر إسلامي';
@@ -571,7 +571,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pureDaylight => 'نهاري نقي';
 
   @override
-  String get warmParchment => 'ورقي دافئ';
+  String get warmParchment => 'أسود وذهبي (نهاري)';
 
   @override
   String get ummAlQuraMakkah => 'أم القرى (مكة المكرمة)';

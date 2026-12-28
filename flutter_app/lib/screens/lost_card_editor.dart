@@ -103,7 +103,7 @@ class _LostCardEditorState extends State<LostCardEditor> {
         surfaceTintColor: Colors.transparent,
         title: Text(
           l10n.lostCardEdit,
-          style: const TextStyle(fontSize: 18.5, fontWeight: FontWeight.w800),
+          style: AppThemes.heading(tokens.onHeader, 20),
         ),
       ),
       body: !_loaded

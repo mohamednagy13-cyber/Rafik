@@ -7,6 +7,7 @@ import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../state/prayer_log.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 String prayerMarkLabel(AppLocalizations l10n, PrayerMark mark) =>
     switch (mark) {
@@ -16,7 +17,7 @@ String prayerMarkLabel(AppLocalizations l10n, PrayerMark mark) =>
       PrayerMark.notRequired => l10n.trackerNotRequired,
     };
 
-/// One prayer's mark: filled when prayed, a sandstone ring when missed, a quiet
+/// One prayer's mark: filled when prayed, a gold ring when missed, a quiet
 /// dash when not required. Never red.
 class PrayerMarkSign extends StatelessWidget {
   final PrayerMark mark;
@@ -38,21 +39,21 @@ class PrayerMarkSign extends StatelessWidget {
     final tokens = theme.extension<AppThemeTokens>()!;
     final (fill, ring, icon, ink) = switch (mark) {
       PrayerMark.prayed => (
-          tokens.emerald,
-          tokens.emerald,
-          Icons.check_rounded,
-          theme.colorScheme.onPrimary,
+          tokens.primary,
+          tokens.primary,
+          RafikIcons.check,
+          tokens.onPrimary,
         ),
       PrayerMark.missed => (
           null,
           tokens.goldStrong,
-          Icons.replay_rounded,
+          RafikIcons.replay,
           tokens.goldStrong,
         ),
       PrayerMark.notRequired => (
           tokens.surfaceElevated,
           tokens.surfaceElevated,
-          Icons.remove_rounded,
+          RafikIcons.remove,
           tokens.textSecondary,
         ),
       PrayerMark.none => (
@@ -137,19 +138,14 @@ class TodayPrayersCard extends StatelessWidget {
                       children: [
                         Text(
                           l10n.trackerTitle,
-                          style: TextStyle(
-                            fontSize: 17,
-                            height: 1.35,
-                            fontWeight: FontWeight.w800,
-                            color: tokens.textPrimary,
-                          ),
+                          style: AppThemes.heading(tokens.textPrimary, 18.5),
                         ),
                         if (note != null) Text(note, style: caption),
                       ],
                     ),
                   ),
                   Icon(
-                    Icons.chevron_right_rounded,
+                    RafikIcons.chevronRight,
                     color: tokens.textSecondary,
                   ),
                 ],

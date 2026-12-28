@@ -119,7 +119,7 @@ class HomePage(context: Context, onCount: (Rite) -> Unit) : LinearLayout(context
             val face = Typeface.create(Typeface.DEFAULT, if (isNext) 600 else 400, false)
             for (view in listOf(name, time)) {
                 view.typeface = face
-                view.setTextColor(if (isNext) Palette.SANDSTONE_LIGHT else Palette.TEXT)
+                view.setTextColor(if (isNext) Palette.CREAM else Palette.TEXT)
             }
         }
     }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
+import '../theme/rafik_icons.dart';
 import 'dua_about.dart';
 import '../l10n/translations.dart';
 import 'quran_edition.dart';
@@ -109,58 +110,58 @@ extension DuaSectionMeta on DuaSection {
   IconData get icon {
     switch (this) {
       case DuaSection.umrah:
-        return Icons.mosque_outlined;
+        return RafikIcons.kaaba;
       case DuaSection.adhkar:
-        return Icons.wb_twilight_rounded;
+        return RafikIcons.wbTwilight;
       case DuaSection.quran:
-        return Icons.menu_book_rounded;
+        return RafikIcons.menuBook;
       case DuaSection.sunnah:
-        return Icons.auto_awesome_outlined;
+        return RafikIcons.autoAwesome;
       case DuaSection.family:
-        return Icons.family_restroom_rounded;
+        return RafikIcons.familyRestroom;
       case DuaSection.kinship:
-        return Icons.diversity_3_rounded;
+        return RafikIcons.diversity;
       case DuaSection.friends:
-        return Icons.handshake_outlined;
+        return RafikIcons.handshake;
       case DuaSection.ummahDeceased:
-        return Icons.public_rounded;
+        return RafikIcons.public;
       case DuaSection.sleep:
-        return Icons.bedtime_outlined;
+        return RafikIcons.bedtime;
       case DuaSection.travel:
-        return Icons.luggage_outlined;
+        return RafikIcons.luggage;
       case DuaSection.food:
-        return Icons.restaurant_rounded;
+        return RafikIcons.restaurant;
       case DuaSection.fasting:
-        return Icons.nights_stay_outlined;
+        return RafikIcons.lantern;
     }
   }
 
   IconData get activeIcon {
     switch (this) {
       case DuaSection.umrah:
-        return Icons.mosque_rounded;
+        return RafikIcons.kaaba;
       case DuaSection.adhkar:
-        return Icons.wb_sunny_rounded;
+        return RafikIcons.wbSunny;
       case DuaSection.quran:
-        return Icons.menu_book_rounded;
+        return RafikIcons.menuBook;
       case DuaSection.sunnah:
-        return Icons.auto_awesome_rounded;
+        return RafikIcons.autoAwesome;
       case DuaSection.family:
-        return Icons.family_restroom_rounded;
+        return RafikIcons.familyRestroom;
       case DuaSection.kinship:
-        return Icons.diversity_3_rounded;
+        return RafikIcons.diversity;
       case DuaSection.friends:
-        return Icons.handshake_rounded;
+        return RafikIcons.handshake;
       case DuaSection.ummahDeceased:
-        return Icons.public_rounded;
+        return RafikIcons.public;
       case DuaSection.sleep:
-        return Icons.bedtime_rounded;
+        return RafikIcons.bedtime;
       case DuaSection.travel:
-        return Icons.luggage_rounded;
+        return RafikIcons.luggage;
       case DuaSection.food:
-        return Icons.restaurant_rounded;
+        return RafikIcons.restaurant;
       case DuaSection.fasting:
-        return Icons.nights_stay_rounded;
+        return RafikIcons.lantern;
     }
   }
 

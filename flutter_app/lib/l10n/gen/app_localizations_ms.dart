@@ -569,7 +569,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Semua bacaan Al-Quran telah disimpan! Sedia didengar luar talian.';
 
   @override
-  String get darkGold => 'Emas gelap';
+  String get darkGold => 'Hitam dan emas (malam)';
 
   @override
   String get haramEmerald => 'Zamrud Haram';
@@ -578,7 +578,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get pureDaylight => 'Cahaya siang';
 
   @override
-  String get warmParchment => 'Kertas kulit hangat';
+  String get warmParchment => 'Hitam dan emas (siang)';
 
   @override
   String get ummAlQuraMakkah => 'Umm al-Qura (Makkah)';

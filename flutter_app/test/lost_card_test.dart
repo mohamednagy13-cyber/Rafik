@@ -8,6 +8,7 @@ import 'package:umrah_duas/screens/lost_card_editor.dart';
 import 'package:umrah_duas/screens/lost_card_screen.dart';
 import 'package:umrah_duas/services/pilgrim_store.dart';
 import 'package:umrah_duas/theme/app_themes.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 
 import 'support/render_check.dart';
 
@@ -93,7 +94,7 @@ void main() {
       await tester.tap(find.text(number));
       await tester.pumpAndSettle();
     }
-    await tester.tap(find.byIcon(Icons.map_rounded));
+    await tester.tap(find.byIcon(RafikIcons.map));
     await tester.pumpAndSettle();
     expect(opened, [
       'tel:+966125411111',

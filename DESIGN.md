@@ -1,48 +1,58 @@
-# Design System — Rafik (رفيق): Al-Mataf Sunstone
+# Design System — Rafik (رفيق): Black and gold
 
-<!-- impeccable:design-schema 1 -->
+## The idea
 
-## Visual World & Thesis
+The cloth of the Kaaba: black, with a band of gold thread. The app has one black header closed by
+one gold band, real photographs of the mosques, and quiet marble or black pages under them.
+Mohamed picked it from three mock-ups on 28 December 2026.
 
-**Al-Mataf Sunstone** replaces generic green-and-gold Islamic app clichés with the physical light and stone architecture of Makkah: cool sunlit Thassos marble (`#F2F4F3`) under a deep Haram teal-slate sanctuary crown (`#165E52`) by day, paired with Kaaba basalt night stone (`#0F1418`) and luminous sea-teal (`#38B2A0`) at Fajr and Isha.
-
-- **Approved Comp:** `.impeccable/mocks/sunstone-opt2.png` (Option 2 · Sanctuary Header + Marble Sheet, paired with Kaaba Basalt Night from `.impeccable/mocks/sunstone-opt3.png`).
-- **Direction Seed:** `2a88fa18` (`mode: operate`, Grounded #1 / Impeccable's Pick).
-- **Source of Truth in Code:** `flutter_app/lib/theme/app_themes.dart`, `flutter_app/lib/screens/home_screen.dart`, `flutter_app/lib/widgets/rafik_nav_icons.dart`.
+- **Gold is spent in few places:** the band, the next prayer, one main button on a page. The rest
+  stays quiet.
+- **Source of truth in code:** `flutter_app/lib/theme/app_themes.dart`,
+  `flutter_app/lib/widgets/ornament.dart` (`GoldBand`, `StarPlate`, `GiltButton`),
+  `flutter_app/lib/theme/rafik_icons.dart`.
+- **Why and what was decided:** `docs/superpowers/specs/2026-12-28-black-gold-redesign-design.md`.
 
 ---
 
-## Color Tokens (Sampled from Approved Comps)
+## Colour tokens
 
-### Light — Cool Thassos Marble Day (`AppThemeId.warmParchment`, default)
+| Role | Token | Day (`warmParchment`) | Night (`darkGold`) | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| Ground | `canvas` | `#EFEEEB` | `#100E0B` | Marble by day, warm black by night |
+| Cards | `surface` | `#FFFFFF` | `#1C1813` |  |
+| Raised / quiet surface | `surfaceElevated` / `surfaceSubtle` | `#EFECE5` / `#F7F5F1` | `#29231A` / `#17130F` | Chips, inset boxes |
+| Header | `headerBg` / `headerSurface` | `#14110C` / `#30281A` | `#0B0907` / `#2A2317` | The black band, in both looks |
+| Header text | `onHeader` / `onHeaderMuted` | `#F7F0E1` / `#D8C9A6` | `#F7F0E1` / `#D8C9A6` |  |
+| Gold, decoration only | `gold` | `#B98A3B` | `#CFA45A` | Rules, rings, dots, tracks. Never text by day |
+| Gold for text and thin icons | `goldStrong` | `#80591A` | `#E3BF7C` | At least 4.5:1 on cards and ground |
+| Filled buttons, chosen chips | `primary` / `onPrimary` | `#17130D` / `#F0D59B` | `#DDB669` / `#1B1309` | Black with gold text by day, gold with black text by night |
+| Tinted surface | `primarySurface` / `onPrimarySurface` | `#F4EBD7` / `#3A2A0B` | `#30271A` / `#F5E0AE` |  |
+| Text | `textPrimary` / `textDua` / `textSecondary` | `#17130D` / `#0F0C07` / `#625949` | `#F7F0E1` / `#FFFBF0` / `#B3A892` |  |
+| Lines | `border` / `borderStrong` | `#DCD7CC` / `#BDB4A2` | `#3D3324` / `#5C4D34` |  |
+| Facing the Qibla | `success` | `#1E6B43` | `#86CFA0` | The only green, and only there |
+| Danger | `danger` / `dangerSurface` | `#A93226` / `#FBE9E6` | `#EE8A7C` / `#351A16` | Emergency, delete |
 
-| Role | Token | Hex | Purpose |
-| :--- | :--- | :--- | :--- |
-| Sanctuary Header | `headerBg` | `#165E52` | Deep Haram teal-slate crown behind status bar & top strip |
-| Header Controls | `headerSurface` | `#216E61` | Translucent header pills and circular icon buttons |
-| Header Ink / Muted | `onHeader` / `onHeaderMuted` | `#FFFFFF` / `#CDE6E1` | Crisp white title & teal-tinted live prayer countdown |
-| Sheet Ground | `canvas` | `#F2F4F3` | Cool Thassos marble main sheet (24px top radius) |
-| Card Surface | `surface` | `#FEFEFE` | Clean marble cards with 1px stone borders |
-| Elevated / Subtle | `surfaceElevated` / `surfaceSubtle` | `#E8EEEC` / `#EDF2F0` | Segmented toggles & inline containers |
-| Primary Brand | `emerald` | `#165E52` | Active tabs, primary CTAs, completed route checks |
-| Tonal Container | `emeraldSurface` / `onEmeraldSurface` | `#E5EFEE` / `#0E453C` | Material 3 nav pill & soft celadon chips |
-| Focal Accent | `gold` / `goldStrong` | `#C3965B` / `#9E7238` | Warm sandstone active rings, Muadhin badge, Khatma track |
-| Primary / Dua Ink | `textPrimary` / `textDua` | `#0F191C` / `#0B1416` | Maximum outdoor sunlight contrast |
-| Secondary Ink | `textSecondary` | `#4E615E` | Teal-tinted slate (never neutral gray) |
-| Stone Hairlines | `border` / `borderStrong` | `#D5DFDC` / `#B5C8C3` | Clean architectural seams |
+Two more looks can be chosen in settings: `islamicGreen` (the green of the Prophet's Mosque dome with
+the same gold) and `lightWhite` (black on white at full contrast, for reading in the sun).
 
-### Dark — Kaaba Basalt Night (`AppThemeId.darkGold`, default dark)
+---
 
-| Role | Token | Hex | Purpose |
-| :--- | :--- | :--- | :--- |
-| Sanctuary Header | `headerBg` / `headerSurface` | `#0E2925` / `#163B36` | Deep basalt-teal crown for dim Fajr/Isha eyes |
-| Sheet Ground | `canvas` | `#0F1418` | Kaaba basalt stone ground |
-| Card Surface | `surface` / `surfaceElevated` | `#162127` / `#1D2C34` | Hairline-ruled basalt cards (zero drop shadows in dark) |
-| Primary Brand | `emerald` / `emeraldSurface` | `#38B2A0` / `#133834` | Luminous sea-teal CTAs & deep teal nav pill |
-| Focal Accent | `gold` / `goldStrong` | `#D7AE76` / `#EBD0A4` | Warm night sandstone active indicators & badges |
-| Primary / Dua Ink | `textPrimary` / `textDua` | `#EEF4F3` / `#FFFFFF` | High-legibility night recitation typography |
-| Secondary Ink | `textSecondary` | `#90ACA8` | Muted sea-slate secondary text |
-| Stone Hairlines | `border` / `borderStrong` | `#24353D` / `#354D58` | Crisp 1px basalt card seams |
+## Photographs
+
+- Every prayer has its own photograph of the Prophet's Mosque at that time of day (`PrayerPhoto`);
+  the Pilgrimage header shows the Kaaba. The photo is always that of the prayer named in front of it.
+- A shade in the picture keeps white text readable. Text never stands on the bright part.
+- They ship inside the app as WebP, so they work offline. Sources and licences:
+  `flutter_app/assets/licenses/photos.txt`, shown in the app under licences. Add no photo without
+  a line there.
+- Widgets use smaller copies of the same photos.
+
+## Icons
+
+- One icon font, `RafikIcons`, from Hugeicons free (MIT). Never `Icons.*`. Add one in
+  `flutter_app/tool/build_icons.py` and run it; a `*` after the name mirrors it in Arabic and Urdu.
+- Main actions on Today and in lists stand on a `StarPlate`, the eight-pointed star.
 
 ---
 
@@ -50,19 +60,17 @@
 
 1. **Sanctuary Top Header (`HomeScreen`):**
    - Full-bleed `tokens.headerBg` behind Android transparent status bar (`Brightness.light` status bar icons in both Light and Dark modes).
-   - Primary row: tab title (on an open dua section, a back button and the section's name), then the circular controls: translation cycle (Duas and Guide only, where it changes something), Light/Basalt Night toggle, Settings.
+   - Primary row: tab title (on an open dua section, a back button and the section's name), then the round controls: translation cycle (Duas and Guide only, where it changes something), day/night toggle, Settings.
    - Live context strip (tap to open Prayer & Qibla): next prayer with its countdown in `FontFeature.tabularFigures()`, and the city. On the Prayer tab itself, where the countdown is already on the page, it shows the Hijri date and the city.
-   - On Today the header also holds the **prayer day arc** (`PrayerDayArc`): five prayers on one arc, passed ones filled, the next one ringed, the sun (the moon at night) at the current time.
-   - Behind it, and behind the next prayer card, stands the **mosque scene** (`MosqueScene`), drawn, not a photo. Each prayer has its own sky (`PrayerSky`), and the scene is always that of the prayer named in front of it: Fajr dawn in lavender and peach, Dhuhr clear blue with white clouds, Asr honey light, Maghrib violet to gold sunset, Isha a starry night with lamps lit. The upper half keeps white text above 4.5:1; the light gathers low, behind the mosque. The ground is the header teal, so it joins the sheet below.
-2. **Curved Marble / Basalt Sheet:**
-   - Rises smoothly with `24px` top corner radius (`tokens.canvas`), housing all 5 single-viewport tabs without nesting redundant outer chrome.
-3. **Bespoke 5-Tab Bottom Navigation Bar (`RafikNavIcon`):**
-   - Custom-painted 24×24 vector icons (`flutter_app/lib/widgets/rafik_nav_icons.dart`) with `1.65px` stroked inactive states and two-tone Haram-teal + warm sandstone active states inside a `16px`-radius celadon/deep-teal M3 indicator pill:
-     1. **Today:** Sun rising over the horizon (`RafikNavIconKind.today`). The app opens here.
-     2. **Quran:** Open Mushaf on Wooden Rahl Stand (`RafikNavIconKind.quran`)
-     3. **Duas:** Cupped Supplication Hands (`RafikNavIconKind.duas`)
-     4. **Guide (Umrah, Hajj & Integrated 7-Lap Counter):** Holy Mosque / Al-Masjid al-Haram — Kaaba with sandstone Kiswah band framed by twin Haram minarets & sanctuary arch (`RafikNavIconKind.holyMosque`). Houses the 3-way pill switcher (`Umrah · Hajj · Counter`, where the integrated Counter segment uses the 7-bead Tasbih ring `RafikNavIconKind.counter`).
-     5. **Prayer & Qibla:** Architectural Qibla Mihrab Compass (`RafikNavIconKind.qibla`)
+   - On Today the header is the photograph of the next prayer, tall, with its name, its time, the countdown and the **prayer strip** (`PrayerStrip`): the five prayers, the next one in gold.
+   - The header always ends in the gold band (`GoldBand`).
+2. **The page under it** is `tokens.canvas`, one scrolling page per tab, without an outer frame.
+3. **Bottom bar, five tabs:** a gold line over the open one, with its icon and name in `goldStrong`.
+   - **Today:** the app opens here.
+   - **Quran**
+   - **Duas**
+   - **Pilgrimage:** Umrah, Hajj and the counter behind a three-way switch.
+   - **Prayer:** times and Qibla
 
 4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency, the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, today's prayers, Quran reading or khatma, Tasbih and Qibla tiles, then the Hijri calendar. No streaks, scores or targets missed.
 5. **Prayer & Qibla order:** next prayer, today's times, compass, location, adhkar shortcut. Each prayer can be moved by up to 30 minutes to match the local mosque; azan alarms and widgets follow the same change.
@@ -73,7 +81,7 @@
 ## GPS lap counting (`GpsLapBar`, `LapTracker`)
 
 1. Off until asked for, each time. Tapping is the counter; GPS only helps, and the switch line says in one sentence what it is doing.
-2. Sandstone on the ring is the lap being walked, teal is a counted lap. A sandstone border on the switch line means GPS needs a tap to go on.
+2. Light gold on the ring is the lap being walked, strong gold is a counted lap. A gold border on the switch line means GPS needs a tap to go on.
 3. It would rather miss a lap than add one, and the seventh is always the pilgrim's own tap.
 
 ---
@@ -81,7 +89,7 @@
 ## "I'm lost" card (`LostCardScreen`)
 
 1. The reader is a stranger, in the sun, who may only read Arabic. So the card is Arabic and right to left in every app language, dark ink on white in every theme, with nothing on it smaller than 17 px but the pilgrim's own controls.
-2. The headline is the only Amiri text. Hotel first, then who to call, then who the pilgrim is, then 911 and 1966. Anything that calls is a filled teal block with the number in view.
+2. The headline is the only Amiri text. Hotel first, then who to call, then who the pilgrim is, then 911 and 1966. Anything that calls is a filled black block with the number in view.
 3. Only the pilgrim's own lines (what the card says, fill in, edit, close) are translated.
 4. It is useful before it is filled in, and never asks for a room number.
 
@@ -89,8 +97,8 @@
 
 ## Duas (`DuasHome`, `DuaReadingCard`, `DuaAboutSheet`)
 
-- **Home first.** The tab opens on `DuasHome`: search and saved duas, one large card for this hour, the three daily adhkar, then the sections. The large card is the only `MosqueScene`; `DuaMoment` chooses it (suhoor and iftar on fasting days, sleep late in the evening, else the adhkar of the hour).
-- **Four drawn tiles** (`DuaMomentArt`): a town going to sleep, a coach on the road, dates and tea, a Ramadan lantern. Each moves once for 2.6 s and then rests; none moves with reduced motion. They mirror in Arabic and Urdu.
+- **Home first.** The tab opens on `DuasHome`: search and saved duas, one large card for this hour, the three daily adhkar, then the sections. The large card is the only photograph; `DuaMoment` chooses it (suhoor and iftar on fasting days, sleep late in the evening, else the adhkar of the hour).
+- **Everyday moments** (sleep, travel, food, Ramadan) are tiles with an icon on a star plate.
 - Everything else is quiet: other sections are rows on one surface parted by hairlines, not more cards.
 - **Reader.** Back (header, or the phone's own) returns home and stops playback. Changing tabs keeps the open cards; touching Duas again leaves them.
 - **Note and source.** The card shows two lines of the note; touching it opens the whole note and the source, with links to quran.com and sunnah.com.
@@ -98,8 +106,8 @@
 
 ## Hajj & Umrah guidance (`GuidanceScreen`, `GuidanceTopicScreen`)
 
-1. Read as a page, not a stack of cards: headings in teal, one mark per line (check, forbidden, cross then check for a mistake), and the source under every line. Links to the sources close the page.
-2. Where scholars differ, a sandstone bar marks the place and the text names who holds what. The app never picks.
+1. Read as a page, not a stack of cards: headings in El Messiri, one mark per line (check, forbidden, cross then check for a mistake), and the source under every line. Links to the sources close the page.
+2. Where scholars differ, a gold bar marks the place and the text names who holds what. The app never picks.
 3. The drawings (`RiteDrawing`) are the only illustration. They show real places, so they are never mirrored. The walk starts when the drawing is on screen, plays once, repeats on touch, and stands finished with reduced motion.
 4. Unreviewed topics carry the draft notice and are hidden in release builds.
 5. The Hajj timeline asks which Hajj; Tamattu, Qiran and Ifrad each have their own steps. Ticks survive a change.
@@ -117,8 +125,8 @@
 
 ## Watch (`wear_app`)
 
-1. Always the Basalt Night colours, on true black.
-2. One ring per screen, always at the edge. On the prayer screen it is the day: noon at the top, a sandstone point at each prayer, teal from now to the next one. On the counter it is seven laps, filled anticlockwise like Tawaf, sandstone once complete.
+1. Always the black and gold night colours, on true black.
+2. One ring per screen, always at the edge. On the prayer screen it is the day: noon at the top, a pale gold point at each prayer, gold from now to the next one. On the counter it is seven laps, filled anticlockwise like Tawaf, pale gold once complete.
 3. Never mirrored for right to left: the ring is a clock and a walk, not text.
 4. One thing to press per screen, at least 48 dp. On the counter the whole screen is the button.
 5. Digits are Western in every language, as in the phone app.
@@ -132,16 +140,25 @@
 
 ---
 
-## App Icon
+## App icon
 
-- The mark is the Kaaba with its sandstone band inside an open ring, with a sandstone point in the ring's gap: a companion on the way round. Source: `flutter_app/design/rafik_mark.svg`.
-- Ground is always Haram teal `#165E52`. No lettering, so it works in every language.
-- Android adaptive icons inset the foreground by 16%; web maskable icons use the mark at 86%.
+- The Kaaba in black with its gold band and door, on black. No lettering, so it works in every language.
+- `flutter_app/tool/build_app_icon.js` draws every size for Android, iPhone, web and the watch, and
+  `flutter_app/design/rafik_mark.svg`. Change the drawing there, never one picture.
+- Android has the layered icon with its own background and a one-colour version for themed icons.
+
+## Home-screen widgets
+
+- **Android:** prayer times, next prayer (2×2) and dua. **iPhone:** the same family, also on the Lock Screen.
+- The prayer widgets stand on the photograph of the next prayer, inside a thin gold frame.
+- Android widgets can't use the app's own fonts, so names and duas are drawn as pictures
+  (`WidgetLook.kt`). They follow the app's text size, and each picture has a spoken label.
 
 ---
 
 ## Typography & Multilingual Discipline
 
+- **Headings:** `El Messiri` bold, through `AppThemes.heading(color, size)`, for page, card and prayer names in Latin, Arabic and Urdu. Falls back to Noto.
 - **UI Face:** `NotoSansArabic` across Arabic (`ar`), Urdu (`ur`), English (`en`), Indonesian (`id`), Turkish (`tr`), French (`fr`) and Malay (`ms`) with full RTL/LTR mirroring and `FontFeature.tabularFigures()` for live prayer countdowns and lap counters. Hindi (`hi`) and Bengali (`bn`) use the phone's own font.
 - **Sacred Recitation Face:** `Amiri` (`height: 2.05`, dynamic `18–34 px` synced to the Android Adhkar home widget).
 - **Narrow Screen Guarantee:** Every header row, pill, timeline stop, and bottom bar label adapts cleanly down to `320dp` phone widths across all locales.

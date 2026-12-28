@@ -6,9 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.os.Build
-import android.util.TypedValue
+import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
 
@@ -22,7 +22,7 @@ import org.json.JSONObject
  *     * Between Dhuhr and Isha -> After-Prayer Adhkar
  * - Elegant 3-pill selector right on the widget lets the user switch instantly
  *   between Morning / After-Prayer / Evening at any time; resets to auto at the next prayer.
- * - Dynamically mirrors the app's configured Dua font size (18..34 px -> 11.5..21.5 sp).
+ * - Dynamically mirrors the app's configured Dua font size (18..34 px -> 17..29 sp).
  */
 class DuaHomeWidgetProvider : AppWidgetProvider() {
 
@@ -34,6 +34,8 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
         const val ACTION_MODE_AFTER_PRAYER = "com.umrahduas.umrah_duas.ACTION_MODE_AFTER_PRAYER"
         const val ACTION_MODE_EVENING = "com.umrahduas.umrah_duas.ACTION_MODE_EVENING"
         const val EXTRA_FROM_ADHKAR_WIDGET = "com.umrahduas.umrah_duas.EXTRA_FROM_ADHKAR_WIDGET"
+
+        private val USUAL_SIZE = WidgetLook.Size(320, 230)
 
         private const val PREFS_NAME = "umrah_home_widget_prefs"
         private const val KEY_INDEX = "widget_adhkar_index"
@@ -229,7 +231,7 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
 
         private fun widgetSpForAppFont(appFontSize: Float): Float {
             val t = ((appFontSize - 18f) / 16f).coerceIn(0f, 1f)
-            return 11.5f + t * 10.0f // 18px -> 11.5sp, 26px -> 16.5sp, 34px -> 21.5sp
+            return 17f + t * 12f // Amiri is a small face: 18 -> 17sp, 26 -> 23sp, 34 -> 29sp
         }
 
         fun activePool(
@@ -303,6 +305,11 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int,
         ) {
+            val size = WidgetLook.size(appWidgetManager, appWidgetId, USUAL_SIZE)
+            appWidgetManager.updateAppWidget(appWidgetId, buildViews(context, size))
+        }
+
+        fun buildViews(context: Context, size: WidgetLook.Size): RemoteViews {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             val mode = activeMode(context)
             val pool = activePool(context, mode)
@@ -313,7 +320,6 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
             val entry = pool[idx]
 
             val text = AppLanguage.localized(context)
-            val counterText = "${idx + 1} / ${pool.size}"
             val repeatText = when {
                 entry.repeat > 1 && isPlaying && currentRep > 0 ->
                     text.getString(
@@ -326,11 +332,8 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
                 else -> ""
             }
 
-            val views = RemoteViews(
-                context.packageName,
-                if (AppLanguage.isRtl(context)) R.layout.dua_home_widget
-                else R.layout.dua_home_widget_ltr,
-            )
+            val views = RemoteViews(context.packageName, R.layout.dua_home_widget)
+            WidgetLook.setDirection(context, views, R.id.widget_root)
             views.setContentDescription(
                 R.id.widget_prev_btn,
                 text.getString(R.string.widget_previous),
@@ -340,72 +343,62 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
                 text.getString(R.string.widget_next),
             )
 
-            // Style the 3-mode selector pills
-            val pills = listOf(
+            val modes = listOf(
                 Triple(R.id.widget_mode_morning, PrayerTimeEngine.AdhkarMode.MORNING, R.string.widget_pill_morning),
                 Triple(R.id.widget_mode_after_prayer, PrayerTimeEngine.AdhkarMode.AFTER_PRAYER, R.string.widget_pill_after_prayer),
                 Triple(R.id.widget_mode_evening, PrayerTimeEngine.AdhkarMode.EVENING, R.string.widget_pill_evening),
             )
-            for ((viewId, pillMode, strRes) in pills) {
-                val active = pillMode == mode
-                views.setTextViewText(viewId, text.getString(strRes))
+            for ((viewId, viewMode, label) in modes) {
+                val active = viewMode == mode
+                views.setTextViewText(viewId, text.getString(label))
                 views.setInt(
                     viewId,
                     "setBackgroundResource",
-                    if (active) R.drawable.widget_mode_pill_active else R.drawable.widget_mode_pill_inactive,
+                    if (active) R.drawable.widget_gold else 0,
                 )
-                views.setTextColor(
-                    viewId,
-                    if (active) Color.parseColor("#07241C") else Color.parseColor("#D6E8DF"),
-                )
+                views.setTextColor(viewId, if (active) WidgetLook.GOLD_INK else WidgetLook.CREAM)
             }
 
-            // Dynamic widget text size mirroring app Dua font size setting
-            val widgetSp = widgetSpForAppFont(appFontSize)
-            val maxLines = when {
-                widgetSp >= 19f -> 3
-                widgetSp <= 13.5f -> 5
-                else -> 4
-            }
-            views.setTextViewTextSize(R.id.widget_dua_text, TypedValue.COMPLEX_UNIT_SP, widgetSp)
-            views.setInt(R.id.widget_dua_text, "setMaxLines", maxLines)
-
-            views.setTextViewText(R.id.widget_counter_pill, counterText)
-            views.setTextViewText(R.id.widget_repeat_pill, repeatText)
-            views.setTextViewText(R.id.widget_dua_text, entry.text)
-            views.setTextViewText(
-                R.id.widget_title,
-                "✦ ${AppLanguage.duaTitle(context, entry.title)} ✦",
+            // The dua comes first: on a low widget the rows around it give way.
+            val showModes = size.height >= 160
+            val showDetails = size.height >= 190
+            views.setViewVisibility(R.id.widget_modes, if (showModes) View.VISIBLE else View.GONE)
+            views.setViewVisibility(
+                R.id.widget_details,
+                if (showDetails) View.VISIBLE else View.GONE,
             )
+            val rows = 24 + 48 + (if (showModes) 42 else 0) + (if (showDetails) 21 else 0)
+            WidgetLook.setText(
+                context,
+                views,
+                R.id.widget_dua_text,
+                entry.text,
+                WidgetLook.DUA_FONT,
+                sizeSp = widgetSpForAppFont(appFontSize),
+                smallest = 13f,
+                room = WidgetLook.Size(size.width - 28, size.height - rows),
+                centered = true,
+            )
+            views.setTextViewText(R.id.widget_counter_pill, "${idx + 1} / ${pool.size}")
+            views.setTextViewText(R.id.widget_repeat_pill, repeatText)
+            views.setTextViewText(R.id.widget_title, AppLanguage.duaTitle(context, entry.title))
 
-            // Auto-Play / Stop button state
-            if (isPlaying) {
-                views.setTextViewText(
-                    R.id.widget_autoplay_btn,
+            views.setTextViewText(
+                R.id.widget_autoplay_text,
+                if (isPlaying) {
                     text.getString(
                         R.string.widget_stop,
                         (idx + 1).toString(),
                         pool.size.toString(),
-                    ),
-                )
-                views.setInt(
-                    R.id.widget_autoplay_btn,
-                    "setBackgroundResource",
-                    R.drawable.widget_stop_btn_bg,
-                )
-                views.setTextColor(R.id.widget_autoplay_btn, Color.WHITE)
-            } else {
-                views.setTextViewText(
-                    R.id.widget_autoplay_btn,
-                    text.getString(R.string.widget_play_all),
-                )
-                views.setInt(
-                    R.id.widget_autoplay_btn,
-                    "setBackgroundResource",
-                    R.drawable.widget_gold_cta_btn,
-                )
-                views.setTextColor(R.id.widget_autoplay_btn, Color.parseColor("#07241C"))
-            }
+                    )
+                } else {
+                    text.getString(R.string.widget_play_all)
+                },
+            )
+            views.setImageViewResource(
+                R.id.widget_autoplay_icon,
+                if (isPlaying) R.drawable.widget_ic_stop else R.drawable.widget_ic_play,
+            )
 
             // Tap card -> launch app with handoff extra
             val launchIntent = Intent(context, MainActivity::class.java).apply {
@@ -440,8 +433,7 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_autoplay_btn, modePending(ACTION_TOGGLE_AUTOPLAY, 2))
             views.setOnClickPendingIntent(R.id.widget_prev_btn, modePending(ACTION_PREV_DUA, 3))
             views.setOnClickPendingIntent(R.id.widget_next_btn, modePending(ACTION_NEXT_DUA, 1))
-
-            appWidgetManager.updateAppWidget(appWidgetId, views)
+            return views
         }
     }
 
@@ -460,6 +452,13 @@ class DuaHomeWidgetProvider : AppWidgetProvider() {
             updateWidgetView(context, appWidgetManager, id)
         }
     }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle,
+    ) = updateWidgetView(context, appWidgetManager, appWidgetId)
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)

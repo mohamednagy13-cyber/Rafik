@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">رفیق</string>
     <string name="prayer_widget_label">نماز کے اوقات اور ہجری تاریخ</string>
+    <string name="next_prayer_widget_label">اگلی نماز</string>
     <string name="adhkar_widget_label">صبح و شام کے اذکار</string>
     <string name="app_widget_description">وقت کے مطابق صبح و شام کے اذکار، ہوم اسکرین پر مسلسل آڈیو کے ساتھ</string>
     <string name="prayer_widget_description">آج کے نماز کے اوقات، ہجری و عیسوی تاریخ اور اگلی نماز</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ شام کے اذکار 🌙</string>
     <string name="widget_repeat_progress">تکرار %1$s / %2$s</string>
     <string name="widget_repeat_total">تکرار ×%1$s</string>
-    <string name="widget_play_all">▶ سب سنیں</string>
-    <string name="widget_stop">⏹ روکیں (%1$s/%2$s)</string>
+    <string name="widget_play_all">سب سنیں</string>
+    <string name="widget_stop">روکیں (%1$s/%2$s)</string>
     <string name="widget_previous">پچھلا</string>
     <string name="widget_next">اگلا</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s ھ</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">صبح کے اذکار ☀️</string>
     <string name="after_prayer_title">نماز کے بعد اذکار 🕌</string>
     <string name="evening_title">شام کے اذکار 🌙</string>
-    <string name="widget_pill_morning">☀️ صبح</string>
-    <string name="widget_pill_after_prayer">🕌 بعد نماز</string>
-    <string name="widget_pill_evening">🌙 شام</string>
+    <string name="widget_pill_morning">صبح</string>
+    <string name="widget_pill_after_prayer">بعد نماز</string>
+    <string name="widget_pill_evening">شام</string>
     <string name="autoplay_channel_name">اذکار کی آڈیو</string>
     <string name="autoplay_channel_description">ویجیٹ سے صبح و شام کے اذکار کی مسلسل آڈیو</string>
     <string name="autoplay_repeat">" • تکرار %1$s/%2$s"</string>

@@ -8,6 +8,7 @@ import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../state/prayer_log.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/pilgrim_sheet.dart';
 
@@ -41,7 +42,7 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
         scrolledUnderElevation: 0,
         title: Text(
           context.l10n.trackerTitle,
-          style: const TextStyle(fontSize: 18.5, fontWeight: FontWeight.w800),
+          style: AppThemes.heading(tokens.onHeader, 20),
         ),
       ),
       body: LiveClock(
@@ -117,7 +118,7 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
           IconButton(
             tooltip: l10n.trackerPreviousWeek,
             color: tokens.onHeader,
-            icon: const Icon(Icons.chevron_left_rounded),
+            icon: const Icon(RafikIcons.chevronLeft),
             onPressed: () =>
                 choose(DateTime(day.year, day.month, day.day - 7)),
           ),
@@ -127,7 +128,7 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
             tooltip: l10n.trackerNextWeek,
             color: tokens.onHeader,
             disabledColor: tokens.onHeaderMuted.withValues(alpha: 0.35),
-            icon: const Icon(Icons.chevron_right_rounded),
+            icon: const Icon(RafikIcons.chevronRight),
             onPressed: following.isAfter(today)
                 ? null
                 : () => choose(DateTime(day.year, day.month, day.day + 7)),
@@ -238,7 +239,7 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
       PilgrimCard(
         child: SwitchListTile.adaptive(
           value: _log.isDayOff(day),
-          activeThumbColor: tokens.emerald,
+          activeThumbColor: tokens.goldStrong,
           onChanged: (v) => _log.setDayOff(day, v),
           title: Text(
             l10n.trackerDayOff,
@@ -327,7 +328,7 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
             else ...[
               choice(PrayerMark.missed, l10n.trackerMissed, tokens.goldStrong),
               const SizedBox(width: 8),
-              choice(PrayerMark.prayed, l10n.trackerPrayed, tokens.emerald),
+              choice(PrayerMark.prayed, l10n.trackerPrayed, tokens.goldStrong),
             ],
           ],
         ),
@@ -373,9 +374,9 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
         child: TextButton.icon(
           style: TextButton.styleFrom(
             minimumSize: const Size(48, 48),
-            foregroundColor: tokens.emerald,
+            foregroundColor: tokens.goldStrong,
           ),
-          icon: const Icon(Icons.add_rounded),
+          icon: const Icon(RafikIcons.add),
           label: Text(l10n.qadaAddPeriod),
           onPressed: () async {
             final days = await _askNumber(
@@ -441,8 +442,8 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
             style: FilledButton.styleFrom(
               minimumSize: const Size(48, 48),
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              backgroundColor: tokens.emeraldSurface,
-              foregroundColor: tokens.onEmeraldSurface,
+              backgroundColor: tokens.primarySurface,
+              foregroundColor: tokens.onPrimarySurface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),

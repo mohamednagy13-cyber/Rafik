@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 import 'package:umrah_duas/widgets/sebha.dart';
 import 'package:umrah_duas/state/app_controller.dart';
 import 'package:umrah_duas/screens/tasbih_screen.dart';
@@ -36,7 +37,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(painter().drawn, 1);
 
-    await tester.tap(find.byIcon(Icons.palette_outlined));
+    await tester.tap(find.byIcon(RafikIcons.palette));
     await tester.pumpAndSettle();
     final amber = find.text(AppLang.en.l10n.sebhaAmber);
     await tester.ensureVisible(amber);

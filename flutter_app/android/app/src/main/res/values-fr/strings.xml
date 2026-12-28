@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Rafik</string>
     <string name="prayer_widget_label">Horaires de prière et date hégirienne</string>
+    <string name="next_prayer_widget_label">Prochaine prière</string>
     <string name="adhkar_widget_label">Adhkar du matin et du soir</string>
     <string name="app_widget_description">Adhkar du matin et du soir avec lecture audio continue en un geste sur votre écran d\'accueil</string>
     <string name="prayer_widget_description">Les horaires de prière du jour hors ligne, avec les dates hégirienne et grégorienne et la prochaine prière</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ Adhkar du soir 🌙</string>
     <string name="widget_repeat_progress">Répétition %1$s / %2$s</string>
     <string name="widget_repeat_total">Répéter ×%1$s</string>
-    <string name="widget_play_all">▶ Tout lire</string>
-    <string name="widget_stop">⏹ Arrêter (%1$s/%2$s)</string>
+    <string name="widget_play_all">Tout lire</string>
+    <string name="widget_stop">Arrêter (%1$s/%2$s)</string>
     <string name="widget_previous">Précédent</string>
     <string name="widget_next">Suivant</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s H</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">Adhkar du matin ☀️</string>
     <string name="after_prayer_title">Adhkar après la prière 🕌</string>
     <string name="evening_title">Adhkar du soir 🌙</string>
-    <string name="widget_pill_morning">☀️ Matin</string>
-    <string name="widget_pill_after_prayer">🕌 Après la prière</string>
-    <string name="widget_pill_evening">🌙 Soir</string>
+    <string name="widget_pill_morning">Matin</string>
+    <string name="widget_pill_after_prayer">Après la prière</string>
+    <string name="widget_pill_evening">Soir</string>
     <string name="autoplay_channel_name">Lecture des adhkar</string>
     <string name="autoplay_channel_description">Lecture continue des adhkar du matin et du soir depuis le widget</string>
     <string name="autoplay_repeat">" • Répétition %1$s/%2$s"</string>

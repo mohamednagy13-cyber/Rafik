@@ -13,6 +13,7 @@ import '../models/quran_writing.dart';
 import '../state/app_controller.dart';
 import '../state/quran_library.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/ayah_sheet.dart';
 import '../widgets/completion_sheet.dart';
 import '../widgets/edition_builder.dart';
@@ -150,7 +151,7 @@ class _QuranReaderState extends State<QuranReader> {
       actions: [
         CompletionAction(
           l10n.khatmaNew,
-          Icons.restart_alt_rounded,
+          RafikIcons.restartAlt,
           () => progress.startKhatma(days ?? 30),
           primary: true,
         ),
@@ -186,7 +187,7 @@ class _QuranReaderState extends State<QuranReader> {
         scrolledUnderElevation: 0,
         title: Text(
           info.name(lang),
-          style: const TextStyle(fontWeight: FontWeight.w800),
+          style: AppThemes.heading(tokens.onHeader, 20),
         ),
         actions: [
           ListenableBuilder(
@@ -196,7 +197,7 @@ class _QuranReaderState extends State<QuranReader> {
               return IconButton(
                 tooltip: playing ? l10n.stopAudio : l10n.playFromHere,
                 icon: Icon(
-                  playing ? Icons.stop_circle_rounded : Icons.play_circle_rounded,
+                  playing ? RafikIcons.stopCircle : RafikIcons.playCircle,
                   color: tokens.onHeader,
                 ),
                 onPressed: () => playing
@@ -208,7 +209,7 @@ class _QuranReaderState extends State<QuranReader> {
           _ReciterButton(controller: _c, quran: _quran, sura: () => _sura),
           IconButton(
             tooltip: l10n.readerOptions,
-            icon: const Icon(Icons.text_fields_rounded),
+            icon: const Icon(RafikIcons.textFields),
             onPressed: () => showPilgrimSheet(
               context,
               ReaderOptionsSheet(controller: _c),
@@ -394,7 +395,7 @@ class _ReciterButton extends StatelessWidget {
         icon: Stack(
           alignment: Alignment.center,
           children: [
-            const Icon(Icons.headphones_rounded),
+            const Icon(RafikIcons.headphones),
             if (recitations.saving != null)
               SizedBox(
                 width: 32,
@@ -630,7 +631,7 @@ class _PageRunState extends State<_PageRun> {
           );
       spans.add(TextSpan(
         style: TextStyle(
-          backgroundColor: playing ? tokens.emeraldSurface : null,
+          backgroundColor: playing ? tokens.primarySurface : null,
         ),
         children: [
           TextSpan(
@@ -642,8 +643,8 @@ class _PageRunState extends State<_PageRun> {
             recognizer: tap,
             style: TextStyle(color: tokens.goldStrong),
           ),
-          if (here) mark(Icons.flag_rounded, tokens.goldStrong),
-          if (saved) mark(Icons.bookmark_rounded, tokens.emerald),
+          if (here) mark(RafikIcons.flag, tokens.goldStrong),
+          if (saved) mark(RafikIcons.bookmark, tokens.goldStrong),
           const TextSpan(text: ' '),
         ],
       ));
@@ -747,7 +748,7 @@ class _AyahTile extends StatelessWidget {
     final l10n = context.l10n;
     final style = writing.style(tokens, fontSize);
     return Material(
-      color: playing ? tokens.emeraldSurface : Colors.transparent,
+      color: playing ? tokens.primarySurface : Colors.transparent,
       child: InkWell(
         onTap: onTap,
         child: Container(
@@ -784,12 +785,12 @@ class _AyahTile extends StatelessWidget {
                   spacing: 12,
                   children: [
                     if (bookmarked)
-                      _Tag(Icons.flag_rounded, l10n.bookmarkHere,
+                      _Tag(RafikIcons.flag, l10n.bookmarkHere,
                           tokens.goldStrong),
                     if (saved)
-                      _Tag(Icons.bookmark_rounded, l10n.savedAyat, tokens.emerald),
+                      _Tag(RafikIcons.bookmark, l10n.savedAyat, tokens.goldStrong),
                     if (quran.isSajda(sura, aya))
-                      _Tag(Icons.south_rounded, l10n.sajda, tokens.emerald),
+                      _Tag(RafikIcons.south, l10n.sajda, tokens.goldStrong),
                   ],
                 ),
             ],
@@ -866,8 +867,8 @@ class _ReaderFooter extends StatelessWidget {
               if (sura < 114)
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: tokens.emerald,
-                    foregroundColor: Colors.white,
+                    backgroundColor: tokens.primary,
+                    foregroundColor: tokens.onPrimary,
                   ),
                   onPressed: () => onOpen(sura + 1),
                   child: Text(l10n.nextSura(quran.sura(sura + 1).name(lang))),

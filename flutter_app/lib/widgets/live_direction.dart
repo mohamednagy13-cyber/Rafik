@@ -8,6 +8,7 @@ import '../services/compass_service.dart';
 import '../services/live_location.dart';
 import '../services/prayer_calculator.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 
 /// Where the pilgrim is and which way the phone points, while on screen.
 mixin LiveDirection<T extends StatefulWidget> on State<T> {
@@ -73,7 +74,7 @@ mixin LiveDirection<T extends StatefulWidget> on State<T> {
     return Row(
       children: [
         Icon(
-          problem == null ? Icons.my_location_rounded : Icons.location_off,
+          problem == null ? RafikIcons.myLocation : RafikIcons.locationOff,
           size: 18,
           color: tokens.textSecondary,
         ),
@@ -126,13 +127,13 @@ class DirectionArrow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (near)
-          Icon(Icons.place_rounded, size: size, color: tokens.emerald)
+          Icon(RafikIcons.place, size: size, color: tokens.goldStrong)
         else
           // Without a compass the arrow shows the bearing with north upwards.
           Transform.rotate(
             angle: (bearing - (heading ?? 0)) * math.pi / 180,
-            child: Icon(Icons.navigation_rounded,
-                size: size, color: tokens.emerald),
+            child: Icon(RafikIcons.navigation,
+                size: size, color: tokens.goldStrong),
           ),
         const SizedBox(height: 6),
         Text(

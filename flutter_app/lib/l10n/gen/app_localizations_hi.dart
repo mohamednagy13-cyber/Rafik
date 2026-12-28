@@ -563,7 +563,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'क़ुरआन की सारी तिलावत सहेज ली गई! ऑफ़लाइन सुनने के लिए तैयार।';
 
   @override
-  String get darkGold => 'गहरा सुनहरा';
+  String get darkGold => 'काला और सुनहरा (रात)';
 
   @override
   String get haramEmerald => 'हरम पन्ना';
@@ -572,7 +572,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pureDaylight => 'उजली धूप';
 
   @override
-  String get warmParchment => 'हल्का चर्मपत्र';
+  String get warmParchment => 'काला और सुनहरा (दिन)';
 
   @override
   String get ummAlQuraMakkah => 'उम्मुल क़ुरा (मक्का)';

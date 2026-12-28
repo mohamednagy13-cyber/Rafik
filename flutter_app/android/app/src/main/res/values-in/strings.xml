@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Rafik</string>
     <string name="prayer_widget_label">Jadwal Salat &amp; Tanggal Hijriah</string>
+    <string name="next_prayer_widget_label">Salat berikutnya</string>
     <string name="adhkar_widget_label">Zikir Pagi &amp; Petang</string>
     <string name="app_widget_description">Zikir pagi &amp; petang sesuai waktu, dengan pemutaran audio berkelanjutan di layar utama</string>
     <string name="prayer_widget_description">Jadwal salat hari ini dengan tanggal Hijriah &amp; Masehi dan salat berikutnya</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ Zikir Petang 🌙</string>
     <string name="widget_repeat_progress">Ulangan %1$s / %2$s</string>
     <string name="widget_repeat_total">Ulangi ×%1$s</string>
-    <string name="widget_play_all">▶ Putar Semua</string>
-    <string name="widget_stop">⏹ Berhenti (%1$s/%2$s)</string>
+    <string name="widget_play_all">Putar Semua</string>
+    <string name="widget_stop">Berhenti (%1$s/%2$s)</string>
     <string name="widget_previous">Sebelumnya</string>
     <string name="widget_next">Berikutnya</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s H</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">Zikir Pagi ☀️</string>
     <string name="after_prayer_title">Zikir Setelah Salat 🕌</string>
     <string name="evening_title">Zikir Petang 🌙</string>
-    <string name="widget_pill_morning">☀️ Pagi</string>
-    <string name="widget_pill_after_prayer">🕌 Ba\'da Salat</string>
-    <string name="widget_pill_evening">🌙 Petang</string>
+    <string name="widget_pill_morning">Pagi</string>
+    <string name="widget_pill_after_prayer">Ba\'da Salat</string>
+    <string name="widget_pill_evening">Petang</string>
     <string name="autoplay_channel_name">Pemutaran zikir</string>
     <string name="autoplay_channel_description">Pemutaran berkelanjutan zikir pagi &amp; petang dari widget</string>
     <string name="autoplay_repeat">" • Ulangan %1$s/%2$s"</string>

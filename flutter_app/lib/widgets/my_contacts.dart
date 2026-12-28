@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../l10n/app_lang.dart';
 import '../services/pilgrim_store.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'pilgrim_sheet.dart';
 
 /// Opens the dialler with [number], or copies it where there is none.
@@ -53,7 +54,7 @@ class NumberTile extends StatelessWidget {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
-            color: tokens.emerald,
+            color: tokens.goldStrong,
           ),
         ),
         trailing: Row(
@@ -62,13 +63,13 @@ class NumberTile extends StatelessWidget {
             if (onDelete != null)
               IconButton(
                 tooltip: context.l10n.delete,
-                icon: const Icon(Icons.delete_outline_rounded),
+                icon: const Icon(RafikIcons.deleteOutline),
                 onPressed: onDelete,
               ),
             IconButton.filled(
               tooltip: context.l10n.call,
-              style: IconButton.styleFrom(backgroundColor: tokens.emerald),
-              icon: const Icon(Icons.call_rounded, color: Colors.white),
+              style: IconButton.styleFrom(backgroundColor: tokens.primary),
+              icon: Icon(RafikIcons.call, color: tokens.onPrimary),
               onPressed: () => callNumber(context, number),
             ),
           ],
@@ -147,7 +148,7 @@ class _MyContactsState extends State<MyContacts> {
           ),
         OutlinedButton.icon(
           onPressed: _addContact,
-          icon: const Icon(Icons.person_add_alt_rounded),
+          icon: const Icon(RafikIcons.personAdd),
           label: Text(l10n.addContact),
         ),
       ],

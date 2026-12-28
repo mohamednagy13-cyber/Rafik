@@ -33,7 +33,7 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/images/icon-512.png"
-  adaptive_icon_background: "#165E52"
+  adaptive_icon_background: "#14100B"
   adaptive_icon_foreground: "assets/images/icon-maskable-512.png"
   remove_alpha_ios: true
 
@@ -54,7 +54,17 @@ flutter:
     - assets/images/logo.png
     - assets/images/icon-512.png
     - assets/images/umrah/
+    - assets/images/prayer/
   fonts:
+    - family: RafikIcons
+      fonts:
+        - asset: assets/fonts/RafikIcons.ttf
+    - family: ElMessiri
+      fonts:
+        - asset: assets/fonts/ElMessiri-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ElMessiri-Bold.ttf
+          weight: 700
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf

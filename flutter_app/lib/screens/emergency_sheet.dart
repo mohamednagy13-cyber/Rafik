@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_lang.dart';
 import '../models/pilgrim_tools_data.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/lost_card_button.dart';
 import '../widgets/my_contacts.dart';
 import '../widgets/pilgrim_sheet.dart';
@@ -17,7 +18,7 @@ class EmergencySheet extends StatelessWidget {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     return PilgrimSheet(
       title: l10n.emergencyTitle,
-      icon: Icons.emergency_rounded,
+      icon: RafikIcons.emergency,
       children: [
         // Closes the sheet, so contacts edited on the card are not shown stale.
         LostCardButton(onOpen: () => Navigator.of(context).pop()),

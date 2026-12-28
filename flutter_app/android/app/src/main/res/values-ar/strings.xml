@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">رفيق</string>
     <string name="prayer_widget_label">مواقيت الصلاة والتاريخ الهجري</string>
+    <string name="next_prayer_widget_label">الصلاة القادمة</string>
     <string name="adhkar_widget_label">أذكار الصباح والمساء</string>
     <string name="app_widget_description">أذكار الصباح والمساء تلقائياً حسب وقت اليوم مع تشغيل صوتي متواصل على شاشتك الرئيسية</string>
     <string name="prayer_widget_description">مواقيت الصلاة اليوم مع التاريخ الهجري والميلادي وتمييز الصلاة القادمة</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ أذكار المساء 🌙</string>
     <string name="widget_repeat_progress">التكرار %1$s / %2$s</string>
     <string name="widget_repeat_total">التكرار ×%1$s</string>
-    <string name="widget_play_all">▶ تشغيل الكل</string>
-    <string name="widget_stop">⏹ إيقاف (%1$s/%2$s)</string>
+    <string name="widget_play_all">تشغيل الكل</string>
+    <string name="widget_stop">إيقاف (%1$s/%2$s)</string>
     <string name="widget_previous">السابق</string>
     <string name="widget_next">التالي</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s هـ</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">أذكار الصباح ☀️</string>
     <string name="after_prayer_title">خاتمة الصلاة 🕌</string>
     <string name="evening_title">أذكار المساء 🌙</string>
-    <string name="widget_pill_morning">☀️ الصباح</string>
-    <string name="widget_pill_after_prayer">🕌 بعد الصلاة</string>
-    <string name="widget_pill_evening">🌙 المساء</string>
+    <string name="widget_pill_morning">الصباح</string>
+    <string name="widget_pill_after_prayer">بعد الصلاة</string>
+    <string name="widget_pill_evening">المساء</string>
     <string name="autoplay_channel_name">تشغيل أذكار الصباح والمساء</string>
     <string name="autoplay_channel_description">تشغيل متواصل لأذكار الصباح والمساء من الويدجت</string>
     <string name="autoplay_repeat">" • التكرار %1$s/%2$s"</string>

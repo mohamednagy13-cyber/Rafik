@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Rafik</string>
     <string name="prayer_widget_label">Prayer Times &amp; Hijri Date</string>
+    <string name="next_prayer_widget_label">Next prayer</string>
     <string name="adhkar_widget_label">Morning &amp; Evening Adhkar</string>
     <string name="app_widget_description">Morning &amp; Evening Adhkar with 1-tap continuous audio auto-play on your home screen</string>
     <string name="prayer_widget_description">Today\'s offline Prayer Times with Hijri &amp; Gregorian dates and next-prayer highlight</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ Evening Adhkar 🌙</string>
     <string name="widget_repeat_progress">Repeat %1$s / %2$s</string>
     <string name="widget_repeat_total">Repeat ×%1$s</string>
-    <string name="widget_play_all">▶ Play All</string>
-    <string name="widget_stop">⏹ Stop (%1$s/%2$s)</string>
+    <string name="widget_play_all">Play All</string>
+    <string name="widget_stop">Stop (%1$s/%2$s)</string>
     <string name="widget_previous">Previous</string>
     <string name="widget_next">Next</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s AH</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">Morning Adhkar ☀️</string>
     <string name="after_prayer_title">After-Prayer Adhkar 🕌</string>
     <string name="evening_title">Evening Adhkar 🌙</string>
-    <string name="widget_pill_morning">☀️ Morning</string>
-    <string name="widget_pill_after_prayer">🕌 After Prayer</string>
-    <string name="widget_pill_evening">🌙 Evening</string>
+    <string name="widget_pill_morning">Morning</string>
+    <string name="widget_pill_after_prayer">After Prayer</string>
+    <string name="widget_pill_evening">Evening</string>
     <string name="autoplay_channel_name">Adhkar playback</string>
     <string name="autoplay_channel_description">Continuous Morning &amp; Evening Adhkar playback from the widget</string>
     <string name="autoplay_repeat">" • Repeat %1$s/%2$s"</string>

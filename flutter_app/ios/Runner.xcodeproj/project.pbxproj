@@ -26,6 +26,12 @@
 		5407C76AA9682EE24036975E /* RafikWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2C4266E546795AB73372F8 /* RafikWidgets.swift */; };
 		5419FF3692A09880F96C8E61 /* azan_madinah.caf in Resources */ = {isa = PBXBuildFile; fileRef = 87149F7DB128EB612F0E62EE /* azan_madinah.caf */; };
 		59DDE359223389EBA22CBFED /* Amiri-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FC8721D3D3124134F34A8F4A /* Amiri-Regular.ttf */; };
+		3D2A3EEE8504A6C6599DFC36 /* ElMessiri-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9DB8B04BAA74639A3F13B147 /* ElMessiri-Bold.ttf */; };
+		ABBEEA1117649075D3C770C6 /* widget_photo_fajr.webp in Resources */ = {isa = PBXBuildFile; fileRef = 0B71D5783DAD2FDFBB6E16D9 /* widget_photo_fajr.webp */; };
+		4F4AEFA4F107FD84DE78EAD8 /* widget_photo_dhuhr.webp in Resources */ = {isa = PBXBuildFile; fileRef = 0BFC6BFA0105E851C09EE9C2 /* widget_photo_dhuhr.webp */; };
+		346E4CED851ACA3AA4107764 /* widget_photo_asr.webp in Resources */ = {isa = PBXBuildFile; fileRef = 15FC1BC17D51103E71E13A38 /* widget_photo_asr.webp */; };
+		6D0B9070528EE2EDB9070173 /* widget_photo_maghrib.webp in Resources */ = {isa = PBXBuildFile; fileRef = B94AA9AB171B496391402CB5 /* widget_photo_maghrib.webp */; };
+		0208463715F2D634CFC915D8 /* widget_photo_isha.webp in Resources */ = {isa = PBXBuildFile; fileRef = B291BFC1805ADDDCA5ABC1D7 /* widget_photo_isha.webp */; };
 		5EAD5749343F3D4C73FA8BDD /* NativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25C8E50C333C355F0CBD3B2A /* NativeBridge.swift */; };
 		716776C4D36B320BA8F4EAE4 /* card_labels.json in Resources */ = {isa = PBXBuildFile; fileRef = 1B57FABBD6F5AE8254988B80 /* card_labels.json */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
@@ -47,6 +53,12 @@
 		B4A023E6822DCA016B38914F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 99BA4F3D25ED44BEAEE392B6 /* PrivacyInfo.xcprivacy */; };
 		BAC41D10D868E70FCE63D9D6 /* duas.json in Resources */ = {isa = PBXBuildFile; fileRef = D72851FD0EB3746B56A1B581 /* duas.json */; };
 		C27ACA5CC4392D7D0CF026EE /* Amiri-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FC8721D3D3124134F34A8F4A /* Amiri-Regular.ttf */; };
+		D9765B2103C11593FCB28710 /* ElMessiri-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9DB8B04BAA74639A3F13B147 /* ElMessiri-Bold.ttf */; };
+		86DF7FDEC3299DC8AE0919A6 /* widget_photo_fajr.webp in Resources */ = {isa = PBXBuildFile; fileRef = 0B71D5783DAD2FDFBB6E16D9 /* widget_photo_fajr.webp */; };
+		B7EA8E2076530E51517B0446 /* widget_photo_dhuhr.webp in Resources */ = {isa = PBXBuildFile; fileRef = 0BFC6BFA0105E851C09EE9C2 /* widget_photo_dhuhr.webp */; };
+		1C7157E33DB54C13C96DF7E6 /* widget_photo_asr.webp in Resources */ = {isa = PBXBuildFile; fileRef = 15FC1BC17D51103E71E13A38 /* widget_photo_asr.webp */; };
+		66D885C62BF7B8A72C2D5E2C /* widget_photo_maghrib.webp in Resources */ = {isa = PBXBuildFile; fileRef = B94AA9AB171B496391402CB5 /* widget_photo_maghrib.webp */; };
+		E258287D2F3E9302A53C9F4F /* widget_photo_isha.webp in Resources */ = {isa = PBXBuildFile; fileRef = B291BFC1805ADDDCA5ABC1D7 /* widget_photo_isha.webp */; };
 		C3435FAA6C56318344FA7F8B /* azan_rifat.caf in Resources */ = {isa = PBXBuildFile; fileRef = 6DFF86AF91FC3CC61419CF55 /* azan_rifat.caf */; };
 		C6A2FE22A07FB47C302395B2 /* native_text.json in Resources */ = {isa = PBXBuildFile; fileRef = BA15DBBE48AE18E9E94B83FF /* native_text.json */; };
 		C8848E6B6E916FF8C06B5ABA /* HeadingStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B3C441A8951BF64D3D1C99 /* HeadingStream.swift */; };
@@ -170,6 +182,12 @@
 		E891A1266F3F62E40523ADE8 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		EC1007425962088665B09274 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		FC8721D3D3124134F34A8F4A /* Amiri-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Amiri-Regular.ttf"; path = "../../assets/fonts/Amiri-Regular.ttf"; sourceTree = "<group>"; };
+		9DB8B04BAA74639A3F13B147 /* ElMessiri-Bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "ElMessiri-Bold.ttf"; path = "../../assets/fonts/ElMessiri-Bold.ttf"; sourceTree = "<group>"; };
+		0B71D5783DAD2FDFBB6E16D9 /* widget_photo_fajr.webp */ = {isa = PBXFileReference; includeInIndex = 1; name = "widget_photo_fajr.webp"; path = "../../android/app/src/main/res/drawable-nodpi/widget_photo_fajr.webp"; sourceTree = "<group>"; };
+		0BFC6BFA0105E851C09EE9C2 /* widget_photo_dhuhr.webp */ = {isa = PBXFileReference; includeInIndex = 1; name = "widget_photo_dhuhr.webp"; path = "../../android/app/src/main/res/drawable-nodpi/widget_photo_dhuhr.webp"; sourceTree = "<group>"; };
+		15FC1BC17D51103E71E13A38 /* widget_photo_asr.webp */ = {isa = PBXFileReference; includeInIndex = 1; name = "widget_photo_asr.webp"; path = "../../android/app/src/main/res/drawable-nodpi/widget_photo_asr.webp"; sourceTree = "<group>"; };
+		B94AA9AB171B496391402CB5 /* widget_photo_maghrib.webp */ = {isa = PBXFileReference; includeInIndex = 1; name = "widget_photo_maghrib.webp"; path = "../../android/app/src/main/res/drawable-nodpi/widget_photo_maghrib.webp"; sourceTree = "<group>"; };
+		B291BFC1805ADDDCA5ABC1D7 /* widget_photo_isha.webp */ = {isa = PBXFileReference; includeInIndex = 1; name = "widget_photo_isha.webp"; path = "../../android/app/src/main/res/drawable-nodpi/widget_photo_isha.webp"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -316,6 +334,12 @@
 				D72851FD0EB3746B56A1B581 /* duas.json */,
 				1B57FABBD6F5AE8254988B80 /* card_labels.json */,
 				FC8721D3D3124134F34A8F4A /* Amiri-Regular.ttf */,
+				9DB8B04BAA74639A3F13B147 /* ElMessiri-Bold.ttf */,
+				0B71D5783DAD2FDFBB6E16D9 /* widget_photo_fajr.webp */,
+				0BFC6BFA0105E851C09EE9C2 /* widget_photo_dhuhr.webp */,
+				15FC1BC17D51103E71E13A38 /* widget_photo_asr.webp */,
+				B94AA9AB171B496391402CB5 /* widget_photo_maghrib.webp */,
+				B291BFC1805ADDDCA5ABC1D7 /* widget_photo_isha.webp */,
 			);
 			name = RafikWidgets;
 			path = RafikWidgets;
@@ -471,6 +495,12 @@
 				32B08ECBFBD6914D681BD9D7 /* duas.json in Resources */,
 				0579EA712DD0B3807C665BB1 /* card_labels.json in Resources */,
 				59DDE359223389EBA22CBFED /* Amiri-Regular.ttf in Resources */,
+				3D2A3EEE8504A6C6599DFC36 /* ElMessiri-Bold.ttf in Resources */,
+				ABBEEA1117649075D3C770C6 /* widget_photo_fajr.webp in Resources */,
+				4F4AEFA4F107FD84DE78EAD8 /* widget_photo_dhuhr.webp in Resources */,
+				346E4CED851ACA3AA4107764 /* widget_photo_asr.webp in Resources */,
+				6D0B9070528EE2EDB9070173 /* widget_photo_maghrib.webp in Resources */,
+				0208463715F2D634CFC915D8 /* widget_photo_isha.webp in Resources */,
 				A7D4D1F6F50FA465E0FA3393 /* prayer_times.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -503,6 +533,12 @@
 				BAC41D10D868E70FCE63D9D6 /* duas.json in Resources */,
 				716776C4D36B320BA8F4EAE4 /* card_labels.json in Resources */,
 				C27ACA5CC4392D7D0CF026EE /* Amiri-Regular.ttf in Resources */,
+				D9765B2103C11593FCB28710 /* ElMessiri-Bold.ttf in Resources */,
+				86DF7FDEC3299DC8AE0919A6 /* widget_photo_fajr.webp in Resources */,
+				B7EA8E2076530E51517B0446 /* widget_photo_dhuhr.webp in Resources */,
+				1C7157E33DB54C13C96DF7E6 /* widget_photo_asr.webp in Resources */,
+				66D885C62BF7B8A72C2D5E2C /* widget_photo_maghrib.webp in Resources */,
+				E258287D2F3E9302A53C9F4F /* widget_photo_isha.webp in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

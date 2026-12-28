@@ -12,6 +12,7 @@ import 'package:umrah_duas/screens/places_sheet.dart';
 import 'package:umrah_duas/services/compass_service.dart';
 import 'package:umrah_duas/services/live_location.dart';
 import 'package:umrah_duas/theme/app_themes.dart';
+import 'package:umrah_duas/theme/rafik_icons.dart';
 
 class FakeCompass implements CompassBackend {
   final controller = StreamController<double>.broadcast();
@@ -171,7 +172,7 @@ void main() {
       await tester.pumpAndSettle();
       final arrow = tester.widget<Transform>(find
           .ancestor(
-            of: find.byIcon(Icons.navigation_rounded).first,
+            of: find.byIcon(RafikIcons.navigation).first,
             matching: find.byType(Transform),
           )
           .first);
@@ -251,7 +252,7 @@ void main() {
 
       await tester.tap(find.text(quba.name.en));
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.navigation_rounded), findsOneWidget);
+      expect(find.byIcon(RafikIcons.navigation), findsOneWidget);
       await tester.tap(find.text(AppLang.en.l10n.openInMaps));
       await tester.pumpAndSettle();
       expect(copied.single,

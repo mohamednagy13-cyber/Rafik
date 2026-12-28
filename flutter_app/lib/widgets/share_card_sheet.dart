@@ -6,6 +6,7 @@ import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
 import '../models/dua_card.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'share_image.dart';
 
 class ShareCardSheet extends StatefulWidget {
@@ -103,20 +104,17 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  Icon(Icons.share_rounded, color: tokens.goldStrong),
+                  Icon(RafikIcons.share, color: tokens.goldStrong),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       context.l10n.shareDuaCard,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: tokens.goldStrong,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      style: AppThemes.heading(tokens.textPrimary, 20),
                     ),
                   ),
                   IconButton(
                     tooltip: context.l10n.close,
-                    icon: Icon(Icons.close_rounded, color: tokens.textSecondary),
+                    icon: Icon(RafikIcons.close, color: tokens.textSecondary),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -133,13 +131,13 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                       begin: Alignment.topRight,
                       end: Alignment.bottomLeft,
                       colors: [
-                        Color(0xFF0E2925),
-                        Color(0xFF0F1418),
+                        Color(0xFF33291A),
+                        Color(0xFF100C08),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(22),
                     border: Border.all(
-                      color: const Color(0xFFD7AE76),
+                      color: const Color(0xFFDDB669),
                       width: 1.6,
                     ),
                   ),
@@ -167,7 +165,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFEBD0A4),
+                                color: Color(0xFFF0D59B),
                               ),
                             ),
                           ),
@@ -180,7 +178,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFFD7AE76),
+                          color: Color(0xFFDDB669),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -189,11 +187,11 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 11.5,
-                          color: Color(0xFFA3BCBF),
+                          color: Color(0xFFB3A892),
                         ),
                       ),
                       const SizedBox(height: 14),
-                      const Divider(color: Color(0x47D7AE76), height: 1),
+                      const Divider(color: Color(0x47DDB669), height: 1),
                       const SizedBox(height: 16),
                       Directionality(
                         textDirection: TextDirection.rtl,
@@ -223,7 +221,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                             style: const TextStyle(
                               fontSize: 13,
                               height: 1.55,
-                              color: Color(0xFFD6E3E5),
+                              color: Color(0xFFEDE4D3),
                             ),
                           ),
                         ),
@@ -235,7 +233,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFFA3BCBF),
+                            color: Color(0xFFB3A892),
                           ),
                         ),
                       ],
@@ -260,8 +258,8 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                   Expanded(
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(
-                        backgroundColor: tokens.gold,
-                        foregroundColor: tokens.onGold,
+                        backgroundColor: tokens.primary,
+                        foregroundColor: tokens.onPrimary,
                         minimumSize: const Size.fromHeight(48),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -274,13 +272,16 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                               height: 18,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: tokens.onGold,
+                                color: tokens.onPrimary,
                               ),
                             )
-                          : const Icon(Icons.image_outlined),
-                      label: Text(
-                        context.l10n.saveImagePng,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                          : const Icon(RafikIcons.image),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          context.l10n.saveImagePng,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ),
                   ),
@@ -296,7 +297,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         ),
                       ),
                       onPressed: _copyFormatted,
-                      icon: const Icon(Icons.content_copy_rounded),
+                      icon: const Icon(RafikIcons.copy),
                       label: Text(
                         context.l10n.copyText,
                         style: const TextStyle(fontWeight: FontWeight.w700),

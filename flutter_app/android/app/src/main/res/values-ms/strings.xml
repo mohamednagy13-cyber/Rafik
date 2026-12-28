@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Rafik</string>
     <string name="prayer_widget_label">Waktu Solat &amp; Tarikh Hijrah</string>
+    <string name="next_prayer_widget_label">Solat seterusnya</string>
     <string name="adhkar_widget_label">Zikir Pagi &amp; Petang</string>
     <string name="app_widget_description">Zikir pagi &amp; petang dengan main audio berterusan sekali sentuh di skrin utama anda</string>
     <string name="prayer_widget_description">Waktu solat hari ini tanpa internet dengan tarikh Hijrah &amp; Masihi dan solat seterusnya</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ Zikir Petang 🌙</string>
     <string name="widget_repeat_progress">Ulangan %1$s / %2$s</string>
     <string name="widget_repeat_total">Ulang ×%1$s</string>
-    <string name="widget_play_all">▶ Main Semua</string>
-    <string name="widget_stop">⏹ Henti (%1$s/%2$s)</string>
+    <string name="widget_play_all">Main Semua</string>
+    <string name="widget_stop">Henti (%1$s/%2$s)</string>
     <string name="widget_previous">Sebelumnya</string>
     <string name="widget_next">Seterusnya</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s H</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">Zikir Pagi ☀️</string>
     <string name="after_prayer_title">Zikir Selepas Solat 🕌</string>
     <string name="evening_title">Zikir Petang 🌙</string>
-    <string name="widget_pill_morning">☀️ Pagi</string>
-    <string name="widget_pill_after_prayer">🕌 Selepas Solat</string>
-    <string name="widget_pill_evening">🌙 Petang</string>
+    <string name="widget_pill_morning">Pagi</string>
+    <string name="widget_pill_after_prayer">Selepas Solat</string>
+    <string name="widget_pill_evening">Petang</string>
     <string name="autoplay_channel_name">Main audio zikir</string>
     <string name="autoplay_channel_description">Main zikir pagi &amp; petang secara berterusan daripada widget</string>
     <string name="autoplay_repeat">" • Ulangan %1$s/%2$s"</string>

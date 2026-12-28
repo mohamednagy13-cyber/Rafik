@@ -8,6 +8,7 @@ import '../models/dua_card.dart';
 import '../models/umrah_step.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import '../widgets/completion_sheet.dart';
 import '../widgets/gps_lap_bar.dart';
 
@@ -151,7 +152,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
         actions.add(
           CompletionAction(
             l10n.nextPillar(_pillarLabel(order[next])),
-            Icons.arrow_forward_rounded,
+            RafikIcons.arrowForward,
             () => c.setJamaratPillar(order[next]),
             primary: true,
           ),
@@ -166,7 +167,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
           actions.add(
             CompletionAction(
               l10n.openGuideStep,
-              Icons.menu_book_rounded,
+              RafikIcons.menuBook,
               () => widget.onOpenGuideStep!(step.id),
               primary: true,
             ),
@@ -177,7 +178,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
         actions.add(
           CompletionAction(
             l10n.startSaiCounter,
-            Icons.directions_walk_rounded,
+            RafikIcons.directionsWalk,
             () => c.setLapMode('sai'),
           ),
         );
@@ -186,7 +187,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
     actions.add(
       CompletionAction(
         l10n.counterStartAgain,
-        Icons.restart_alt_rounded,
+        RafikIcons.restartAlt,
         c.resetLap,
       ),
     );
@@ -270,11 +271,11 @@ class _HaramModeTabState extends State<HaramModeTab> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: sel ? Colors.white : tokens.textSecondary,
+                      color: sel ? tokens.onPrimary : tokens.textSecondary,
                     ),
                   ),
                   selected: sel,
-                  selectedColor: tokens.emerald,
+                  selectedColor: tokens.primary,
                   backgroundColor: tokens.surface,
                   side: BorderSide(color: tokens.border),
                   onSelected: (_) => c.setJamaratPillar(p),
@@ -292,11 +293,13 @@ class _HaramModeTabState extends State<HaramModeTab> {
             child: LayoutBuilder(
               builder: (context, box) {
                 // The ring takes what the markers, dua and buttons leave.
-                final ring = math.min(
-                  box.maxWidth - 24,
-                  (box.maxHeight * (dua != null ? 0.44 : 0.62)).clamp(
-                    112.0,
-                    236.0,
+                final room = (box.maxHeight * (dua != null ? 0.44 : 0.62))
+                    .clamp(112.0, 236.0);
+                final ring = math.max(
+                  72.0,
+                  math.min(
+                    math.min(box.maxWidth - 24, room),
+                    box.maxHeight - 72,
                   ),
                 );
                 return Column(
@@ -359,7 +362,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
                       ),
                     ),
                     onPressed: count > 0 ? c.decrementLap : null,
-                    icon: const Icon(Icons.undo_rounded, size: 17),
+                    icon: const Icon(RafikIcons.undo, size: 17),
                     label: Text(context.l10n.undo2),
                   ),
                 ),
@@ -377,7 +380,7 @@ class _HaramModeTabState extends State<HaramModeTab> {
                       ),
                     ),
                     onPressed: count > 0 ? () => _confirmReset(context) : null,
-                    icon: const Icon(Icons.lock_reset_rounded, size: 17),
+                    icon: const Icon(RafikIcons.lockReset, size: 17),
                     label: Text(context.l10n.reset),
                   ),
                 ),
@@ -423,7 +426,7 @@ class _CounterRing extends StatelessWidget {
           walked: walked,
           stroke: stroke,
           track: tokens.surfaceElevated,
-          fill: tokens.emerald,
+          fill: tokens.goldStrong,
           walkedFill: tokens.gold,
         ),
         child: Padding(
@@ -455,7 +458,7 @@ class _CounterRing extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 48,
                           fontWeight: FontWeight.w800,
-                          color: tokens.emerald,
+                          color: tokens.goldStrong,
                           height: 1.05,
                         ),
                       ),
@@ -566,20 +569,20 @@ class _RoundMarkers extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: done ? tokens.emerald : tokens.surface,
+            color: done ? tokens.primary : tokens.surface,
             border: Border.all(
-              color: done || next ? tokens.emerald : tokens.border,
+              color: done || next ? tokens.goldStrong : tokens.border,
               width: next ? 2 : 1,
             ),
           ),
           child: done
-              ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
+              ? Icon(RafikIcons.check, size: 16, color: tokens.onPrimary)
               : Text(
                   '${i + 1}',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: next ? FontWeight.w800 : FontWeight.w600,
-                    color: next ? tokens.emerald : tokens.textSecondary,
+                    color: next ? tokens.goldStrong : tokens.textSecondary,
                   ),
                 ),
         );
@@ -670,10 +673,12 @@ class _RoundDuaCard extends StatelessWidget {
                 ? context.l10n.stopAudio
                 : context.l10n.listenToDua,
             style: IconButton.styleFrom(
-              backgroundColor: playing ? tokens.danger : tokens.emerald,
-              foregroundColor: Colors.white,
+              backgroundColor: playing ? tokens.danger : tokens.primary,
+              foregroundColor: playing
+                  ? Theme.of(context).colorScheme.onError
+                  : tokens.onPrimary,
             ),
-            icon: Icon(playing ? Icons.stop_rounded : Icons.play_arrow_rounded),
+            icon: Icon(playing ? RafikIcons.stop : RafikIcons.playArrow),
             onPressed: () => playing
                 ? controller.stopAllPlayback()
                 : controller.playSpecificCard(card),
@@ -713,7 +718,7 @@ class _ModePill extends StatelessWidget {
             style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w800,
-              color: selected ? tokens.emerald : tokens.textSecondary,
+              color: selected ? tokens.goldStrong : tokens.textSecondary,
             ),
           ),
         ),

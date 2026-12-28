@@ -7,6 +7,7 @@ import '../models/reciter.dart';
 import '../state/app_controller.dart';
 import '../state/recitations.dart';
 import '../theme/app_themes.dart';
+import '../theme/rafik_icons.dart';
 import 'pilgrim_sheet.dart';
 
 /// Whose voice recites, and what is kept on the phone.
@@ -114,12 +115,12 @@ class _RecitersSheetState extends State<RecitersSheet> {
             key: _cards[r],
             child: ListTile(
               selected: selected,
-              selectedColor: tokens.emerald,
+              selectedColor: tokens.goldStrong,
               leading: Icon(
                 selected
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_off_rounded,
-                color: selected ? tokens.emerald : tokens.textSecondary,
+                    ? RafikIcons.radioButtonChecked
+                    : RafikIcons.radioButtonOff,
+                color: selected ? tokens.goldStrong : tokens.textSecondary,
               ),
               title: Text(
                 r.label(lang),
@@ -140,7 +141,7 @@ class _RecitersSheetState extends State<RecitersSheet> {
                   ? IconButton(
                       tooltip: l10n.deleteAudio,
                       icon: Icon(
-                        Icons.delete_outline_rounded,
+                        RafikIcons.deleteOutline,
                         color: tokens.textSecondary,
                       ),
                       onPressed: () => _delete(r),
@@ -153,7 +154,7 @@ class _RecitersSheetState extends State<RecitersSheet> {
 
         return PilgrimSheet(
           title: l10n.reciters,
-          icon: Icons.headphones_rounded,
+          icon: RafikIcons.headphones,
           children: [
             for (final r in Reciter.values) ...[
               choice(r),
@@ -177,9 +178,9 @@ class _RecitersSheetState extends State<RecitersSheet> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            Icons.download_done_rounded,
+                            RafikIcons.downloadDone,
                             size: 20,
-                            color: tokens.emerald,
+                            color: tokens.goldStrong,
                           ),
                           const SizedBox(width: 8),
                           Flexible(child: Text(l10n.suraSaved(name))),
@@ -189,12 +190,12 @@ class _RecitersSheetState extends State<RecitersSheet> {
                   else
                     FilledButton.icon(
                       style: FilledButton.styleFrom(
-                        backgroundColor: tokens.emerald,
-                        foregroundColor: Colors.white,
+                        backgroundColor: tokens.primary,
+                        foregroundColor: tokens.onPrimary,
                         minimumSize: const Size.fromHeight(50),
                       ),
                       onPressed: () => _save([widget.sura]),
-                      icon: const Icon(Icons.download_rounded),
+                      icon: const Icon(RafikIcons.download),
                       label: Text(l10n.saveThisSura(name)),
                     ),
                   if (_r.saved(reciter).suras.length < 114)
@@ -228,7 +229,7 @@ class _RecitersSheetState extends State<RecitersSheet> {
       const SizedBox(height: 10),
       LinearProgressIndicator(
         value: _r.total == 0 ? 0 : _r.done / _r.total,
-        color: tokens.emerald,
+        color: tokens.goldStrong,
         backgroundColor: tokens.surfaceSubtle,
       ),
       const SizedBox(height: 6),
