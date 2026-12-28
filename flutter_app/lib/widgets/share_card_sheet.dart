@@ -276,9 +276,12 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                               ),
                             )
                           : const Icon(RafikIcons.image),
-                      label: Text(
-                        context.l10n.saveImagePng,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          context.l10n.saveImagePng,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ),
                   ),

@@ -360,8 +360,8 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (fast != null) dot(tokens.goldStrong),
-                    if (occasions.isNotEmpty) dot(tokens.gold),
+                    if (fast != null) dot(tokens.gold),
+                    if (occasions.isNotEmpty) dot(tokens.textPrimary),
                   ],
                 ),
               ),
@@ -392,8 +392,8 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
         alignment: WrapAlignment.center,
         spacing: 18,
         children: [
-          entry(tokens.goldStrong, l10n.calendarFast),
-          entry(tokens.gold, l10n.calendarOccasion),
+          entry(tokens.gold, l10n.calendarFast),
+          entry(tokens.textPrimary, l10n.calendarOccasion),
         ],
       ),
     );
