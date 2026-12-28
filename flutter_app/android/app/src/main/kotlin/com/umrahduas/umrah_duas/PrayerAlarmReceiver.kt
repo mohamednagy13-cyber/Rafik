@@ -171,14 +171,14 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                     cancelAlarm(context, REQ_PRE_BASE + i, KIND_PRE_PRAYER)
                 }
 
-                // 3. Lightweight prayer-time widget sync (keeps Prayer & Adhkar widgets aligned)
+                // 3. Moves the widgets on to the next prayer, in time so that the
+                //    countdown on them does not run past zero
                 scheduleAlarm(
                     context,
                     reqCode = REQ_WIDGET_SYNC_BASE + i,
                     triggerMs = nextAzanMs,
                     kind = KIND_WIDGET_SYNC,
                     prayerIndex = i,
-                    exact = false,
                 )
             }
         }

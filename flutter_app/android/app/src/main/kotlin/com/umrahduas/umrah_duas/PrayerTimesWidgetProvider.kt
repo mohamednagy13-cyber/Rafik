@@ -7,16 +7,34 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
 
-/**
- * Widget 1: Offline Prayer Times + Hijri & Gregorian Date Widget.
- * Uses PrayerTimeEngine to compute today's 5 prayers on-device and highlight the next prayer.
- */
+/** The next prayer over a photograph of its time of day, and all five prayers below. */
 class PrayerTimesWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_REFRESH_PRAYERS = "com.umrahduas.umrah_duas.ACTION_REFRESH_PRAYERS"
+
+        private val USUAL_SIZE = WidgetLook.Size(320, 180)
+
+        private val cellIds = intArrayOf(
+            R.id.pw_cell_fajr, R.id.pw_cell_dhuhr, R.id.pw_cell_asr,
+            R.id.pw_cell_maghrib, R.id.pw_cell_isha,
+        )
+        private val iconIds = intArrayOf(
+            R.id.pw_icon_fajr, R.id.pw_icon_dhuhr, R.id.pw_icon_asr,
+            R.id.pw_icon_maghrib, R.id.pw_icon_isha,
+        )
+        private val labelIds = intArrayOf(
+            R.id.pw_lbl_fajr, R.id.pw_lbl_dhuhr, R.id.pw_lbl_asr,
+            R.id.pw_lbl_maghrib, R.id.pw_lbl_isha,
+        )
+        private val timeIds = intArrayOf(
+            R.id.pw_time_fajr, R.id.pw_time_dhuhr, R.id.pw_time_asr,
+            R.id.pw_time_maghrib, R.id.pw_time_isha,
+        )
 
         fun saveLocationAndRefresh(
             context: Context,
@@ -44,6 +62,7 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
             PrayerAlarmReceiver.reschedulePrayers(context)
         }
 
+        /** Refreshes the prayer widgets of both sizes. */
         fun refreshAllWidgets(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(
@@ -52,6 +71,7 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
             for (id in ids) {
                 updateWidgetView(context, manager, id)
             }
+            NextPrayerWidgetProvider.refreshAllWidgets(context)
         }
 
         fun updateWidgetView(
@@ -59,104 +79,92 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int,
         ) {
+            val size = WidgetLook.size(appWidgetManager, appWidgetId, USUAL_SIZE)
+            appWidgetManager.updateAppWidget(appWidgetId, buildViews(context, size))
+        }
+
+        fun buildViews(
+            context: Context,
+            size: WidgetLook.Size,
+            nowMs: Long = System.currentTimeMillis(),
+        ): RemoteViews {
             val config = PrayerTimeEngine.loadConfig(context)
             val text = AppLanguage.localized(context)
-            val nowMs = System.currentTimeMillis()
             val today = PrayerTimeEngine.computeDay(config, dayOffset = 0, utcNowMs = nowMs)
-            // Around midnight the prayers can still belong to yesterday
-            val prayers = PrayerTimeEngine.activeDay(config, nowMs)
-
+            val next = NextPrayer.at(config, nowMs)
+            val names = text.resources.getStringArray(R.array.prayer_names)
             val hijriMonths = text.resources.getStringArray(R.array.hijri_months)
-            val gregMonths = text.resources.getStringArray(R.array.gregorian_months)
-            val hijriStr = text.getString(
-                R.string.prayer_hijri_date,
-                today.hijriDay.toString(),
-                hijriMonths[(today.hijriMonth - 1).coerceIn(0, 11)],
-                today.hijriYear.toString(),
-            )
-            val gregStr =
-                "${today.day} ${gregMonths[(today.month - 1).coerceIn(0, 11)]} ${today.year} · ${config.shortCity}"
 
-            val mins = prayers.minutes
-            val prayerNames = text.resources.getStringArray(R.array.prayer_names)
-            var nextIdx = 0 // defaults to Fajr (tomorrow) if after Isha
-            for (i in mins.indices) {
-                if (nowMs < prayers.epochMillis[i]) {
-                    nextIdx = i
-                    break
-                }
-            }
-
-            val views = RemoteViews(
-                context.packageName,
-                if (AppLanguage.isRtl(context)) R.layout.prayer_times_widget
-                else R.layout.prayer_times_widget_ltr,
-            )
-            views.setTextViewText(R.id.pw_hijri_date, "۞ $hijriStr")
-            views.setTextViewText(R.id.pw_gregorian_city, gregStr)
+            val views = RemoteViews(context.packageName, R.layout.prayer_times_widget)
+            WidgetLook.setDirection(context, views, R.id.prayer_widget_root)
+            WidgetLook.setPhoto(context, views, R.id.pw_photo, next.index, size)
             views.setTextViewText(
-                R.id.pw_next_pill,
-                text.getString(R.string.prayer_next, prayerNames[nextIdx]),
+                R.id.pw_hijri_date,
+                text.getString(
+                    R.string.prayer_hijri_date,
+                    today.hijriDay.toString(),
+                    hijriMonths[(today.hijriMonth - 1).coerceIn(0, 11)],
+                    today.hijriYear.toString(),
+                ),
             )
+            views.setTextViewText(R.id.pw_city, config.shortCity)
 
-            val cellIds = intArrayOf(
-                R.id.pw_cell_fajr, R.id.pw_cell_dhuhr, R.id.pw_cell_asr,
-                R.id.pw_cell_maghrib, R.id.pw_cell_isha,
+            // On a low widget the date, the city and the signs give way to the name
+            // and the time of the prayer.
+            val low = size.height < 160
+            for (id in intArrayOf(R.id.pw_hijri_date, R.id.pw_city, R.id.pw_countdown)) {
+                views.setViewVisibility(id, if (low) View.GONE else View.VISIBLE)
+            }
+            WidgetLook.setText(
+                context,
+                views,
+                R.id.pw_next_name,
+                names[next.index],
+                WidgetLook.HEADING_FONT,
+                sizeSp = if (low) 24f else 32f,
+                smallest = 16f,
+                room = WidgetLook.Size(size.width - 150, if (low) 38 else 56),
+                shadow = true,
             )
-            val lblIds = intArrayOf(
-                R.id.pw_lbl_fajr, R.id.pw_lbl_dhuhr, R.id.pw_lbl_asr,
-                R.id.pw_lbl_maghrib, R.id.pw_lbl_isha,
+            views.setTextViewText(
+                R.id.pw_next_time,
+                PrayerTimeEngine.format12h(text, next.minutes),
             )
-            val timeIds = intArrayOf(
-                R.id.pw_time_fajr, R.id.pw_time_dhuhr, R.id.pw_time_asr,
-                R.id.pw_time_maghrib, R.id.pw_time_isha,
-            )
+            WidgetLook.setCountdown(views, R.id.pw_countdown, next.epochMs, nowMs)
 
             for (i in 0..4) {
-                val isNext = (i == nextIdx)
-                views.setTextViewText(lblIds[i], prayerNames[i])
-                views.setTextViewText(timeIds[i], PrayerTimeEngine.format12h(text, mins[i]))
+                val isNext = i == next.index
+                // After Isha the next Fajr is tomorrow's.
+                val minutes = if (isNext) next.minutes else next.day.minutes[i]
+                val time = PrayerTimeEngine.format12h(text, minutes)
+                val ink = if (isNext) WidgetLook.GOLD_INK else Color.WHITE
+                views.setTextViewText(labelIds[i], names[i])
+                // All five fit side by side without AM and PM.
+                views.setTextViewText(timeIds[i], time.substringBefore(' '))
+                views.setContentDescription(timeIds[i], time)
+                views.setTextColor(labelIds[i], ink)
+                views.setTextColor(timeIds[i], ink)
+                views.setInt(iconIds[i], "setColorFilter", ink)
+                views.setViewVisibility(iconIds[i], if (low) View.GONE else View.VISIBLE)
                 views.setInt(
                     cellIds[i],
                     "setBackgroundResource",
-                    if (isNext) R.drawable.widget_prayer_cell_islamic_active else R.drawable.widget_prayer_cell_islamic,
-                )
-                views.setTextColor(
-                    lblIds[i],
-                    if (isNext) Color.parseColor("#07241C") else Color.parseColor("#B8D4C9"),
-                )
-                views.setTextColor(
-                    timeIds[i],
-                    if (isNext) Color.parseColor("#07241C") else Color.WHITE,
+                    if (isNext) R.drawable.widget_gold else 0,
                 )
             }
 
-            // Tap widget -> launch app
-            val launchIntent = Intent(context, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            }
-            val launchPending = PendingIntent.getActivity(
-                context,
-                10,
-                launchIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-            views.setOnClickPendingIntent(R.id.prayer_widget_root, launchPending)
-
-            // Tap refresh button -> recalculate immediately
-            val refreshIntent = Intent(context, PrayerTimesWidgetProvider::class.java).apply {
-                action = ACTION_REFRESH_PRAYERS
-            }
-            val refreshPending = PendingIntent.getBroadcast(
-                context,
-                11,
-                refreshIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-            views.setOnClickPendingIntent(R.id.pw_refresh_btn, refreshPending)
-
-            appWidgetManager.updateAppWidget(appWidgetId, views)
+            views.setOnClickPendingIntent(R.id.prayer_widget_root, openApp(context))
+            return views
         }
+
+        fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(
+            context,
+            10,
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
     }
 
     override fun onUpdate(
@@ -168,6 +176,13 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
             updateWidgetView(context, appWidgetManager, id)
         }
     }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle,
+    ) = updateWidgetView(context, appWidgetManager, appWidgetId)
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)

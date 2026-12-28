@@ -567,7 +567,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tüm Kur\'an tilavetleri kaydedildi! Çevrimdışı dinlemeye hazır.';
 
   @override
-  String get darkGold => 'Koyu altın';
+  String get darkGold => 'Siyah ve altın (gece)';
 
   @override
   String get haramEmerald => 'Harem zümrüdü';
@@ -576,7 +576,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pureDaylight => 'Saf gün ışığı';
 
   @override
-  String get warmParchment => 'Sıcak parşömen';
+  String get warmParchment => 'Siyah ve altın (gündüz)';
 
   @override
   String get ummAlQuraMakkah => 'Ümmü\'l-Kura (Mekke)';

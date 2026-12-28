@@ -11,10 +11,10 @@ import 'lost_card_editor.dart';
 
 // The card is read by a stranger, often in full sun, so it keeps these colors
 // in every theme.
-const _teal = Color(0xFF165E52);
-const _ink = Color(0xFF0B1416);
-const _quiet = Color(0xFF43544F);
-const _seam = Color(0xFFB5C8C3);
+const _cloth = Color(0xFF17130D);
+const _ink = Color(0xFF17130D);
+const _quiet = Color(0xFF564D3F);
+const _seam = Color(0xFFD3C7B0);
 
 /// The pilgrim hands this over to someone who can help. Always in Arabic,
 /// whatever the app's language; only the pilgrim's own controls are translated.
@@ -159,8 +159,8 @@ class _LostCardScreenState extends State<LostCardScreen> {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: _teal,
-        border: Border(bottom: BorderSide(color: Color(0xFFC3965B), width: 5)),
+        color: _cloth,
+        border: Border(bottom: BorderSide(color: Color(0xFFCFA45A), width: 5)),
       ),
       padding: EdgeInsets.fromLTRB(
           8, MediaQuery.paddingOf(context).top + 4, 8, 14),
@@ -216,7 +216,7 @@ class _LostCardScreenState extends State<LostCardScreen> {
               style: const TextStyle(
                 fontSize: 13,
                 height: 1.4,
-                color: Color(0xFFCDE6E1),
+                color: Color(0xFFEFDDB4),
               ),
             ),
           ),
@@ -232,7 +232,7 @@ class _LostCardScreenState extends State<LostCardScreen> {
       margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFE5EFEE),
+        color: const Color(0xFFF5F0E5),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -245,7 +245,7 @@ class _LostCardScreenState extends State<LostCardScreen> {
           const SizedBox(height: 10),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: _teal,
+              backgroundColor: _cloth,
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(48),
             ),
@@ -305,7 +305,7 @@ class _LostCardScreenState extends State<LostCardScreen> {
     return Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Material(
-        color: _teal,
+        color: _cloth,
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -358,8 +358,8 @@ class _LostCardScreenState extends State<LostCardScreen> {
       padding: const EdgeInsets.only(top: 10),
       child: OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
-          foregroundColor: _teal,
-          side: const BorderSide(color: _teal, width: 1.6),
+          foregroundColor: _cloth,
+          side: const BorderSide(color: _cloth, width: 1.6),
           minimumSize: const Size.fromHeight(54),
           textStyle: const TextStyle(
             fontFamily: 'NotoSansArabic',

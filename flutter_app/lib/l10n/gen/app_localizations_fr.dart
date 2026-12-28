@@ -571,7 +571,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Toutes les récitations du Coran sont enregistrées ! Prêtes à écouter hors ligne.';
 
   @override
-  String get darkGold => 'Or sombre';
+  String get darkGold => 'Noir et or (nuit)';
 
   @override
   String get haramEmerald => 'Émeraude du Haram';
@@ -580,7 +580,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pureDaylight => 'Lumière du jour';
 
   @override
-  String get warmParchment => 'Parchemin chaud';
+  String get warmParchment => 'Noir et or (jour)';
 
   @override
   String get ummAlQuraMakkah => 'Umm al-Qura (La Mecque)';

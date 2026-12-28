@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Rafik</string>
     <string name="prayer_widget_label">নামাজের সময় ও হিজরি তারিখ</string>
+    <string name="next_prayer_widget_label">পরবর্তী নামাজ</string>
     <string name="adhkar_widget_label">সকাল ও সন্ধ্যার যিকির</string>
     <string name="app_widget_description">আপনার হোম স্ক্রিনে সকাল ও সন্ধ্যার যিকির, এক ট্যাপে একটানা অডিওসহ</string>
     <string name="prayer_widget_description">আজকের অফলাইন নামাজের সময়, হিজরি ও ইংরেজি তারিখ এবং পরবর্তী নামাজসহ</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ সন্ধ্যার যিকির 🌙</string>
     <string name="widget_repeat_progress">পুনরাবৃত্তি %1$s / %2$s</string>
     <string name="widget_repeat_total">পুনরাবৃত্তি ×%1$s</string>
-    <string name="widget_play_all">▶ সব চালান</string>
-    <string name="widget_stop">⏹ থামান (%1$s/%2$s)</string>
+    <string name="widget_play_all">সব চালান</string>
+    <string name="widget_stop">থামান (%1$s/%2$s)</string>
     <string name="widget_previous">আগেরটি</string>
     <string name="widget_next">পরেরটি</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s হি.</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">সকালের যিকির ☀️</string>
     <string name="after_prayer_title">নামাজের পরের যিকির 🕌</string>
     <string name="evening_title">সন্ধ্যার যিকির 🌙</string>
-    <string name="widget_pill_morning">☀️ সকাল</string>
-    <string name="widget_pill_after_prayer">🕌 নামাজের পর</string>
-    <string name="widget_pill_evening">🌙 সন্ধ্যা</string>
+    <string name="widget_pill_morning">সকাল</string>
+    <string name="widget_pill_after_prayer">নামাজের পর</string>
+    <string name="widget_pill_evening">সন্ধ্যা</string>
     <string name="autoplay_channel_name">যিকির চালানো</string>
     <string name="autoplay_channel_description">উইজেট থেকে সকাল ও সন্ধ্যার যিকির একটানা চালানো</string>
     <string name="autoplay_repeat">" • পুনরাবৃত্তি %1$s/%2$s"</string>

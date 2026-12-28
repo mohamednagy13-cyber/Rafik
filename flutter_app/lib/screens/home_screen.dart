@@ -302,11 +302,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _title(AppThemeTokens tokens, String text) => Text(
-    text,
-    maxLines: 1,
-    overflow: TextOverflow.ellipsis,
-    style: AppThemes.heading(tokens.onHeader, 25),
+  Widget _title(AppThemeTokens tokens, String text) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: Text(
+      text,
+      maxLines: 1,
+      style: AppThemes.heading(tokens.onHeader, 25),
+    ),
   );
 
   /// The title of the open tab, or of the open section, and the buttons.

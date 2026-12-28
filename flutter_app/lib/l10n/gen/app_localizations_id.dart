@@ -565,7 +565,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Semua tilawah tersimpan! Siap didengarkan offline.';
 
   @override
-  String get darkGold => 'Emas Gelap';
+  String get darkGold => 'Hitam dan emas (malam)';
 
   @override
   String get haramEmerald => 'Zamrud Haram';
@@ -574,7 +574,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get pureDaylight => 'Terang';
 
   @override
-  String get warmParchment => 'Perkamen Hangat';
+  String get warmParchment => 'Hitam dan emas (siang)';
 
   @override
   String get ummAlQuraMakkah => 'Umm al-Qura (Makkah)';

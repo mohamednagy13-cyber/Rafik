@@ -28,6 +28,7 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>Amiri-Regular.ttf</string>
+		<string>ElMessiri-Bold.ttf</string>
 	</array>
 </dict>
 </plist>

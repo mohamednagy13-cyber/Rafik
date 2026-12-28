@@ -564,7 +564,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'সব কুরআন তিলাওয়াত সংরক্ষিত! অফলাইনে শোনার জন্য প্রস্তুত।';
 
   @override
-  String get darkGold => 'গাঢ় সোনালি';
+  String get darkGold => 'কালো ও সোনালি (রাত)';
 
   @override
   String get haramEmerald => 'হারাম পান্না';
@@ -573,7 +573,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pureDaylight => 'উজ্জ্বল দিন';
 
   @override
-  String get warmParchment => 'উষ্ণ পার্চমেন্ট';
+  String get warmParchment => 'কালো ও সোনালি (দিন)';
 
   @override
   String get ummAlQuraMakkah => 'উম্মুল কুরা (মক্কা)';

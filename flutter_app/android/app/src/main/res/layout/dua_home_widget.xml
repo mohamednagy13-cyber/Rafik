@@ -1,35 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg_islamic">
-
-    <!-- Subtle Islamic 8-Pointed Rub el Hizb Filigree Watermark -->
-    <ImageView
-        android:layout_width="112dp"
-        android:layout_height="112dp"
-        android:layout_gravity="top|start"
-        android:layout_marginStart="-18dp"
-        android:layout_marginTop="-18dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_islamic_ornament" />
-
-    <ImageView
-        android:layout_width="96dp"
-        android:layout_height="96dp"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="-16dp"
-        android:layout_marginBottom="-16dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_islamic_ornament" />
-
-    <FrameLayout
+    android:background="@drawable/widget_cloth"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <LinearLayout
+        android:id="@+id/widget_modes"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layoutDirection="rtl">
-
-        <include layout="@layout/dua_home_widget_content" />
-    </FrameLayout>
-
-</FrameLayout>
+        android:layout_height="36dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/widget_glass"
+        android:orientation="horizontal"
+        android:padding="3dp">
+        <TextView
+            android:id="@+id/widget_mode_morning"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="12.5sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:textColor="#FFE9DFCB"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/widget_mode_after_prayer"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:autoSizeMaxTextSize="12.5sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:textColor="#FFE9DFCB"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/widget_mode_evening"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="12.5sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:textColor="#FFE9DFCB"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/widget_dua_text"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scaleType="centerInside" />
+    <LinearLayout
+        android:id="@+id/widget_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp">
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#FFE3BF7C"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_weight="1" />
+        <TextView
+            android:id="@+id/widget_repeat_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#FFC9BDA6"
+            android:textSize="12sp"
+            android:layout_marginStart="8dp" />
+        <TextView
+            android:id="@+id/widget_counter_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#FFC9BDA6"
+            android:textSize="12sp"
+            android:layout_marginStart="10dp" />
+    </LinearLayout>
+    <!-- Back on the left and next on the right in every language, as in the app -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/widget_prev_btn"
+            android:layout_width="48dp"
+            android:layout_height="42dp"
+            android:background="@drawable/widget_key"
+            android:scaleType="center"
+            android:src="@drawable/widget_ic_previous"
+            android:tint="#FFE3BF7C" />
+        <LinearLayout
+            android:id="@+id/widget_autoplay_btn"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_gold"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/widget_autoplay_icon"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginRight="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/widget_ic_play"
+                android:tint="#FF1B1309" />
+            <TextView
+                android:id="@+id/widget_autoplay_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#FF1B1309"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/widget_next_btn"
+            android:layout_width="48dp"
+            android:layout_height="42dp"
+            android:background="@drawable/widget_key"
+            android:scaleType="center"
+            android:src="@drawable/widget_ic_next"
+            android:tint="#FFE3BF7C" />
+    </LinearLayout>
+</LinearLayout>

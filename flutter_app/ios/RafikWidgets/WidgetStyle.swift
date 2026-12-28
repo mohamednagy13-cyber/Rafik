@@ -1,24 +1,53 @@
 import SwiftUI
 
-/// The emerald and gold of the Android widgets.
+/// The black cloth and gold of the app and of the Android widgets.
 enum WidgetStyle {
-  static let gold = Color(red: 0.910, green: 0.776, blue: 0.416)
-  static let paleGold = Color(red: 0.957, green: 0.855, blue: 0.573)
-  static let deepGold = Color(red: 0.776, green: 0.584, blue: 0.192)
-  static let ink = Color(red: 0.027, green: 0.141, blue: 0.110)
-  static let mist = Color(red: 0.722, green: 0.831, blue: 0.788)
-  static let cream = Color(red: 0.984, green: 0.969, blue: 0.933)
+  static let gold = Color(red: 0.890, green: 0.749, blue: 0.486)
+  static let paleGold = Color(red: 0.961, green: 0.878, blue: 0.682)
+  static let ink = Color(red: 0.106, green: 0.075, blue: 0.035)
+  static let mist = Color(red: 0.788, green: 0.741, blue: 0.651)
+  static let cream = Color(red: 0.984, green: 0.953, blue: 0.878)
 
   static let background = LinearGradient(
     colors: [
-      Color(red: 0.043, green: 0.231, blue: 0.180),
-      Color(red: 0.027, green: 0.153, blue: 0.118),
-      Color(red: 0.055, green: 0.267, blue: 0.208),
+      Color(red: 0.227, green: 0.180, blue: 0.106),
+      Color(red: 0.110, green: 0.086, blue: 0.063),
+      Color(red: 0.063, green: 0.047, blue: 0.031),
     ],
     startPoint: .topLeading, endPoint: .bottomTrailing)
 
   static let highlight = LinearGradient(
-    colors: [paleGold, deepGold], startPoint: .top, endPoint: .bottom)
+    colors: [
+      Color(red: 0.941, green: 0.831, blue: 0.596), Color(red: 0.796, green: 0.612, blue: 0.314),
+    ], startPoint: .topLeading, endPoint: .bottomTrailing)
+
+  static func heading(_ size: CGFloat) -> Font { .custom("ElMessiri-Bold", size: size) }
+}
+
+/// The photograph of a prayer's time of day, darkened where text lies on it.
+struct PrayerPhoto: View {
+  /// 0 for Fajr to 4 for Isha.
+  let prayer: Int
+
+  private static let names = ["fajr", "dhuhr", "asr", "maghrib", "isha"]
+
+  var body: some View {
+    WidgetStyle.background
+      .overlay {
+        if let path = BundleMarker.bundle.path(
+          forResource: "widget_photo_\(Self.names[prayer])", ofType: "webp"),
+          let photo = UIImage(contentsOfFile: path)
+        {
+          Image(uiImage: photo).resizable().scaledToFill()
+        }
+      }
+      .overlay {
+        LinearGradient(
+          colors: [.black.opacity(0.72), .black.opacity(0.2), .black.opacity(0.6)],
+          startPoint: .top, endPoint: .bottom)
+      }
+      .clipped()
+  }
 }
 
 extension View {

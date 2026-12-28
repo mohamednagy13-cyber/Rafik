@@ -203,10 +203,11 @@ final class WidgetTests: XCTestCase {
       let text = NativeText(code: code)
       config.cityLabel = text("default_city")
       let prayers = PrayerSnapshot(config: config, text: text, now: Date())
-      try draw(PrayerDayView(snapshot: prayers), medium, folder, "prayer-medium-\(code)")
+      let photo = PrayerPhoto(prayer: prayers.nextIndex)
+      try draw(PrayerDayView(snapshot: prayers), medium, folder, "prayer-medium-\(code)", on: photo)
       try draw(
         NextPrayerView(snapshot: prayers), CGSize(width: 158, height: 158), folder,
-        "prayer-small-\(code)")
+        "prayer-small-\(code)", on: photo)
       for (name, size) in [("medium", medium), ("large", CGSize(width: 338, height: 354))] {
         let state = AdhkarWidgetState(
           mode: .morning, modeWasChosen: true, index: 4, changedAt: Date())
@@ -222,11 +223,12 @@ final class WidgetTests: XCTestCase {
   }
 
   @MainActor private func draw(
-    _ view: some View, _ size: CGSize, _ folder: URL, _ name: String
+    _ view: some View, _ size: CGSize, _ folder: URL, _ name: String,
+    on ground: some View = WidgetStyle.background
   ) throws {
     let renderer = ImageRenderer(
       content: view.padding(16).frame(width: size.width, height: size.height)
-        .background(WidgetStyle.background)
+        .background(ground)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous)))
     renderer.scale = 2
     let png = try XCTUnwrap(renderer.uiImage?.pngData())

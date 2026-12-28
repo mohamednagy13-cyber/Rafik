@@ -134,13 +134,13 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                       begin: Alignment.topRight,
                       end: Alignment.bottomLeft,
                       colors: [
-                        Color(0xFF0E2925),
-                        Color(0xFF0F1418),
+                        Color(0xFF33291A),
+                        Color(0xFF100C08),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(22),
                     border: Border.all(
-                      color: const Color(0xFFD7AE76),
+                      color: const Color(0xFFDDB669),
                       width: 1.6,
                     ),
                   ),
@@ -168,7 +168,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFEBD0A4),
+                                color: Color(0xFFF0D59B),
                               ),
                             ),
                           ),
@@ -181,7 +181,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFFD7AE76),
+                          color: Color(0xFFDDB669),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -190,11 +190,11 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 11.5,
-                          color: Color(0xFFA3BCBF),
+                          color: Color(0xFFB3A892),
                         ),
                       ),
                       const SizedBox(height: 14),
-                      const Divider(color: Color(0x47D7AE76), height: 1),
+                      const Divider(color: Color(0x47DDB669), height: 1),
                       const SizedBox(height: 16),
                       Directionality(
                         textDirection: TextDirection.rtl,
@@ -224,7 +224,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                             style: const TextStyle(
                               fontSize: 13,
                               height: 1.55,
-                              color: Color(0xFFD6E3E5),
+                              color: Color(0xFFEDE4D3),
                             ),
                           ),
                         ),
@@ -236,7 +236,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFFA3BCBF),
+                            color: Color(0xFFB3A892),
                           ),
                         ),
                       ],

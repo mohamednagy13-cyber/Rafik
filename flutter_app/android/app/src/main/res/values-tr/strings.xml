@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Rafik</string>
     <string name="prayer_widget_label">Namaz Vakitleri ve Hicri Tarih</string>
+    <string name="next_prayer_widget_label">Sonraki namaz</string>
     <string name="adhkar_widget_label">Sabah ve Akşam Zikirleri</string>
     <string name="app_widget_description">Sabah ve akşam zikirleri, ana ekranınızda tek dokunuşla kesintisiz sesli oynatma ile</string>
     <string name="prayer_widget_description">Bugünün çevrimdışı namaz vakitleri, hicri ve miladi tarihler ve sıradaki namaz</string>
@@ -10,8 +11,8 @@
     <string name="badge_evening">۞ Akşam Zikirleri 🌙</string>
     <string name="widget_repeat_progress">Tekrar %1$s / %2$s</string>
     <string name="widget_repeat_total">Tekrar ×%1$s</string>
-    <string name="widget_play_all">▶ Tümünü Oynat</string>
-    <string name="widget_stop">⏹ Durdur (%1$s/%2$s)</string>
+    <string name="widget_play_all">Tümünü Oynat</string>
+    <string name="widget_stop">Durdur (%1$s/%2$s)</string>
     <string name="widget_previous">Önceki</string>
     <string name="widget_next">Sonraki</string>
     <string name="prayer_hijri_date">%1$s %2$s %3$s H</string>
@@ -21,9 +22,9 @@
     <string name="morning_title">Sabah Zikirleri ☀️</string>
     <string name="after_prayer_title">Namaz Sonrası Zikirler 🕌</string>
     <string name="evening_title">Akşam Zikirleri 🌙</string>
-    <string name="widget_pill_morning">☀️ Sabah</string>
-    <string name="widget_pill_after_prayer">🕌 Namaz Sonrası</string>
-    <string name="widget_pill_evening">🌙 Akşam</string>
+    <string name="widget_pill_morning">Sabah</string>
+    <string name="widget_pill_after_prayer">Namaz Sonrası</string>
+    <string name="widget_pill_evening">Akşam</string>
     <string name="autoplay_channel_name">Zikir oynatma</string>
     <string name="autoplay_channel_description">Sabah ve akşam zikirlerinin araçtan kesintisiz oynatılması</string>
     <string name="autoplay_repeat">" • Tekrar %1$s/%2$s"</string>

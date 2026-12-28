@@ -1046,7 +1046,7 @@ abstract class AppLocalizations {
   /// No description provided for @darkGold.
   ///
   /// In en, this message translates to:
-  /// **'Dark Gold'**
+  /// **'Black and gold (night)'**
   String get darkGold;
 
   /// No description provided for @haramEmerald.
@@ -1064,7 +1064,7 @@ abstract class AppLocalizations {
   /// No description provided for @warmParchment.
   ///
   /// In en, this message translates to:
-  /// **'Warm Parchment'**
+  /// **'Black and gold (day)'**
   String get warmParchment;
 
   /// No description provided for @ummAlQuraMakkah.
