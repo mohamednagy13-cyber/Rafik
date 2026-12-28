@@ -60,6 +60,8 @@ class DuaAudioService {
     final localPath = kIsWeb ? null : await _cacheStore.getLocalAudioPath(key);
 
     if (localPath == null && !kIsWeb) {
+      // The player itself waits 30 seconds before it gives up on a dead line.
+      if (!await _cacheStore.canReach(url)) return false;
       unawaited(_cacheStore.cacheUrl(key, url));
     }
 
@@ -109,6 +111,8 @@ class DuaAudioService {
     final localPath = kIsWeb ? null : await _cacheStore.getLocalAudioPath(key);
 
     if (localPath == null && !kIsWeb) {
+      // The player itself waits 30 seconds before it gives up on a dead line.
+      if (!await _cacheStore.canReach(url)) return false;
       unawaited(_cacheStore.cacheUrl(key, url));
     }
 
