@@ -112,8 +112,8 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: tokens.gold,
-              foregroundColor: tokens.onGold,
+              backgroundColor: tokens.primary,
+              foregroundColor: tokens.onPrimary,
             ),
             onPressed: () {
               if (nameCtrl.text.trim().isEmpty) return;
@@ -210,8 +210,8 @@ class _WasiyyaTabState extends State<WasiyyaTab> {
                     Expanded(
                       child: FilledButton.icon(
                         style: FilledButton.styleFrom(
-                          backgroundColor: tokens.gold,
-                          foregroundColor: tokens.onGold,
+                          backgroundColor: tokens.primary,
+                          foregroundColor: tokens.onPrimary,
                           minimumSize: const Size.fromHeight(44),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(13),
@@ -404,7 +404,7 @@ class _FilterChipBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Material(
-        color: selected ? tokens.gold : tokens.surfaceElevated,
+        color: selected ? tokens.primary : tokens.surfaceElevated,
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           borderRadius: BorderRadius.circular(10),
@@ -419,7 +419,7 @@ class _FilterChipBtn extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
-                color: selected ? tokens.onGold : tokens.textSecondary,
+                color: selected ? tokens.onPrimary : tokens.textSecondary,
               ),
             ),
           ),

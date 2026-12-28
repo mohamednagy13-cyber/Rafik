@@ -187,7 +187,7 @@ class _QuranReaderState extends State<QuranReader> {
         scrolledUnderElevation: 0,
         title: Text(
           info.name(lang),
-          style: const TextStyle(fontWeight: FontWeight.w800),
+          style: AppThemes.heading(tokens.onHeader, 20),
         ),
         actions: [
           ListenableBuilder(

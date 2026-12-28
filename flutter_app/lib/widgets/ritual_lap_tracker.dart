@@ -197,7 +197,7 @@ class _ModeChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? tokens.gold : tokens.surfaceElevated,
+      color: selected ? tokens.primary : tokens.surfaceElevated,
       borderRadius: BorderRadius.circular(8),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
@@ -209,7 +209,7 @@ class _ModeChip extends StatelessWidget {
             style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w800,
-              color: selected ? tokens.onGold : tokens.textSecondary,
+              color: selected ? tokens.onPrimary : tokens.textSecondary,
             ),
           ),
         ),

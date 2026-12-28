@@ -53,10 +53,10 @@ class CategoryStrip extends StatelessWidget {
                       : const Duration(milliseconds: 140),
                   padding: const EdgeInsets.symmetric(horizontal: 5),
                   decoration: BoxDecoration(
-                    color: selected ? tokens.gold : tokens.surface,
+                    color: selected ? tokens.primary : tokens.surface,
                     borderRadius: BorderRadius.circular(9),
                     border: Border.all(
-                      color: selected ? tokens.gold : tokens.border,
+                      color: selected ? tokens.primary : tokens.border,
                       width: selected ? 1.2 : 0.9,
                     ),
                   ),
@@ -65,7 +65,7 @@ class CategoryStrip extends StatelessWidget {
                       Icon(
                         selected ? sec.activeIcon : sec.icon,
                         size: 13,
-                        color: selected ? tokens.onGold : tokens.goldStrong,
+                        color: selected ? tokens.onPrimary : tokens.goldStrong,
                       ),
                       const SizedBox(width: 3),
                       Expanded(
@@ -78,7 +78,7 @@ class CategoryStrip extends StatelessWidget {
                             fontWeight:
                                 selected ? FontWeight.w800 : FontWeight.w600,
                             color:
-                                selected ? tokens.onGold : tokens.textPrimary,
+                                selected ? tokens.onPrimary : tokens.textPrimary,
                           ),
                         ),
                       ),

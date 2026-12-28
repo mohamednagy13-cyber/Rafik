@@ -59,10 +59,7 @@ class DuaIndexSheet extends StatelessWidget {
                       context.l10n.index(sectionTitle, list.length),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: tokens.goldStrong,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      style: AppThemes.heading(tokens.textPrimary, 20),
                     ),
                   ),
                   IconButton(
@@ -103,7 +100,7 @@ class DuaIndexSheet extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: selected ? tokens.gold : tokens.border,
+                            color: selected ? tokens.primary : tokens.border,
                             width: selected ? 1.5 : 1.0,
                           ),
                         ),
@@ -114,7 +111,7 @@ class DuaIndexSheet extends StatelessWidget {
                               height: 30,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: selected ? tokens.gold : tokens.surface,
+                                color: selected ? tokens.primary : tokens.surface,
                                 borderRadius: BorderRadius.circular(9),
                               ),
                               child: Text(
@@ -123,7 +120,7 @@ class DuaIndexSheet extends StatelessWidget {
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
                                   color: selected
-                                      ? tokens.onGold
+                                      ? tokens.onPrimary
                                       : tokens.goldStrong,
                                 ),
                               ),

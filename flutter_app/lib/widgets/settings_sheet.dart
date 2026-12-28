@@ -57,11 +57,7 @@ class SettingsSheet extends StatelessWidget {
                       Expanded(
                         child: Text(
                           t.settingsTitle,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: tokens.goldStrong,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          style: AppThemes.heading(tokens.textPrimary, 20),
                         ),
                       ),
                       IconButton(
@@ -259,7 +255,7 @@ class SettingsSheet extends StatelessWidget {
                                   Expanded(
                                     child: Text(
                                       id.label(context.l10n),
-                                      maxLines: 1,
+                                      maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontSize: 12.5,
@@ -837,7 +833,7 @@ class _LangOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? tokens.gold : tokens.surfaceElevated,
+      color: selected ? tokens.primary : tokens.surfaceElevated,
       borderRadius: BorderRadius.circular(13),
       child: InkWell(
         borderRadius: BorderRadius.circular(13),
@@ -848,7 +844,7 @@ class _LangOption extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(13),
             border: Border.all(
-              color: selected ? tokens.gold : tokens.border,
+              color: selected ? tokens.primary : tokens.border,
             ),
           ),
           child: Text(
@@ -858,7 +854,7 @@ class _LangOption extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 14,
-              color: selected ? tokens.onGold : tokens.textPrimary,
+              color: selected ? tokens.onPrimary : tokens.textPrimary,
             ),
           ),
         ),

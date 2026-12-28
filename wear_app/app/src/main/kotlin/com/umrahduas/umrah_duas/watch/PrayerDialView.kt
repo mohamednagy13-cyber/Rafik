@@ -43,21 +43,21 @@ class PrayerDialView(context: Context) : RoundView(context) {
 
         val now = PrayerMoment.ringAngle(m.nowMinutes)
         val sweep = Math.floorMod(m.nextMinutes - m.nowMinutes, 1440) / 4f
-        ringPaint.color = Palette.TEAL
+        ringPaint.color = Palette.GOLD
         canvas.drawArc(box, now, sweep, false, ringPaint)
 
         for (i in m.day.minutes.indices) {
-            point(canvas, PrayerMoment.ringAngle(m.day.minutes[i]), 3f, Palette.SANDSTONE)
+            point(canvas, PrayerMoment.ringAngle(m.day.minutes[i]), 3f, Palette.PALE_GOLD)
         }
         point(canvas, PrayerMoment.ringAngle(m.nextMinutes), 7f, Palette.BLACK)
-        point(canvas, PrayerMoment.ringAngle(m.nextMinutes), 5f, Palette.SANDSTONE_LIGHT)
+        point(canvas, PrayerMoment.ringAngle(m.nextMinutes), 5f, Palette.CREAM)
         point(canvas, now, 7f, Palette.BLACK)
         point(canvas, now, 4.5f, Palette.TEXT)
 
         val h = height.toFloat()
         line(canvas, city, h * 0.17f, 13f, Palette.TEXT_QUIET)
         line(canvas, name, h * 0.32f, 28f, Palette.TEXT, weight = 600)
-        line(canvas, time, h * 0.46f, 20f, Palette.SANDSTONE_LIGHT, weight = 500)
+        line(canvas, time, h * 0.46f, 20f, Palette.CREAM, weight = 500)
         line(canvas, left, h * 0.575f, 14f, Palette.TEXT_QUIET)
     }
 

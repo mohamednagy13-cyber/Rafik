@@ -60,10 +60,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
               fit: BoxFit.scaleDown,
               child: Text(
                 l10n.hijriCalendar,
-                style: const TextStyle(
-                  fontSize: 18.5,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: AppThemes.heading(tokens.onHeader, 20),
               ),
             ),
             actions: [

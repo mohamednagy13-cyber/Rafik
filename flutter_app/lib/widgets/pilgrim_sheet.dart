@@ -57,11 +57,7 @@ class PilgrimSheet extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                      color: tokens.textPrimary,
-                    ),
+                    style: AppThemes.heading(tokens.textPrimary, 20),
                   ),
                 ),
                 IconButton(

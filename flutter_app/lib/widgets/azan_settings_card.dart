@@ -165,16 +165,16 @@ class AzanSettingsCard extends StatelessWidget {
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
                       color: controller.prePrayerMinutes == mins
-                          ? tokens.onGold
+                          ? tokens.onPrimary
                           : tokens.textPrimary,
                     ),
                   ),
                   selected: controller.prePrayerMinutes == mins,
-                  selectedColor: tokens.gold,
+                  selectedColor: tokens.primary,
                   backgroundColor: tokens.surface,
                   side: BorderSide(
                     color: controller.prePrayerMinutes == mins
-                        ? tokens.gold
+                        ? tokens.primary
                         : tokens.border,
                   ),
                   showCheckmark: false,

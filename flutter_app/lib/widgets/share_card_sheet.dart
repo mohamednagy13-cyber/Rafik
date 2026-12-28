@@ -109,10 +109,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                   Expanded(
                     child: Text(
                       context.l10n.shareDuaCard,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: tokens.goldStrong,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      style: AppThemes.heading(tokens.textPrimary, 20),
                     ),
                   ),
                   IconButton(
@@ -261,8 +258,8 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                   Expanded(
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(
-                        backgroundColor: tokens.gold,
-                        foregroundColor: tokens.onGold,
+                        backgroundColor: tokens.primary,
+                        foregroundColor: tokens.onPrimary,
                         minimumSize: const Size.fromHeight(48),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -275,7 +272,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                               height: 18,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: tokens.onGold,
+                                color: tokens.onPrimary,
                               ),
                             )
                           : const Icon(RafikIcons.image),

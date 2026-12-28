@@ -54,8 +54,8 @@ class CounterView(context: Context) : RoundView(context) {
             }
             ringPaint.color = when {
                 ambient -> Palette.TEXT_QUIET
-                done && laps.isComplete -> Palette.SANDSTONE
-                done -> Palette.TEAL
+                done && laps.isComplete -> Palette.PALE_GOLD
+                done -> Palette.GOLD
                 else -> Palette.RING
             }
             val step = 360f / Laps.TOTAL

@@ -379,6 +379,9 @@ class AppThemes {
       scaffoldBackgroundColor: tokens.canvas,
       textTheme: baseTextTheme,
       extensions: [tokens],
+      appBarTheme: AppBarTheme(
+        titleTextStyle: heading(tokens.onHeader, 21),
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: tokens.surface,
         surfaceTintColor: Colors.transparent,

@@ -81,8 +81,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
             scrolledUnderElevation: 0,
             title: Text(
               '${context.l10n.ramadan} ${month.hijriYear}',
-              style:
-                  const TextStyle(fontSize: 18.5, fontWeight: FontWeight.w800),
+              style: AppThemes.heading(tokens.onHeader, 20),
             ),
           ),
           body: Column(

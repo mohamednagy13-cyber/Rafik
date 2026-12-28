@@ -42,7 +42,7 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
         scrolledUnderElevation: 0,
         title: Text(
           context.l10n.trackerTitle,
-          style: const TextStyle(fontSize: 18.5, fontWeight: FontWeight.w800),
+          style: AppThemes.heading(tokens.onHeader, 20),
         ),
       ),
       body: LiveClock(

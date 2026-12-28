@@ -1356,15 +1356,15 @@ class _CityMethodSheetState extends State<_CityMethodSheet> {
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: selected
-                                  ? tokens.onGold
+                                  ? tokens.onPrimary
                                   : tokens.textPrimary,
                             ),
                           ),
                           selected: selected,
-                          selectedColor: tokens.gold,
+                          selectedColor: tokens.primary,
                           backgroundColor: tokens.surfaceElevated,
                           side: BorderSide(
-                            color: selected ? tokens.gold : tokens.border,
+                            color: selected ? tokens.primary : tokens.border,
                           ),
                           onSelected: (_) => c.setPrayerMethod(m),
                         );
@@ -1393,15 +1393,15 @@ class _CityMethodSheetState extends State<_CityMethodSheet> {
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
                                   color: selected
-                                      ? tokens.onGold
+                                      ? tokens.onPrimary
                                       : tokens.textPrimary,
                                 ),
                               ),
                               selected: selected,
-                              selectedColor: tokens.gold,
+                              selectedColor: tokens.primary,
                               backgroundColor: tokens.surfaceElevated,
                               side: BorderSide(
-                                color: selected ? tokens.gold : tokens.border,
+                                color: selected ? tokens.primary : tokens.border,
                               ),
                               onSelected: (_) => c.setAsrMadhab(madhab),
                             ),
@@ -1451,7 +1451,7 @@ class _CityMethodSheetState extends State<_CityMethodSheet> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: selected ? tokens.gold : tokens.border,
+                          color: selected ? tokens.primary : tokens.border,
                         ),
                       ),
                       child: InkWell(

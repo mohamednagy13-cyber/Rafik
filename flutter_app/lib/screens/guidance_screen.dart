@@ -382,7 +382,7 @@ class _GuidancePage extends StatelessWidget {
         scrolledUnderElevation: 0,
         title: Text(
           title,
-          style: const TextStyle(fontSize: 18.5, fontWeight: FontWeight.w800),
+          style: AppThemes.heading(tokens.onHeader, 20),
         ),
       ),
       body: Container(
