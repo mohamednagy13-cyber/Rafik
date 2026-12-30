@@ -397,6 +397,8 @@
   "namesListNote": "Cette liste est celle du Jami’ d’at-Tirmidhi (3507). Selon les spécialistes du hadith, un rapporteur l’a réunie ; d’autres listes diffèrent donc.",
   "nameInAyah": "Dans le Coran",
   "nameSenseInAyah": "Son sens dans le Coran",
+  "nameInHadith": "Dans un hadith",
+  "nameOnlyInList": "Nous n’avons pas trouvé de verset pour ce nom ; il vient de la liste.",
   "openAyah": "Ouvrir le verset",
   "learnTitle": "Lire et apprendre",
   "searchApp": "Rechercher dans toute l’application",

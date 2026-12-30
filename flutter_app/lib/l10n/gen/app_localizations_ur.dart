@@ -1385,6 +1385,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get nameSenseInAyah => 'قرآن میں اس کا مفہوم';
 
   @override
+  String get nameInHadith => 'حدیث میں';
+
+  @override
+  String get nameOnlyInList => 'اس نام کی کوئی آیت نہیں ملی؛ یہ فہرست سے ہے۔';
+
+  @override
   String get openAyah => 'آیت کھولیں';
 
   @override

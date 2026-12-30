@@ -32,6 +32,14 @@ The text is in `flutter_app/assets/data/guidance.json`. Nothing in it shows in a
 3. Preview: `python content_review/import_guidance_review.py returned.xlsx`. Apply: add `--write`, then run `flutter test`.
 4. Make the listed corrections by hand. A changed text needs approval again, and the next export holds only what is still open.
 
+## The 99 Names
+
+The text is in `flutter_app/assets/data/names.json`. The section stays hidden in a release build, in each language, until all 99 lines are approved in Arabic and in that language.
+
+1. Build it: `python content_review/names_review.py export names.xlsx`. It carries its own instructions and three questions about the list itself, in Arabic.
+2. A scholar fills in the first review sheet; a native reader fills in each translation's sheet.
+3. Preview: `python content_review/names_review.py import returned.xlsx`. Apply: add `--write`, then run `flutter test`.
+
 ## Turkish, French, Bengali, Hindi and Malay
 
 These texts were translated by machine and nobody has checked them yet. The meanings of the Quran are not among them: those come from published translations.

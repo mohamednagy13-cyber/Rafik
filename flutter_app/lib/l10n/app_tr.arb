@@ -397,6 +397,8 @@
   "namesListNote": "Bu liste Tirmizî’nin Câmi’indeki listedir (3507). Hadis âlimlerine göre onu bir râvi derlemiştir; bu yüzden başka listeler farklıdır.",
   "nameInAyah": "Kur’an’da",
   "nameSenseInAyah": "Kur’an’daki anlamı",
+  "nameInHadith": "Hadiste",
+  "nameOnlyInList": "Bu isim için bir ayet bulamadık; kaynağı listedir.",
   "openAyah": "Ayeti aç",
   "learnTitle": "Oku ve öğren",
   "searchApp": "Tüm uygulamada ara",

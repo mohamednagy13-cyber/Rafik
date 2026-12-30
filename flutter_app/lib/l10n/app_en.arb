@@ -895,6 +895,8 @@
   "namesListNote": "This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.",
   "nameInAyah": "In the Quran",
   "nameSenseInAyah": "Its meaning in the Quran",
+  "nameInHadith": "In a hadith",
+  "nameOnlyInList": "We found no ayah for this name; it comes from the list.",
   "openAyah": "Open the ayah",
   "learnTitle": "Read and learn",
   "searchApp": "Search the whole app",

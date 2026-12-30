@@ -1390,6 +1390,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get nameSenseInAyah => 'কুরআনে এর অর্থ';
 
   @override
+  String get nameInHadith => 'হাদিসে';
+
+  @override
+  String get nameOnlyInList =>
+      'এই নামের জন্য কোনো আয়াত পাইনি; এটি তালিকা থেকে নেওয়া।';
+
+  @override
   String get openAyah => 'আয়াতটি খুলুন';
 
   @override

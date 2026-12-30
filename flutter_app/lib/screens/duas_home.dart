@@ -11,6 +11,7 @@ import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ornament.dart';
 import '../widgets/prayer_photo.dart';
+import 'names_screen.dart';
 
 /// Where the Duas tab opens: what fits this hour, four moments of the day with
 /// a drawing each, then the other sections as a list. While something is
@@ -253,6 +254,7 @@ class _DuasHomeState extends State<DuasHome> {
             ),
           ],
         ],
+        ..._learn(context, tokens),
         _heading(tokens, l10n.duaGroupWorship),
         _plain(tokens, [
           for (final s in [
@@ -281,6 +283,30 @@ class _DuasHomeState extends State<DuasHome> {
         ]),
       ],
     );
+  }
+
+  /// What is read to learn, not recited.
+  List<Widget> _learn(BuildContext context, AppThemeTokens tokens) {
+    final l10n = context.l10n;
+    void show(Widget screen) {
+      FocusManager.instance.primaryFocus?.unfocus();
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => screen),
+      );
+    }
+
+    final rows = [
+      if (_c.divineNames.visible(context.appLang).isNotEmpty)
+        _row(
+          tokens,
+          icon: RafikIcons.autoAwesome,
+          title: l10n.namesTitle,
+          subtitle: l10n.namesHint,
+          onTap: () => show(NamesScreen(controller: _c)),
+        ),
+    ];
+    if (rows.isEmpty) return const [];
+    return [_heading(tokens, l10n.learnTitle), _plain(tokens, rows)];
   }
 
   /// The one large card: the mosque at this hour, and what to

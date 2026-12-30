@@ -1402,6 +1402,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nameSenseInAyah => 'Kur’an’daki anlamı';
 
   @override
+  String get nameInHadith => 'Hadiste';
+
+  @override
+  String get nameOnlyInList =>
+      'Bu isim için bir ayet bulamadık; kaynağı listedir.';
+
+  @override
   String get openAyah => 'Ayeti aç';
 
   @override

@@ -397,6 +397,8 @@
   "namesListNote": "Daftar ini berasal dari Jami’ at-Tirmidzi (3507). Menurut para ahli hadis, daftar ini dihimpun oleh seorang perawi, sehingga daftar lain berbeda.",
   "nameInAyah": "Dalam Al-Qur’an",
   "nameSenseInAyah": "Maknanya dalam Al-Qur’an",
+  "nameInHadith": "Dalam hadis",
+  "nameOnlyInList": "Kami tidak menemukan ayat untuk nama ini; sumbernya daftar tersebut.",
   "openAyah": "Buka ayat",
   "learnTitle": "Baca dan pelajari",
   "searchApp": "Cari di seluruh aplikasi",

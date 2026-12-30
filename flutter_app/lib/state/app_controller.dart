@@ -12,6 +12,7 @@ import '../l10n/translations.dart';
 import '../models/mosque_times.dart';
 import '../models/azan_settings.dart';
 import '../models/dua_about.dart';
+import '../models/divine_names.dart';
 import '../models/dua_card.dart';
 import '../models/guidance.dart';
 import '../models/hajj_step.dart';
@@ -91,6 +92,7 @@ class AppController extends ChangeNotifier {
   Set<String> _completedHajjSteps = {};
   HajjType? _hajjType;
   Guidance _guidance = const Guidance.empty();
+  DivineNames _divineNames = const DivineNames.empty();
   List<WasiyyaItem> _wasiyyaItems = [];
 
   // Offline Prayer Times & Qibla (default: Makkah al-Mukarramah)
@@ -205,6 +207,7 @@ class AppController extends ChangeNotifier {
   Set<String> get completedUmrahSteps => Set.unmodifiable(_completedUmrahSteps);
   Set<String> get completedHajjSteps => Set.unmodifiable(_completedHajjSteps);
   Guidance get guidance => _guidance;
+  DivineNames get divineNames => _divineNames;
 
   /// The chosen kind of Hajj with its steps. Null until one is chosen, and
   /// while that guidance is not approved for the language in use.
@@ -487,6 +490,7 @@ class AppController extends ChangeNotifier {
   Future<void> _loadData() async {
     final labels = CardLabels.load();
     final guidance = rootBundle.loadString('assets/data/guidance.json');
+    final names = rootBundle.loadString('assets/data/names.json');
     final parts = await Future.wait([
       for (final name in ['duas', 'daily_duas', 'dua_notes'])
         rootBundle.loadString('assets/data/$name.json'),
@@ -519,6 +523,7 @@ class AppController extends ChangeNotifier {
     _guidance = Guidance.fromJson(
       jsonDecode(await guidance) as Map<String, dynamic>,
     );
+    _divineNames = DivineNames.parse(await names);
   }
 
   Future<void> _loadPreferences() async {

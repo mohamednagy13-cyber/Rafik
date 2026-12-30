@@ -397,6 +397,8 @@
   "namesListNote": "Senarai ini daripada Jami’ at-Tirmizi (3507). Menurut ulama hadis, ia dihimpunkan oleh seorang perawi, maka senarai lain berbeza.",
   "nameInAyah": "Dalam al-Quran",
   "nameSenseInAyah": "Maknanya dalam al-Quran",
+  "nameInHadith": "Dalam hadis",
+  "nameOnlyInList": "Kami tidak menemui ayat untuk nama ini; sumbernya senarai tersebut.",
   "openAyah": "Buka ayat",
   "learnTitle": "Baca dan pelajari",
   "searchApp": "Cari di seluruh aplikasi",

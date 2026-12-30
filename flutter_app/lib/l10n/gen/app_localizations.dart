@@ -2495,6 +2495,18 @@ abstract class AppLocalizations {
   /// **'Its meaning in the Quran'**
   String get nameSenseInAyah;
 
+  /// No description provided for @nameInHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'In a hadith'**
+  String get nameInHadith;
+
+  /// No description provided for @nameOnlyInList.
+  ///
+  /// In en, this message translates to:
+  /// **'We found no ayah for this name; it comes from the list.'**
+  String get nameOnlyInList;
+
   /// No description provided for @openAyah.
   ///
   /// In en, this message translates to:

@@ -1411,6 +1411,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nameSenseInAyah => 'Son sens dans le Coran';
 
   @override
+  String get nameInHadith => 'Dans un hadith';
+
+  @override
+  String get nameOnlyInList =>
+      'Nous n’avons pas trouvé de verset pour ce nom ; il vient de la liste.';
+
+  @override
   String get openAyah => 'Ouvrir le verset';
 
   @override
