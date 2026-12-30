@@ -32,7 +32,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
     setState(() => _isExporting = true);
     try {
       final ts = DateTime.now().millisecondsSinceEpoch;
-      final filename = 'rafik_dua_$ts.png';
+      final filename = 'rafiqy_dua_$ts.png';
       final result = await shareBoundaryImage(_boundaryKey, filename);
 
       if (!mounted) return;

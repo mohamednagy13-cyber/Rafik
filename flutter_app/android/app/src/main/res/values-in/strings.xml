@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rafik</string>
+    <string name="app_name">Rafiqy</string>
     <string name="prayer_widget_label">Jadwal Salat &amp; Tanggal Hijriah</string>
     <string name="next_prayer_widget_label">Salat berikutnya</string>
     <string name="adhkar_widget_label">Zikir Pagi &amp; Petang</string>
@@ -36,7 +36,7 @@
     <string name="reminder_evening_body">Jaga zikir petang dan ketenangan hati — buka zikir petang sekarang.</string>
     <string name="reminder_friday_title">Jumat berkah — Surah Al-Kahfi dan selawat kepada Nabi ﷺ</string>
     <string name="reminder_friday_body">Perbanyak selawat kepada Nabi ﷺ dan berdoa pada waktu mustajab.</string>
-    <string name="reminder_test_title">Pengingat Rafik ✓</string>
+    <string name="reminder_test_title">Pengingat Rafiqy ✓</string>
     <string name="reminder_test_body">Notifikasi berfungsi tanpa internet — semoga Allah menerima ibadah Anda.</string>
     <string name="azan_channel_name">Azan &amp; waktu salat</string>
     <string name="azan_channel_description">Pemutaran azan lengkap secara offline saat waktu salat</string>

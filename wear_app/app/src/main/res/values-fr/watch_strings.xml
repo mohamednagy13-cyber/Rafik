@@ -16,6 +16,6 @@
     <string name="start_again">Nouveau compte</string>
     <string name="in_hours_minutes">dans %1$s h %2$s min</string>
     <string name="in_minutes">dans %1$s min</string>
-    <string name="open_phone_app">Ouvrez Rafik sur votre téléphone pour utiliser ici sa ville et sa langue.</string>
+    <string name="open_phone_app">Ouvrez Rafiqy sur votre téléphone pour utiliser ici sa ville et sa langue.</string>
     <string name="laps_channel">Compteur de tours</string>
 </resources>

@@ -17,6 +17,6 @@
     <string name="start_again">New count</string>
     <string name="in_hours_minutes">in %1$s h %2$s min</string>
     <string name="in_minutes">in %1$s min</string>
-    <string name="open_phone_app">Open Rafik on your phone to use its city and language here.</string>
+    <string name="open_phone_app">Open Rafiqy on your phone to use its city and language here.</string>
     <string name="laps_channel">Lap counter</string>
 </resources>

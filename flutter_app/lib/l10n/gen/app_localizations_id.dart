@@ -449,7 +449,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      'Pengingat 100% offline. Untuk memasang widget: tekan lama layar utama → Widget → Rafik.';
+      'Pengingat 100% offline. Untuk memasang widget: tekan lama layar utama → Widget → Rafiqy.';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -638,7 +638,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get isha => 'Isya';
 
   @override
-  String get zikrUmrahDuas => 'Rafik · Harian, Umrah & Haji';
+  String get zikrUmrahDuas => 'Rafiqy · Harian, Umrah & Haji';
 
   @override
   String searchAllDuas(int count) {
@@ -783,7 +783,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'Rafik · Harian, Umrah & Haji (Offline)';
+  String get shareBrand => 'Rafiqy · Harian, Umrah & Haji (Offline)';
 
   @override
   String get translationOff => 'Mati';
@@ -1231,7 +1231,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return 'Seluruh Al-Quran oleh $reciter memerlukan sekitar $size. Sebaiknya pakai Wi-Fi. Biarkan Rafik terbuka selama menyimpan; jika terhenti, nanti dilanjutkan dari situ.';
+    return 'Seluruh Al-Quran oleh $reciter memerlukan sekitar $size. Sebaiknya pakai Wi-Fi. Biarkan Rafiqy terbuka selama menyimpan; jika terhenti, nanti dilanjutkan dari situ.';
   }
 
   @override
@@ -1373,7 +1373,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get worshipAuto =>
-      'Rafik menandai yang kamu lakukan di aplikasi. Tandai sendiri sisanya.';
+      'Rafiqy menandai yang kamu lakukan di aplikasi. Tandai sendiri sisanya.';
 
   @override
   String get deedPrayers => 'Salat lima waktu';
@@ -2053,7 +2053,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'Di iPhone, pengingat memutar awal azan karena Apple membatasi suara pengingat hingga 30 detik. Ketuk pengingat untuk mendengar azan lengkap. Buka Rafik setiap beberapa hari agar pengingat terus berjalan.';
+      'Di iPhone, pengingat memutar awal azan karena Apple membatasi suara pengingat hingga 30 detik. Ketuk pengingat untuk mendengar azan lengkap. Buka Rafiqy setiap beberapa hari agar pengingat terus berjalan.';
 
   @override
   String get trackerTitle => 'Salat saya';
@@ -2293,7 +2293,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'Bagikan Aplikasi Rafik';
+  String get shareAppBtn => 'Bagikan Aplikasi Rafiqy';
 
   @override
   String get shareAppSubtitle =>
@@ -2301,7 +2301,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return 'Coba Rafik: Harian, Umrah & Haji (100% gratis & offline) — Al-Qur\'an, Khatam, Azan, $count Doa & Panduan Umrah/Haji:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+    return 'Coba Rafiqy: Harian, Umrah & Haji (100% gratis & offline) — Al-Qur\'an, Khatam, Azan, $count Doa & Panduan Umrah/Haji:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2624,11 +2624,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'File ini bukan cadangan Rafik atau rusak. Tidak ada yang diubah.';
+      'File ini bukan cadangan Rafiqy atau rusak. Tidak ada yang diubah.';
 
   @override
   String get backupTooNew =>
-      'Cadangan ini dari versi Rafik yang lebih baru. Perbarui aplikasi, lalu pulihkan.';
+      'Cadangan ini dari versi Rafiqy yang lebih baru. Perbarui aplikasi, lalu pulihkan.';
 
   @override
   String get backupRestoreFailed =>

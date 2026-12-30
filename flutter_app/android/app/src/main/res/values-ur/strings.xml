@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">رفیق</string>
+    <string name="app_name">رفیقی</string>
     <string name="prayer_widget_label">نماز کے اوقات اور ہجری تاریخ</string>
     <string name="next_prayer_widget_label">اگلی نماز</string>
     <string name="adhkar_widget_label">صبح و شام کے اذکار</string>
@@ -36,7 +36,7 @@
     <string name="reminder_evening_body">شام کا وظیفہ اور دل کا سکون برقرار رکھیں — شام کے اذکار ابھی کھولیں۔</string>
     <string name="reminder_friday_title">جمعہ مبارک — سورۃ الکہف اور نبی ﷺ پر درود</string>
     <string name="reminder_friday_body">نبی ﷺ پر کثرت سے درود بھیجیں اور قبولیت کی گھڑی میں دعا کریں۔</string>
-    <string name="reminder_test_title">رفیق کی یاد دہانی ✓</string>
+    <string name="reminder_test_title">رفیقی کی یاد دہانی ✓</string>
     <string name="reminder_test_body">اطلاعات آف لائن کام کر رہی ہیں — اللہ آپ کی عبادت قبول فرمائے۔</string>
     <string name="azan_channel_name">اذان اور نماز کے اوقات</string>
     <string name="azan_channel_description">نماز کے وقت مکمل آف لائن اذان</string>

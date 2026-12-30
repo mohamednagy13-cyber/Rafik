@@ -135,7 +135,7 @@ class AppBackup {
   }
 
   String get filename =>
-      'rafik-backup-${createdAt.toIso8601String().substring(0, 10)}.json';
+      'rafiqy-backup-${createdAt.toIso8601String().substring(0, 10)}.json';
 
   String encode() => const JsonEncoder.withIndent('  ').convert({
         'app': _app,

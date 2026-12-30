@@ -448,7 +448,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      'تذكيرات محلية 100% بدون إنترنت • ولإضافة الويدجت: اضغط مطوّلاً على الشاشة الرئيسية ← الأدوات (Widgets) ← رفيق.';
+      'تذكيرات محلية 100% بدون إنترنت • ولإضافة الويدجت: اضغط مطوّلاً على الشاشة الرئيسية ← الأدوات (Widgets) ← رفيقي.';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -634,7 +634,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get isha => 'العشاء';
 
   @override
-  String get zikrUmrahDuas => 'رفيق · يومي وعمرة وحج';
+  String get zikrUmrahDuas => 'رفيقي · يومي وعمرة وحج';
 
   @override
   String searchAllDuas(int count) {
@@ -780,7 +780,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'رفيق · يومي وعمرة وحج (بدون إنترنت)';
+  String get shareBrand => 'رفيقي · يومي وعمرة وحج (بدون إنترنت)';
 
   @override
   String get translationOff => 'بدون ترجمة';
@@ -1226,7 +1226,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return 'القرآن كاملًا بصوت $reciter يحتاج نحو $size. يُفضّل الاتصال عبر Wi-Fi. أبقِ رفيق مفتوحًا أثناء الحفظ، وإن توقف فسيكمل من حيث انتهى في المرة القادمة.';
+    return 'القرآن كاملًا بصوت $reciter يحتاج نحو $size. يُفضّل الاتصال عبر Wi-Fi. أبقِ رفيقي مفتوحًا أثناء الحفظ، وإن توقف فسيكمل من حيث انتهى في المرة القادمة.';
   }
 
   @override
@@ -1378,7 +1378,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get worshipDeeds => 'أعمال اليوم';
 
   @override
-  String get worshipAuto => 'يعلّم رفيق ما تعمله في التطبيق، وعلّم أنت الباقي.';
+  String get worshipAuto =>
+      'يعلّم رفيقي ما تعمله في التطبيق، وعلّم أنت الباقي.';
 
   @override
   String get deedPrayers => 'الصلوات الخمس';
@@ -2107,7 +2108,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'على الآيفون يُسمَع أول الأذان مع التنبيه، لأن آبل تحدد صوت التنبيهات بـ30 ثانية. اضغط على التنبيه لسماع الأذان كاملًا، وافتح رفيق كل بضعة أيام لتستمر التنبيهات.';
+      'على الآيفون يُسمَع أول الأذان مع التنبيه، لأن آبل تحدد صوت التنبيهات بـ30 ثانية. اضغط على التنبيه لسماع الأذان كاملًا، وافتح رفيقي كل بضعة أيام لتستمر التنبيهات.';
 
   @override
   String get trackerTitle => 'صلواتي';
@@ -2344,7 +2345,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'شارك تطبيق رفيق مع الآخرين';
+  String get shareAppBtn => 'شارك تطبيق رفيقي مع الآخرين';
 
   @override
   String get shareAppSubtitle =>
@@ -2352,7 +2353,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return 'جرّب تطبيق «رفيق: يومي وعمرة وحج» (مجاني وبدون إنترنت أو إعلانات) — المصحف والختمة، الأذان، $count من الأدعية والأذكار، ودليل العمرة والحج:\nأندرويد: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nالويب: https://umrah-duas-companion.web.app';
+    return 'جرّب تطبيق «رفيقي: يومي وعمرة وحج» (مجاني وبدون إنترنت أو إعلانات) — المصحف والختمة، الأذان، $count من الأدعية والأذكار، ودليل العمرة والحج:\nأندرويد: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nالويب: https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2673,11 +2674,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'هذا الملف ليس نسخة احتياطية من رفيق أو أنه تالف. لم يتغير شيء.';
+      'هذا الملف ليس نسخة احتياطية من رفيقي أو أنه تالف. لم يتغير شيء.';
 
   @override
   String get backupTooNew =>
-      'هذه النسخة من إصدار أحدث من رفيق. حدّث التطبيق ثم استعدها.';
+      'هذه النسخة من إصدار أحدث من رفيقي. حدّث التطبيق ثم استعدها.';
 
   @override
   String get backupRestoreFailed => 'تعذّرت استعادة النسخة. بياناتك كما كانت.';

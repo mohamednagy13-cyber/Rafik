@@ -141,7 +141,7 @@ class AndroidWidgetReminderService {
   }
 
   /// Opens the share chooser with a PNG. Android also saves it to
-  /// Pictures/Rafik; on iPhone, saving is one of the choices.
+  /// Pictures/Rafiqy; on iPhone, saving is one of the choices.
   /// Returns false where that is not possible (web, before Android 10).
   static Future<bool> shareImage(Uint8List png, String filename) async {
     if (!isSupported) return false;

@@ -1,7 +1,7 @@
 // Written by tool/build_icons.py. Change that, not this.
 import 'package:flutter/widgets.dart';
 
-/// Rafik's icons: one line weight, drawn on a 24 grid. The mosques, the
+/// Rafiqy's icons: one line weight, drawn on a 24 grid. The mosques, the
 /// Kaaba, the mushaf and the tasbih are from Hugeicons (MIT).
 abstract final class RafikIcons {
   static const _family = 'RafikIcons';

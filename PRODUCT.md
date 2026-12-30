@@ -13,7 +13,7 @@ android
 
 ## Product Purpose
 
-**Rafik: Daily, Umrah & Hajj (Offline)** (`com.umrahduas.umrah_duas`) is a calm, 100% offline, ad-free, no-login Islamic worship and pilgrimage companion. Success means a user can read Duas and Quran effortlessly, follow every Umrah/Hajj stop along the interactive vertical route guide, count Tawaf/Sa'i/Jamarat laps without distraction, and rely on accurate offline Azan and Qibla tools anywhere — from bright noon sunlight in the Haram courtyard to dim Fajr/Isha night reading at home.
+**Rafiqy: Daily, Umrah & Hajj (Offline)** (`com.umrahduas.umrah_duas`) is a calm, 100% offline, ad-free, no-login Islamic worship and pilgrimage companion. Success means a user can read Duas and Quran effortlessly, follow every Umrah/Hajj stop along the interactive vertical route guide, count Tawaf/Sa'i/Jamarat laps without distraction, and rely on accurate offline Azan and Qibla tools anywhere — from bright noon sunlight in the Haram courtyard to dim Fajr/Isha night reading at home.
 
 ## Positioning
 
@@ -33,7 +33,8 @@ A complete, zero-network, zero-ad companion uniting daily worship (5 bundled fam
 
 ## Brand Commitments
 
-- **Name:** `Rafik: Daily, Umrah & Hajj (Offline)` (short launcher label: `Rafik` / `رفيق` / `رفیق`).
+- **Name:** `Rafiqy: Daily, Umrah & Hajj (Offline)` (short launcher label: `Rafiqy` / `رفيقي` / `رفیقی`).
+- **Internal names stay `rafik`:** saved-setting keys, the backup file marker, notification channel ids, the `rafik://` links, the watch sync path and the app IDs keep the old spelling, so that updates and old backups keep working. Do not rename them.
 - **Voice:** Serene, trustworthy, reverent, never hype-driven, never cluttered. Days in a row and the palm (asked for by Mohamed, 30 December 2026) are the one place that counts worship: nothing is ever lost, nothing scolds, nobody is compared, and the app never says what a deed is worth.
 - **Real assets on hand:** 9 authentic Makkah/Madinah step photographs (`flutter_app/assets/images/steps/`), 5 offline Muadhin Azan MP3s (`assets/audio/azan/`), 114-Surah Tanzil Uthmani Quran text, the same text in the IndoPak script (DigitalKhatt), the 604 pages of the 1441H Madinah mushaf (DigitalKhatt text and font, open licences), meanings in EN/UR/ID/TR/FR/BN/HI, in Malay from tanzil.net, the short Arabic tafsir from QuranEnc.com, Al-Mukhtasar tafsir in AR/ID/TR/FR/BN/HI from QuranEnc.com, hadiths with explanations in nine languages from HadeethEnc.com (free to readers and without ads beside them, by its terms), 211+ verified Duas & Adhkar with audio, Amiri & NotoSansArabic bundled fonts.
 

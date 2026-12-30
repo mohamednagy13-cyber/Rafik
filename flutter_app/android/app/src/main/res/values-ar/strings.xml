@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">رفيق</string>
+    <string name="app_name">رفيقي</string>
     <string name="prayer_widget_label">مواقيت الصلاة والتاريخ الهجري</string>
     <string name="next_prayer_widget_label">الصلاة القادمة</string>
     <string name="adhkar_widget_label">أذكار الصباح والمساء</string>
@@ -36,7 +36,7 @@
     <string name="reminder_evening_body">حافظ على ورد المساء وطمأنينة القلب — افتح أذكار المساء الآن.</string>
     <string name="reminder_friday_title">جمعة مباركة — سورة الكهف والصلاة على النبي ﷺ</string>
     <string name="reminder_friday_body">أكثر من الصلاة على النبي ﷺ والدعاء في ساعة الإجابة.</string>
-    <string name="reminder_test_title">تذكير تطبيق رفيق ✓</string>
+    <string name="reminder_test_title">تذكير تطبيق رفيقي ✓</string>
     <string name="reminder_test_body">التنبيهات تعمل بنجاح بدون إنترنت — تقبّل الله طاعتكم.</string>
     <string name="azan_channel_name">الأذان ومواقيت الصلاة</string>
     <string name="azan_channel_description">تشغيل الأذان كاملاً أوفلاين عند دخول وقت الصلاة</string>

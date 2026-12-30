@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Rafik — Automated Google Play Release Publisher (Android Publisher API v3)
+ * Rafiqy — Automated Google Play Release Publisher (Android Publisher API v3)
  *
  * Zero external dependencies (uses Node.js >= 20 built-in crypto + fetch).
  *
@@ -509,7 +509,7 @@ async function publishRelease(opts) {
 }
 
 function printHelp() {
-  console.log(`Rafik Google Play Publisher Agent (Android Publisher API v3)
+  console.log(`Rafiqy Google Play Publisher Agent (Android Publisher API v3)
 
 Usage:
   node .agents/skills/google-play-publisher/scripts/publish_google_play.mjs [options]

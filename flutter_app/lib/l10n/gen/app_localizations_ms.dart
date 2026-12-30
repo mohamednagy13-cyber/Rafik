@@ -452,7 +452,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      'Peringatan pada peranti, 100% luar talian. Untuk menambah widget: tekan lama skrin utama → Widget → Rafik.';
+      'Peringatan pada peranti, 100% luar talian. Untuk menambah widget: tekan lama skrin utama → Widget → Rafiqy.';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -642,7 +642,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get isha => 'Isyak';
 
   @override
-  String get zikrUmrahDuas => 'Rafik: Harian, Umrah & Haji';
+  String get zikrUmrahDuas => 'Rafiqy: Harian, Umrah & Haji';
 
   @override
   String searchAllDuas(int count) {
@@ -787,7 +787,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'Rafik · Harian, Umrah & Haji (luar talian)';
+  String get shareBrand => 'Rafiqy · Harian, Umrah & Haji (luar talian)';
 
   @override
   String get translationOff => 'Tutup';
@@ -1235,7 +1235,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return 'Seluruh Al-Quran oleh $reciter mengambil kira-kira $size. Wi-Fi paling sesuai. Biarkan Rafik terbuka semasa menyimpan; jika terhenti, ia akan disambung dari situ pada kali berikutnya.';
+    return 'Seluruh Al-Quran oleh $reciter mengambil kira-kira $size. Wi-Fi paling sesuai. Biarkan Rafiqy terbuka semasa menyimpan; jika terhenti, ia akan disambung dari situ pada kali berikutnya.';
   }
 
   @override
@@ -1378,7 +1378,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get worshipAuto =>
-      'Rafik menanda apa yang anda buat dalam aplikasi. Tandakan yang lain sendiri.';
+      'Rafiqy menanda apa yang anda buat dalam aplikasi. Tandakan yang lain sendiri.';
 
   @override
   String get deedPrayers => 'Solat lima waktu';
@@ -2064,7 +2064,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'Pada iPhone, makluman memainkan permulaan azan sahaja kerana Apple mengehadkan bunyi makluman kepada 30 saat. Ketik makluman untuk mendengar azan penuh. Buka Rafik setiap beberapa hari supaya makluman berterusan.';
+      'Pada iPhone, makluman memainkan permulaan azan sahaja kerana Apple mengehadkan bunyi makluman kepada 30 saat. Ketik makluman untuk mendengar azan penuh. Buka Rafiqy setiap beberapa hari supaya makluman berterusan.';
 
   @override
   String get trackerTitle => 'Solat saya';
@@ -2305,7 +2305,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'Kongsi Rafik';
+  String get shareAppBtn => 'Kongsi Rafiqy';
 
   @override
   String get shareAppSubtitle =>
@@ -2313,7 +2313,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return 'Cuba Rafik: Harian, Umrah & Haji (100% percuma & luar talian) — Al-Quran, khatam, $count doa, waktu solat, azan & panduan jemaah:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+    return 'Cuba Rafiqy: Harian, Umrah & Haji (100% percuma & luar talian) — Al-Quran, khatam, $count doa, waktu solat, azan & panduan jemaah:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2638,11 +2638,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'Fail ini bukan sandaran Rafik, atau ia rosak. Tiada apa-apa yang diubah.';
+      'Fail ini bukan sandaran Rafiqy, atau ia rosak. Tiada apa-apa yang diubah.';
 
   @override
   String get backupTooNew =>
-      'Sandaran ini daripada versi Rafik yang lebih baharu. Kemas kini aplikasi, kemudian pulihkannya.';
+      'Sandaran ini daripada versi Rafiqy yang lebih baharu. Kemas kini aplikasi, kemudian pulihkannya.';
 
   @override
   String get backupRestoreFailed =>

@@ -93,7 +93,7 @@ class _GreetingCardScreenState extends State<GreetingCardScreen> {
     final name = _name.text.trim();
     return CardStudio(
       title: l10n.greetingCards,
-      filename: 'rafik_${_greeting.name}',
+      filename: 'rafiqy_${_greeting.name}',
       shapes: const [CardShape.square, CardShape.story],
       backdrop: _greeting.backdrop,
       content: CardContent(

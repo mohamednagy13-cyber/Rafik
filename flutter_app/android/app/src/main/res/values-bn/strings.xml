@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rafik</string>
+    <string name="app_name">Rafiqy</string>
     <string name="prayer_widget_label">নামাজের সময় ও হিজরি তারিখ</string>
     <string name="next_prayer_widget_label">পরবর্তী নামাজ</string>
     <string name="adhkar_widget_label">সকাল ও সন্ধ্যার যিকির</string>
@@ -36,7 +36,7 @@
     <string name="reminder_evening_body">সন্ধ্যার যিকির ও অন্তরের প্রশান্তি ধরে রাখুন — এখনই সন্ধ্যার যিকির খুলুন।</string>
     <string name="reminder_friday_title">জুমা মোবারক — সূরা আল-কাহফ ও নবী ﷺ-এর উপর দরূদ</string>
     <string name="reminder_friday_body">নবী ﷺ-এর উপর বেশি বেশি দরূদ পড়ুন এবং দোয়া কবুলের সময়ে দোয়া করুন।</string>
-    <string name="reminder_test_title">Rafik রিমাইন্ডার ✓</string>
+    <string name="reminder_test_title">Rafiqy রিমাইন্ডার ✓</string>
     <string name="reminder_test_body">নোটিফিকেশন অফলাইনে কাজ করছে — আল্লাহ আপনার ইবাদত কবুল করুন।</string>
     <string name="azan_channel_name">আযান ও নামাজের ডাক</string>
     <string name="azan_channel_description">নামাজের সময়ে পূর্ণ অফলাইন আযান</string>

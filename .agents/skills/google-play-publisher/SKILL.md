@@ -9,7 +9,7 @@ description: >-
 
 # Google Play Release Publisher Agent
 
-This skill turns Antigravity into an automated Google Play release agent for **Rafik: Daily, Umrah & Hajj (`com.umrahduas.umrah_duas`)**. It uploads the signed `.aab` and attaches all 4 supported language release notes (`en-US`, `ar`, `ur`, `id`) in a single atomic Android Publisher API v3 edit transaction.
+This skill turns Antigravity into an automated Google Play release agent for **Rafiqy: Daily, Umrah & Hajj (`com.umrahduas.umrah_duas`)**. It uploads the signed `.aab` and attaches all 4 supported language release notes (`en-US`, `ar`, `ur`, `id`) in a single atomic Android Publisher API v3 edit transaction.
 
 ## Safety & Credential Rules
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rafik</string>
+    <string name="app_name">Rafiqy</string>
     <string name="prayer_widget_label">Namaz Vakitleri ve Hicri Tarih</string>
     <string name="next_prayer_widget_label">Sonraki namaz</string>
     <string name="adhkar_widget_label">Sabah ve Akşam Zikirleri</string>
@@ -36,7 +36,7 @@
     <string name="reminder_evening_body">Akşam zikrinizi ve kalp huzurunuzu koruyun — akşam zikirlerini şimdi açın.</string>
     <string name="reminder_friday_title">Mübarek Cuma — Kehf Suresi ve Peygamber\'e ﷺ salavat</string>
     <string name="reminder_friday_body">Peygamber\'e ﷺ bolca salavat getirin ve duaların kabul edildiği saatte dua edin.</string>
-    <string name="reminder_test_title">Rafik hatırlatıcısı ✓</string>
+    <string name="reminder_test_title">Rafiqy hatırlatıcısı ✓</string>
     <string name="reminder_test_body">Bildirimler çevrimdışı çalışıyor — Allah ibadetlerinizi kabul etsin.</string>
     <string name="azan_channel_name">Ezan ve namaz çağrıları</string>
     <string name="azan_channel_description">Namaz vakitlerinde çevrimdışı tam ezan</string>

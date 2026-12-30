@@ -449,7 +449,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      'ডিভাইসেই 100% অফলাইন রিমাইন্ডার। উইজেট যোগ করতে: হোম স্ক্রিনে চেপে ধরুন → উইজেট → Rafik।';
+      'ডিভাইসেই 100% অফলাইন রিমাইন্ডার। উইজেট যোগ করতে: হোম স্ক্রিনে চেপে ধরুন → উইজেট → Rafiqy।';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -638,7 +638,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get isha => 'এশা';
 
   @override
-  String get zikrUmrahDuas => 'Rafik: প্রতিদিন, উমরাহ ও হজ';
+  String get zikrUmrahDuas => 'Rafiqy: প্রতিদিন, উমরাহ ও হজ';
 
   @override
   String searchAllDuas(int count) {
@@ -782,7 +782,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'Rafik · প্রতিদিন, উমরাহ ও হজ (অফলাইন)';
+  String get shareBrand => 'Rafiqy · প্রতিদিন, উমরাহ ও হজ (অফলাইন)';
 
   @override
   String get translationOff => 'বন্ধ';
@@ -1227,7 +1227,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return '$reciter-এর কণ্ঠে পুরো কুরআনের জন্য প্রায় $size লাগে। Wi-Fi সবচেয়ে ভালো। সংরক্ষণের সময় Rafik খোলা রাখুন; থেমে গেলে পরের বার সেখান থেকেই চলবে।';
+    return '$reciter-এর কণ্ঠে পুরো কুরআনের জন্য প্রায় $size লাগে। Wi-Fi সবচেয়ে ভালো। সংরক্ষণের সময় Rafiqy খোলা রাখুন; থেমে গেলে পরের বার সেখান থেকেই চলবে।';
   }
 
   @override
@@ -1369,7 +1369,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get worshipAuto =>
-      'অ্যাপে যা করেন রফিক তা চিহ্নিত করে। বাকিটা নিজে চিহ্নিত করুন।';
+      'অ্যাপে যা করেন Rafiqy তা চিহ্নিত করে। বাকিটা নিজে চিহ্নিত করুন।';
 
   @override
   String get deedPrayers => 'পাঁচ ওয়াক্ত নামাজ';
@@ -2050,7 +2050,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'iPhone-এ বিজ্ঞপ্তিতে আযানের শুরুর অংশ বাজে, কারণ Apple বিজ্ঞপ্তির শব্দ 30 সেকেন্ডে সীমিত রাখে। পুরো আযান শুনতে বিজ্ঞপ্তিতে চাপুন। বিজ্ঞপ্তি চালু রাখতে কয়েক দিন পরপর Rafik খুলুন।';
+      'iPhone-এ বিজ্ঞপ্তিতে আযানের শুরুর অংশ বাজে, কারণ Apple বিজ্ঞপ্তির শব্দ 30 সেকেন্ডে সীমিত রাখে। পুরো আযান শুনতে বিজ্ঞপ্তিতে চাপুন। বিজ্ঞপ্তি চালু রাখতে কয়েক দিন পরপর Rafiqy খুলুন।';
 
   @override
   String get trackerTitle => 'আমার নামাজ';
@@ -2291,7 +2291,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'অন্যদের সঙ্গে Rafik শেয়ার করুন';
+  String get shareAppBtn => 'অন্যদের সঙ্গে Rafiqy শেয়ার করুন';
 
   @override
   String get shareAppSubtitle =>
@@ -2299,7 +2299,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return 'Rafik ব্যবহার করে দেখুন: প্রতিদিন, উমরাহ ও হজ (100% বিনামূল্যে ও অফলাইন) — পবিত্র কুরআন, খতম, $countটি দোয়া, নামাজের সময়, আযান ও হাজিদের গাইড:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+    return 'Rafiqy ব্যবহার করে দেখুন: প্রতিদিন, উমরাহ ও হজ (100% বিনামূল্যে ও অফলাইন) — পবিত্র কুরআন, খতম, $countটি দোয়া, নামাজের সময়, আযান ও হাজিদের গাইড:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2622,11 +2622,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'এই ফাইলটি Rafik-এর ব্যাকআপ নয়, অথবা নষ্ট। কিছুই বদলানো হয়নি।';
+      'এই ফাইলটি Rafiqy-এর ব্যাকআপ নয়, অথবা নষ্ট। কিছুই বদলানো হয়নি।';
 
   @override
   String get backupTooNew =>
-      'এই ব্যাকআপটি Rafik-এর নতুনতর সংস্করণের। অ্যাপ হালনাগাদ করে তারপর ফিরিয়ে আনুন।';
+      'এই ব্যাকআপটি Rafiqy-এর নতুনতর সংস্করণের। অ্যাপ হালনাগাদ করে তারপর ফিরিয়ে আনুন।';
 
   @override
   String get backupRestoreFailed =>
