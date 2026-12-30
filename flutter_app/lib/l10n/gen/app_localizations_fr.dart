@@ -455,7 +455,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      'Rappels 100 % hors ligne sur l\'appareil. Pour ajouter le widget : appui long sur l\'écran d\'accueil → Widgets → Rafik.';
+      'Rappels 100 % hors ligne sur l\'appareil. Pour ajouter le widget : appui long sur l\'écran d\'accueil → Widgets → Rafiqy.';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -645,7 +645,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get isha => 'Isha';
 
   @override
-  String get zikrUmrahDuas => 'Rafik : quotidien, omra et hajj';
+  String get zikrUmrahDuas => 'Rafiqy : quotidien, omra et hajj';
 
   @override
   String searchAllDuas(int count) {
@@ -794,7 +794,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'Rafik · Quotidien, omra et hajj (hors ligne)';
+  String get shareBrand => 'Rafiqy · Quotidien, omra et hajj (hors ligne)';
 
   @override
   String get translationOff => 'Non';
@@ -1246,7 +1246,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return 'Le Coran entier par $reciter occupe environ $size. Le Wi-Fi est préférable. Gardez Rafik ouvert pendant l\'enregistrement ; s\'il s\'arrête, il reprendra au même endroit la prochaine fois.';
+    return 'Le Coran entier par $reciter occupe environ $size. Le Wi-Fi est préférable. Gardez Rafiqy ouvert pendant l\'enregistrement ; s\'il s\'arrête, il reprendra au même endroit la prochaine fois.';
   }
 
   @override
@@ -1396,7 +1396,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get worshipAuto =>
-      'Rafik coche ce que vous faites dans l’application. Cochez le reste vous-même.';
+      'Rafiqy coche ce que vous faites dans l’application. Cochez le reste vous-même.';
 
   @override
   String get deedPrayers => 'Les cinq prières';
@@ -2104,7 +2104,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'Sur iPhone, l\'alerte joue le début de l\'adhan, car Apple limite les sons d\'alerte à 30 secondes. Touchez l\'alerte pour entendre l\'adhan complet. Ouvrez Rafik tous les quelques jours pour que les alertes continuent.';
+      'Sur iPhone, l\'alerte joue le début de l\'adhan, car Apple limite les sons d\'alerte à 30 secondes. Touchez l\'alerte pour entendre l\'adhan complet. Ouvrez Rafiqy tous les quelques jours pour que les alertes continuent.';
 
   @override
   String get trackerTitle => 'Mes prières';
@@ -2346,7 +2346,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'Partager Rafik';
+  String get shareAppBtn => 'Partager Rafiqy';
 
   @override
   String get shareAppSubtitle =>
@@ -2354,7 +2354,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return 'Essayez Rafik : quotidien, omra et hajj (100 % gratuit et hors ligne) — Saint Coran, khatma, $count douas, heures de prière, adhan et guide du pèlerin :\nAndroid : https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb : https://umrah-duas-companion.web.app';
+    return 'Essayez Rafiqy : quotidien, omra et hajj (100 % gratuit et hors ligne) — Saint Coran, khatma, $count douas, heures de prière, adhan et guide du pèlerin :\nAndroid : https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb : https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2681,11 +2681,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'Ce fichier n\'est pas une sauvegarde Rafik, ou il est endommagé. Rien n\'a été modifié.';
+      'Ce fichier n\'est pas une sauvegarde Rafiqy, ou il est endommagé. Rien n\'a été modifié.';
 
   @override
   String get backupTooNew =>
-      'Cette sauvegarde vient d\'une version plus récente de Rafik. Mettez l\'application à jour, puis restaurez-la.';
+      'Cette sauvegarde vient d\'une version plus récente de Rafiqy. Mettez l\'application à jour, puis restaurez-la.';
 
   @override
   String get backupRestoreFailed =>

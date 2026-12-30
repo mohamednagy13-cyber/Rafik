@@ -1,4 +1,4 @@
-# Design System — Rafik (رفيق): Black and gold
+# Design System — Rafiqy (رفيقي): Black and gold
 
 ## The idea
 

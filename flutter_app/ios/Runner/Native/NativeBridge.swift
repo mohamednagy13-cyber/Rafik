@@ -112,11 +112,11 @@ final class NativeBridge {
         result(false)
         return
       }
-      result(files.shareImage(png.data, filename: args["filename"] as? String ?? "rafik.png"))
+      result(files.shareImage(png.data, filename: args["filename"] as? String ?? "rafiqy.png"))
 
     case "saveTextFile":
       files.save(
-        string("text"), filename: args["filename"] as? String ?? "rafik-backup.json",
+        string("text"), filename: args["filename"] as? String ?? "rafiqy-backup.json",
         result: result)
 
     case "openTextFile":

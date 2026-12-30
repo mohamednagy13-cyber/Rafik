@@ -16,6 +16,6 @@
     <string name="start_again">عدّ جديد</string>
     <string name="in_hours_minutes">بعد %1$s س %2$s د</string>
     <string name="in_minutes">بعد %1$s د</string>
-    <string name="open_phone_app">افتح رفيق على هاتفك لاستخدام مدينته ولغته هنا.</string>
+    <string name="open_phone_app">افتح رفيقي على هاتفك لاستخدام مدينته ولغته هنا.</string>
     <string name="laps_channel">عدّاد الأشواط</string>
 </resources>

@@ -1,4 +1,4 @@
-# Rafik on the watch (Wear OS 3 and later)
+# Rafiqy on the watch (Wear OS 3 and later)
 
 Prayer times and a Tawaf and Sa'i lap counter. Works without the phone and without a network.
 

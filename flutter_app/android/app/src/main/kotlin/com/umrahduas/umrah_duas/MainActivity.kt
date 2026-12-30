@@ -165,7 +165,7 @@ class MainActivity : FlutterActivity() {
 
                 "shareImage" -> {
                     val png = call.argument<ByteArray>("png")
-                    val filename = call.argument<String>("filename") ?: "rafik.png"
+                    val filename = call.argument<String>("filename") ?: "rafiqy.png"
                     result.success(png != null && shareImage(png, filename))
                 }
 
@@ -185,7 +185,7 @@ class MainActivity : FlutterActivity() {
                         type = "application/json"
                         putExtra(
                             Intent.EXTRA_TITLE,
-                            call.argument<String>("filename") ?: "rafik-backup.json",
+                            call.argument<String>("filename") ?: "rafiqy-backup.json",
                         )
                     }
                     pickFile(intent, saveFileRequestCode, call.argument<String>("text"), result)
@@ -436,7 +436,7 @@ class MainActivity : FlutterActivity() {
     }
 
     /**
-     * Saves the image to Pictures/Rafik, where the gallery shows it, and offers
+     * Saves the image to Pictures/Rafiqy, where the gallery shows it, and offers
      * it to other apps. Before Android 10 this would need a storage permission.
      */
     private fun shareImage(png: ByteArray, filename: String): Boolean {
@@ -447,7 +447,7 @@ class MainActivity : FlutterActivity() {
                 put(MediaStore.Images.Media.MIME_TYPE, "image/png")
                 put(
                     MediaStore.Images.Media.RELATIVE_PATH,
-                    Environment.DIRECTORY_PICTURES + "/Rafik",
+                    Environment.DIRECTORY_PICTURES + "/Rafiqy",
                 )
             }
             val uri = contentResolver.insert(

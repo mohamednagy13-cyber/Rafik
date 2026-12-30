@@ -450,7 +450,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      '%100 çevrimdışı, cihaz üzerinde hatırlatıcılar. Widget eklemek için: ana ekrana uzun basın → Widget\'lar → Rafik.';
+      '%100 çevrimdışı, cihaz üzerinde hatırlatıcılar. Widget eklemek için: ana ekrana uzun basın → Widget\'lar → Rafiqy.';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -641,7 +641,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get isha => 'Yatsı';
 
   @override
-  String get zikrUmrahDuas => 'Rafik: Günlük, Umre ve Hac';
+  String get zikrUmrahDuas => 'Rafiqy: Günlük, Umre ve Hac';
 
   @override
   String searchAllDuas(int count) {
@@ -790,7 +790,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'Rafik · Günlük, Umre ve Hac (çevrimdışı)';
+  String get shareBrand => 'Rafiqy · Günlük, Umre ve Hac (çevrimdışı)';
 
   @override
   String get translationOff => 'Kapalı';
@@ -1239,7 +1239,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return '$reciter sesinden Kur\'an\'ın tamamı yaklaşık $size yer tutar. Wi-Fi en iyisidir. Kaydederken Rafik\'i açık tutun; durursa bir dahaki sefere kaldığı yerden devam eder.';
+    return '$reciter sesinden Kur\'an\'ın tamamı yaklaşık $size yer tutar. Wi-Fi en iyisidir. Kaydederken Rafiqy\'yi açık tutun; durursa bir dahaki sefere kaldığı yerden devam eder.';
   }
 
   @override
@@ -1381,7 +1381,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get worshipAuto =>
-      'Rafik uygulamada yaptıklarını işaretler. Kalanını sen işaretle.';
+      'Rafiqy uygulamada yaptıklarını işaretler. Kalanını sen işaretle.';
 
   @override
   String get deedPrayers => 'Beş vakit namaz';
@@ -2065,7 +2065,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'iPhone\'da bildirim ezanın yalnızca başını çalar, çünkü Apple bildirim seslerini 30 saniyeyle sınırlar. Ezanın tamamı için bildirime dokunun. Bildirimlerin sürmesi için birkaç günde bir Rafik\'i açın.';
+      'iPhone\'da bildirim ezanın yalnızca başını çalar, çünkü Apple bildirim seslerini 30 saniyeyle sınırlar. Ezanın tamamı için bildirime dokunun. Bildirimlerin sürmesi için birkaç günde bir Rafiqy\'yi açın.';
 
   @override
   String get trackerTitle => 'Namazlarım';
@@ -2306,7 +2306,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'Rafik\'i başkalarıyla paylaş';
+  String get shareAppBtn => 'Rafiqy\'yi başkalarıyla paylaş';
 
   @override
   String get shareAppSubtitle =>
@@ -2314,7 +2314,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return 'Rafik: Günlük, Umre ve Hac uygulamasını deneyin (%100 ücretsiz ve çevrimdışı) — Kur\'an-ı Kerim, hatim, $count dua, namaz vakitleri, ezan ve hac rehberi:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+    return 'Rafiqy: Günlük, Umre ve Hac uygulamasını deneyin (%100 ücretsiz ve çevrimdışı) — Kur\'an-ı Kerim, hatim, $count dua, namaz vakitleri, ezan ve hac rehberi:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2637,11 +2637,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'Bu dosya bir Rafik yedeği değil veya hasarlı. Hiçbir şey değiştirilmedi.';
+      'Bu dosya bir Rafiqy yedeği değil veya hasarlı. Hiçbir şey değiştirilmedi.';
 
   @override
   String get backupTooNew =>
-      'Bu yedek Rafik\'in daha yeni bir sürümünden. Uygulamayı güncelleyip geri yükleyin.';
+      'Bu yedek Rafiqy\'nin daha yeni bir sürümünden. Uygulamayı güncelleyip geri yükleyin.';
 
   @override
   String get backupRestoreFailed =>

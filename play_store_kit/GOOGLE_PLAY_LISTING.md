@@ -1,4 +1,4 @@
-# Google Play Store Submission Kit — Rafik: Daily, Umrah & Hajj (`v5.0.0+23`)
+# Google Play Store Submission Kit — Rafiqy: Daily, Umrah & Hajj (`v5.0.0+23`)
 
 - **Application ID:** `com.umrahduas.umrah_duas`
 - **Version:** `5.0.0` (Version Code `23`)
@@ -13,26 +13,26 @@
 ## 1. Localized Store Titles & Short Descriptions
 
 ### English (`en-US` — International Primary)
-- **App Name (≤ 30 chars):** `Rafik: Daily, Umrah & Hajj`
+- **App Name (≤ 30 chars):** `Rafiqy: Daily, Umrah & Hajj`
 - **Short Description (≤ 80 chars):** `Offline Azan (5 Muadhins), Quran, Khatma, Adhkar widgets, Umrah & Hajj`
 
 ### Arabic (`ar`)
-- **App Name (≤ 30 chars):** `رفيق: يومي، عمرة وحج`
+- **App Name (≤ 30 chars):** `رفيقي: يومي، عمرة وحج`
 - **Short Description (≤ 80 chars):** `أذان أوفلاين بـ 5 مؤذنين، المصحف والختمة، أذكار الصباح وبعد الصلاة والعمرة`
 
 ### Urdu (`ur`)
-- **App Name (≤ 30 chars):** `رفیق: روزانہ، عمرہ اور حج`
+- **App Name (≤ 30 chars):** `رفیقی: روزانہ، عمرہ اور حج`
 - **Short Description (≤ 80 chars):** `آف لائن اذان (5 مؤذن)، قرآن، ختم، صبح و بعد نماز اذکار، عمرہ و حج گائیڈ`
 
 ### Indonesian (`id`)
-- **App Name (≤ 30 chars):** `Rafik: Harian, Umrah & Haji`
+- **App Name (≤ 30 chars):** `Rafiqy: Harian, Umrah & Haji`
 - **Short Description (≤ 80 chars):** `Azan offline (5 muazin), Al-Qur'an, Khatam, widget zikir, Umrah & Haji`
 
 ---
 
 ## 2. Full Description (English)
 
-**Rafik: Daily, Umrah & Hajj (Offline)** is your calm, distraction-free companion for **Azan & Prayer Times, Holy Quran, daily & after-prayer Adhkar, Umrah, and Hajj** — 100% free, ad-free, no login required, and built to work completely offline inside Al-Masjid al-Haram and at home.
+**Rafiqy: Daily, Umrah & Hajj (Offline)** is your calm, distraction-free companion for **Azan & Prayer Times, Holy Quran, daily & after-prayer Adhkar, Umrah, and Hajj** — 100% free, ad-free, no login required, and built to work completely offline inside Al-Masjid al-Haram and at home.
 
 **Key Features:**
 • **Offline Azan Alerts & 5 Famous Muadhin Voices:** Full bundled offline Azan playback with an instant Stop button (Makkah · Sheikh Ali Mulla, Madinah · Sheikh Essam Bukhari, Sheikh Mishary Alafasy, Sheikh Abdul Basit, Sheikh Muhammad Rifat), per-prayer toggles, and configurable Pre-Prayer reminders (5–30 min prior).
@@ -47,7 +47,7 @@
 
 ## 3. Full Description (Arabic)
 
-**رفيق: يومي وعمرة وحج (بدون إنترنت)** هو رفيقك الهادئ والشامل في **الأذان ومواقيت الصلاة، والقرآن الكريم، والأذكار اليومية وبعد الصلاة، ومناسك العمرة والحج** — مجاني بالكامل، خالٍ من الإعلانات، ويعمل بدون إنترنت في بيتك وداخل المسجد الحرام والمشاعر المقدسة.
+**رفيقي: يومي وعمرة وحج (بدون إنترنت)** هو رفيقك الهادئ والشامل في **الأذان ومواقيت الصلاة، والقرآن الكريم، والأذكار اليومية وبعد الصلاة، ومناسك العمرة والحج** — مجاني بالكامل، خالٍ من الإعلانات، ويعمل بدون إنترنت في بيتك وداخل المسجد الحرام والمشاعر المقدسة.
 
 **أبرز المميزات:**
 • **الأذان أوفلاين بـ 5 مؤذنين مشهورين وتنبيه قبل الصلاة:** اختر صوت المؤذن المفضل (الحرم المكي · الشيخ علي ملا، الحرم المدني · الشيخ عصام بخاري، الشيخ مشاري العفاسي، الشيخ عبد الباسط عبد الصمد، الشيخ محمد رفعت) مع زر إيقاف فوري، وتخصيص الصلوات، وتنبيه مسبق قبل الصلاة (5–30 دقيقة).
@@ -71,7 +71,7 @@
 
 ### English (`en-US`)
 ```text
-Rafik 5.0: a new design and much more.
+Rafiqy 5.0: a new design and much more.
 
 • Today: prayer times, adhkar and your khatma on one screen
 • Quran: Madinah mushaf pages, IndoPak script, meanings, 10 reciters
@@ -84,7 +84,7 @@ Rafik 5.0: a new design and much more.
 
 ### Arabic (`ar`)
 ```text
-رفيق 5.0: تصميم جديد ومزايا كثيرة.
+رفيقي 5.0: تصميم جديد ومزايا كثيرة.
 
 • اليوم: المواقيت والأذكار والختمة في شاشة واحدة
 • القرآن: صفحات مصحف المدينة والرسم الهندي والمعاني و10 قراء
@@ -97,7 +97,7 @@ Rafik 5.0: a new design and much more.
 
 ### Urdu (`ur`)
 ```text
-رفیق 5.0: نیا ڈیزائن اور بہت کچھ۔
+رفیقی 5.0: نیا ڈیزائن اور بہت کچھ۔
 
 • آج: نماز کے اوقات، اذکار اور ختم ایک ہی اسکرین پر
 • قرآن: مدینہ مصحف کے صفحات، انڈو پاک رسم الخط، ترجمہ، 10 قاری
@@ -110,7 +110,7 @@ Rafik 5.0: a new design and much more.
 
 ### Indonesian (`id`)
 ```text
-Rafik 5.0: desain baru dan banyak lagi.
+Rafiqy 5.0: desain baru dan banyak lagi.
 
 • Hari ini: waktu salat, zikir, dan khatam di satu layar
 • Al-Qur'an: halaman mushaf Madinah, tulisan IndoPak, terjemahan, 10 qari
@@ -124,7 +124,7 @@ Rafik 5.0: desain baru dan banyak lagi.
 ---
 
 ## 6. Upload Steps in Google Play Console
-1. Open [Google Play Console](https://play.google.com/console) → select your app → update Main Store Listing title & descriptions to **Rafik: Daily, Umrah & Hajj**.
+1. Open [Google Play Console](https://play.google.com/console) → select your app → update Main Store Listing title & descriptions to **Rafiqy: Daily, Umrah & Hajj**.
 2. Under **Production** (or **Closed testing**) → **Create new release** → upload `flutter_app/build/app/outputs/bundle/release/app-release.aab` (`v5.0.0+23`).
 3. Paste the localized Release Notes (`en-US`, `ar`, `ur`, `id`) from Section 5 above → **Save & Publish**.
 4. For the Web App, deploy `flutter_app/build/web` via `firebase deploy --only hosting`.

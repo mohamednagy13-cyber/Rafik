@@ -19,7 +19,7 @@ test('readPubspecVersion parses versionName and versionCode cleanly', () => {
   assert.equal(v.releaseName, `${v.versionName} (${v.versionCode})`);
 });
 
-test('parseReleaseNotes extracts all 4 Rafik locales under 500 UTF-16 chars', () => {
+test('parseReleaseNotes extracts all 4 Rafiqy locales under 500 UTF-16 chars', () => {
   const notes = parseReleaseNotes(
     path.join(REPO_ROOT, 'play_store_kit', 'GOOGLE_PLAY_LISTING.md')
   );

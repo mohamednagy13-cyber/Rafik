@@ -6,7 +6,7 @@ import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 
 /**
- * Hands the city, calculation method, corrections and language to Rafik on the user's
+ * Hands the city, calculation method, corrections and language to Rafiqy on the user's
  * watch (PhoneSettings.kt in wear_app). Google Play services delivers it when the watch
  * is next in reach, and does nothing when the settings are the same as last time.
  */

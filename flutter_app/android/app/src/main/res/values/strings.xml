@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rafik</string>
+    <string name="app_name">Rafiqy</string>
     <string name="prayer_widget_label">Prayer Times &amp; Hijri Date</string>
     <string name="next_prayer_widget_label">Next prayer</string>
     <string name="adhkar_widget_label">Morning &amp; Evening Adhkar</string>
@@ -36,7 +36,7 @@
     <string name="reminder_evening_body">Keep your evening remembrance and a tranquil heart — open the evening adhkar now.</string>
     <string name="reminder_friday_title">Blessed Friday — Surah Al-Kahf and salawat upon the Prophet ﷺ</string>
     <string name="reminder_friday_body">Send abundant salawat upon the Prophet ﷺ and make dua in the hour of acceptance.</string>
-    <string name="reminder_test_title">Rafik reminder ✓</string>
+    <string name="reminder_test_title">Rafiqy reminder ✓</string>
     <string name="reminder_test_body">Notifications are working offline — may Allah accept your worship.</string>
     <string name="azan_channel_name">Azan &amp; prayer calls</string>
     <string name="azan_channel_description">Full offline Azan recitation at prayer times</string>

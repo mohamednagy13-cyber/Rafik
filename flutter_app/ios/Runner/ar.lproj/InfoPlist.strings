@@ -1,3 +1,4 @@
+"CFBundleDisplayName" = "رفيقي";
 "NSLocationWhenInUseUsageDescription" = "يُستخدم موقعك على جهازك فقط لحساب مواقيت الصلاة واتجاه القبلة بدقة، ولإرشادك إلى الأماكن التي تحفظها. لا يغادر موقعك جهازك أبدًا.";
 "NSMotionUsageDescription" = "يُستخدم على جهازك لتوجيه بوصلة القبلة.";
 "NSPhotoLibraryAddUsageDescription" = "يُستخدم فقط عندما تختار حفظ صورة دعاء أو آية في صورك.";

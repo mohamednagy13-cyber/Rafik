@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rafik</string>
+    <string name="app_name">Rafiqy</string>
     <string name="prayer_widget_label">Horaires de prière et date hégirienne</string>
     <string name="next_prayer_widget_label">Prochaine prière</string>
     <string name="adhkar_widget_label">Adhkar du matin et du soir</string>
@@ -36,7 +36,7 @@
     <string name="reminder_evening_body">Gardez votre évocation du soir et un cœur apaisé — ouvrez les adhkar du soir.</string>
     <string name="reminder_friday_title">Vendredi béni — sourate Al-Kahf et prières sur le Prophète ﷺ</string>
     <string name="reminder_friday_body">Multipliez les prières sur le Prophète ﷺ et invoquez à l\'heure de l\'exaucement.</string>
-    <string name="reminder_test_title">Rappel Rafik ✓</string>
+    <string name="reminder_test_title">Rappel Rafiqy ✓</string>
     <string name="reminder_test_body">Les notifications fonctionnent hors ligne — qu\'Allah accepte votre adoration.</string>
     <string name="azan_channel_name">Azan et appels à la prière</string>
     <string name="azan_channel_description">Azan complet hors ligne aux heures de prière</string>

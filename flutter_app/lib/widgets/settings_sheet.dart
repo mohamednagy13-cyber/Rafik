@@ -433,7 +433,7 @@ class SettingsSheet extends StatelessWidget {
                     const SizedBox(height: 16),
                   ],
 
-                  // 7. Share Rafik with Others
+                  // 7. Share Rafiqy with Others
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(

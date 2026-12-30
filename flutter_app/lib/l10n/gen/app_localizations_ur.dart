@@ -446,7 +446,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      'یاد دہانیاں مکمل آف لائن ہیں۔ ویجیٹ لگانے کے لیے: ہوم اسکرین کو دیر تک دبائیں ← Widgets ← رفیق۔';
+      'یاد دہانیاں مکمل آف لائن ہیں۔ ویجیٹ لگانے کے لیے: ہوم اسکرین کو دیر تک دبائیں ← Widgets ← رفیقی۔';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -632,7 +632,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get isha => 'عشاء';
 
   @override
-  String get zikrUmrahDuas => 'رفیق · روزانہ، عمرہ اور حج';
+  String get zikrUmrahDuas => 'رفیقی · روزانہ، عمرہ اور حج';
 
   @override
   String searchAllDuas(int count) {
@@ -777,7 +777,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'رفیق · روزانہ، عمرہ اور حج (آف لائن)';
+  String get shareBrand => 'رفیقی · روزانہ، عمرہ اور حج (آف لائن)';
 
   @override
   String get translationOff => 'بند';
@@ -1222,7 +1222,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return '$reciter کی آواز میں پورا قرآن تقریباً $size لیتا ہے۔ Wi-Fi بہتر ہے۔ محفوظ ہونے تک رفیق کھلا رکھیں؛ رک جائے تو اگلی بار وہیں سے جاری ہوگا۔';
+    return '$reciter کی آواز میں پورا قرآن تقریباً $size لیتا ہے۔ Wi-Fi بہتر ہے۔ محفوظ ہونے تک رفیقی کھلا رکھیں؛ رک جائے تو اگلی بار وہیں سے جاری ہوگا۔';
   }
 
   @override
@@ -1370,7 +1370,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get worshipAuto =>
-      'ایپ میں کیا گیا عمل رفیق خود نشان زد کرتا ہے، باقی آپ خود کریں۔';
+      'ایپ میں کیا گیا عمل رفیقی خود نشان زد کرتا ہے، باقی آپ خود کریں۔';
 
   @override
   String get deedPrayers => 'پانچوں نمازیں';
@@ -2053,7 +2053,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'آئی فون پر الرٹ کے ساتھ اذان کا ابتدائی حصہ چلتا ہے، کیونکہ ایپل الرٹ کی آواز 30 سیکنڈ تک محدود رکھتا ہے۔ مکمل اذان سننے کے لیے الرٹ پر ٹیپ کریں، اور الرٹ جاری رکھنے کے لیے ہر چند دن بعد رفیق کھولیں۔';
+      'آئی فون پر الرٹ کے ساتھ اذان کا ابتدائی حصہ چلتا ہے، کیونکہ ایپل الرٹ کی آواز 30 سیکنڈ تک محدود رکھتا ہے۔ مکمل اذان سننے کے لیے الرٹ پر ٹیپ کریں، اور الرٹ جاری رکھنے کے لیے ہر چند دن بعد رفیقی کھولیں۔';
 
   @override
   String get trackerTitle => 'میری نمازیں';
@@ -2292,7 +2292,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'رفیق ایپ دوسروں کے ساتھ شیئر کریں';
+  String get shareAppBtn => 'رفیقی ایپ دوسروں کے ساتھ شیئر کریں';
 
   @override
   String get shareAppSubtitle =>
@@ -2300,7 +2300,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return '«رفیق: روزانہ، عمرہ اور حج» (مفت اور آف لائن) — قرآن و ختم پلان، اذان، $count دعائیں اور عمرہ و حج گائیڈ:\nاینڈرائیڈ: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nویب: https://umrah-duas-companion.web.app';
+    return '«رفیقی: روزانہ، عمرہ اور حج» (مفت اور آف لائن) — قرآن و ختم پلان، اذان، $count دعائیں اور عمرہ و حج گائیڈ:\nاینڈرائیڈ: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nویب: https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2625,11 +2625,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'یہ فائل رفیق کا بیک اپ نہیں یا خراب ہے۔ کچھ تبدیل نہیں ہوا۔';
+      'یہ فائل رفیقی کا بیک اپ نہیں یا خراب ہے۔ کچھ تبدیل نہیں ہوا۔';
 
   @override
   String get backupTooNew =>
-      'یہ بیک اپ رفیق کے نئے ورژن کا ہے۔ پہلے ایپ اپ ڈیٹ کریں، پھر بحال کریں۔';
+      'یہ بیک اپ رفیقی کے نئے ورژن کا ہے۔ پہلے ایپ اپ ڈیٹ کریں، پھر بحال کریں۔';
 
   @override
   String get backupRestoreFailed =>

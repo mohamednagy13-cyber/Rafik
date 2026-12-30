@@ -452,7 +452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get n100OfflineOnDeviceReminders =>
-      '100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafik.';
+      '100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafiqy.';
 
   @override
   String get scheduledOfflineRemindersTheHome =>
@@ -643,7 +643,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get isha => 'Isha';
 
   @override
-  String get zikrUmrahDuas => 'Rafik: Daily, Umrah & Hajj';
+  String get zikrUmrahDuas => 'Rafiqy: Daily, Umrah & Hajj';
 
   @override
   String searchAllDuas(int count) {
@@ -789,7 +789,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shareBrand => 'Rafik · Daily, Umrah & Hajj (Offline)';
+  String get shareBrand => 'Rafiqy · Daily, Umrah & Hajj (Offline)';
 
   @override
   String get translationOff => 'Off';
@@ -1235,7 +1235,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String saveWholeQuranConfirm(String reciter, String size) {
-    return 'The whole Quran by $reciter takes about $size. Wi-Fi is best. Keep Rafik open while it saves; if it stops, it goes on from there next time.';
+    return 'The whole Quran by $reciter takes about $size. Wi-Fi is best. Keep Rafiqy open while it saves; if it stops, it goes on from there next time.';
   }
 
   @override
@@ -1384,7 +1384,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get worshipAuto =>
-      'Rafik ticks what you do in the app. Tick the rest yourself.';
+      'Rafiqy ticks what you do in the app. Tick the rest yourself.';
 
   @override
   String get deedPrayers => 'The five prayers';
@@ -2101,7 +2101,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get azanIphoneNote =>
-      'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.';
+      'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafiqy every few days so that the alerts continue.';
 
   @override
   String get trackerTitle => 'My prayers';
@@ -2342,7 +2342,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shareAppBtn => 'Share Rafik with Others';
+  String get shareAppBtn => 'Share Rafiqy with Others';
 
   @override
   String get shareAppSubtitle =>
@@ -2350,7 +2350,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shareAppMessage(int count) {
-    return 'Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, $count Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
+    return 'Try Rafiqy: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, $count Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app';
   }
 
   @override
@@ -2675,11 +2675,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupNotValid =>
-      'This file is not a Rafik backup, or it is damaged. Nothing was changed.';
+      'This file is not a Rafiqy backup, or it is damaged. Nothing was changed.';
 
   @override
   String get backupTooNew =>
-      'This backup is from a newer version of Rafik. Update the app, then restore it.';
+      'This backup is from a newer version of Rafiqy. Update the app, then restore it.';
 
   @override
   String get backupRestoreFailed =>

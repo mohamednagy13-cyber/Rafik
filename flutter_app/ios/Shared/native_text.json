@@ -12,7 +12,7 @@
  ],
  "text": {
   "ar": {
-   "app_name": "رفيق",
+   "app_name": "رفيقي",
    "prayer_widget_label": "مواقيت الصلاة والتاريخ الهجري",
    "next_prayer_widget_label": "الصلاة القادمة",
    "adhkar_widget_label": "أذكار الصباح والمساء",
@@ -48,7 +48,7 @@
    "reminder_evening_body": "حافظ على ورد المساء وطمأنينة القلب — افتح أذكار المساء الآن.",
    "reminder_friday_title": "جمعة مباركة — سورة الكهف والصلاة على النبي ﷺ",
    "reminder_friday_body": "أكثر من الصلاة على النبي ﷺ والدعاء في ساعة الإجابة.",
-   "reminder_test_title": "تذكير تطبيق رفيق ✓",
+   "reminder_test_title": "تذكير تطبيق رفيقي ✓",
    "reminder_test_body": "التنبيهات تعمل بنجاح بدون إنترنت — تقبّل الله طاعتكم.",
    "azan_channel_name": "الأذان ومواقيت الصلاة",
    "azan_channel_description": "تشغيل الأذان كاملاً أوفلاين عند دخول وقت الصلاة",
@@ -117,11 +117,11 @@
     "نوفمبر",
     "ديسمبر"
    ],
-   "azan_ending_title": "افتح رفيق ليستمر الأذان",
+   "azan_ending_title": "افتح رفيقي ليستمر الأذان",
    "azan_ending_body": "لا يسمح الآيفون بضبط التنبيهات إلا لأيام قليلة مقدمًا، وآخر تنبيه غدًا."
   },
   "en": {
-   "app_name": "Rafik",
+   "app_name": "Rafiqy",
    "prayer_widget_label": "Prayer Times & Hijri Date",
    "next_prayer_widget_label": "Next prayer",
    "adhkar_widget_label": "Morning & Evening Adhkar",
@@ -157,7 +157,7 @@
    "reminder_evening_body": "Keep your evening remembrance and a tranquil heart — open the evening adhkar now.",
    "reminder_friday_title": "Blessed Friday — Surah Al-Kahf and salawat upon the Prophet ﷺ",
    "reminder_friday_body": "Send abundant salawat upon the Prophet ﷺ and make dua in the hour of acceptance.",
-   "reminder_test_title": "Rafik reminder ✓",
+   "reminder_test_title": "Rafiqy reminder ✓",
    "reminder_test_body": "Notifications are working offline — may Allah accept your worship.",
    "azan_channel_name": "Azan & prayer calls",
    "azan_channel_description": "Full offline Azan recitation at prayer times",
@@ -226,11 +226,11 @@
     "November",
     "December"
    ],
-   "azan_ending_title": "Open Rafik to keep the azan going",
+   "azan_ending_title": "Open Rafiqy to keep the azan going",
    "azan_ending_body": "iPhone only lets an app set alerts a few days ahead. The last one is tomorrow."
   },
   "ur": {
-   "app_name": "رفیق",
+   "app_name": "رفیقی",
    "prayer_widget_label": "نماز کے اوقات اور ہجری تاریخ",
    "next_prayer_widget_label": "اگلی نماز",
    "adhkar_widget_label": "صبح و شام کے اذکار",
@@ -266,7 +266,7 @@
    "reminder_evening_body": "شام کا وظیفہ اور دل کا سکون برقرار رکھیں — شام کے اذکار ابھی کھولیں۔",
    "reminder_friday_title": "جمعہ مبارک — سورۃ الکہف اور نبی ﷺ پر درود",
    "reminder_friday_body": "نبی ﷺ پر کثرت سے درود بھیجیں اور قبولیت کی گھڑی میں دعا کریں۔",
-   "reminder_test_title": "رفیق کی یاد دہانی ✓",
+   "reminder_test_title": "رفیقی کی یاد دہانی ✓",
    "reminder_test_body": "اطلاعات آف لائن کام کر رہی ہیں — اللہ آپ کی عبادت قبول فرمائے۔",
    "azan_channel_name": "اذان اور نماز کے اوقات",
    "azan_channel_description": "نماز کے وقت مکمل آف لائن اذان",
@@ -335,11 +335,11 @@
     "نومبر",
     "دسمبر"
    ],
-   "azan_ending_title": "اذان جاری رکھنے کے لیے رفیق کھولیں",
+   "azan_ending_title": "اذان جاری رکھنے کے لیے رفیقی کھولیں",
    "azan_ending_body": "آئی فون صرف چند دن پہلے تک الرٹ لگانے دیتا ہے۔ آخری الرٹ کل ہے۔"
   },
   "id": {
-   "app_name": "Rafik",
+   "app_name": "Rafiqy",
    "prayer_widget_label": "Jadwal Salat & Tanggal Hijriah",
    "next_prayer_widget_label": "Salat berikutnya",
    "adhkar_widget_label": "Zikir Pagi & Petang",
@@ -375,7 +375,7 @@
    "reminder_evening_body": "Jaga zikir petang dan ketenangan hati — buka zikir petang sekarang.",
    "reminder_friday_title": "Jumat berkah — Surah Al-Kahfi dan selawat kepada Nabi ﷺ",
    "reminder_friday_body": "Perbanyak selawat kepada Nabi ﷺ dan berdoa pada waktu mustajab.",
-   "reminder_test_title": "Pengingat Rafik ✓",
+   "reminder_test_title": "Pengingat Rafiqy ✓",
    "reminder_test_body": "Notifikasi berfungsi tanpa internet — semoga Allah menerima ibadah Anda.",
    "azan_channel_name": "Azan & waktu salat",
    "azan_channel_description": "Pemutaran azan lengkap secara offline saat waktu salat",
@@ -444,11 +444,11 @@
     "November",
     "Desember"
    ],
-   "azan_ending_title": "Buka Rafik agar azan terus berbunyi",
+   "azan_ending_title": "Buka Rafiqy agar azan terus berbunyi",
    "azan_ending_body": "iPhone hanya mengizinkan pengingat beberapa hari ke depan. Yang terakhir besok."
   },
   "tr": {
-   "app_name": "Rafik",
+   "app_name": "Rafiqy",
    "prayer_widget_label": "Namaz Vakitleri ve Hicri Tarih",
    "next_prayer_widget_label": "Sonraki namaz",
    "adhkar_widget_label": "Sabah ve Akşam Zikirleri",
@@ -484,7 +484,7 @@
    "reminder_evening_body": "Akşam zikrinizi ve kalp huzurunuzu koruyun — akşam zikirlerini şimdi açın.",
    "reminder_friday_title": "Mübarek Cuma — Kehf Suresi ve Peygamber'e ﷺ salavat",
    "reminder_friday_body": "Peygamber'e ﷺ bolca salavat getirin ve duaların kabul edildiği saatte dua edin.",
-   "reminder_test_title": "Rafik hatırlatıcısı ✓",
+   "reminder_test_title": "Rafiqy hatırlatıcısı ✓",
    "reminder_test_body": "Bildirimler çevrimdışı çalışıyor — Allah ibadetlerinizi kabul etsin.",
    "azan_channel_name": "Ezan ve namaz çağrıları",
    "azan_channel_description": "Namaz vakitlerinde çevrimdışı tam ezan",
@@ -553,7 +553,7 @@
     "Kasım",
     "Aralık"
    ],
-   "azan_ending_title": "Ezanın sürmesi için Rafik'i açın",
+   "azan_ending_title": "Ezanın sürmesi için Rafiqy'yi açın",
    "azan_ending_body": "iPhone, uyarıların yalnızca birkaç gün önceden kurulmasına izin verir. Son uyarı yarın.",
    "dua_titles": {
     "Affirming the Final Return, Evening": "Son dönüşü ikrar, akşam",
@@ -600,7 +600,7 @@
    }
   },
   "fr": {
-   "app_name": "Rafik",
+   "app_name": "Rafiqy",
    "prayer_widget_label": "Horaires de prière et date hégirienne",
    "next_prayer_widget_label": "Prochaine prière",
    "adhkar_widget_label": "Adhkar du matin et du soir",
@@ -636,7 +636,7 @@
    "reminder_evening_body": "Gardez votre évocation du soir et un cœur apaisé — ouvrez les adhkar du soir.",
    "reminder_friday_title": "Vendredi béni — sourate Al-Kahf et prières sur le Prophète ﷺ",
    "reminder_friday_body": "Multipliez les prières sur le Prophète ﷺ et invoquez à l'heure de l'exaucement.",
-   "reminder_test_title": "Rappel Rafik ✓",
+   "reminder_test_title": "Rappel Rafiqy ✓",
    "reminder_test_body": "Les notifications fonctionnent hors ligne — qu'Allah accepte votre adoration.",
    "azan_channel_name": "Azan et appels à la prière",
    "azan_channel_description": "Azan complet hors ligne aux heures de prière",
@@ -705,7 +705,7 @@
     "novembre",
     "décembre"
    ],
-   "azan_ending_title": "Ouvrez Rafik pour continuer à recevoir l'azan",
+   "azan_ending_title": "Ouvrez Rafiqy pour continuer à recevoir l'azan",
    "azan_ending_body": "L'iPhone ne permet de programmer les alertes que quelques jours à l'avance. La dernière est demain.",
    "dua_titles": {
     "Affirming the Final Return, Evening": "Affirmer le retour final, soir",
@@ -752,7 +752,7 @@
    }
   },
   "bn": {
-   "app_name": "Rafik",
+   "app_name": "Rafiqy",
    "prayer_widget_label": "নামাজের সময় ও হিজরি তারিখ",
    "next_prayer_widget_label": "পরবর্তী নামাজ",
    "adhkar_widget_label": "সকাল ও সন্ধ্যার যিকির",
@@ -788,7 +788,7 @@
    "reminder_evening_body": "সন্ধ্যার যিকির ও অন্তরের প্রশান্তি ধরে রাখুন — এখনই সন্ধ্যার যিকির খুলুন।",
    "reminder_friday_title": "জুমা মোবারক — সূরা আল-কাহফ ও নবী ﷺ-এর উপর দরূদ",
    "reminder_friday_body": "নবী ﷺ-এর উপর বেশি বেশি দরূদ পড়ুন এবং দোয়া কবুলের সময়ে দোয়া করুন।",
-   "reminder_test_title": "Rafik রিমাইন্ডার ✓",
+   "reminder_test_title": "Rafiqy রিমাইন্ডার ✓",
    "reminder_test_body": "নোটিফিকেশন অফলাইনে কাজ করছে — আল্লাহ আপনার ইবাদত কবুল করুন।",
    "azan_channel_name": "আযান ও নামাজের ডাক",
    "azan_channel_description": "নামাজের সময়ে পূর্ণ অফলাইন আযান",
@@ -857,7 +857,7 @@
     "নভেম্বর",
     "ডিসেম্বর"
    ],
-   "azan_ending_title": "আযান চালু রাখতে রফিক খুলুন",
+   "azan_ending_title": "আযান চালু রাখতে Rafiqy খুলুন",
    "azan_ending_body": "আইফোনে মাত্র কয়েক দিন আগে পর্যন্ত অ্যালার্ট সেট করা যায়। শেষ অ্যালার্ট আগামীকাল।",
    "dua_titles": {
     "Affirming the Final Return, Evening": "শেষ প্রত্যাবর্তনের স্বীকৃতি, সন্ধ্যা",
@@ -904,7 +904,7 @@
    }
   },
   "hi": {
-   "app_name": "Rafik",
+   "app_name": "Rafiqy",
    "prayer_widget_label": "नमाज़ के समय और हिजरी तारीख़",
    "next_prayer_widget_label": "अगली नमाज़",
    "adhkar_widget_label": "सुबह और शाम के अज़कार",
@@ -940,7 +940,7 @@
    "reminder_evening_body": "शाम का ज़िक्र और दिल का सुकून बनाए रखें — शाम के अज़कार अभी खोलें।",
    "reminder_friday_title": "जुमा मुबारक — सूरह अल-कह्फ़ और नबी ﷺ पर दुरूद",
    "reminder_friday_body": "नबी ﷺ पर ख़ूब दुरूद भेजें और क़बूलियत की घड़ी में दुआ करें।",
-   "reminder_test_title": "Rafik रिमाइंडर ✓",
+   "reminder_test_title": "Rafiqy रिमाइंडर ✓",
    "reminder_test_body": "सूचनाएँ ऑफ़लाइन काम कर रही हैं — अल्लाह आपकी इबादत क़बूल करे।",
    "azan_channel_name": "अज़ान और नमाज़ की सूचनाएँ",
    "azan_channel_description": "नमाज़ के समय पूरी ऑफ़लाइन अज़ान",
@@ -1009,7 +1009,7 @@
     "नवंबर",
     "दिसंबर"
    ],
-   "azan_ending_title": "अज़ान जारी रखने के लिए रफ़ीक़ खोलें",
+   "azan_ending_title": "अज़ान जारी रखने के लिए Rafiqy खोलें",
    "azan_ending_body": "आईफ़ोन में अलर्ट केवल कुछ दिन पहले तक ही सेट किए जा सकते हैं। आख़िरी अलर्ट कल है।",
    "dua_titles": {
     "Affirming the Final Return, Evening": "अंतिम वापसी की पुष्टि, शाम",
@@ -1056,7 +1056,7 @@
    }
   },
   "ms": {
-   "app_name": "Rafik",
+   "app_name": "Rafiqy",
    "prayer_widget_label": "Waktu Solat & Tarikh Hijrah",
    "next_prayer_widget_label": "Solat seterusnya",
    "adhkar_widget_label": "Zikir Pagi & Petang",
@@ -1092,7 +1092,7 @@
    "reminder_evening_body": "Jaga zikir petang dan ketenangan hati — buka zikir petang sekarang.",
    "reminder_friday_title": "Jumaat yang berkat — Surah Al-Kahfi dan selawat ke atas Nabi ﷺ",
    "reminder_friday_body": "Perbanyakkan selawat ke atas Nabi ﷺ dan berdoalah pada waktu mustajab.",
-   "reminder_test_title": "Peringatan Rafik ✓",
+   "reminder_test_title": "Peringatan Rafiqy ✓",
    "reminder_test_body": "Pemberitahuan berfungsi tanpa internet — semoga Allah menerima ibadah anda.",
    "azan_channel_name": "Azan & panggilan solat",
    "azan_channel_description": "Azan penuh tanpa internet pada waktu solat",
@@ -1161,7 +1161,7 @@
     "November",
     "Disember"
    ],
-   "azan_ending_title": "Buka Rafik supaya azan terus berbunyi",
+   "azan_ending_title": "Buka Rafiqy supaya azan terus berbunyi",
    "azan_ending_body": "iPhone hanya membenarkan makluman ditetapkan beberapa hari lebih awal. Yang terakhir ialah esok.",
    "dua_titles": {
     "Affirming the Final Return, Evening": "Pengakuan tempat kembali, petang",

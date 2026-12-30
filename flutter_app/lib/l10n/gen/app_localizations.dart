@@ -862,7 +862,7 @@ abstract class AppLocalizations {
   /// No description provided for @n100OfflineOnDeviceReminders.
   ///
   /// In en, this message translates to:
-  /// **'100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafik.'**
+  /// **'100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafiqy.'**
   String get n100OfflineOnDeviceReminders;
 
   /// No description provided for @scheduledOfflineRemindersTheHome.
@@ -1190,7 +1190,7 @@ abstract class AppLocalizations {
   /// No description provided for @zikrUmrahDuas.
   ///
   /// In en, this message translates to:
-  /// **'Rafik: Daily, Umrah & Hajj'**
+  /// **'Rafiqy: Daily, Umrah & Hajj'**
   String get zikrUmrahDuas;
 
   /// No description provided for @searchAllDuas.
@@ -1448,7 +1448,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareBrand.
   ///
   /// In en, this message translates to:
-  /// **'Rafik · Daily, Umrah & Hajj (Offline)'**
+  /// **'Rafiqy · Daily, Umrah & Hajj (Offline)'**
   String get shareBrand;
 
   /// No description provided for @translationOff.
@@ -2234,7 +2234,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveWholeQuranConfirm.
   ///
   /// In en, this message translates to:
-  /// **'The whole Quran by {reciter} takes about {size}. Wi-Fi is best. Keep Rafik open while it saves; if it stops, it goes on from there next time.'**
+  /// **'The whole Quran by {reciter} takes about {size}. Wi-Fi is best. Keep Rafiqy open while it saves; if it stops, it goes on from there next time.'**
   String saveWholeQuranConfirm(String reciter, String size);
 
   /// No description provided for @startSaving.
@@ -2450,7 +2450,7 @@ abstract class AppLocalizations {
   /// No description provided for @worshipAuto.
   ///
   /// In en, this message translates to:
-  /// **'Rafik ticks what you do in the app. Tick the rest yourself.'**
+  /// **'Rafiqy ticks what you do in the app. Tick the rest yourself.'**
   String get worshipAuto;
 
   /// No description provided for @deedPrayers.
@@ -3626,7 +3626,7 @@ abstract class AppLocalizations {
   /// No description provided for @azanIphoneNote.
   ///
   /// In en, this message translates to:
-  /// **'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafik every few days so that the alerts continue.'**
+  /// **'On iPhone, the alert plays the start of the azan, because Apple limits alert sounds to 30 seconds. Tap the alert to hear the full azan. Open Rafiqy every few days so that the alerts continue.'**
   String get azanIphoneNote;
 
   /// No description provided for @trackerTitle.
@@ -4046,7 +4046,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareAppBtn.
   ///
   /// In en, this message translates to:
-  /// **'Share Rafik with Others'**
+  /// **'Share Rafiqy with Others'**
   String get shareAppBtn;
 
   /// No description provided for @shareAppSubtitle.
@@ -4058,7 +4058,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareAppMessage.
   ///
   /// In en, this message translates to:
-  /// **'Try Rafik: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, {count} Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app'**
+  /// **'Try Rafiqy: Daily, Umrah & Hajj (100% free & offline) — Holy Quran, Khatma, {count} Duas, Prayer Times, Azan & Pilgrim Guide:\nAndroid: https://play.google.com/store/apps/details?id=com.umrahduas.umrah_duas\nWeb: https://umrah-duas-companion.web.app'**
   String shareAppMessage(int count);
 
   /// No description provided for @shareAppCopied.
@@ -4640,13 +4640,13 @@ abstract class AppLocalizations {
   /// No description provided for @backupNotValid.
   ///
   /// In en, this message translates to:
-  /// **'This file is not a Rafik backup, or it is damaged. Nothing was changed.'**
+  /// **'This file is not a Rafiqy backup, or it is damaged. Nothing was changed.'**
   String get backupNotValid;
 
   /// No description provided for @backupTooNew.
   ///
   /// In en, this message translates to:
-  /// **'This backup is from a newer version of Rafik. Update the app, then restore it.'**
+  /// **'This backup is from a newer version of Rafiqy. Update the app, then restore it.'**
   String get backupTooNew;
 
   /// No description provided for @backupRestoreFailed.

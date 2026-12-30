@@ -95,7 +95,7 @@ final class NotificationPlanTests: XCTestCase {
     XCTAssertEqual(azan[0].title, "Time for \(next) Prayer")
 
     let warning = all.last
-    XCTAssertEqual(warning?.title, "Open Rafik to keep the azan going")
+    XCTAssertEqual(warning?.title, "Open Rafiqy to keep the azan going")
     XCTAssertLessThan(moment(all[all.count - 1]), moment(azan[azan.count - 1]))
   }
 

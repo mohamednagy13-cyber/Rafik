@@ -2,7 +2,7 @@
 """Builds assets/fonts/RafikIcons.ttf and lib/theme/rafik_icons.dart.
 
 The drawings are Hugeicons' free set (MIT, assets/licenses/hugeicons.txt), as
-packed by @iconify-json/hugeicons, and four of Rafik's own below.
+packed by @iconify-json/hugeicons, and four of Rafiqy's own below.
 
     npm pack @iconify-json/hugeicons   # unpack it, then
     pip install fonttools picosvg
@@ -297,7 +297,7 @@ def main(source):
     (ROOT / "lib/theme/rafik_icons.dart").write_text(
         "// Written by tool/build_icons.py. Change that, not this.\n"
         "import 'package:flutter/widgets.dart';\n\n"
-        "/// Rafik's icons: one line weight, drawn on a 24 grid. The mosques, the\n"
+        "/// Rafiqy's icons: one line weight, drawn on a 24 grid. The mosques, the\n"
         "/// Kaaba, the mushaf and the tasbih are from Hugeicons (MIT).\n"
         "abstract final class RafikIcons {\n"
         "  static const _family = 'RafikIcons';\n\n" + "\n".join(lines) + "\n}\n"

@@ -65,7 +65,7 @@ void main() {
   test('a backup brings everything back and removes what it lacks', () async {
     SharedPreferences.setMockInitialValues(_oldPhone);
     final backup = await AppBackup.capture(now: DateTime(2026, 12, 26, 13));
-    expect(backup.filename, 'rafik-backup-2026-12-26.json');
+    expect(backup.filename, 'rafiqy-backup-2026-12-26.json');
     final text = backup.encode();
 
     SharedPreferences.setMockInitialValues({

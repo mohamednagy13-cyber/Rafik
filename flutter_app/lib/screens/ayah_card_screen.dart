@@ -56,7 +56,7 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
     final ayah = widget.ayah;
     return CardStudio(
       title: context.l10n.ayahImageAction,
-      filename: 'rafik_${ayah.sura}_${ayah.aya}',
+      filename: 'rafiqy_${ayah.sura}_${ayah.aya}',
       backdrop: CardBackdrop.cloth,
       content: ayahContent(
         quran: widget.quran,

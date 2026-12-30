@@ -19,7 +19,7 @@ This takes ~3 minutes once and enables Antigravity (and your CLI) to upload sign
 ## Step 3: Grant Release Permissions in Google Play Console
 1. Open [Google Play Console](https://play.google.com/console) → **Users and permissions → Invite new users**.
 2. Paste the service account email (`rafik-play-publisher@<project-id>.iam.gserviceaccount.com`).
-3. Under **App permissions**, add **Rafik: Daily, Umrah & Hajj** (`com.umrahduas.umrah_duas`) and enable:
+3. Under **App permissions**, add **Rafiqy: Daily, Umrah & Hajj** (`com.umrahduas.umrah_duas`) and enable:
    - **View app information and download bulk reports (read-only)**
    - **Release to production, exclude devices, and use Play App Signing**
    - **Release apps to testing tracks**
