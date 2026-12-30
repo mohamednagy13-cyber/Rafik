@@ -12,6 +12,7 @@ import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/pilgrim_sheet.dart';
 import 'quran_reader.dart';
+import 'ramadan_plan_view.dart';
 import 'today_tab.dart' show remainingLabel;
 
 String fastEventLabel(AppLocalizations l10n, FastEvent event) =>
@@ -26,11 +27,23 @@ String _clock(DateTime time) {
   return '$hour:${time.minute.toString().padLeft(2, '0')}';
 }
 
-/// The month's fasting times for the chosen city, with a juz for each day.
+/// Ramadan in two views: the plan for the day, or for preparing, and the
+/// month's fasting times for the chosen city with a juz for each day.
 class RamadanScreen extends StatefulWidget {
   final AppController controller;
 
-  const RamadanScreen({super.key, required this.controller});
+  /// Opens on the plan rather than the timetable.
+  final bool plan;
+
+  /// The time in the chosen city, for tests.
+  final DateTime Function()? clock;
+
+  const RamadanScreen({
+    super.key,
+    required this.controller,
+    this.plan = false,
+    this.clock,
+  });
 
   @override
   State<RamadanScreen> createState() => _RamadanScreenState();
@@ -38,12 +51,24 @@ class RamadanScreen extends StatefulWidget {
 
 class _RamadanScreenState extends State<RamadanScreen> {
   final _todayRow = GlobalKey();
+  late bool _plan = widget.plan;
 
   AppController get _c => widget.controller;
+  DateTime get _now => widget.clock?.call() ?? _c.selectedCityNow;
 
   @override
   void initState() {
     super.initState();
+    _showToday();
+  }
+
+  void _show({required bool plan}) {
+    if (plan == _plan) return;
+    setState(() => _plan = plan);
+    _showToday();
+  }
+
+  void _showToday() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final row = _todayRow.currentContext;
       if (row != null) Scrollable.ensureVisible(row, alignment: 0.3);
@@ -55,14 +80,16 @@ class _RamadanScreenState extends State<RamadanScreen> {
     final quran = await Quran.load();
     if (!mounted) return;
     final start = quran.ref(quran.juzStart(juz));
-    await navigator.push(MaterialPageRoute<void>(
-      builder: (_) => QuranReader(
-        controller: _c,
-        quran: quran,
-        sura: start.sura,
-        startAya: start.aya,
+    await navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => QuranReader(
+          controller: _c,
+          quran: quran,
+          sura: start.sura,
+          startAya: start.aya,
+        ),
       ),
-    ));
+    );
   }
 
   @override
@@ -71,7 +98,10 @@ class _RamadanScreenState extends State<RamadanScreen> {
     return ListenableBuilder(
       listenable: _c,
       builder: (context, _) {
-        final month = _c.ramadan;
+        final month = RamadanMonth.around(
+          _now,
+          hijriAdjustment: _c.hijriAdjustment,
+        );
         return Scaffold(
           backgroundColor: tokens.headerBg,
           appBar: AppBar(
@@ -87,43 +117,105 @@ class _RamadanScreenState extends State<RamadanScreen> {
           body: Column(
             children: [
               LiveClock(builder: (context) => _header(month, tokens)),
+              _viewSwitch(tokens),
               Expanded(
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: tokens.canvas,
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(24)),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(24),
+                    ),
                   ),
                   clipBehavior: Clip.antiAlias,
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                        sliver: SliverToBoxAdapter(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (_c.sectionCount(DuaSection.fasting) > 0) ...[
-                                _duasLink(tokens),
-                                const SizedBox(height: 10),
-                              ],
-                              _firstDay(month, tokens),
-                            ],
-                          ),
+                  child: _plan
+                      ? RamadanPlanView(
+                          key: const ValueKey('ramadan-plan'),
+                          controller: _c,
+                          month: month,
+                          now: _now,
+                          onOpenJuz: _openJuz,
+                          onOpenTimes: () => _show(plan: false),
+                        )
+                      : CustomScrollView(
+                          slivers: [
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                              sliver: SliverToBoxAdapter(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    if (_c.sectionCount(DuaSection.fasting) >
+                                        0) ...[
+                                      _duasLink(tokens),
+                                      const SizedBox(height: 10),
+                                    ],
+                                    _firstDay(month, tokens),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            // The columns are only times, so their names stay.
+                            PinnedHeaderSliver(child: _columnNames(tokens)),
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                              sliver: SliverToBoxAdapter(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    _timetable(month, tokens),
+                                    ..._notes(tokens),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      // The columns are only times, so their names stay.
-                      PinnedHeaderSliver(child: _columnNames(tokens)),
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                        sliver: SliverToBoxAdapter(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _timetable(month, tokens),
-                              ..._notes(tokens),
-                            ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _viewSwitch(AppThemeTokens tokens) {
+    Widget choice(String label, IconData icon, {required bool plan}) {
+      final chosen = plan == _plan;
+      final color = chosen ? Gilt.ink : tokens.onHeader;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: chosen,
+          child: Material(
+            type: MaterialType.transparency,
+            child: Ink(
+              decoration: BoxDecoration(
+                gradient: chosen ? Gilt.gradient : null,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => _show(plan: plan),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(icon, size: 18, color: color),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w700,
+                            color: color,
                           ),
                         ),
                       ),
@@ -131,10 +223,25 @@ class _RamadanScreenState extends State<RamadanScreen> {
                   ),
                 ),
               ),
-            ],
+            ),
           ),
-        );
-      },
+        ),
+      );
+    }
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: tokens.headerSurface,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Row(
+        children: [
+          choice(context.l10n.ramadanPlanTab, RafikIcons.checklist, plan: true),
+          choice(context.l10n.ramadanTimesTab, RafikIcons.dates, plan: false),
+        ],
+      ),
     );
   }
 
@@ -172,17 +279,17 @@ class _RamadanScreenState extends State<RamadanScreen> {
   Widget _columnNames(AppThemeTokens tokens) {
     final l10n = context.l10n;
     Widget name(String text, {int flex = 4}) => Expanded(
-          flex: flex,
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: tokens.textSecondary,
-            ),
-          ),
-        );
+      flex: flex,
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w700,
+          color: tokens.textSecondary,
+        ),
+      ),
+    );
     return Container(
       color: tokens.canvas,
       padding: const EdgeInsets.fromLTRB(17, 10, 17, 8),
@@ -199,20 +306,20 @@ class _RamadanScreenState extends State<RamadanScreen> {
   }
 
   Widget _duasLink(AppThemeTokens tokens) => OutlinedButton.icon(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: tokens.goldStrong,
-          side: BorderSide(color: tokens.borderStrong),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        ),
-        onPressed: () => _c.onNavigateToTab?.call('fasting'),
-        icon: const Icon(RafikIcons.nightsStay, size: 19),
-        label: Text(context.l10n.duaRamadanLink),
-      );
+    style: OutlinedButton.styleFrom(
+      foregroundColor: tokens.goldStrong,
+      side: BorderSide(color: tokens.borderStrong),
+      minimumSize: const Size(0, 48),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+    onPressed: () => _c.onNavigateToTab?.call('fasting'),
+    icon: const Icon(RafikIcons.nightsStay, size: 19),
+    label: Text(context.l10n.duaRamadanLink),
+  );
 
   Widget _header(RamadanMonth month, AppThemeTokens tokens) {
     final l10n = context.l10n;
-    final now = _c.selectedCityNow;
+    final now = _now;
     final next = FastingMoment.next(month, now, _c.prayerScheduleFor);
     final today = month.dayNumber(now);
     final muted = TextStyle(
@@ -227,7 +334,9 @@ class _RamadanScreenState extends State<RamadanScreen> {
         children: [
           if (next == null)
             Text(
-              today < 1 ? l10n.ramadanInDays(1 - today) : l10n.ramadanDay(today),
+              today < 1
+                  ? l10n.ramadanInDays(1 - today)
+                  : l10n.ramadanDay(today),
               style: TextStyle(
                 fontSize: 21,
                 fontWeight: FontWeight.w800,
@@ -259,7 +368,10 @@ class _RamadanScreenState extends State<RamadanScreen> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      PrayerCalculator.formatTime12h(next.time, context.appLang),
+                      PrayerCalculator.formatTime12h(
+                        next.time,
+                        context.appLang,
+                      ),
                       style: TextStyle(
                         fontSize: 21,
                         fontWeight: FontWeight.w800,
@@ -282,8 +394,9 @@ class _RamadanScreenState extends State<RamadanScreen> {
   /// The first day, with a step either way for the announced date.
   Widget _firstDay(RamadanMonth month, AppThemeTokens tokens) {
     final l10n = context.l10n;
-    final date =
-        DateFormat.yMMMMEEEEd(context.appLang.code).format(month.firstDay);
+    final date = DateFormat.yMMMMEEEEd(
+      context.appLang.code,
+    ).format(month.firstDay);
     final adjust = _c.hijriAdjustment;
     const limit = PrayerCalculator.maxHijriAdjustment;
     return PilgrimCard(
@@ -342,7 +455,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
 
   Widget _timetable(RamadanMonth month, AppThemeTokens tokens) {
     final l10n = context.l10n;
-    final today = month.dayNumber(_c.selectedCityNow);
+    final today = month.dayNumber(_now);
     final weekday = DateFormat.E(context.appLang.code);
     final monthDay = DateFormat.MMMd(context.appLang.code);
     final imsak = _c.showImsak;
@@ -359,77 +472,85 @@ class _RamadanScreenState extends State<RamadanScreen> {
         fontFeatures: const [FontFeature.tabularFigures()],
         color: tokens.textPrimary,
       );
-      rows.add(Container(
-        key: isToday ? _todayRow : ValueKey('ramadan-$day'),
-        decoration: BoxDecoration(
-          color: isToday ? tokens.primarySurface : null,
-          border: day == 1
-              ? null
-              : Border(top: BorderSide(color: tokens.border)),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 6,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 12),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 26,
-                      child: Text(
-                        '$day',
-                        style: time.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: isToday ? tokens.goldStrong : tokens.goldStrong,
+      rows.add(
+        Container(
+          key: isToday ? _todayRow : ValueKey('ramadan-$day'),
+          decoration: BoxDecoration(
+            color: isToday ? tokens.primarySurface : null,
+            border: day == 1
+                ? null
+                : Border(top: BorderSide(color: tokens.border)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 6,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 12),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 26,
+                        child: Text(
+                          '$day',
+                          style: time.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: isToday
+                                ? tokens.goldStrong
+                                : tokens.goldStrong,
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        '${weekday.format(date)}\n${monthDay.format(date)}',
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          height: 1.4,
-                          color: tokens.textSecondary,
+                      Expanded(
+                        child: Text(
+                          '${weekday.format(date)}\n${monthDay.format(date)}',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.4,
+                            color: tokens.textSecondary,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            if (imsak)
-              cell(Text(
-                _clock(times.fajr.subtract(
-                  const Duration(minutes: RamadanMonth.imsakMinutes),
-                )),
-                style: time.copyWith(fontWeight: FontWeight.w500),
-              )),
-            cell(Text(_clock(times.fajr), style: time)),
-            cell(Text(_clock(times.maghrib), style: time)),
-            Expanded(
-              flex: 3,
-              child: TextButton(
-                style: TextButton.styleFrom(
-                  minimumSize: const Size(0, 52),
-                  padding: EdgeInsets.zero,
-                  foregroundColor: tokens.goldStrong,
-                ),
-                onPressed: () => _openJuz(day),
-                child: Text(
-                  '$day',
-                  semanticsLabel: l10n.juzN(day),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
+                    ],
                   ),
                 ),
               ),
-            ),
-          ],
+              if (imsak)
+                cell(
+                  Text(
+                    _clock(
+                      times.fajr.subtract(
+                        const Duration(minutes: RamadanMonth.imsakMinutes),
+                      ),
+                    ),
+                    style: time.copyWith(fontWeight: FontWeight.w500),
+                  ),
+                ),
+              cell(Text(_clock(times.fajr), style: time)),
+              cell(Text(_clock(times.maghrib), style: time)),
+              Expanded(
+                flex: 3,
+                child: TextButton(
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(0, 52),
+                    padding: EdgeInsets.zero,
+                    foregroundColor: tokens.goldStrong,
+                  ),
+                  onPressed: () => _openJuz(day),
+                  child: Text(
+                    '$day',
+                    semanticsLabel: l10n.juzN(day),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-      ));
+      );
     }
     return PilgrimCard(child: Column(children: rows));
   }
@@ -477,7 +598,10 @@ class RamadanTodayCard extends StatelessWidget {
               color: tokens.textPrimary,
             ),
           ),
-          Text(l10n.ramadanTimetable, style: caption),
+          Text(
+            l10n.ramadanPrepare,
+            style: caption.copyWith(color: tokens.goldStrong),
+          ),
         ],
       );
     } else {
@@ -541,18 +665,17 @@ class RamadanTodayCard extends StatelessWidget {
         side: BorderSide(color: tokens.gold.withValues(alpha: 0.7)),
       ),
       child: InkWell(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => RamadanScreen(controller: controller),
-        )),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => RamadanScreen(controller: controller, plan: true),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 14),
           child: Row(
             children: [
               Expanded(child: body),
-              Icon(
-                RafikIcons.chevronRight,
-                color: tokens.textSecondary,
-              ),
+              Icon(RafikIcons.chevronRight, color: tokens.textSecondary),
             ],
           ),
         ),

@@ -114,5 +114,6 @@ enum RamadanTask {
   };
 
   /// What to say on Laylat al-Qadr: at-Tirmidhi 3513.
-  static const qadrDua = 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي';
+  static const qadrDua =
+      'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي';
 }

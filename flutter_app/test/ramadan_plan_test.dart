@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
+import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/models/ramadan_task.dart';
+import 'package:umrah_duas/screens/prayer_tracker_screen.dart';
+import 'package:umrah_duas/screens/quran_reader.dart';
+import 'package:umrah_duas/screens/ramadan_screen.dart';
 import 'package:umrah_duas/state/ramadan_plan.dart';
 
+import 'support/app_host.dart';
 import 'support/render_check.dart';
 
 const _key = 'rafik_ramadan_plan_v1';
@@ -18,7 +23,10 @@ void main() {
 
     test('Laylat al-Qadr runs from the evening of day 20 to day 29', () {
       expect(
-        [for (var d = 1; d <= 30; d++) if (on(d).contains(RamadanTask.qadr)) d],
+        [
+          for (var d = 1; d <= 30; d++)
+            if (on(d).contains(RamadanTask.qadr)) d,
+        ],
         [for (var d = 20; d <= 29; d++) d],
       );
     });
@@ -123,6 +131,166 @@ void main() {
       // A new line never takes over an old one's ticks.
       await plan.addOwn('Another');
       expect(plan.own.map((o) => o.id).toSet(), hasLength(2));
+    });
+  });
+
+  group('the page', () {
+    for (final (lang, size) in [
+      (AppLang.en, const Size(320, 640)),
+      (AppLang.id, const Size(320, 640)),
+      (AppLang.ur, const Size(320, 640)),
+      (AppLang.ar, const Size(360, 740)),
+    ]) {
+      final l10n = lang.l10n;
+
+      Future<void> reveal(WidgetTester tester, Finder what) async {
+        await tester.scrollUntilVisible(
+          what,
+          150,
+          scrollable: find
+              .descendant(
+                of: find.byKey(const ValueKey('ramadan-plan')),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.ensureVisible(what);
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('prepares before the month (${lang.code})', (tester) async {
+        final c = await startController(tester, {'umrah_app_lang': lang.code});
+        await showScreen(
+          tester,
+          c,
+          () => RamadanScreen(
+            controller: c,
+            plan: true,
+            clock: () => DateTime(2026, 12, 30, 10),
+          ),
+          lang: lang,
+          size: size,
+          inScaffold: false,
+        );
+        expect(find.text(l10n.ramadanEachDay), findsOneWidget);
+        expect(find.byKey(const ValueKey('moon-1')), findsNothing);
+        await reveal(tester, find.text(l10n.prepMakeUp));
+        await tester.tap(find.text(l10n.prepMakeUp));
+        await tester.pumpAndSettle();
+        expect(c.ramadanPlan.isDoneOnce('makeUp', 1448), isTrue);
+
+        await reveal(tester, find.byKey(const ValueKey('open-times')));
+        await tester.tap(find.byKey(const ValueKey('open-times')));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.dayColumn), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('follows a day of the month (${lang.code})', (tester) async {
+        await tester.runAsync(Quran.load);
+        final c = await startController(tester, {'umrah_app_lang': lang.code});
+        await showScreen(
+          tester,
+          c,
+          () => RamadanScreen(
+            controller: c,
+            plan: true,
+            clock: () => DateTime(2027, 2, 12, 10),
+          ),
+          lang: lang,
+          size: size,
+          inScaffold: false,
+        );
+        await tester.tap(find.text(l10n.taskFast));
+        await tester.pumpAndSettle();
+        expect(c.ramadanPlan.isDone('fast', DateTime(2027, 2, 12)), isTrue);
+
+        // A day that has passed can still be ticked, one to come can't.
+        await tester.tap(find.byKey(const ValueKey('moon-6')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('moon-4')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.taskFast));
+        await tester.pumpAndSettle();
+        expect(c.ramadanPlan.isDone('fast', DateTime(2027, 2, 11)), isTrue);
+        expect(c.ramadanPlan.isDone('fast', DateTime(2027, 2, 13)), isFalse);
+
+        await reveal(tester, find.text(l10n.ramadanPlanAdd));
+        await tester.tap(find.text(l10n.ramadanPlanAdd));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'Call home');
+        await tester.tap(find.text(l10n.save));
+        await tester.pumpAndSettle();
+        await reveal(tester, find.text('Call home'));
+        await tester.tap(find.text('Call home'));
+        await tester.pumpAndSettle();
+        final id = c.ramadanPlan.own.single.id;
+        expect(c.ramadanPlan.isDone(id, DateTime(2027, 2, 11)), isTrue);
+        await tester.tap(find.byKey(ValueKey('remove-$id')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.delete));
+        await tester.pumpAndSettle();
+        expect(find.text('Call home'), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('a line opens what it is about', (tester) async {
+      await tester.runAsync(Quran.load);
+      final c = await startController(tester);
+      final opened = <String>[];
+      c.onNavigateToTab = opened.add;
+      await showScreen(
+        tester,
+        c,
+        () => RamadanScreen(
+          controller: c,
+          plan: true,
+          clock: () => DateTime(2027, 2, 12, 10),
+        ),
+        inScaffold: false,
+      );
+      Future<void> open(String name) async {
+        final button = find.byKey(ValueKey('open-$name'));
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+      }
+
+      await open('prayers');
+      expect(find.byType(PrayerTrackerScreen), findsOneWidget);
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+      await open('adhkar');
+      expect(opened, ['adhkar_morning']);
+      // Without a khatma, the juz of the day.
+      await open('quran');
+      final reader = tester.widget<QuranReader>(find.byType(QuranReader));
+      final quran = await Quran.load();
+      final juz5 = quran.ref(quran.juzStart(5));
+      expect((reader.sura, reader.startAya), (juz5.sura, juz5.aya));
+    });
+
+    testWidgets('large system text does not break it', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final c = await startController(tester);
+      for (final now in [DateTime(2026, 12, 30), DateTime(2027, 3, 7, 12)]) {
+        await showScreen(
+          tester,
+          c,
+          () => RamadanScreen(
+            key: ValueKey(now),
+            controller: c,
+            plan: true,
+            clock: () => now,
+          ),
+          size: const Size(320, 4000),
+          inScaffold: false,
+        );
+        expect(tester.takeException(), isNull);
+      }
     });
   });
 }
