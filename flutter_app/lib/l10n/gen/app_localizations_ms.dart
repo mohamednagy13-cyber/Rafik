@@ -2769,8 +2769,14 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tafsirChoose => 'Pilih tafsir';
 
   @override
-  String get tafsirOtherLanguage =>
-      'Belum ada tafsir dalam bahasa anda yang boleh diterbitkan oleh aplikasi. Yang ini dalam bahasa Arab; anda boleh memilih bahasa lain.';
+  String tafsirOtherLanguage(Object language) {
+    return 'Belum ada tafsir dalam bahasa anda yang boleh diterbitkan oleh aplikasi. Tafsir ini dalam bahasa lain: $language. Anda boleh memilih bahasa yang lain.';
+  }
+
+  @override
+  String tafsirSharedText(Object ayah) {
+    return 'Tafsir ini tiada teks berasingan untuk ayat ini. Yang dipaparkan ialah teksnya untuk $ayah.';
+  }
 
   @override
   String get tafsirMissing => 'Tafsir tidak dapat dibuka.';

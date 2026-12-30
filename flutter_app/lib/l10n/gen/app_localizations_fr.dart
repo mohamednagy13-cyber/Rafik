@@ -2814,8 +2814,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tafsirChoose => 'Choisir un tafsir';
 
   @override
-  String get tafsirOtherLanguage =>
-      'Il n’existe pas encore dans votre langue de tafsir que les applications puissent publier. Celui-ci est en arabe ; vous pouvez choisir une autre langue.';
+  String tafsirOtherLanguage(Object language) {
+    return 'Il n’existe pas encore dans votre langue de tafsir que les applications puissent publier. Celui-ci est dans une autre langue : $language. Vous pouvez en choisir une autre.';
+  }
+
+  @override
+  String tafsirSharedText(Object ayah) {
+    return 'Ce tafsir n’a pas de texte propre à ce verset. Le texte affiché est celui de $ayah.';
+  }
 
   @override
   String get tafsirMissing => 'Le tafsir n’a pas pu être ouvert.';

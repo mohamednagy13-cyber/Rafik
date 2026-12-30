@@ -2758,8 +2758,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tafsirChoose => 'تفسیر منتخب کریں';
 
   @override
-  String get tafsirOtherLanguage =>
-      'آپ کی زبان میں ابھی ایسی کوئی تفسیر نہیں جسے ایپس شائع کر سکیں۔ یہ عربی میں ہے؛ آپ دوسری زبان منتخب کر سکتے ہیں۔';
+  String tafsirOtherLanguage(Object language) {
+    return 'آپ کی زبان میں ابھی ایسی کوئی تفسیر نہیں جسے ایپس شائع کر سکیں۔ یہ تفسیر دوسری زبان میں ہے: $language۔ آپ کوئی اور زبان منتخب کر سکتے ہیں۔';
+  }
+
+  @override
+  String tafsirSharedText(Object ayah) {
+    return 'اس تفسیر میں اس آیت کا الگ متن نہیں۔ یہاں $ayah کا متن دکھایا گیا ہے۔';
+  }
 
   @override
   String get tafsirMissing => 'تفسیر نہیں کھل سکی۔';

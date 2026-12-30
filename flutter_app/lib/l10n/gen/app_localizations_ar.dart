@@ -2807,8 +2807,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tafsirChoose => 'اختر التفسير';
 
   @override
-  String get tafsirOtherLanguage =>
-      'لا يوجد بعد تفسير بلغتك يُسمح بنشره في التطبيقات. هذا بالعربية، ويمكنك اختيار لغة أخرى.';
+  String tafsirOtherLanguage(Object language) {
+    return 'لا يوجد بعد تفسير بلغتك يُسمح بنشره في التطبيقات. هذا التفسير بلغة أخرى: $language. ويمكنك اختيار غيرها.';
+  }
+
+  @override
+  String tafsirSharedText(Object ayah) {
+    return 'ليس لهذه الآية نص مستقل في هذا التفسير. المعروض هو نصه عند $ayah.';
+  }
 
   @override
   String get tafsirMissing => 'تعذّر فتح التفسير.';

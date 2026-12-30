@@ -105,10 +105,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
         foregroundColor: tokens.onHeader,
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
-        title: Text(
-          l10n.tafsir,
-          style: AppThemes.heading(tokens.onHeader, 20),
-        ),
+        title: Text(l10n.tafsir, style: AppThemes.heading(tokens.onHeader, 20)),
         actions: [
           IconButton(
             tooltip: l10n.tafsirChoose,
@@ -169,7 +166,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
         if (book.lang != lang && !library.choseTafsir) ...[
           const SizedBox(height: 12),
           Text(
-            l10n.tafsirOtherLanguage,
+            l10n.tafsirOtherLanguage(book.lang.nativeName),
             style: TextStyle(
               fontSize: 13.5,
               height: 1.55,
@@ -215,7 +212,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
     TextDirection direction,
     String title,
     String publisher,
-    String version,
+    LineBook text,
   ) => Padding(
     padding: const EdgeInsets.only(top: 14),
     child: Column(
@@ -233,7 +230,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
         Text(
           [
             if (publisher.isNotEmpty) publisher,
-            context.l10n.sourceVersion('QuranEnc.com', version),
+            context.l10n.sourceVersion(text.site, text.version),
           ].join('\n'),
           style: TextStyle(
             fontSize: 12.5,
@@ -253,6 +250,20 @@ class _TafsirScreenState extends State<TafsirScreen> {
   ) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      if (text.source(_index) case final other when other != _index)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(
+            context.l10n.tafsirSharedText(
+              widget.quran.place(widget.quran.ref(other), context.appLang),
+            ),
+            style: TextStyle(
+              fontSize: 13.5,
+              height: 1.55,
+              color: tokens.textSecondary,
+            ),
+          ),
+        ),
       SelectableText(
         text.text(_index),
         textDirection: book.lang.direction,
@@ -268,7 +279,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
         book.lang.direction,
         book.title,
         book.publisher,
-        text.version,
+        text,
       ),
     ],
   );
@@ -298,7 +309,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
           TextDirection.rtl,
           TafsirBook.wordsTitle,
           '',
-          text.version,
+          text,
         ),
       ],
     );

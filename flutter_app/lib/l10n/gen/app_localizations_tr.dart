@@ -2770,8 +2770,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tafsirChoose => 'Tefsir seç';
 
   @override
-  String get tafsirOtherLanguage =>
-      'Dilinizde uygulamaların yayımlayabileceği bir tefsir henüz yok. Bu tefsir Arapçadır; başka bir dil seçebilirsiniz.';
+  String tafsirOtherLanguage(Object language) {
+    return 'Dilinizde uygulamaların yayımlayabileceği bir tefsir henüz yok. Bu tefsir başka bir dildedir: $language. Başka bir dil seçebilirsiniz.';
+  }
+
+  @override
+  String tafsirSharedText(Object ayah) {
+    return 'Bu tefsirde bu ayet için ayrı bir metin yok. Burada $ayah için olan metin gösteriliyor.';
+  }
 
   @override
   String get tafsirMissing => 'Tefsir açılamadı.';

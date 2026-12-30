@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
+import 'package:umrah_duas/models/dua_card.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/models/ramadan_task.dart';
 import 'package:umrah_duas/screens/prayer_tracker_screen.dart';
@@ -265,7 +266,9 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pumpAndSettle();
       await open('adhkar');
-      expect(opened, ['adhkar_morning']);
+      // These go by the time now, not by the page's clock.
+      final evening = c.autoAdhkarMode == AdhkarTimeMode.evening;
+      expect(opened, [evening ? 'adhkar_evening' : 'adhkar_morning']);
       // Without a khatma, the juz of the day.
       await open('quran');
       final reader = tester.widget<QuranReader>(find.byType(QuranReader));

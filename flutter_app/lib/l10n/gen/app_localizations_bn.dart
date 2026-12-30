@@ -2754,8 +2754,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tafsirChoose => 'তাফসির বেছে নিন';
 
   @override
-  String get tafsirOtherLanguage =>
-      'আপনার ভাষায় এখনো এমন তাফসির নেই যা অ্যাপে প্রকাশের অনুমতি আছে। এটি আরবিতে; আপনি অন্য ভাষা বেছে নিতে পারেন।';
+  String tafsirOtherLanguage(Object language) {
+    return 'আপনার ভাষায় এখনো এমন তাফসির নেই যা অ্যাপে প্রকাশের অনুমতি আছে। এটি অন্য ভাষায়: $language। আপনি আরেকটি ভাষা বেছে নিতে পারেন।';
+  }
+
+  @override
+  String tafsirSharedText(Object ayah) {
+    return 'এই তাফসিরে এই আয়াতের আলাদা লেখা নেই। এখানে $ayah-এর লেখা দেখানো হয়েছে।';
+  }
 
   @override
   String get tafsirMissing => 'তাফসির খোলা যায়নি।';
