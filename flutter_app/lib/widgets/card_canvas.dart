@@ -321,6 +321,11 @@ class CardGround extends StatelessWidget {
       );
     }
     final image = AssetImage(asset);
+    // Bright and busy just where the words stand.
+    final shade =
+        backdrop == CardBackdrop.lanterns || backdrop == CardBackdrop.kaaba
+        ? const Color(0xB8000000)
+        : const Color(0x94000000);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: const Color(0xFF1C1813),
@@ -331,16 +336,16 @@ class CardGround extends StatelessWidget {
           onError: (_, _) {},
         ),
       ),
-      child: const DecoratedBox(
+      child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0x73000000), Color(0x94000000), Color(0x94000000)],
-            stops: [0, 0.35, 1],
+            colors: [const Color(0x73000000), shade, shade],
+            stops: const [0, 0.35, 1],
           ),
         ),
-        child: SizedBox.expand(),
+        child: const SizedBox.expand(),
       ),
     );
   }
@@ -385,6 +390,7 @@ class _ClothPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final area = Offset.zero & size;
+    canvas.clipRect(area);
     canvas.drawRect(
       area,
       Paint()

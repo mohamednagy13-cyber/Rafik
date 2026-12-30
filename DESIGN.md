@@ -121,7 +121,15 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 3. **Mushaf pages:** the 604 pages of the 1441H Madinah print, line for line, in the DigitalKhatt New Madina font. Pages turn right to left in every language. The width sets the letter size and every line fills it: wider or narrower letter forms first, then the gaps between words. No boxes, buttons or meanings on the page; saved ayat and the bookmark are a disc behind the ayah sign (emerald and gold), the ayah being recited is a tint. Source: `flutter_app/tool/import_mushaf.py`.
 4. **Reciters:** one list behind the headphones button; saving a surah or the whole Quran sits under the chosen reciter. Which recordings have permission is noted in `flutter_app/lib/models/reciter.dart`.
 5. **Text is never altered.** The ayah-by-ayah text is Tanzil's, or in the IndoPak script DigitalKhatt's (`flutter_app/tool/import_indopak.py`), and the mushaf pages' is DigitalKhatt's; meanings and tafsir are QuranEnc.com's (`import_quranenc.py`), the Malay one Tanzil's (`import_tanzil_translation.py`). Always show the publisher and version, and keep the footnote numbers in the text.
-6. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
+6. **Ramadan:** the Today card appears from 60 days before and opens the plan. Two views behind a gilt switch (`GiltSwitch`): the **plan** (what to do today, the month as 30 moons, the user's own lines) and the **timetable**, which keeps its column names in view and marks today. The plan counts what is done and never says missed; no streaks. Each statement carries its hadith or ayah. Imsak is off by default. The first day follows the user's own Hijri correction.
+
+## Picture cards (`CardStudio`, `CardCanvas`)
+
+1. One page for ayah images and greeting cards: the picture on black at the top, shapes under it, controls on the page below. While typing, only the picture and the field stay.
+2. A card is 360 units wide on every phone and ignores the phone's text size, so the picture is the same everywhere. Thin gold frame, one star, white text on a shaded photograph; dark text only on marble.
+3. Text is made smaller until it fits; if the smallest does not, the card grows. It is never cut. The publisher of a meaning is always named under it.
+4. Lock screen: the phone's own proportions, the top third and the bottom sixth clear, no app name. It asks before replacing the picture, and changes nothing else.
+5. Greetings: an Arabic headline in every language, the message in the app's language. Friday has a reminder to send blessings, not "Jumu'ah Mubarak".
 
 ## Watch (`wear_app`)
 
