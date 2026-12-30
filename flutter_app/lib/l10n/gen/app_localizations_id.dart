@@ -2744,4 +2744,122 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sourceWeak => 'sanad lemah';
+
+  @override
+  String get tafsir => 'Tafsir';
+
+  @override
+  String get tafsirRead => 'Baca tafsir ayat ini';
+
+  @override
+  String get tafsirChoose => 'Pilih tafsir';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'Belum ada tafsir dalam bahasa Anda yang boleh diterbitkan aplikasi. Yang ini berbahasa Arab; Anda dapat memilih bahasa lain.';
+
+  @override
+  String get tafsirMissing => 'Tafsir tidak dapat dibuka.';
+
+  @override
+  String get wordMeanings => 'Arti kata';
+
+  @override
+  String get previousAyah => 'Ayat sebelumnya';
+
+  @override
+  String get nextAyah => 'Ayat berikutnya';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, versi $version';
+  }
+
+  @override
+  String get namesTitle => '99 Nama Allah';
+
+  @override
+  String get namesHint => 'Maknanya dan tempatnya dalam Al-Qur’an';
+
+  @override
+  String get namesListNote =>
+      'Daftar ini berasal dari Jami’ at-Tirmidzi (3507). Menurut para ahli hadis, daftar ini dihimpun oleh seorang perawi, sehingga daftar lain berbeda.';
+
+  @override
+  String get hadithTitle => 'Perpustakaan hadis';
+
+  @override
+  String get hadithHint => 'Hadis menurut topik, beserta penjelasannya';
+
+  @override
+  String get hadithSaved => 'Hadis tersimpan';
+
+  @override
+  String get hadithSave => 'Simpan hadis';
+
+  @override
+  String get hadithUnsave => 'Hapus dari tersimpan';
+
+  @override
+  String get hadithExplanation => 'Penjelasan';
+
+  @override
+  String get hadithLessons => 'Pelajaran dari hadis';
+
+  @override
+  String get hadithOtherLanguage =>
+      'Hadis ini belum diterjemahkan ke bahasa Anda, jadi ditampilkan dalam bahasa Arab.';
+
+  @override
+  String get hadithMissing => 'Hadis tidak dapat dibuka.';
+
+  @override
+  String get nameInAyah => 'Dalam Al-Qur’an';
+
+  @override
+  String get nameSenseInAyah => 'Maknanya dalam Al-Qur’an';
+
+  @override
+  String get nameInHadith => 'Dalam hadis';
+
+  @override
+  String get nameOnlyInList =>
+      'Kami tidak menemukan ayat untuk nama ini; sumbernya daftar tersebut.';
+
+  @override
+  String get openAyah => 'Buka ayat';
+
+  @override
+  String get learnTitle => 'Baca dan pelajari';
+
+  @override
+  String get searchApp => 'Cari di seluruh aplikasi';
+
+  @override
+  String get searchAppHint => 'Ayat, doa, hadis, manasik, atau alat';
+
+  @override
+  String get searchInApp => 'Di aplikasi';
+
+  @override
+  String get searchAyat => 'Ayat';
+
+  @override
+  String get searchMeaning => 'Terjemahan Al-Qur’an';
+
+  @override
+  String get searchGuide => 'Manasik dan panduan';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'Tampilkan semua ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return 'Tidak ada hasil untuk “$query”';
+  }
+
+  @override
+  String get searchNothingHint => 'Coba kata yang lebih pendek atau kata lain.';
 }

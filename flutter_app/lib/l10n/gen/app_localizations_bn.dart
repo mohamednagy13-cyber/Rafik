@@ -2743,4 +2743,122 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sourceWeak => 'দুর্বল সনদ';
+
+  @override
+  String get tafsir => 'তাফসির';
+
+  @override
+  String get tafsirRead => 'এই আয়াতের তাফসির পড়ুন';
+
+  @override
+  String get tafsirChoose => 'তাফসির বেছে নিন';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'আপনার ভাষায় এখনো এমন তাফসির নেই যা অ্যাপে প্রকাশের অনুমতি আছে। এটি আরবিতে; আপনি অন্য ভাষা বেছে নিতে পারেন।';
+
+  @override
+  String get tafsirMissing => 'তাফসির খোলা যায়নি।';
+
+  @override
+  String get wordMeanings => 'শব্দের অর্থ';
+
+  @override
+  String get previousAyah => 'আগের আয়াত';
+
+  @override
+  String get nextAyah => 'পরের আয়াত';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, সংস্করণ $version';
+  }
+
+  @override
+  String get namesTitle => 'আল্লাহর ৯৯টি নাম';
+
+  @override
+  String get namesHint => 'এগুলোর অর্থ এবং কুরআনে কোথায় আছে';
+
+  @override
+  String get namesListNote =>
+      'এই তালিকা জামে তিরমিযির (3507)। মুহাদ্দিসদের মতে একজন বর্ণনাকারী এটি সংকলন করেছেন, তাই অন্য তালিকা ভিন্ন হয়।';
+
+  @override
+  String get hadithTitle => 'হাদিস গ্রন্থাগার';
+
+  @override
+  String get hadithHint => 'বিষয় অনুযায়ী হাদিস, ব্যাখ্যাসহ';
+
+  @override
+  String get hadithSaved => 'সংরক্ষিত হাদিস';
+
+  @override
+  String get hadithSave => 'হাদিস সংরক্ষণ করুন';
+
+  @override
+  String get hadithUnsave => 'সংরক্ষিত থেকে সরান';
+
+  @override
+  String get hadithExplanation => 'ব্যাখ্যা';
+
+  @override
+  String get hadithLessons => 'হাদিসের শিক্ষা';
+
+  @override
+  String get hadithOtherLanguage =>
+      'এই হাদিসের অনুবাদ এখনো আপনার ভাষায় নেই, তাই আরবিতে দেখানো হচ্ছে।';
+
+  @override
+  String get hadithMissing => 'হাদিসগুলো খোলা যায়নি।';
+
+  @override
+  String get nameInAyah => 'কুরআনে';
+
+  @override
+  String get nameSenseInAyah => 'কুরআনে এর অর্থ';
+
+  @override
+  String get nameInHadith => 'হাদিসে';
+
+  @override
+  String get nameOnlyInList =>
+      'এই নামের জন্য কোনো আয়াত পাইনি; এটি তালিকা থেকে নেওয়া।';
+
+  @override
+  String get openAyah => 'আয়াতটি খুলুন';
+
+  @override
+  String get learnTitle => 'পড়ুন ও শিখুন';
+
+  @override
+  String get searchApp => 'পুরো অ্যাপে খুঁজুন';
+
+  @override
+  String get searchAppHint => 'আয়াত, দোয়া, হাদিস, আমল বা টুল';
+
+  @override
+  String get searchInApp => 'অ্যাপে';
+
+  @override
+  String get searchAyat => 'আয়াত';
+
+  @override
+  String get searchMeaning => 'কুরআনের অনুবাদ';
+
+  @override
+  String get searchGuide => 'আমল ও নির্দেশনা';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'সব দেখান ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return '“$query” এর জন্য কিছু পাওয়া যায়নি';
+  }
+
+  @override
+  String get searchNothingHint => 'ছোট বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।';
 }

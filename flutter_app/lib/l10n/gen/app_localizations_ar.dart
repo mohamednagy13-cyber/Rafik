@@ -2796,4 +2796,120 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sourceWeak => 'إسناده ضعيف';
+
+  @override
+  String get tafsir => 'التفسير';
+
+  @override
+  String get tafsirRead => 'اقرأ تفسير الآية';
+
+  @override
+  String get tafsirChoose => 'اختر التفسير';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'لا يوجد بعد تفسير بلغتك يُسمح بنشره في التطبيقات. هذا بالعربية، ويمكنك اختيار لغة أخرى.';
+
+  @override
+  String get tafsirMissing => 'تعذّر فتح التفسير.';
+
+  @override
+  String get wordMeanings => 'معاني الكلمات';
+
+  @override
+  String get previousAyah => 'الآية السابقة';
+
+  @override
+  String get nextAyah => 'الآية التالية';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site، الإصدار $version';
+  }
+
+  @override
+  String get namesTitle => 'أسماء الله الحسنى';
+
+  @override
+  String get namesHint => 'معانيها ومواضعها في القرآن';
+
+  @override
+  String get namesListNote =>
+      'هذا السرد من جامع الترمذي (3507). ويرى أهل الحديث أن الأسماء جمعها بعض الرواة، ولذلك تختلف القوائم.';
+
+  @override
+  String get hadithTitle => 'مكتبة الحديث';
+
+  @override
+  String get hadithHint => 'أحاديث حسب الموضوع مع شرحها';
+
+  @override
+  String get hadithSaved => 'الأحاديث المحفوظة';
+
+  @override
+  String get hadithSave => 'حفظ الحديث';
+
+  @override
+  String get hadithUnsave => 'إزالة من المحفوظات';
+
+  @override
+  String get hadithExplanation => 'الشرح';
+
+  @override
+  String get hadithLessons => 'من فوائد الحديث';
+
+  @override
+  String get hadithOtherLanguage => 'هذا الحديث معروض بالعربية.';
+
+  @override
+  String get hadithMissing => 'تعذّر فتح الأحاديث.';
+
+  @override
+  String get nameInAyah => 'ورد في القرآن';
+
+  @override
+  String get nameSenseInAyah => 'معناه في القرآن';
+
+  @override
+  String get nameInHadith => 'في الحديث';
+
+  @override
+  String get nameOnlyInList => 'لم نجد له آية؛ مصدره هذا السرد.';
+
+  @override
+  String get openAyah => 'افتح الآية';
+
+  @override
+  String get learnTitle => 'للقراءة والتعلّم';
+
+  @override
+  String get searchApp => 'ابحث في التطبيق كله';
+
+  @override
+  String get searchAppHint => 'آية، دعاء، حديث، منسك، أو أداة';
+
+  @override
+  String get searchInApp => 'في التطبيق';
+
+  @override
+  String get searchAyat => 'الآيات';
+
+  @override
+  String get searchMeaning => 'التفسير الميسر';
+
+  @override
+  String get searchGuide => 'المناسك والإرشادات';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'عرض الكل ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return 'لا نتائج عن «$query»';
+  }
+
+  @override
+  String get searchNothingHint => 'جرّب كلمة أقصر أو كلمة أخرى.';
 }

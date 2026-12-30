@@ -17,6 +17,7 @@ import 'duas_home.dart';
 import 'hijri_calendar_screen.dart';
 import 'prayer_qibla_tab.dart';
 import 'quran_tab.dart';
+import 'search_screen.dart';
 import 'today_tab.dart';
 import 'umrah_guide_tab.dart';
 import 'wasiyya_tab.dart';
@@ -38,6 +39,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   HomeTab _activeTab = HomeTab.today;
   String? _guideStepId; // set when a flow opens the guide at a specific step
+  int _guideOpened = 0; // so that it goes to the step even if already open
 
   /// The Duas tab shows either its home or the cards opened from there.
   bool _readingDuas = false;
@@ -55,6 +57,11 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Opens what a notification or widget points to.
   void _openLink(String link) {
     final c = widget.controller;
+    // A step found by the search, as "guide:umrah:tawaf".
+    if (link.split(':') case ['guide', final rite, final step]) {
+      _openFromOutside(HomeTab.guide);
+      return _openGuide(hajj: rite == 'hajj', stepId: step);
+    }
     switch (link) {
       case 'counter':
         c.setGuideMode('counter');
@@ -85,6 +92,10 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'azan':
         _openFromOutside(HomeTab.prayer);
         _playAzan();
+      case 'wasiyya':
+        _openWasiyyaSheet();
+      case 'settings':
+        _openSettings();
       case 'hijri':
         _openFromOutside(HomeTab.today);
         Navigator.of(context).push(MaterialPageRoute<void>(
@@ -210,6 +221,7 @@ class _HomeScreenState extends State<HomeScreen> {
     widget.controller.setGuideMode(hajj ? 'hajj' : 'umrah');
     setState(() {
       _guideStepId = stepId;
+      _guideOpened++;
       _activeTab = HomeTab.guide;
     });
   }
@@ -350,6 +362,26 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(width: 8),
+
+          // One search for everything. Duas has its own field; on a narrow
+          // phone Pilgrimage has no room beside the translation.
+          if (_activeTab != HomeTab.duas &&
+              (_activeTab != HomeTab.guide ||
+                  MediaQuery.sizeOf(context).width >= 360)) ...[
+            Tooltip(
+              message: context.l10n.searchApp,
+              child: _TopCircleBtn(
+                tokens: tokens,
+                onTap: () => openSearch(context, c),
+                child: Icon(
+                  RafikIcons.search,
+                  size: 21,
+                  color: tokens.onHeader,
+                ),
+              ),
+            ),
+            const SizedBox(width: 7),
+          ],
 
           // Translation menu, where there is a
           // translation to switch
@@ -667,6 +699,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ] else if (_activeTab == HomeTab.guide) ...[
                             Expanded(
                               child: UmrahGuideTab(
+                                key: ValueKey(_guideOpened),
                                 controller: c,
                                 initialStepId: _guideStepId,
                                 onOpenWasiyya: _openWasiyyaSheet,

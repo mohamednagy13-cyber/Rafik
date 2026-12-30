@@ -2747,4 +2747,121 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sourceWeak => 'سند ضعیف';
+
+  @override
+  String get tafsir => 'تفسیر';
+
+  @override
+  String get tafsirRead => 'اس آیت کی تفسیر پڑھیں';
+
+  @override
+  String get tafsirChoose => 'تفسیر منتخب کریں';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'آپ کی زبان میں ابھی ایسی کوئی تفسیر نہیں جسے ایپس شائع کر سکیں۔ یہ عربی میں ہے؛ آپ دوسری زبان منتخب کر سکتے ہیں۔';
+
+  @override
+  String get tafsirMissing => 'تفسیر نہیں کھل سکی۔';
+
+  @override
+  String get wordMeanings => 'الفاظ کے معانی';
+
+  @override
+  String get previousAyah => 'پچھلی آیت';
+
+  @override
+  String get nextAyah => 'اگلی آیت';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site، ورژن $version';
+  }
+
+  @override
+  String get namesTitle => 'اللہ کے ننانوے نام';
+
+  @override
+  String get namesHint => 'ان کے معانی اور قرآن میں ان کے مقامات';
+
+  @override
+  String get namesListNote =>
+      'یہ فہرست جامع ترمذی (3507) کی ہے۔ محدثین کے نزدیک اسے کسی راوی نے جمع کیا، اس لیے دوسری فہرستیں مختلف ہیں۔';
+
+  @override
+  String get hadithTitle => 'حدیث لائبریری';
+
+  @override
+  String get hadithHint => 'موضوع کے لحاظ سے احادیث، شرح کے ساتھ';
+
+  @override
+  String get hadithSaved => 'محفوظ احادیث';
+
+  @override
+  String get hadithSave => 'حدیث محفوظ کریں';
+
+  @override
+  String get hadithUnsave => 'محفوظ سے ہٹائیں';
+
+  @override
+  String get hadithExplanation => 'شرح';
+
+  @override
+  String get hadithLessons => 'حدیث کے فوائد';
+
+  @override
+  String get hadithOtherLanguage =>
+      'اس حدیث کا آپ کی زبان میں ترجمہ ابھی نہیں، اس لیے عربی میں دکھائی گئی ہے۔';
+
+  @override
+  String get hadithMissing => 'احادیث نہیں کھل سکیں۔';
+
+  @override
+  String get nameInAyah => 'قرآن میں';
+
+  @override
+  String get nameSenseInAyah => 'قرآن میں اس کا مفہوم';
+
+  @override
+  String get nameInHadith => 'حدیث میں';
+
+  @override
+  String get nameOnlyInList => 'اس نام کی کوئی آیت نہیں ملی؛ یہ فہرست سے ہے۔';
+
+  @override
+  String get openAyah => 'آیت کھولیں';
+
+  @override
+  String get learnTitle => 'پڑھیں اور سیکھیں';
+
+  @override
+  String get searchApp => 'پوری ایپ میں تلاش کریں';
+
+  @override
+  String get searchAppHint => 'آیت، دعا، حدیث، منسک یا ٹول';
+
+  @override
+  String get searchInApp => 'ایپ میں';
+
+  @override
+  String get searchAyat => 'آیات';
+
+  @override
+  String get searchMeaning => 'قرآن کا ترجمہ';
+
+  @override
+  String get searchGuide => 'مناسک اور رہنمائی';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'سب دکھائیں ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return '“$query” کے لیے کچھ نہیں ملا';
+  }
+
+  @override
+  String get searchNothingHint => 'چھوٹا یا کوئی دوسرا لفظ آزمائیں۔';
 }

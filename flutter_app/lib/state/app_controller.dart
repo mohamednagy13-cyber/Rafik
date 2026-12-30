@@ -12,6 +12,7 @@ import '../l10n/translations.dart';
 import '../models/mosque_times.dart';
 import '../models/azan_settings.dart';
 import '../models/dua_about.dart';
+import '../models/divine_names.dart';
 import '../models/dua_card.dart';
 import '../models/guidance.dart';
 import '../models/hajj_step.dart';
@@ -29,6 +30,7 @@ import 'fasting_reminders.dart';
 import 'hifz_plan.dart';
 import 'prayer_log.dart';
 import 'ramadan_plan.dart';
+import 'hadith_library.dart';
 import 'quran_library.dart';
 import 'recitations.dart';
 import 'quran_progress.dart';
@@ -44,6 +46,7 @@ class AppController extends ChangeNotifier {
 
   /// The reader's view, translation and saved ayat.
   final QuranLibrary quranLibrary = QuranLibrary();
+  final HadithLibrary hadiths = HadithLibrary();
   late final Recitations recitations = Recitations(
     _audioService.store,
     keep: () => {for (final item in _collectAllQuranAudioItems()) item.key},
@@ -103,6 +106,7 @@ class AppController extends ChangeNotifier {
   Set<String> _completedHajjSteps = {};
   HajjType? _hajjType;
   Guidance _guidance = const Guidance.empty();
+  DivineNames _divineNames = const DivineNames.empty();
   List<WasiyyaItem> _wasiyyaItems = [];
 
   // Offline Prayer Times & Qibla (default: Makkah al-Mukarramah)
@@ -217,6 +221,7 @@ class AppController extends ChangeNotifier {
   Set<String> get completedUmrahSteps => Set.unmodifiable(_completedUmrahSteps);
   Set<String> get completedHajjSteps => Set.unmodifiable(_completedHajjSteps);
   Guidance get guidance => _guidance;
+  DivineNames get divineNames => _divineNames;
 
   /// The chosen kind of Hajj with its steps. Null until one is chosen, and
   /// while that guidance is not approved for the language in use.
@@ -437,6 +442,7 @@ class AppController extends ChangeNotifier {
     if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
+    await hadiths.load();
     await recitations.load();
     await tasbih.load();
     await prayerLog.load();
@@ -508,6 +514,7 @@ class AppController extends ChangeNotifier {
     if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
+    await hadiths.load();
     await recitations.load();
     await tasbih.load();
     await prayerLog.load();
@@ -526,6 +533,7 @@ class AppController extends ChangeNotifier {
   Future<void> _loadData() async {
     final labels = CardLabels.load();
     final guidance = rootBundle.loadString('assets/data/guidance.json');
+    final names = rootBundle.loadString('assets/data/names.json');
     final parts = await Future.wait([
       for (final name in ['duas', 'daily_duas', 'dua_notes'])
         rootBundle.loadString('assets/data/$name.json'),
@@ -558,6 +566,7 @@ class AppController extends ChangeNotifier {
     _guidance = Guidance.fromJson(
       jsonDecode(await guidance) as Map<String, dynamic>,
     );
+    _divineNames = DivineNames.parse(await names);
   }
 
   Future<void> _loadPreferences() async {
@@ -769,19 +778,43 @@ class AppController extends ChangeNotifier {
     return all;
   }
 
+  /// The duas of all sections that contain [query].
+  List<DuaCard> findDuas(String query) {
+    final q = stripArabicDiacritics(query.trim());
+    if (q.isEmpty) return const [];
+    return _allResolvedCards().where((item) {
+      final hay = stripArabicDiacritics(
+        '${item.title} ${item.badge} ${item.dua} ${item.hint} '
+        '${item.noteIn(_lang).$1} ${strings.sectionLabel(item.section)} '
+        '${CardLabels.title(item.title, _lang)} '
+        '${CardLabels.badge(item.badge, _lang)} '
+        '${item.en ?? ""} ${item.ur ?? ""} ${item.idTrans ?? ""} ${item.tr ?? ""}',
+      );
+      return hay.contains(q);
+    }).toList();
+  }
+
+  /// Opens [card] in its own section on the Duas tab.
+  void openDua(DuaCard card) {
+    if (card.section == DuaSection.adhkar) {
+      // The list of this time of day may not have it.
+      openAdhkarForNow(switch (card.timeOfDay) {
+        'morning' => AdhkarTimeMode.morning,
+        'evening' => AdhkarTimeMode.evening,
+        'afterPrayer' => AdhkarTimeMode.afterPrayer,
+        _ => null,
+      });
+    } else {
+      switchSection(card.section);
+    }
+    final at = activeList.indexWhere((c) => c.keyId == card.keyId);
+    openSectionAndCard(card.section, at < 0 ? 0 : at);
+    onNavigateToDuasTab?.call();
+  }
+
   List<DuaCard> get activeList {
-    final q = stripArabicDiacritics(_searchQuery.trim());
-    if (q.isNotEmpty) {
-      final matches = _allResolvedCards().where((item) {
-        final hay = stripArabicDiacritics(
-          '${item.title} ${item.badge} ${item.dua} ${item.hint} '
-          '${item.noteIn(_lang).$1} ${strings.sectionLabel(item.section)} '
-          '${CardLabels.title(item.title, _lang)} '
-          '${CardLabels.badge(item.badge, _lang)} '
-          '${item.en ?? ""} ${item.ur ?? ""} ${item.idTrans ?? ""} ${item.tr ?? ""}',
-        );
-        return hay.contains(q);
-      }).toList();
+    if (_searchQuery.trim().isNotEmpty) {
+      final matches = findDuas(_searchQuery);
       if (matches.isNotEmpty) return matches;
       return [
         DuaCard(
@@ -2287,6 +2320,7 @@ class AppController extends ChangeNotifier {
     unawaited(_audioService.dispose());
     quranProgress.dispose();
     quranLibrary.dispose();
+    hadiths.dispose();
     recitations.dispose();
     tasbih.dispose();
     lapTracker.dispose();
