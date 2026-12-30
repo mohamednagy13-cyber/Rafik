@@ -5,7 +5,6 @@ import '../l10n/app_lang.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
 import '../screens/ayah_card_screen.dart';
-import '../models/quran_writing.dart';
 import '../screens/tafsir_screen.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';

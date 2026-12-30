@@ -20,9 +20,6 @@ void paintStar(Canvas canvas, Offset centre, double r, Paint paint) {
   }
 }
 
-void paintStar(Canvas canvas, Offset centre, double r, Paint paint) =>
-    _star(canvas, centre, r, paint);
-
 /// The band between the header and the page: gold stars on black, as on the
 /// Kaaba's cloth. It carries no lettering, on purpose.
 class GoldBand extends StatelessWidget {
