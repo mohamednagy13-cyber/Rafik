@@ -1,7 +1,8 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
+
 import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
 import 'dua_card.dart';
-import 'guidance.dart' show kGuidanceDrafts;
 import 'holy_places.dart' show LocalText;
 
 /// One place a dua comes from: `muslim:2720`, `quran:2:201` or, where the
@@ -91,8 +92,9 @@ class DuaAbout {
       };
 
   /// True shows what no reviewer has approved yet, marked as a draft. Off in
-  /// release builds, together with the Hajj guidance. Only tests set it.
-  static bool showDrafts = kGuidanceDrafts;
+  /// release builds unless made with DUA_DRAFTS=true. Only tests set it.
+  static bool showDrafts =
+      const bool.fromEnvironment('DUA_DRAFTS', defaultValue: !kReleaseMode);
 
   List<DuaReference> get references => [for (final r in refs) DuaReference(r)];
 

@@ -2655,7 +2655,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'Buna göre hareket etmeyin. Yetkili bir incelemeci onaylayana kadar yayımlanan uygulamada görünmez.';
+      'Henüz buna göre hareket etmeyin. İncelemesi sürüyor; uygulamadan önce bir âlime sorun.';
 
   @override
   String get guidanceAvoid => 'Kaçının';

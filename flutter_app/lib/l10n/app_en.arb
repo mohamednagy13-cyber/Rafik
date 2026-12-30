@@ -1547,7 +1547,7 @@
   "backupRestoreFailed": "The backup could not be restored. Your data is as it was.",
   "guidanceTitle": "Rules and guidance",
   "guidanceDraft": "Draft, not yet checked by a scholar",
-  "guidanceDraftBody": "Do not rely on this. The published app hides it until a qualified reviewer approves it.",
+  "guidanceDraftBody": "Do not rely on this yet. It is still under review, so ask a scholar before you act on it.",
   "guidanceAvoid": "Avoid",
   "guidanceDiffer": "Scholars differ",
   "guidanceMistake": "Mistake",

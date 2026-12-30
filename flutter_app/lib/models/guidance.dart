@@ -1,13 +1,12 @@
-import 'package:flutter/foundation.dart';
-
 import '../l10n/app_lang.dart';
 import 'hajj_step.dart';
 import 'holy_places.dart' show LocalText;
 
-/// True shows guidance that no reviewer has approved yet, under a "Draft"
-/// notice. Off in release builds, so nothing unreviewed reaches pilgrims.
-const kGuidanceDrafts =
-    bool.fromEnvironment('GUIDANCE_DRAFTS', defaultValue: !kReleaseMode);
+/// Whether the Hajj and Umrah guidance and the 99 Names show while they wait
+/// for review, under a "Draft" notice. On in every build, by the owner's choice
+/// (30 Dec 2026); `--dart-define=SHOW_UNDER_REVIEW=false` hides them again.
+const kShowUnderReview =
+    bool.fromEnvironment('SHOW_UNDER_REVIEW', defaultValue: true);
 
 enum GuidanceKind { doIt, avoid, note, mistake, differ }
 
@@ -249,7 +248,7 @@ class Guidance {
 
   Guidance.fromJson(
     Map<String, dynamic> json, {
-    this.drafts = kGuidanceDrafts,
+    this.drafts = kShowUnderReview,
   })  : topics = [
           for (final topic in json['topics'] as List)
             GuidanceTopic.fromJson(topic as Map<String, dynamic>),

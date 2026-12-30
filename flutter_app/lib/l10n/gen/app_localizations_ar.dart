@@ -2690,7 +2690,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'لا تعتمد عليها. لا تظهر في النسخة المنشورة حتى يعتمدها مراجع مؤهل.';
+      'لا تعتمد عليها بعد. ما زالت قيد المراجعة، فاسأل عالمًا قبل أن تعمل بها.';
 
   @override
   String get guidanceAvoid => 'تجنب';

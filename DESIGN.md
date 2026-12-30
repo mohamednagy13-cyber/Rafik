@@ -104,14 +104,14 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 - Everything else is quiet: other sections are rows on one surface parted by hairlines, not more cards.
 - **Reader.** Back (header, or the phone's own) returns home and stops playback. Changing tabs keeps the open cards; touching Duas again leaves them.
 - **Note and source.** The card shows two lines of the note; touching it opens the whole note and the source, with links to quran.com and sunnah.com.
-- **Drafts.** Unreviewed duas, notes and sources are marked in test builds and hidden in release builds, like the guidance below.
+- **Drafts.** Unreviewed duas, notes and sources are marked in test builds and hidden in release builds.
 
 ## Hajj & Umrah guidance (`GuidanceScreen`, `GuidanceTopicScreen`)
 
 1. Read as a page, not a stack of cards: headings in El Messiri, one mark per line (check, forbidden, cross then check for a mistake), and the source under every line. Links to the sources close the page.
 2. Where scholars differ, a gold bar marks the place and the text names who holds what. The app never picks.
 3. The drawings (`RiteDrawing`) are the only illustration. They show real places, so they are never mirrored. The walk starts when the drawing is on screen, plays once, repeats on touch, and stands finished with reduced motion.
-4. Unreviewed topics carry the draft notice and are hidden in release builds.
+4. Unreviewed topics carry the draft notice in every build, and so do the 99 Names.
 5. The Hajj timeline asks which Hajj; Tamattu, Qiran and Ifrad each have their own steps. Ticks survive a change.
 
 ---

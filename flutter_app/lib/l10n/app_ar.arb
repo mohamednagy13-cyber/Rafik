@@ -759,7 +759,7 @@
   "backupRestoreFailed": "تعذّرت استعادة النسخة. بياناتك كما كانت.",
   "guidanceTitle": "أحكام وإرشادات",
   "guidanceDraft": "مسودة لم يراجعها عالم بعد",
-  "guidanceDraftBody": "لا تعتمد عليها. لا تظهر في النسخة المنشورة حتى يعتمدها مراجع مؤهل.",
+  "guidanceDraftBody": "لا تعتمد عليها بعد. ما زالت قيد المراجعة، فاسأل عالمًا قبل أن تعمل بها.",
   "guidanceAvoid": "تجنب",
   "guidanceDiffer": "اختلف العلماء",
   "guidanceMistake": "خطأ",

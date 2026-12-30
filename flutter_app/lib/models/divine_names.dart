@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import '../l10n/app_lang.dart';
-import 'guidance.dart' show kGuidanceDrafts;
+import 'guidance.dart' show kShowUnderReview;
 import 'quran.dart';
 
 /// How the text beside a name carries it.
@@ -75,7 +75,7 @@ class DivineNames {
 
   const DivineNames.empty() : _all = const [], drafts = false;
 
-  DivineNames.parse(String raw, {this.drafts = kGuidanceDrafts})
+  DivineNames.parse(String raw, {this.drafts = kShowUnderReview})
     : _all = [
         for (final (i, name)
             in ((jsonDecode(raw) as Map<String, dynamic>)['names'] as List)

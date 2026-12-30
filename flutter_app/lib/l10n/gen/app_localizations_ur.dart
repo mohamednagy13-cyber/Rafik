@@ -2643,7 +2643,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'اس پر اعتماد نہ کریں۔ شائع شدہ ایپ میں یہ تب تک نہیں دکھے گا جب تک کوئی اہل عالم اس کی منظوری نہ دے۔';
+      'ابھی اس پر اعتماد نہ کریں۔ اس کا جائزہ جاری ہے، عمل کرنے سے پہلے کسی عالم سے پوچھیں۔';
 
   @override
   String get guidanceAvoid => 'اس سے بچیں';

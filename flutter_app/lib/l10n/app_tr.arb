@@ -759,7 +759,7 @@
   "backupRestoreFailed": "Yedek geri yüklenemedi. Verileriniz olduğu gibi duruyor.",
   "guidanceTitle": "Hükümler ve rehberlik",
   "guidanceDraft": "Taslak, henüz bir âlim tarafından incelenmedi",
-  "guidanceDraftBody": "Buna göre hareket etmeyin. Yetkili bir incelemeci onaylayana kadar yayımlanan uygulamada görünmez.",
+  "guidanceDraftBody": "Henüz buna göre hareket etmeyin. İncelemesi sürüyor; uygulamadan önce bir âlime sorun.",
   "guidanceAvoid": "Kaçının",
   "guidanceDiffer": "Âlimler farklı görüştedir",
   "guidanceMistake": "Hata",

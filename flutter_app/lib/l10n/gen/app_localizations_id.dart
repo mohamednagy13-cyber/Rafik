@@ -2642,7 +2642,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'Jangan dijadikan pegangan. Aplikasi yang diterbitkan menyembunyikannya sampai disetujui peninjau yang ahli.';
+      'Jangan dijadikan pegangan dulu. Isinya masih ditinjau, jadi tanyakan kepada ulama sebelum mengamalkannya.';
 
   @override
   String get guidanceAvoid => 'Hindari';
