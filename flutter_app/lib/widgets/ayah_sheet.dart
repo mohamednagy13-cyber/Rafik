@@ -1,17 +1,14 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_lang.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
-import '../models/quran_writing.dart';
+import '../screens/ayah_card_screen.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
 import 'edition_builder.dart';
-import 'pilgrim_sheet.dart';
-import 'share_image.dart';
 
 /// The meaning of an ayah in its own language's direction and size.
 class MeaningText extends StatelessWidget {
@@ -229,15 +226,16 @@ class _AyahSheet extends StatelessWidget {
                             },
                           ),
                           _Action(
-                            icon: RafikIcons.iosShare,
-                            label: l10n.shareAsImage,
-                            onTap: () => showPilgrimSheet(
-                              context,
-                              AyahImageSheet(
-                                quran: quran,
-                                writing: writing,
-                                ayah: ayah,
-                                meaning: meaning,
+                            icon: RafikIcons.image,
+                            label: l10n.ayahImageAction,
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => AyahCardScreen(
+                                  quran: quran,
+                                  writing: writing,
+                                  ayah: ayah,
+                                  meaning: meaning,
+                                ),
                               ),
                             ),
                           ),
@@ -328,136 +326,6 @@ class _Action extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// A picture of the ayah, with its meaning when one is chosen.
-class AyahImageSheet extends StatefulWidget {
-  final Quran quran;
-  final QuranWriting writing;
-  final AyahRef ayah;
-  final QuranEditionText? meaning;
-
-  const AyahImageSheet({
-    super.key,
-    required this.quran,
-    required this.writing,
-    required this.ayah,
-    required this.meaning,
-  });
-
-  @override
-  State<AyahImageSheet> createState() => _AyahImageSheetState();
-}
-
-class _AyahImageSheetState extends State<AyahImageSheet> {
-  final _boundary = GlobalKey();
-  bool _busy = false;
-
-  Future<void> _share() async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
-    final name = 'rafik_${widget.ayah.sura}_${widget.ayah.aya}.png';
-    var result = ShareImageResult.failed;
-    try {
-      result = await shareBoundaryImage(_boundary, name);
-    } catch (e) {
-      debugPrint('Ayah image: $e');
-    }
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (result == ShareImageResult.shared) return;
-    // The message shows on the page below, so close the sheets over it.
-    navigator.popUntil((route) => route is PageRoute);
-    messenger.showSnackBar(SnackBar(
-      content: Text(
-        result == ShareImageResult.saved
-            ? l10n.ayahImageSaved(name)
-            : l10n.couldNotSaveImage,
-      ),
-    ));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final meaning = widget.meaning;
-    final ayah = widget.ayah;
-    final arabic = widget.writing.text(ayah.sura, ayah.aya);
-    const paper = AppThemeTokens.warmParchment;
-    return PilgrimSheet(
-      title: l10n.shareAsImage,
-      icon: RafikIcons.iosShare,
-      children: [
-        FilledButton.icon(
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(50),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-          ),
-          onPressed: _busy ? null : _share,
-          icon: const Icon(RafikIcons.image),
-          label: Text(kIsWeb ? l10n.saveImagePng : l10n.shareAsImage),
-        ),
-        const SizedBox(height: 14),
-        RepaintBoundary(
-          key: _boundary,
-          child: Container(
-            color: paper.headerBg,
-            padding: const EdgeInsets.fromLTRB(26, 34, 26, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  arabic,
-                  textAlign: TextAlign.center,
-                  textDirection: TextDirection.rtl,
-                  style: widget.writing
-                      .style(paper, arabic.length > 400 ? 20 : 27)
-                      .copyWith(color: paper.onHeader),
-                ),
-                if (meaning != null) ...[
-                  const SizedBox(height: 16),
-                  MeaningText(
-                    text: meaning,
-                    index: widget.quran.index(ayah.sura, ayah.aya),
-                    fontSize: 14.5,
-                    color: paper.onHeaderMuted,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-                const SizedBox(height: 18),
-                Text(
-                  widget.quran.place(ayah, context.appLang),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: AppThemeTokens.darkGold.gold,
-                  ),
-                ),
-                if (meaning != null)
-                  Text(
-                    meaning.edition.title,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: paper.onHeaderMuted),
-                  ),
-                const SizedBox(height: 18),
-                Text(
-                  l10n.shareBrand,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12, color: paper.onHeaderMuted),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

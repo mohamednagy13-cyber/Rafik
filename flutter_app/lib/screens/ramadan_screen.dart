@@ -10,6 +10,7 @@ import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
+import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
 import 'quran_reader.dart';
 import 'ramadan_plan_view.dart';
@@ -117,7 +118,24 @@ class _RamadanScreenState extends State<RamadanScreen> {
           body: Column(
             children: [
               LiveClock(builder: (context) => _header(month, tokens)),
-              _viewSwitch(tokens),
+              GiltSwitch<bool>(
+                value: _plan,
+                onChanged: (plan) => _show(plan: plan),
+                options: [
+                  (
+                    value: true,
+                    label: context.l10n.ramadanPlanTab,
+                    icon: RafikIcons.checklist,
+                    enabled: true,
+                  ),
+                  (
+                    value: false,
+                    label: context.l10n.ramadanTimesTab,
+                    icon: RafikIcons.dates,
+                    enabled: true,
+                  ),
+                ],
+              ),
               Expanded(
                 child: Container(
                   width: double.infinity,
@@ -179,69 +197,6 @@ class _RamadanScreenState extends State<RamadanScreen> {
           ),
         );
       },
-    );
-  }
-
-  Widget _viewSwitch(AppThemeTokens tokens) {
-    Widget choice(String label, IconData icon, {required bool plan}) {
-      final chosen = plan == _plan;
-      final color = chosen ? Gilt.ink : tokens.onHeader;
-      return Expanded(
-        child: Semantics(
-          button: true,
-          selected: chosen,
-          child: Material(
-            type: MaterialType.transparency,
-            child: Ink(
-              decoration: BoxDecoration(
-                gradient: chosen ? Gilt.gradient : null,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: () => _show(plan: plan),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(icon, size: 18, color: color),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
-                            color: color,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: tokens.headerSurface,
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Row(
-        children: [
-          choice(context.l10n.ramadanPlanTab, RafikIcons.checklist, plan: true),
-          choice(context.l10n.ramadanTimesTab, RafikIcons.dates, plan: false),
-        ],
-      ),
     );
   }
 
