@@ -28,6 +28,16 @@ class QuranSura {
 
   /// Arabic script for Arabic and Urdu readers, Latin letters otherwise.
   String name(AppLang lang) => lang.isRtl ? nameArabic : nameLatin;
+
+  /// Whether [query] is its number or part of one of its names.
+  bool matches(String query) {
+    final latin = Quran.latinKey(query);
+    final folded = Quran.normalize(query).toLowerCase();
+    return '$number' == Quran.westernDigits(query.trim()) ||
+        Quran.normalize(nameArabic).contains(folded) ||
+        (latin.isNotEmpty && Quran.latinKey(nameLatin).contains(latin)) ||
+        nameEnglish.toLowerCase().contains(folded);
+  }
 }
 
 class AyahRef {

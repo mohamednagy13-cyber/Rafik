@@ -735,19 +735,43 @@ class AppController extends ChangeNotifier {
     return all;
   }
 
+  /// The duas of all sections that contain [query].
+  List<DuaCard> findDuas(String query) {
+    final q = stripArabicDiacritics(query.trim());
+    if (q.isEmpty) return const [];
+    return _allResolvedCards().where((item) {
+      final hay = stripArabicDiacritics(
+        '${item.title} ${item.badge} ${item.dua} ${item.hint} '
+        '${item.noteIn(_lang).$1} ${strings.sectionLabel(item.section)} '
+        '${CardLabels.title(item.title, _lang)} '
+        '${CardLabels.badge(item.badge, _lang)} '
+        '${item.en ?? ""} ${item.ur ?? ""} ${item.idTrans ?? ""} ${item.tr ?? ""}',
+      );
+      return hay.contains(q);
+    }).toList();
+  }
+
+  /// Opens [card] in its own section on the Duas tab.
+  void openDua(DuaCard card) {
+    if (card.section == DuaSection.adhkar) {
+      // The list of this time of day may not have it.
+      openAdhkarForNow(switch (card.timeOfDay) {
+        'morning' => AdhkarTimeMode.morning,
+        'evening' => AdhkarTimeMode.evening,
+        'afterPrayer' => AdhkarTimeMode.afterPrayer,
+        _ => null,
+      });
+    } else {
+      switchSection(card.section);
+    }
+    final at = activeList.indexWhere((c) => c.keyId == card.keyId);
+    openSectionAndCard(card.section, at < 0 ? 0 : at);
+    onNavigateToDuasTab?.call();
+  }
+
   List<DuaCard> get activeList {
-    final q = stripArabicDiacritics(_searchQuery.trim());
-    if (q.isNotEmpty) {
-      final matches = _allResolvedCards().where((item) {
-        final hay = stripArabicDiacritics(
-          '${item.title} ${item.badge} ${item.dua} ${item.hint} '
-          '${item.noteIn(_lang).$1} ${strings.sectionLabel(item.section)} '
-          '${CardLabels.title(item.title, _lang)} '
-          '${CardLabels.badge(item.badge, _lang)} '
-          '${item.en ?? ""} ${item.ur ?? ""} ${item.idTrans ?? ""} ${item.tr ?? ""}',
-        );
-        return hay.contains(q);
-      }).toList();
+    if (_searchQuery.trim().isNotEmpty) {
+      final matches = findDuas(_searchQuery);
       if (matches.isNotEmpty) return matches;
       return [
         DuaCard(

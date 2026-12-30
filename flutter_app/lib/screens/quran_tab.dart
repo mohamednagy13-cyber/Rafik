@@ -16,6 +16,7 @@ import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/reader_options_sheet.dart';
 import 'quran_reader.dart';
+import 'search_screen.dart';
 
 enum _QuranList { suras, juz, saved }
 
@@ -166,16 +167,8 @@ class _QuranTabState extends State<QuranTab> {
           }
       }
     } else {
-      final q = Quran.normalize(query).toLowerCase();
-      final number = Quran.westernDigits(query);
-      final latin = Quran.latinKey(query);
       for (final sura in quran.suras) {
-        final hit = '${sura.number}' == number ||
-            Quran.normalize(sura.nameArabic).contains(q) ||
-            (latin.isNotEmpty &&
-                Quran.latinKey(sura.nameLatin).contains(latin)) ||
-            sura.nameEnglish.toLowerCase().contains(q);
-        if (hit) rows.add(_suraTile(quran, sura, tokens));
+        if (sura.matches(query)) rows.add(_suraTile(quran, sura, tokens));
       }
       final ayat = quran.search(query);
       if (ayat.isNotEmpty) {
@@ -198,6 +191,9 @@ class _QuranTabState extends State<QuranTab> {
           rows.add(_ayahTile(quran, i, tokens, meaning: meaning));
         }
       }
+      rows.add(
+        SearchEverywhereRow(controller: widget.controller, query: query),
+      );
     }
 
     return ListView(
