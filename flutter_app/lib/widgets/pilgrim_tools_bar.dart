@@ -9,6 +9,7 @@ import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
 import 'ornament.dart';
 import 'pilgrim_sheet.dart';
+import 'unbroken_label.dart';
 
 /// Checklist, way back and emergency numbers, one tap from the guide.
 class PilgrimToolsBar extends StatelessWidget {
@@ -104,11 +105,8 @@ class PilgrimPlates extends StatelessWidget {
                 child: Icon(icon, size: 27, color: color ?? tokens.goldStrong),
               ),
               const SizedBox(height: 5),
-              Text(
+              UnbrokenLabel(
                 label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12.5,
                   height: 1.25,

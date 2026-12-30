@@ -30,12 +30,16 @@ class QuranReader extends StatefulWidget {
   final int sura;
   final int startAya;
 
+  /// Starts the recitation as soon as it is open.
+  final bool play;
+
   const QuranReader({
     super.key,
     required this.controller,
     required this.quran,
     required this.sura,
     required this.startAya,
+    this.play = false,
   });
 
   @override
@@ -59,6 +63,11 @@ class _QuranReaderState extends State<QuranReader> {
   void initState() {
     super.initState();
     _c.addListener(_follow);
+    if (widget.play) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_play(_sura, _startAya));
+      });
+    }
     if (_mushaf == null) {
       Mushaf.load(_quran).then((mushaf) {
         if (mounted) setState(() => _mushaf = mushaf);

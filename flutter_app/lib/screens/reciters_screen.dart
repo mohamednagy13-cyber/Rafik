@@ -11,6 +11,7 @@ import '../theme/rafik_icons.dart';
 import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/reciter_portrait.dart';
+import 'quran_reader.dart';
 
 enum _Show { all, favourites, mujawwad, saved }
 
@@ -21,7 +22,9 @@ class RecitersScreen extends StatefulWidget {
 
   /// The sura open in the reader, offered for playing and saving.
   final int sura;
-  final VoidCallback onPlay;
+
+  /// Null when no reader is open behind this page: Play then opens one.
+  final VoidCallback? onPlay;
 
   const RecitersScreen({
     super.key,
@@ -30,6 +33,17 @@ class RecitersScreen extends StatefulWidget {
     required this.sura,
     required this.onPlay,
   });
+
+  /// From outside the reader, with the sura that is to be read next.
+  factory RecitersScreen.standalone({
+    required AppController controller,
+    required Quran quran,
+  }) => RecitersScreen(
+    controller: controller,
+    quran: quran,
+    sura: controller.quranProgress.nextToRead(quran).sura,
+    onPlay: null,
+  );
 
   @override
   State<RecitersScreen> createState() => _RecitersScreenState();
@@ -110,6 +124,19 @@ class _RecitersScreenState extends State<RecitersScreen> {
     );
     if (yes) await _r.delete(widget.quran, reciter);
   }
+
+  /// The recitation belongs to the reader, which also stops it when left.
+  void _openReader() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => QuranReader(
+        controller: widget.controller,
+        quran: widget.quran,
+        sura: widget.sura,
+        startAya: 1,
+        play: true,
+      ),
+    ),
+  );
 
   static String _size(int bytes) => bytes >= 1e9
       ? '${(bytes / 1e9).toStringAsFixed(1)} GB'
@@ -454,7 +481,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
                 label: playing ? l10n.stopAudio : l10n.reciterPlay(sura),
                 onPressed: playing
                     ? () => widget.controller.stopAllPlayback()
-                    : widget.onPlay,
+                    : widget.onPlay ?? _openReader,
               ),
               if (!kIsWeb) ...[
                 const SizedBox(height: 10),

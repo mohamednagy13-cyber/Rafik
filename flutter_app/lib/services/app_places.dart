@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
+import '../models/quran.dart';
 import '../screens/checklist_sheet.dart';
 import '../screens/doors_sheet.dart';
 import '../screens/emergency_sheet.dart';
 import '../screens/guidance_screen.dart';
+import '../screens/greeting_card_screen.dart';
 import '../screens/hadith_screens.dart';
+import '../screens/hifz_screen.dart';
 import '../screens/hijri_calendar_screen.dart';
 import '../screens/lost_card_screen.dart';
 import '../screens/names_screen.dart';
 import '../screens/places_sheet.dart';
 import '../screens/prayer_tracker_screen.dart';
 import '../screens/ramadan_screen.dart';
+import '../screens/reciters_screen.dart';
 import '../screens/tasbih_screen.dart';
 import '../screens/way_back_sheet.dart';
+import '../screens/worship_screen.dart';
 import '../state/app_controller.dart';
 import '../theme/rafik_icons.dart';
 import '../widgets/pilgrim_sheet.dart';
@@ -48,6 +53,27 @@ List<AppPlace> appPlaces(AppController controller, AppLang lang) => [
     _link('quran'),
   ),
   AppPlace(
+    RafikIcons.autoStories,
+    (l) => l.hifzTitle,
+    'hifz hifdh memorise memorize learn by heart review حفظ تحفيظ مراجعة '
+    'ورد الحفظ',
+    (context, c) => _withQuran(
+      context,
+      (quran) => HifzScreen(controller: c, quran: quran),
+    ),
+  ),
+  AppPlace(
+    RafikIcons.headphones,
+    (l) => l.reciters,
+    'qari audio listen recitation download mujawwad alafasy sudais husary '
+    'minshawi القارئ قراء تلاوة استماع تحميل مجود العفاسي السديس الحصري '
+    'المنشاوي',
+    (context, c) => _withQuran(
+      context,
+      (quran) => RecitersScreen.standalone(controller: c, quran: quran),
+    ),
+  ),
+  AppPlace(
     RafikIcons.dua,
     (l) => l.duas,
     'dua adhkar azkar dhikr supplication دعاء أذكار ذكر أدعية',
@@ -60,16 +86,30 @@ List<AppPlace> appPlaces(AppController controller, AppLang lang) => [
     _link('guide'),
   ),
   AppPlace(
-    RafikIcons.counter,
+    RafikIcons.directionsWalk,
     (l) => l.counter,
     'tawaf sai laps rounds jamarat stones طواف سعي أشواط جمرات عداد',
     _link('counter'),
   ),
   AppPlace(
-    RafikIcons.touchApp,
+    RafikIcons.counter,
     (l) => l.tasbihTitle,
     'tasbeeh sebha beads misbaha subhanallah counter سبحة تسبيح مسبحة عداد',
     (context, c) => _push(context, TasbihScreen(counter: c.tasbih)),
+  ),
+  AppPlace(
+    RafikIcons.palm,
+    (l) => l.worshipTitle,
+    'streak days in a row palm tree good deeds habit أيام متتالية نخلة '
+    'أعمال اليوم عبادة',
+    (context, c) => _push(context, WorshipScreen(controller: c)),
+  ),
+  AppPlace(
+    RafikIcons.checklist,
+    (l) => l.ramadanPrepare,
+    'ramadan plan taraweeh laylat al qadr goals رمضان خطة استعداد تراويح '
+    'ليلة القدر',
+    (context, c) => _push(context, RamadanScreen(controller: c, plan: true)),
   ),
   AppPlace(
     RafikIcons.lantern,
@@ -85,13 +125,13 @@ List<AppPlace> appPlaces(AppController controller, AppLang lang) => [
     (context, c) => _push(context, HijriCalendarScreen(controller: c)),
   ),
   AppPlace(
-    RafikIcons.taskAlt,
+    RafikIcons.prayerRug,
     (l) => l.trackerTitle,
-    'prayer tracker missed qada streak متابعة الصلوات قضاء فوائت',
+    'prayer tracker missed qada متابعة الصلوات قضاء فوائت',
     (context, c) => _push(context, PrayerTrackerScreen(controller: c)),
   ),
   AppPlace(
-    RafikIcons.autoStories,
+    RafikIcons.hadith,
     (l) => l.hadithTitle,
     'hadeeth bukhari muslim sunnah حديث أحاديث البخاري مسلم السنة',
     (context, c) => _push(context, HadithLibraryScreen(controller: c)),
@@ -147,6 +187,12 @@ List<AppPlace> appPlaces(AppController controller, AppLang lang) => [
     _sheet(const ChecklistSheet()),
   ),
   AppPlace(
+    RafikIcons.greetingCard,
+    (l) => l.greetingCards,
+    'eid mubarak wish share image message تهنئة عيد مبارك بطاقة صورة',
+    (context, c) => _push(context, GreetingCardScreen.forToday(c)),
+  ),
+  AppPlace(
     RafikIcons.volunteerActivism,
     (l) => l.wasiyya,
     'people asked pray for me requests وصية أمانة الدعاء',
@@ -170,3 +216,11 @@ void Function(BuildContext, AppController) _sheet(Widget sheet) =>
 void _push(BuildContext context, Widget screen) => Navigator.of(
   context,
 ).push(MaterialPageRoute<void>(builder: (_) => screen));
+
+Future<void> _withQuran(
+  BuildContext context,
+  Widget Function(Quran quran) screen,
+) async {
+  final quran = await Quran.load();
+  if (context.mounted) _push(context, screen(quran));
+}

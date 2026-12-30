@@ -519,6 +519,7 @@ void main() {
         // Back to the top for the search box.
         await tester.drag(list, const Offset(0, 3000));
         await tester.pumpAndSettle();
+        await scrollTo(find.byType(TextField));
         await tester.enterText(find.byType(TextField), 'الكوثر');
         await tester.pumpAndSettle();
         // The search box holds the same Arabic name, hence the ListTile.

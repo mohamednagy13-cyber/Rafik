@@ -15,7 +15,7 @@ String portionLabel(Quran quran, int from, int to, AppLang lang) {
   return '${quran.sura(a.sura).name(lang)} \u2066${a.sura}:$range\u2069';
 }
 
-/// One line that opens the plan to memorize, with what today asks for. On
+/// One line in a card that opens the plan to memorize, with what today asks for. On
 /// Today it is there only while there is something to memorize or review.
 class HifzCard extends StatelessWidget {
   final AppController controller;
@@ -54,12 +54,7 @@ class HifzCard extends StatelessWidget {
             if (next == null && reviews == 0) l10n.hifzTodayDone,
           ].join(' · ');
     return Material(
-      color: tokens.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(onToday ? 20 : 18),
-        side: BorderSide(color: tokens.border),
-      ),
+      type: MaterialType.transparency,
       child: InkWell(
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
@@ -80,6 +75,9 @@ class HifzCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
+              ] else ...[
+                Icon(RafikIcons.autoStories, size: 24, color: tokens.goldStrong),
+                const SizedBox(width: 14),
               ],
               Expanded(
                 child: Column(

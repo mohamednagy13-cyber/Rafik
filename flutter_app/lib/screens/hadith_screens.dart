@@ -197,7 +197,6 @@ class HadithLibraryScreen extends StatelessWidget {
             for (final topic in book.within(0))
               _row(
                 context,
-                icon: RafikIcons.autoStories,
                 title: topic.title,
                 count: topic.hadiths.length,
                 onTap: () => _push(

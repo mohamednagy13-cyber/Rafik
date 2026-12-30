@@ -9,17 +9,12 @@ import '../theme/rafik_icons.dart';
 import 'ornament.dart';
 import 'palm.dart';
 
-/// The palm on Today with the days in a row and today's five deeds. Gone when
-/// it is switched off, with the space [below] it.
+/// The palm on Today with the days in a row and today's five deeds, as a line
+/// under the prayers of the day. Gone when it is switched off.
 class WorshipCard extends StatelessWidget {
   final AppController controller;
-  final Widget below;
 
-  const WorshipCard({
-    super.key,
-    required this.controller,
-    this.below = const SizedBox.shrink(),
-  });
+  const WorshipCard({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -27,7 +22,15 @@ class WorshipCard extends StatelessWidget {
         builder: (context, _) => controller.worship.showCard
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [_card(context), below],
+                children: [
+                  Divider(
+                    height: 1,
+                    color: Theme.of(
+                      context,
+                    ).extension<AppThemeTokens>()!.border,
+                  ),
+                  _card(context),
+                ],
               )
             : const SizedBox.shrink(),
       );
@@ -40,12 +43,7 @@ class WorshipCard extends StatelessWidget {
     final deeds = log.on(today);
     final streak = log.streak(today);
     return Material(
-      color: tokens.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: tokens.border),
-      ),
+      type: MaterialType.transparency,
       child: InkWell(
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(

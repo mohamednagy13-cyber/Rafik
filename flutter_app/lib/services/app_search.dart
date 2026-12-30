@@ -202,7 +202,7 @@ class AppSearch {
         if (book.byId(id) case final hadith?)
           SearchHit(
             kind: SearchKind.hadith,
-            icon: RafikIcons.autoStories,
+            icon: RafikIcons.hadith,
             title: hadith.attribution,
             detail: hadith.text,
             detailLang: lang,

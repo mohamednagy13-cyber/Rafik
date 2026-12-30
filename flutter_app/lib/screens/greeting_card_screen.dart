@@ -16,6 +16,16 @@ class GreetingCardScreen extends StatefulWidget {
 
   const GreetingCardScreen({super.key, required this.greeting});
 
+  /// Opened on the greeting that fits today.
+  factory GreetingCardScreen.forToday(AppController controller) {
+    final now = controller.selectedCityNow;
+    final hijri = PrayerCalculator.gregorianToHijri(
+      now,
+      adjustment: controller.hijriAdjustment,
+    );
+    return GreetingCardScreen(greeting: Greeting.forDay(hijri, now.weekday));
+  }
+
   @override
   State<GreetingCardScreen> createState() => _GreetingCardScreenState();
 }
@@ -27,6 +37,21 @@ class _GreetingCardScreenState extends State<GreetingCardScreen> {
   late Greeting _greeting = widget.greeting;
   final _message = TextEditingController();
   final _name = TextEditingController();
+  final _first = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    // The chosen greeting may be the last of the row: bring it into view.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_first.currentContext case final chip? when chip.mounted) {
+        Scrollable.of(chip).position.ensureVisible(
+          chip.findRenderObject()!,
+          alignment: 0.5,
+        );
+      }
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -90,6 +115,7 @@ class _GreetingCardScreenState extends State<GreetingCardScreen> {
             children: [
               for (final greeting in Greeting.values)
                 ChoiceChip(
+                  key: greeting == widget.greeting ? _first : null,
                   label: Text(greeting.label(l10n)),
                   selected: greeting == _greeting,
                   showCheckmark: false,
@@ -108,7 +134,8 @@ class _GreetingCardScreenState extends State<GreetingCardScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        // The label of the field stands on its upper edge.
+        const SizedBox(height: 18),
         TextField(
           controller: _message,
           minLines: 1,
@@ -176,27 +203,18 @@ class GreetingCardsRow extends StatelessWidget {
         side: BorderSide(color: tokens.border),
       ),
       child: InkWell(
-        onTap: () {
-          final now = controller.selectedCityNow;
-          final hijri = PrayerCalculator.gregorianToHijri(
-            now,
-            adjustment: controller.hijriAdjustment,
-          );
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => GreetingCardScreen(
-                greeting: Greeting.forDay(hijri, now.weekday),
-              ),
-            ),
-          );
-        },
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => GreetingCardScreen.forToday(controller),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
               StarPlate(
                 child: Icon(
-                  RafikIcons.festival,
+                  RafikIcons.greetingCard,
                   color: tokens.onPrimarySurface,
                 ),
               ),

@@ -7,7 +7,9 @@ import 'package:umrah_duas/models/ramadan_task.dart';
 import 'package:umrah_duas/screens/prayer_tracker_screen.dart';
 import 'package:umrah_duas/screens/quran_reader.dart';
 import 'package:umrah_duas/screens/ramadan_screen.dart';
+import 'package:umrah_duas/state/prayer_log.dart';
 import 'package:umrah_duas/state/ramadan_plan.dart';
+import 'package:umrah_duas/state/worship_log.dart';
 
 import 'support/app_host.dart';
 import 'support/render_check.dart';
@@ -270,6 +272,43 @@ void main() {
       final quran = await Quran.load();
       final juz5 = quran.ref(quran.juzStart(5));
       expect((reader.sura, reader.startAya), (juz5.sura, juz5.aya));
+    });
+
+    testWidgets('nothing has to be ticked twice', (tester) async {
+      final c = await startController(tester);
+      final date = DateTime(2027, 2, 12);
+      for (var i = 0; i < 5; i++) {
+        await c.prayerLog.setMark(date, i, PrayerMark.prayed);
+      }
+      await showScreen(
+        tester,
+        c,
+        () => RamadanScreen(
+          controller: c,
+          plan: true,
+          clock: () => DateTime(2027, 2, 12, 10),
+        ),
+        inScaffold: false,
+      );
+      Finder line(RamadanTask task) => find.text(task.title(AppLang.en.l10n));
+      Future<void> tap(RamadanTask task) async {
+        await tester.ensureVisible(line(task));
+        await tester.pumpAndSettle();
+        await tester.tap(line(task));
+        await tester.pumpAndSettle();
+      }
+
+      // Read from the prayer tracker, so touching it leads there.
+      await tap(RamadanTask.prayers);
+      expect(find.byType(PrayerTrackerScreen), findsOneWidget);
+      expect(c.ramadanPlan.isDone('prayers', date), isFalse);
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+
+      // Ticked here, a deed of the day there.
+      expect(c.worship.on(date), {Deed.prayers});
+      await tap(RamadanTask.adhkar);
+      expect(c.worship.on(date), {Deed.prayers, Deed.adhkar});
     });
 
     testWidgets('large system text does not break it', (tester) async {

@@ -547,11 +547,7 @@ class RamadanTodayCard extends StatelessWidget {
         children: [
           Text(
             l10n.ramadanInDays(1 - month.dayNumber(now)),
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-              color: tokens.textPrimary,
-            ),
+            style: AppThemes.heading(tokens.textPrimary, 18.5, height: 1.35),
           ),
           Text(
             l10n.ramadanPrepare,
@@ -593,11 +589,7 @@ class RamadanTodayCard extends StatelessWidget {
         children: [
           Text(
             l10n.ramadanDay(next.day),
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-              color: tokens.textPrimary,
-            ),
+            style: AppThemes.heading(tokens.textPrimary, 18.5, height: 1.35),
           ),
           const SizedBox(height: 6),
           Row(

@@ -306,7 +306,7 @@ class _DuasHomeState extends State<DuasHome> {
     final rows = [
       _row(
         tokens,
-        icon: RafikIcons.autoStories,
+        icon: RafikIcons.hadith,
         title: l10n.hadithTitle,
         subtitle: l10n.hadithHint,
         onTap: () => show(HadithLibraryScreen(controller: _c)),

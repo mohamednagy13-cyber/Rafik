@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -11,10 +13,12 @@ import '../services/ramadan.dart';
 import '../state/app_controller.dart';
 import '../state/prayer_log.dart';
 import '../state/ramadan_plan.dart';
+import '../state/worship_log.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
 import '../widgets/khatma_sheet.dart';
 import '../widgets/moon_phase.dart';
+import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
 import 'greeting_card_screen.dart';
 import 'prayer_tracker_screen.dart';
@@ -98,7 +102,7 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
         final inMonth = _day >= 1;
         final daily = _daily(_day);
         final done =
-            daily.where((t) => _plan.isDone(t.name, _date)).length +
+            daily.where((t) => _isDone(t, _date)).length +
             _plan.own.where((o) => _plan.isDone(o.id, _date)).length;
         return ListView(
           padding: EdgeInsets.fromLTRB(
@@ -161,6 +165,32 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
     );
   }
 
+  /// All five marked in the prayer tracker: nobody ticks them here again.
+  bool _allPrayed(DateTime date) =>
+      _c.prayerLog.marks(date).every((m) => m == PrayerMark.prayed);
+
+  bool _isDone(RamadanTask task, DateTime date) =>
+      _plan.isDone(task.name, date) ||
+      (task == RamadanTask.prayers && _allPrayed(date));
+
+  /// A line ticked here is also a deed of that day on the worship page. The
+  /// other way round it is not: one ayah read is not the juz of the day.
+  void _toggle(RamadanTask task) {
+    if (task == RamadanTask.prayers && _allPrayed(_date)) {
+      return _push(PrayerTrackerScreen(controller: _c));
+    }
+    final deed = switch (task) {
+      RamadanTask.quran => Deed.quran,
+      RamadanTask.adhkar => Deed.adhkar,
+      RamadanTask.charity => Deed.kindness,
+      _ => null,
+    };
+    if (deed != null && !_plan.isDone(task.name, _date)) {
+      unawaited(_c.worship.record(_date, deed));
+    }
+    unawaited(_plan.toggle(task.name, _date));
+  }
+
   TextStyle _caption(AppThemeTokens tokens) =>
       TextStyle(fontSize: 13, height: 1.5, color: tokens.textSecondary);
 
@@ -198,7 +228,7 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
     final daily = _daily(day);
     final all =
         open &&
-        daily.every((t) => _plan.isDone(t.name, date)) &&
+        daily.every((t) => _isDone(t, date)) &&
         _plan.own.every((o) => _plan.isDone(o.id, date));
     return Semantics(
       button: true,
@@ -397,14 +427,11 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
     final link = _link(task);
     return _line(
       tokens,
-      icon: task.icon,
       title: task.title(l10n),
       done: once
           ? _plan.isDoneOnce(task.name, year)
-          : _plan.isDone(task.name, _date),
-      onTap: () => once
-          ? _plan.toggleOnce(task.name, year)
-          : _plan.toggle(task.name, _date),
+          : _isDone(task, _date),
+      onTap: () => once ? _plan.toggleOnce(task.name, year) : _toggle(task),
       below: [
         if (detail != null)
           Text(
@@ -428,7 +455,12 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
           : IconButton(
               key: ValueKey('open-${task.name}'),
               tooltip: task.title(l10n),
-              icon: Icon(RafikIcons.chevronRight, color: tokens.goldStrong),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+              icon: StarPlate(
+                size: 42,
+                child: Icon(task.icon, size: 21, color: tokens.goldStrong),
+              ),
               onPressed: link,
             ),
     );
@@ -436,7 +468,6 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
 
   Widget _own(AppThemeTokens tokens, OwnTask own) => _line(
     tokens,
-    icon: RafikIcons.flag,
     title: own.text,
     done: _plan.isDone(own.id, _date),
     onTap: () => _plan.toggle(own.id, _date),
@@ -496,7 +527,6 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
 
   Widget _line(
     AppThemeTokens tokens, {
-    required IconData icon,
     required String title,
     required bool done,
     required VoidCallback onTap,
@@ -540,15 +570,13 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  Icon(icon, size: 20, color: tokens.gold),
                 ],
               ),
             ),
           ),
         ),
       ),
-      ?trailing,
+      if (trailing != null) ...[trailing, const SizedBox(width: 6)],
     ],
   );
 }

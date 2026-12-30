@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/models/reciter.dart';
+import 'package:umrah_duas/screens/quran_reader.dart';
+import 'package:umrah_duas/screens/quran_tab.dart';
 import 'package:umrah_duas/screens/reciters_screen.dart';
 import 'package:umrah_duas/state/app_controller.dart';
 import 'package:umrah_duas/theme/rafik_icons.dart';
@@ -131,6 +133,26 @@ void main() {
     await tester.tap(find.text(l10n.saveWholeQuran));
     await tester.pumpAndSettle();
     expect(find.textContaining('3.4 GB'), findsOneWidget);
+  });
+
+  testWidgets('the Quran tab leads to the reciters, and Play to the reader', (
+    tester,
+  ) async {
+    await tester.runAsync(Quran.load);
+    final c = await startController(tester);
+    await showScreen(
+      tester,
+      c,
+      () => QuranTab(controller: c),
+      size: const Size(390, 1600),
+    );
+    await tester.tap(find.text(AppLang.en.l10n.reciters));
+    await tester.pumpAndSettle();
+    expect(find.byType(RecitersScreen), findsOneWidget);
+    await tester.tap(find.byIcon(RafikIcons.playArrow).first);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.widget<QuranReader>(find.byType(QuranReader)).play, isTrue);
   });
 
   testWidgets('nothing saved yet is said as such', (tester) async {

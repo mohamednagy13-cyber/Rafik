@@ -52,6 +52,17 @@ void main() {
     expect(titles('raheem', SearchKind.name).single, contains('Ar-Rahim'));
     expect(titles('tawaf', SearchKind.guide), contains(startsWith('Umrah: ')));
 
+    for (final (query, title) in [
+      ('hifz', 'Memorization'),
+      ('حفظ', 'Memorization'),
+      ('streak', AppLang.en.l10n.worshipTitle),
+      ('taraweeh', AppLang.en.l10n.ramadanPrepare),
+      ('sudais', AppLang.en.l10n.reciters),
+      ('eid mubarak', AppLang.en.l10n.greetingCards),
+    ]) {
+      expect(titles(query, SearchKind.place), contains(title), reason: query);
+    }
+
     final plain = titles('الرحمن', SearchKind.ayah);
     expect(plain.length, greaterThan(50));
     expect(titles('ٱلرَّحْمَٰن', SearchKind.ayah), plain);
@@ -117,7 +128,7 @@ void main() {
     final l10n = AppLang.en.l10n;
     await tester.tap(find.byTooltip(l10n.searchApp));
     await tester.pumpAndSettle();
-    expect(find.text(l10n.trackerTitle), findsOneWidget);
+    expect(find.text(l10n.hifzTitle), findsOneWidget);
 
     await type(tester, 'throne');
     final all = find.textContaining('Show all');
