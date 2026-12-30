@@ -11,8 +11,9 @@ class RamadanMonth {
   /// The month never has more; whether it has 30 is known on the 29th.
   static const int days = 30;
 
-  /// Shown on Today from this many days before the month.
-  static const int noticeDays = 30;
+  /// Shown on Today from this many days before the month: time enough to make
+  /// up fasts and prepare.
+  static const int noticeDays = 60;
 
   static const int imsakMinutes = 10;
 

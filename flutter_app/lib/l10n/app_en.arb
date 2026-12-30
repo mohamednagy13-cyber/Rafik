@@ -929,6 +929,109 @@
     }
   },
   "khatmaTodayDone": "Today's reading is done",
+  "ramadanPlanTab": "Plan",
+  "ramadanTimesTab": "Timetable",
+  "ramadanPrepare": "Prepare for Ramadan",
+  "ramadanPlanDone": "{done} of {total} done",
+  "@ramadanPlanDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanPlanPrivate": "These marks are for you alone. A blank is not counted as missed.",
+  "ramadanEachDay": "A little each day",
+  "ramadanEachDayNote": "The deeds Allah loves most are the most constant, even if they are few.",
+  "ramadanBefore": "Before the month",
+  "ramadanPlanAdd": "Add your own",
+  "ramadanPlanAddHint": "For example: call my parents",
+  "ramadanPlanRemove": "Remove this line from every day?",
+  "nightBegins": "This evening begins night {n}",
+  "@nightBegins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "taskFast": "Fast",
+  "taskFastNote": "If you are ill or travelling, make it up on other days.",
+  "taskPrayers": "The five prayers on time",
+  "taskPrayersMarked": "{n} of 5 marked as prayed",
+  "@taskPrayersMarked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "taskQuran": "Quran reading",
+  "taskAdhkar": "Morning and evening adhkar",
+  "taskVoluntary": "A voluntary fast today",
+  "taskVoluntaryNote": "Do not fast the last day or two before Ramadan, unless it is a day you usually fast.",
+  "taskIftarDua": "Dua at iftar",
+  "taskNight": "Taraweeh or night prayer",
+  "taskNightNote": "Whoever prays in Ramadan with faith, hoping for reward, has his past sins forgiven.",
+  "taskCharity": "Give something",
+  "taskCharityNote": "The Prophet ﷺ was the most generous of people, and most of all in Ramadan.",
+  "taskQadr": "Seek Laylat al-Qadr",
+  "taskQadrNote": "Seek it in the odd nights of the last ten, and say:",
+  "taskQadrDua": "O Allah, You are Pardoning and love to pardon, so pardon me.",
+  "taskZakat": "Zakat al-Fitr",
+  "taskZakatNote": "Due before people go out to the Eid prayer, for young and old.",
+  "prepMakeUp": "Make up fasts from last Ramadan",
+  "prepMakeUpNote": "Aisha, may Allah be pleased with her, made hers up in Sha'ban.",
+  "prepTimes": "Check the times for your city",
+  "prepDoctor": "Ask your doctor about medicine and fasting",
+  "prepDuas": "Write down the duas you want to make",
+  "prepCharity": "Set aside for charity and iftar meals",
+  "prepCharityNote": "Whoever gives a fasting person food to break the fast has a reward like his.",
+  "ayahImageAction": "Image or wallpaper",
+  "cardSquare": "Square",
+  "cardStory": "Story",
+  "cardLock": "Lock screen",
+  "cardBackground": "Background",
+  "cardTextSize": "Text size",
+  "cardMeaning": "Show the meaning",
+  "cardMeaningNoRoom": "There is no room for the meaning on a lock screen.",
+  "cardTooLong": "This ayah is too long for a lock screen.",
+  "lockSet": "Set as lock screen",
+  "lockAsk": "Replace the picture on your lock screen now?",
+  "lockDone": "Your lock screen has changed.",
+  "lockFailed": "This phone did not allow it. Share or save the picture, then choose it in the phone's wallpaper settings.",
+  "lockByHand": "Save the picture, then choose it in your phone's wallpaper settings.",
+  "bgCloth": "Black cloth",
+  "bgMarble": "White marble",
+  "bgKaaba": "The Kaaba",
+  "bgStars": "Night sky",
+  "bgLanterns": "Lanterns",
+  "bgDunes": "Dunes",
+  "bgMist": "Misty hills",
+  "bgSea": "Sea",
+  "greetingCards": "Greeting cards",
+  "greetingCardsHint": "For Ramadan, Eid, Hajj and Umrah",
+  "greetingMessage": "Message",
+  "greetingFrom": "Your name (optional)",
+  "greetingOther": "Another message",
+  "greetingFriday": "Friday",
+  "greetingThanks": "Thank you",
+  "greetRamadan1": "May Allah bring us to Ramadan in good health, and accept our fasting and our prayers.",
+  "greetRamadan2": "A blessed Ramadan to you and your family.",
+  "greetEid": "May Allah accept from us and from you.",
+  "greetEidFitr2": "A happy Eid to you and your family. May your joy last.",
+  "greetEidAdha2": "May Allah accept your sacrifice and your good deeds.",
+  "greetHajj1": "May Allah accept your Hajj, forgive you and bring you home safely.",
+  "greetHajj2": "Remember us in your duas on the day of Arafah.",
+  "greetUmrah1": "May Allah accept your Umrah and bring you back to His House again.",
+  "greetUmrah2": "Remember us in your duas at the Kaaba.",
+  "greetFriday1": "Send many blessings on the Prophet ﷺ today.",
+  "greetFriday2": "Today has an hour when duas are answered. Remember us in yours.",
+  "greetThanks1": "May Allah reward you with good.",
+  "greetThanks2": "Thank you for your kindness. May Allah bless you and your family.",
   "azanAlertsTitle": "Azan & Prayer Alerts",
   "azanAlertsSubtitle": "100% offline Azan alarms & pre-prayer reminders calculated on-device.",
   "azanMasterToggle": "Enable Azan at Prayer Times",

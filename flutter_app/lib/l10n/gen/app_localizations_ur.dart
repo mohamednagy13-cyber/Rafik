@@ -1442,6 +1442,267 @@ class AppLocalizationsUr extends AppLocalizations {
   String get khatmaTodayDone => 'آج کا ورد مکمل ہو گیا';
 
   @override
+  String get ramadanPlanTab => 'منصوبہ';
+
+  @override
+  String get ramadanTimesTab => 'اوقات';
+
+  @override
+  String get ramadanPrepare => 'رمضان کی تیاری کریں';
+
+  @override
+  String ramadanPlanDone(int done, int total) {
+    return '$total میں سے $done مکمل';
+  }
+
+  @override
+  String get ramadanPlanPrivate =>
+      'یہ نشان صرف آپ کے لیے ہیں۔ خالی چھوڑا ہوا قضا شمار نہیں ہوتا۔';
+
+  @override
+  String get ramadanEachDay => 'ہر روز تھوڑا سا';
+
+  @override
+  String get ramadanEachDayNote =>
+      'اللہ کو سب سے زیادہ پسند وہ عمل ہے جو ہمیشہ کیا جائے، اگرچہ تھوڑا ہو۔';
+
+  @override
+  String get ramadanBefore => 'مہینے سے پہلے';
+
+  @override
+  String get ramadanPlanAdd => 'اپنا کام شامل کریں';
+
+  @override
+  String get ramadanPlanAddHint => 'مثلاً: والدین کو فون کرنا';
+
+  @override
+  String get ramadanPlanRemove => 'یہ کام تمام دنوں سے ہٹا دیں؟';
+
+  @override
+  String nightBegins(int n) {
+    return 'آج شام سے رات نمبر $n شروع ہوگی';
+  }
+
+  @override
+  String get taskFast => 'روزہ';
+
+  @override
+  String get taskFastNote => 'بیمار یا مسافر ہوں تو دوسرے دنوں میں قضا کریں۔';
+
+  @override
+  String get taskPrayers => 'پانچوں نمازیں وقت پر';
+
+  @override
+  String taskPrayersMarked(int n) {
+    return '5 میں سے $n ادا نشان زد';
+  }
+
+  @override
+  String get taskQuran => 'تلاوتِ قرآن';
+
+  @override
+  String get taskAdhkar => 'صبح و شام کے اذکار';
+
+  @override
+  String get taskVoluntary => 'آج نفلی روزہ';
+
+  @override
+  String get taskVoluntaryNote =>
+      'رمضان سے ایک دو دن پہلے روزہ نہ رکھیں، سوائے اس کے جو عادتاً رکھتا ہو۔';
+
+  @override
+  String get taskIftarDua => 'افطار کی دعا';
+
+  @override
+  String get taskNight => 'تراویح یا قیام اللیل';
+
+  @override
+  String get taskNightNote =>
+      'جو ایمان اور ثواب کی نیت سے رمضان میں قیام کرے، اس کے پچھلے گناہ معاف کر دیے جاتے ہیں۔';
+
+  @override
+  String get taskCharity => 'کچھ صدقہ';
+
+  @override
+  String get taskCharityNote =>
+      'نبی ﷺ سب سے زیادہ سخی تھے، اور رمضان میں سب سے بڑھ کر۔';
+
+  @override
+  String get taskQadr => 'لیلۃ القدر کی تلاش';
+
+  @override
+  String get taskQadrNote =>
+      'اسے آخری عشرے کی طاق راتوں میں تلاش کریں، اور کہیں:';
+
+  @override
+  String get taskQadrDua =>
+      'اے اللہ! تو معاف کرنے والا ہے، معافی کو پسند کرتا ہے، پس مجھے معاف فرما۔';
+
+  @override
+  String get taskZakat => 'صدقۂ فطر';
+
+  @override
+  String get taskZakatNote =>
+      'نمازِ عید کے لیے نکلنے سے پہلے، چھوٹے بڑے سب کی طرف سے۔';
+
+  @override
+  String get prepMakeUp => 'پچھلے رمضان کے قضا روزے رکھ لیں';
+
+  @override
+  String get prepMakeUpNote =>
+      'عائشہ رضی اللہ عنہا اپنے قضا روزے شعبان میں رکھتی تھیں۔';
+
+  @override
+  String get prepTimes => 'اپنے شہر کے اوقات دیکھ لیں';
+
+  @override
+  String get prepDoctor => 'دوا اور روزے کے بارے میں ڈاکٹر سے پوچھیں';
+
+  @override
+  String get prepDuas => 'جو دعائیں مانگنی ہیں لکھ لیں';
+
+  @override
+  String get prepCharity => 'صدقہ اور افطار کرانے کے لیے رقم الگ کریں';
+
+  @override
+  String get prepCharityNote =>
+      'جو کسی روزہ دار کو افطار کرائے اسے اسی جیسا اجر ملتا ہے۔';
+
+  @override
+  String get ayahImageAction => 'تصویر یا وال پیپر';
+
+  @override
+  String get cardSquare => 'مربع';
+
+  @override
+  String get cardStory => 'اسٹوری';
+
+  @override
+  String get cardLock => 'لاک اسکرین';
+
+  @override
+  String get cardBackground => 'پس منظر';
+
+  @override
+  String get cardTextSize => 'متن کا سائز';
+
+  @override
+  String get cardMeaning => 'ترجمہ دکھائیں';
+
+  @override
+  String get cardMeaningNoRoom => 'لاک اسکرین پر ترجمے کی جگہ نہیں ہے۔';
+
+  @override
+  String get cardTooLong => 'یہ آیت لاک اسکرین کے لیے بہت طویل ہے۔';
+
+  @override
+  String get lockSet => 'لاک اسکرین پر لگائیں';
+
+  @override
+  String get lockAsk => 'لاک اسکرین کی موجودہ تصویر بدل دیں؟';
+
+  @override
+  String get lockDone => 'لاک اسکرین بدل گئی۔';
+
+  @override
+  String get lockFailed =>
+      'فون نے اجازت نہیں دی۔ تصویر محفوظ کریں، پھر فون کی وال پیپر سیٹنگ میں اسے چنیں۔';
+
+  @override
+  String get lockByHand =>
+      'تصویر محفوظ کریں، پھر فون کی وال پیپر سیٹنگ میں اسے چنیں۔';
+
+  @override
+  String get bgCloth => 'سیاہ کپڑا';
+
+  @override
+  String get bgMarble => 'سفید سنگ مرمر';
+
+  @override
+  String get bgKaaba => 'کعبہ';
+
+  @override
+  String get bgStars => 'رات کا آسمان';
+
+  @override
+  String get bgLanterns => 'فانوس';
+
+  @override
+  String get bgDunes => 'ریت کے ٹیلے';
+
+  @override
+  String get bgMist => 'دھند میں پہاڑیاں';
+
+  @override
+  String get bgSea => 'سمندر';
+
+  @override
+  String get greetingCards => 'مبارک باد کے کارڈ';
+
+  @override
+  String get greetingCardsHint => 'رمضان، عید، حج اور عمرہ کے لیے';
+
+  @override
+  String get greetingMessage => 'پیغام';
+
+  @override
+  String get greetingFrom => 'آپ کا نام (اختیاری)';
+
+  @override
+  String get greetingOther => 'دوسرا پیغام';
+
+  @override
+  String get greetingFriday => 'جمعہ';
+
+  @override
+  String get greetingThanks => 'شکریہ';
+
+  @override
+  String get greetRamadan1 =>
+      'اللہ ہمیں عافیت کے ساتھ رمضان نصیب کرے، اور ہمارے روزے اور نمازیں قبول فرمائے۔';
+
+  @override
+  String get greetRamadan2 => 'آپ اور آپ کے گھر والوں کو رمضان مبارک۔';
+
+  @override
+  String get greetEid => 'اللہ ہم سے اور آپ سے قبول فرمائے۔';
+
+  @override
+  String get greetEidFitr2 =>
+      'آپ اور آپ کے گھر والوں کو عید مبارک۔ اللہ آپ کی خوشیاں قائم رکھے۔';
+
+  @override
+  String get greetEidAdha2 => 'اللہ آپ کی قربانی اور نیک اعمال قبول فرمائے۔';
+
+  @override
+  String get greetHajj1 =>
+      'اللہ آپ کا حج قبول کرے، آپ کو بخش دے اور سلامتی سے گھر لائے۔';
+
+  @override
+  String get greetHajj2 => 'عرفہ کے دن ہمیں اپنی دعاؤں میں یاد رکھیں۔';
+
+  @override
+  String get greetUmrah1 =>
+      'اللہ آپ کا عمرہ قبول کرے اور پھر اپنے گھر کی حاضری نصیب فرمائے۔';
+
+  @override
+  String get greetUmrah2 => 'کعبہ کے پاس ہمیں اپنی دعاؤں میں یاد رکھیں۔';
+
+  @override
+  String get greetFriday1 => 'آج نبی ﷺ پر کثرت سے درود بھیجیں۔';
+
+  @override
+  String get greetFriday2 =>
+      'آج قبولیت کی ایک گھڑی ہے۔ ہمیں دعا میں یاد رکھیں۔';
+
+  @override
+  String get greetThanks1 => 'اللہ آپ کو بہترین بدلہ دے۔';
+
+  @override
+  String get greetThanks2 =>
+      'آپ کی مہربانی کا شکریہ۔ اللہ آپ کو اور آپ کے گھر والوں کو برکت دے۔';
+
+  @override
   String get azanAlertsTitle => 'اذان اور نماز کے الرٹس';
 
   @override
