@@ -13,6 +13,7 @@ typedef SavedAudio = ({Set<int> suras, int bytes});
 /// The chosen reciter, and the recitations kept on this phone.
 class Recitations extends ChangeNotifier {
   static const _reciterKey = 'quran_reciter_v1';
+  static const _favouritesKey = 'quran_reciter_favourites_v1';
   static const _atOnce = 6;
 
   final AudioCacheStore _store;
@@ -32,6 +33,9 @@ class Recitations extends ChangeNotifier {
 
   Reciter get reciter => _reciter;
 
+  final Set<Reciter> _favourites = {};
+  Set<Reciter> get favourites => Set.unmodifiable(_favourites);
+
   SavedAudio saved(Reciter reciter) =>
       _saved[reciter] ?? (suras: const {}, bytes: 0);
 
@@ -47,6 +51,13 @@ class Recitations extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       _reciter = Reciter.fromName(prefs.getString(_reciterKey));
+      _favourites
+        ..clear()
+        ..addAll([
+          for (final name
+              in prefs.getStringList(_favouritesKey) ?? const <String>[])
+            ?Reciter.find(name),
+        ]);
     } catch (_) {}
     _notify();
   }
@@ -57,6 +68,17 @@ class Recitations extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_reciterKey, reciter.name);
+    } catch (_) {}
+  }
+
+  Future<void> toggleFavourite(Reciter reciter) async {
+    if (!_favourites.remove(reciter)) _favourites.add(reciter);
+    _notify();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_favouritesKey, [
+        for (final r in _favourites) r.name,
+      ]);
     } catch (_) {}
   }
 

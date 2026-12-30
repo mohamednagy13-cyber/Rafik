@@ -1269,6 +1269,42 @@ class AppLocalizationsUr extends AppLocalizations {
       'تلاوتیں: everyayah.com۔ محفوظ سورت انٹرنیٹ کے بغیر چلتی ہے۔';
 
   @override
+  String get reciterSearch => 'نام سے تلاش کریں';
+
+  @override
+  String get reciterAll => 'سب';
+
+  @override
+  String get reciterMurattal => 'مرتل';
+
+  @override
+  String get reciterMujawwad => 'مجوّد';
+
+  @override
+  String get reciterTeaching => 'تعلیمی';
+
+  @override
+  String get reciterYours => 'آپ کے قاری';
+
+  @override
+  String get reciterFavourite => 'پسندیدہ میں شامل کریں';
+
+  @override
+  String get reciterUnfavourite => 'پسندیدہ سے ہٹائیں';
+
+  @override
+  String get reciterNoFavourites =>
+      'ابھی کوئی پسندیدہ نہیں۔ قاری کے ساتھ ستارے کو چھوئیں۔';
+
+  @override
+  String get reciterNotFound => 'کوئی قاری نہیں ملا۔';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name چلائیں';
+  }
+
+  @override
   String get mushafSource =>
       'صفحات: مدینہ مصحف، طباعت 1441ھ۔ متن اور خط: DigitalKhatt۔';
 

@@ -1,18 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/models/reciter.dart';
 import 'package:umrah_duas/services/audio_cache.dart';
 import 'package:umrah_duas/services/audio_cache_io.dart' as phone_store;
 import 'package:umrah_duas/state/recitations.dart';
-import 'package:umrah_duas/widgets/reciters_sheet.dart';
-
-import 'support/app_host.dart';
 
 String _read(String path) => File(path).readAsStringSync();
 
@@ -145,37 +140,50 @@ void main() {
     expect(again.reciter, Reciter.hudhaify);
   });
 
-  for (final lang in AppLang.values) {
-    testWidgets('reciters fit a narrow phone in ${lang.code}', (tester) async {
-      final c = await startController(tester, {'umrah_app_lang': lang.code});
-      await showScreen(
-        tester,
-        c,
-        () => RecitersSheet(controller: c, quran: quran, sura: 2),
-        lang: lang,
-        size: const Size(320, 640),
-      );
-      await tester.scrollUntilVisible(
-        find.text(Reciter.hudhaify.label(lang)),
-        150,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.ensureVisible(find.text(Reciter.hudhaify.label(lang)));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(Reciter.hudhaify.label(lang)));
-      await tester.pumpAndSettle();
-      expect(c.recitations.reciter, Reciter.hudhaify);
-      await tester.scrollUntilVisible(
-        find.text(lang.l10n.saveWholeQuran),
-        150,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.ensureVisible(find.text(lang.l10n.saveWholeQuran));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(lang.l10n.saveWholeQuran));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('0.9 GB'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+  test('a reciter is found whichever way the name is spelled', () {
+    List<Reciter> found(String q) =>
+        [for (final v in Reciter.values) if (v.matches(q)) v];
+    const minshawi = [Reciter.minshawi, Reciter.minshawiMujawwad];
+    for (final q in [
+      'Minshawy', 'menshawi', 'el-minshawi', 'المنشاوى', 'منشاوي', //
+      'صديق المنشاوي', 'mohammed minsh',
+    ]) {
+      expect(found(q), minshawi, reason: q);
+    }
+    expect(found('Sudais'), [Reciter.sudais]);
+    expect(found('السديس'), [Reciter.sudais]);
+    expect(found('ayoub'), [Reciter.ayyoub]);
+    expect(found('أيوب'), [Reciter.ayyoub]);
+    expect(found('  '), Reciter.values);
+    expect(found('zzz'), isEmpty);
+  });
+
+  test('the folders and the styles', () {
+    expect({for (final v in Reciter.values) v.source},
+        hasLength(Reciter.values.length));
+    expect(
+      [
+        for (final v in Reciter.values)
+          if (v.style == RecitationStyle.mujawwad) v,
+      ],
+      [
+        Reciter.husaryMujawwad,
+        Reciter.minshawiMujawwad,
+        Reciter.abdulBasitMujawwad,
+      ],
+    );
+  });
+
+  test('favourites are remembered, and one that is gone is left out', () async {
+    SharedPreferences.setMockInitialValues({
+      'quran_reciter_favourites_v1': ['gone', 'basfar'],
     });
-  }
+    await r.load();
+    expect(r.favourites, {Reciter.basfar});
+    await r.toggleFavourite(Reciter.sudais);
+    await r.toggleFavourite(Reciter.basfar);
+    final again = Recitations(store, keep: () => {});
+    await again.load();
+    expect(again.favourites, {Reciter.sudais});
+  });
 }

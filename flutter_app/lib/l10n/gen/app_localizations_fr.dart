@@ -1293,6 +1293,42 @@ class AppLocalizationsFr extends AppLocalizations {
       'Récitations : everyayah.com. Une sourate enregistrée se lit sans internet.';
 
   @override
+  String get reciterSearch => 'Rechercher par nom';
+
+  @override
+  String get reciterAll => 'Tous';
+
+  @override
+  String get reciterMurattal => 'Mourattal';
+
+  @override
+  String get reciterMujawwad => 'Moujawwad';
+
+  @override
+  String get reciterTeaching => 'Enseignement';
+
+  @override
+  String get reciterYours => 'Votre récitateur';
+
+  @override
+  String get reciterFavourite => 'Ajouter aux favoris';
+
+  @override
+  String get reciterUnfavourite => 'Retirer des favoris';
+
+  @override
+  String get reciterNoFavourites =>
+      'Pas encore de favori. Touchez l\'étoile à côté d\'un récitateur.';
+
+  @override
+  String get reciterNotFound => 'Aucun récitateur trouvé.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Écouter $name';
+  }
+
+  @override
   String get mushafSource =>
       'Pages : mushaf de Médine, édition 1441 H. Texte et police : DigitalKhatt.';
 

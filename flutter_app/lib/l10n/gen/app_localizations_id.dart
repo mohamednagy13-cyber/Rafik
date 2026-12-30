@@ -1277,6 +1277,42 @@ class AppLocalizationsId extends AppLocalizations {
       'Tilawah: everyayah.com. Surah yang tersimpan diputar tanpa internet.';
 
   @override
+  String get reciterSearch => 'Cari nama';
+
+  @override
+  String get reciterAll => 'Semua';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterTeaching => 'Pengajaran';
+
+  @override
+  String get reciterYours => 'Qari Anda';
+
+  @override
+  String get reciterFavourite => 'Tambah ke favorit';
+
+  @override
+  String get reciterUnfavourite => 'Hapus dari favorit';
+
+  @override
+  String get reciterNoFavourites =>
+      'Belum ada favorit. Sentuh bintang di samping qari.';
+
+  @override
+  String get reciterNotFound => 'Qari tidak ditemukan.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Putar $name';
+  }
+
+  @override
   String get mushafSource =>
       'Halaman: mushaf Madinah, cetakan 1441 H. Teks dan font: DigitalKhatt.';
 

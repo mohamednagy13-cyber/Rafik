@@ -811,6 +811,24 @@
     }
   },
   "recitersNote": "Recitations: everyayah.com. A saved surah plays without internet.",
+  "reciterSearch": "Search by name",
+  "reciterAll": "All",
+  "reciterMurattal": "Murattal",
+  "reciterMujawwad": "Mujawwad",
+  "reciterTeaching": "Teaching",
+  "reciterYours": "Your reciter",
+  "reciterFavourite": "Add to favorites",
+  "reciterUnfavourite": "Remove from favorites",
+  "reciterNoFavourites": "No favorites yet. Touch the star beside a reciter.",
+  "reciterNotFound": "No reciter found.",
+  "reciterPlay": "Play {name}",
+  "@reciterPlay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mushafSource": "Pages: Madinah mushaf, 1441 AH print. Text and font: DigitalKhatt.",
   "viewContinuous": "Continuous",
   "viewByAyah": "Ayah by ayah",

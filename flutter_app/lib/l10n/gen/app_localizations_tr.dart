@@ -1286,6 +1286,42 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tilavetler: everyayah.com. Kayıtlı bir sure internetsiz çalar.';
 
   @override
+  String get reciterSearch => 'İsimle ara';
+
+  @override
+  String get reciterAll => 'Tümü';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mücevved';
+
+  @override
+  String get reciterTeaching => 'Öğretici';
+
+  @override
+  String get reciterYours => 'Seçtiğiniz kari';
+
+  @override
+  String get reciterFavourite => 'Favorilere ekle';
+
+  @override
+  String get reciterUnfavourite => 'Favorilerden çıkar';
+
+  @override
+  String get reciterNoFavourites =>
+      'Henüz favori yok. Karinin yanındaki yıldıza dokunun.';
+
+  @override
+  String get reciterNotFound => 'Kari bulunamadı.';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name dinle';
+  }
+
+  @override
   String get mushafSource =>
       'Sayfalar: Medine mushafı, hicri 1441 baskısı. Metin ve yazı tipi: DigitalKhatt.';
 

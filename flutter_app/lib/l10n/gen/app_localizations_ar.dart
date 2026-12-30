@@ -1275,6 +1275,42 @@ class AppLocalizationsAr extends AppLocalizations {
       'التلاوات من everyayah.com. السورة المحفوظة تعمل دون إنترنت.';
 
   @override
+  String get reciterSearch => 'ابحث بالاسم';
+
+  @override
+  String get reciterAll => 'الكل';
+
+  @override
+  String get reciterMurattal => 'مرتّل';
+
+  @override
+  String get reciterMujawwad => 'مجوّد';
+
+  @override
+  String get reciterTeaching => 'معلّم';
+
+  @override
+  String get reciterYours => 'قارئك';
+
+  @override
+  String get reciterFavourite => 'إضافة إلى المفضلة';
+
+  @override
+  String get reciterUnfavourite => 'إزالة من المفضلة';
+
+  @override
+  String get reciterNoFavourites =>
+      'لا توجد مفضلة بعد. المس النجمة بجانب القارئ.';
+
+  @override
+  String get reciterNotFound => 'لا يوجد قارئ بهذا الاسم.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'تشغيل $name';
+  }
+
+  @override
   String get mushafSource =>
       'الصفحات: مصحف المدينة، طبعة 1441هـ. النص والخط: DigitalKhatt.';
 

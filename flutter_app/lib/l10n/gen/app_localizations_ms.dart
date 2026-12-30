@@ -1282,6 +1282,42 @@ class AppLocalizationsMs extends AppLocalizations {
       'Bacaan: everyayah.com. Surah yang disimpan boleh dimainkan tanpa internet.';
 
   @override
+  String get reciterSearch => 'Cari nama';
+
+  @override
+  String get reciterAll => 'Semua';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterTeaching => 'Pengajaran';
+
+  @override
+  String get reciterYours => 'Qari anda';
+
+  @override
+  String get reciterFavourite => 'Tambah ke kegemaran';
+
+  @override
+  String get reciterUnfavourite => 'Buang daripada kegemaran';
+
+  @override
+  String get reciterNoFavourites =>
+      'Belum ada kegemaran. Sentuh bintang di sebelah qari.';
+
+  @override
+  String get reciterNotFound => 'Qari tidak ditemui.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Main $name';
+  }
+
+  @override
   String get mushafSource =>
       'Halaman: mushaf Madinah, cetakan 1441H. Teks dan fon: DigitalKhatt.';
 
