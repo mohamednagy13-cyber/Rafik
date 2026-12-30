@@ -1305,6 +1305,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reciterNotFound => 'কোনো কারি পাওয়া যায়নি।';
 
   @override
+  String get reciterNothingSaved => 'এখনও কিছু সংরক্ষিত নেই।';
+
+  @override
   String reciterPlay(String name) {
     return '$name চালান';
   }

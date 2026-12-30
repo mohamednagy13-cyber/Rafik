@@ -1324,6 +1324,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reciterNotFound => 'Aucun récitateur trouvé.';
 
   @override
+  String get reciterNothingSaved => 'Rien n’est encore enregistré.';
+
+  @override
   String reciterPlay(String name) {
     return 'Écouter $name';
   }

@@ -1306,6 +1306,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reciterNotFound => 'لا يوجد قارئ بهذا الاسم.';
 
   @override
+  String get reciterNothingSaved => 'لا يوجد شيء محفوظ بعد.';
+
+  @override
   String reciterPlay(String name) {
     return 'تشغيل $name';
   }

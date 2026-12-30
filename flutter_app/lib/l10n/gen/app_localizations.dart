@@ -2351,6 +2351,12 @@ abstract class AppLocalizations {
   /// **'No reciter found.'**
   String get reciterNotFound;
 
+  /// No description provided for @reciterNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet.'**
+  String get reciterNothingSaved;
+
   /// No description provided for @reciterPlay.
   ///
   /// In en, this message translates to:

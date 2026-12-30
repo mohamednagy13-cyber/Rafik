@@ -373,6 +373,7 @@
   "reciterUnfavourite": "إزالة من المفضلة",
   "reciterNoFavourites": "لا توجد مفضلة بعد. المس النجمة بجانب القارئ.",
   "reciterNotFound": "لا يوجد قارئ بهذا الاسم.",
+  "reciterNothingSaved": "لا يوجد شيء محفوظ بعد.",
   "reciterPlay": "تشغيل {name}",
   "mushafSource": "الصفحات: مصحف المدينة، طبعة 1441هـ. النص والخط: DigitalKhatt.",
   "viewContinuous": "متصل",

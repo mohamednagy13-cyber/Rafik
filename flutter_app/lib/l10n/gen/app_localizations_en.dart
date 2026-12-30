@@ -1313,6 +1313,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reciterNotFound => 'No reciter found.';
 
   @override
+  String get reciterNothingSaved => 'Nothing saved yet.';
+
+  @override
   String reciterPlay(String name) {
     return 'Play $name';
   }

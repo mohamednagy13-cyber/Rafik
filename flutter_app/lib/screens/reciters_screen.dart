@@ -40,7 +40,9 @@ class _RecitersScreenState extends State<RecitersScreen> {
   final _search = TextEditingController();
   final _scroll = ScrollController();
   _Show _show = _Show.all;
-  String? _problem;
+
+  /// Whose audio could not be saved, until the next try.
+  Reciter? _failed;
 
   /// Favourites first, as they were when the page opened: a row must not jump
   /// away under the finger that stars it.
@@ -70,7 +72,6 @@ class _RecitersScreenState extends State<RecitersScreen> {
       _r.choose(reciter);
     }
     setState(() {
-      _problem = null;
       _show = _Show.all;
       _search.clear();
     });
@@ -78,11 +79,11 @@ class _RecitersScreenState extends State<RecitersScreen> {
   }
 
   Future<void> _save(Iterable<int> suras) async {
-    final failed = context.l10n.saveAudioFailed;
-    setState(() => _problem = null);
-    final result = await _r.save(widget.quran, _r.reciter, suras);
+    final reciter = _r.reciter;
+    setState(() => _failed = null);
+    final result = await _r.save(widget.quran, reciter, suras);
     if (mounted && result == SaveResult.failed) {
-      setState(() => _problem = failed);
+      setState(() => _failed = reciter);
     }
   }
 
@@ -203,6 +204,19 @@ class _RecitersScreenState extends State<RecitersScreen> {
                       ),
                       const SizedBox(height: 4),
                     ],
+                    if (_failed case final failed?
+                        when !browsing || failed != _r.reciter)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+                        child: Text(
+                          '${failed.label(context.appLang)}\n'
+                          '${l10n.saveAudioFailed}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ),
                     if (browsing) ...[
                       _chosenCard(),
                       const SizedBox(height: 14),
@@ -211,9 +225,13 @@ class _RecitersScreenState extends State<RecitersScreen> {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 26, 12, 26),
                         child: Text(
-                          _show == _Show.favourites && _r.favourites.isEmpty
-                              ? l10n.reciterNoFavourites
-                              : l10n.reciterNotFound,
+                          switch (_show) {
+                            _Show.favourites when query.isEmpty =>
+                              l10n.reciterNoFavourites,
+                            _Show.saved when query.isEmpty =>
+                              l10n.reciterNothingSaved,
+                            _ => l10n.reciterNotFound,
+                          },
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,
@@ -321,45 +339,44 @@ class _RecitersScreenState extends State<RecitersScreen> {
     final lang = context.appLang;
     final chosen = r == _r.reciter;
     final starred = _r.favourites.contains(r);
-    return Semantics(
+    return ListTile(
       selected: chosen,
-      child: ListTile(
-        contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
-        leading: ReciterPortrait(r),
-        title: Text(
-          r.label(lang),
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            color: chosen ? tokens.goldStrong : tokens.textPrimary,
-          ),
+      selectedColor: tokens.goldStrong,
+      contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
+      leading: ReciterPortrait(r),
+      title: Text(
+        r.label(lang),
+        style: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: chosen ? tokens.goldStrong : tokens.textPrimary,
         ),
-        subtitle: Text(
-          _detail(r),
-          style: TextStyle(fontSize: 13, color: tokens.textSecondary),
-        ),
-        trailing: _show == _Show.saved
-            ? _r.saving == r
-                  ? null
-                  : IconButton(
-                      tooltip: l10n.deleteAudio,
-                      icon: Icon(
-                        RafikIcons.deleteOutline,
-                        color: tokens.textSecondary,
-                      ),
-                      onPressed: () => _delete(r),
-                    )
-            : IconButton(
-                tooltip: starred
-                    ? l10n.reciterUnfavourite
-                    : l10n.reciterFavourite,
-                icon: Icon(
-                  starred ? RafikIcons.star : RafikIcons.starOutline,
-                  color: starred ? tokens.goldStrong : tokens.textSecondary,
-                ),
-                onPressed: () => _r.toggleFavourite(r),
-              ),
-        onTap: () => _choose(r),
       ),
+      subtitle: Text(
+        _detail(r),
+        style: TextStyle(fontSize: 13, color: tokens.textSecondary),
+      ),
+      trailing: _show == _Show.saved
+          ? _r.saving == r
+                ? null
+                : IconButton(
+                    tooltip: l10n.deleteAudio,
+                    icon: Icon(
+                      RafikIcons.deleteOutline,
+                      color: tokens.textSecondary,
+                    ),
+                    onPressed: () => _delete(r),
+                  )
+          : IconButton(
+              tooltip: starred
+                  ? l10n.reciterUnfavourite
+                  : l10n.reciterFavourite,
+              icon: Icon(
+                starred ? RafikIcons.star : RafikIcons.starOutline,
+                color: starred ? tokens.goldStrong : tokens.textSecondary,
+              ),
+              onPressed: () => _r.toggleFavourite(r),
+            ),
+      onTap: () => _choose(r),
     );
   }
 
@@ -444,11 +461,11 @@ class _RecitersScreenState extends State<RecitersScreen> {
                 if (_r.saving == r)
                   _progress(Gilt.onCloth, Gilt.onClothGold)
                 else if (_r.saving == null) ...[
-                  if (_problem case final problem?)
+                  if (_failed == r)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: Text(
-                        problem,
+                        l10n.saveAudioFailed,
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: Color(0xFFF2A599)),
                       ),

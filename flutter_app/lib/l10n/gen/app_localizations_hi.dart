@@ -1305,6 +1305,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reciterNotFound => 'कोई क़ारी नहीं मिला।';
 
   @override
+  String get reciterNothingSaved => 'अभी कुछ भी सहेजा नहीं गया।';
+
+  @override
   String reciterPlay(String name) {
     return '$name चलाएँ';
   }

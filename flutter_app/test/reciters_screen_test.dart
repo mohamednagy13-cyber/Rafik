@@ -133,6 +133,48 @@ void main() {
     expect(find.textContaining('3.4 GB'), findsOneWidget);
   });
 
+  testWidgets('nothing saved yet is said as such', (tester) async {
+    await open(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, l10n.savedAyat));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.reciterNothingSaved), findsOneWidget);
+    expect(find.text(l10n.reciterNotFound), findsNothing);
+  });
+
+  testWidgets('a save that fails names its reciter, whatever is on screen', (
+    tester,
+  ) async {
+    final c = await open(tester);
+    await tester.tap(find.text(l10n.saveThisSura('Al-Baqara')));
+    await tester.pump();
+    expect(c.recitations.saving, Reciter.alafasy);
+    await tester.tap(find.text('Abdullah Basfar'));
+    await tester.pump();
+    for (var i = 0; i < 50 && c.recitations.saving != null; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(c.recitations.saving, isNull);
+    await tester.pump();
+    final problem = find.text('Mishary Alafasy\n${l10n.saveAudioFailed}');
+    expect(problem, findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, l10n.reciterMujawwad));
+    await tester.pumpAndSettle();
+    expect(problem, findsOneWidget);
+  });
+
+  testWidgets('a screen reader hears which reciter is chosen', (tester) async {
+    await open(tester);
+    await tester.enterText(find.byType(TextField), 'alafasy');
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.text('Mishary Alafasy')),
+      isSemantics(isSelected: true, isButton: true),
+    );
+  });
+
   testWidgets('every photo in use ships with the app', (tester) async {
     for (final r in Reciter.values) {
       if (r.photo case final photo?) {

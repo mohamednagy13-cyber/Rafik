@@ -373,6 +373,7 @@
   "reciterUnfavourite": "Favorilerden çıkar",
   "reciterNoFavourites": "Henüz favori yok. Karinin yanındaki yıldıza dokunun.",
   "reciterNotFound": "Kari bulunamadı.",
+  "reciterNothingSaved": "Henüz kayıtlı bir şey yok.",
   "reciterPlay": "{name} dinle",
   "mushafSource": "Sayfalar: Medine mushafı, hicri 1441 baskısı. Metin ve yazı tipi: DigitalKhatt.",
   "viewContinuous": "Kesintisiz",

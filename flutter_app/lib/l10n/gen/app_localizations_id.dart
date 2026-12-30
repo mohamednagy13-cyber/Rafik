@@ -1308,6 +1308,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get reciterNotFound => 'Qari tidak ditemukan.';
 
   @override
+  String get reciterNothingSaved => 'Belum ada yang tersimpan.';
+
+  @override
   String reciterPlay(String name) {
     return 'Putar $name';
   }

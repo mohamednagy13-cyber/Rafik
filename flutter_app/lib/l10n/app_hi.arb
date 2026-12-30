@@ -373,6 +373,7 @@
   "reciterUnfavourite": "पसंदीदा से हटाएँ",
   "reciterNoFavourites": "अभी कोई पसंदीदा नहीं। क़ारी के पास वाले तारे को छुएँ।",
   "reciterNotFound": "कोई क़ारी नहीं मिला।",
+  "reciterNothingSaved": "अभी कुछ भी सहेजा नहीं गया।",
   "reciterPlay": "{name} चलाएँ",
   "mushafSource": "पृष्ठ: मदीना मुसहफ़, 1441 हिजरी संस्करण। पाठ और फ़ॉन्ट: DigitalKhatt।",
   "viewContinuous": "लगातार",

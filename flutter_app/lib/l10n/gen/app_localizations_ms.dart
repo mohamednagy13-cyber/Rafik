@@ -1313,8 +1313,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get reciterNotFound => 'Qari tidak ditemui.';
 
   @override
+  String get reciterNothingSaved => 'Belum ada yang disimpan.';
+
+  @override
   String reciterPlay(String name) {
-    return 'Main $name';
+    return 'Mainkan $name';
   }
 
   @override

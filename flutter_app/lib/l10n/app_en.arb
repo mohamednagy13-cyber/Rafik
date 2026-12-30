@@ -821,6 +821,7 @@
   "reciterUnfavourite": "Remove from favorites",
   "reciterNoFavourites": "No favorites yet. Touch the star beside a reciter.",
   "reciterNotFound": "No reciter found.",
+  "reciterNothingSaved": "Nothing saved yet.",
   "reciterPlay": "Play {name}",
   "@reciterPlay": {
     "placeholders": {

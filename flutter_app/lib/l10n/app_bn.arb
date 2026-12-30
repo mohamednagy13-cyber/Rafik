@@ -373,6 +373,7 @@
   "reciterUnfavourite": "প্রিয় থেকে সরান",
   "reciterNoFavourites": "এখনও কোনো প্রিয় নেই। কারির পাশের তারা স্পর্শ করুন।",
   "reciterNotFound": "কোনো কারি পাওয়া যায়নি।",
+  "reciterNothingSaved": "এখনও কিছু সংরক্ষিত নেই।",
   "reciterPlay": "{name} চালান",
   "mushafSource": "পৃষ্ঠা: মদিনা মুসহাফ, 1441 হিজরি মুদ্রণ। লেখা ও ফন্ট: DigitalKhatt।",
   "viewContinuous": "একটানা",

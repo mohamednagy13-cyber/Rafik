@@ -1300,6 +1300,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get reciterNotFound => 'کوئی قاری نہیں ملا۔';
 
   @override
+  String get reciterNothingSaved => 'ابھی کچھ محفوظ نہیں۔';
+
+  @override
   String reciterPlay(String name) {
     return '$name چلائیں';
   }

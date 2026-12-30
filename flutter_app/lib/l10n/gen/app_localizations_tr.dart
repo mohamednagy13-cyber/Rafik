@@ -1317,6 +1317,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reciterNotFound => 'Kari bulunamadı.';
 
   @override
+  String get reciterNothingSaved => 'Henüz kayıtlı bir şey yok.';
+
+  @override
   String reciterPlay(String name) {
     return '$name dinle';
   }

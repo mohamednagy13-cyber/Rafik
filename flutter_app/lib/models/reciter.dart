@@ -28,7 +28,7 @@ enum Reciter {
     'Mishary Alafasy',
     1.7,
     initial: 'ع',
-    also: 'Mishari Rashid Al-Afasy',
+    also: 'Mishari Rashid Al-Afasy راشد',
   ),
   husary(
     'Husary_64kbps',
@@ -277,7 +277,7 @@ enum Reciter {
   /// First letter of the name the reciter is known by, for who has no photo.
   final String initial;
 
-  /// Other ways to write the name in Latin letters, for the search.
+  /// Other names and spellings, for the search.
   final String also;
   final RecitationStyle style;
 
@@ -302,41 +302,79 @@ enum Reciter {
   String key(int sura, int aya) => '$folder${sura}_$aya';
 
   /// Whether every word of [query] begins a word of the name, in Arabic or in
-  /// Latin letters, whichever way it is spelled.
+  /// Latin letters, whichever way it is spelled. "Abdulbasit" and "Alghamdi"
+  /// written as one word count too.
   bool matches(String query) {
-    final names = _words('$nameArabic $nameLatin $also');
-    return _words(
-      query,
-    ).every((word) => names.any((name) => name.startsWith(word)));
+    if (query.trim().isEmpty) return true;
+    final words = _words(query);
+    if (words.isEmpty) return false;
+    final names = _keys;
+    return words
+        .where((word) => !_articles.contains(word))
+        .every(
+          (word) => names.any(
+            (name) => name.startsWith(word) || name.startsWith(_bare(word)),
+          ),
+        );
   }
 
-  static final _between = RegExp(r"[\s\-'’.،,]+");
+  /// The name from each of its words to the end, without spaces, both with the
+  /// articles and without them.
+  Iterable<String> get _keys => [
+    for (final text in [nameArabic, nameLatin, also])
+      if (_words(text) case final words)
+        for (final list in [
+          words,
+          [
+            for (final word in words)
+              if (!_articles.contains(word)) _bare(word),
+          ],
+        ])
+          for (var i = 0; i < list.length; i++) list.skip(i).join(),
+  ];
 
-  static Set<String> _words(String text) => {
-    for (final word in text.split(_between)) ...{
+  static final _between = RegExp(r"[\s\-'’.،,]+");
+  static final _arabic = RegExp('[ء-ي]');
+
+  /// The article as Latin letters write it, after [_sound].
+  static const _articles = {'al', 'il', 'as', 'ash', 'ad', 'ar', 'at'};
+
+  static const _accents = {
+    'ş': 'sh', 'ç': 'ch', 'ğ': 'g', 'ı': 'i', 'i̇': 'i', 'ö': 'o', 'ü': 'u', //
+    'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e', 'ï': 'i', 'î': 'i', 'â': 'a',
+    'à': 'a', 'ā': 'a', 'ī': 'i', 'ō': 'o', 'ô': 'o', 'ū': 'u', 'û': 'u',
+  };
+
+  static List<String> _words(String text) => [
+    for (final word in text.split(_between))
       if (_sound(word) case final sound when sound.isNotEmpty) sound,
-    },
+  ];
+
+  /// [word] without the article joined to it.
+  static String _bare(String word) => switch (word) {
+    _ when word.length > 3 && word.startsWith('ال') => word.substring(2),
+    _ when word.length > 4 && word.startsWith(RegExp('al|il')) =>
+      word.substring(2),
+    _ => word,
   };
 
   /// One spelling for words that sound the same: "Menshawy" and "Minshawi",
   /// "المنشاوى" and "منشاوي".
   static String _sound(String word) {
-    final arabic = Quran.normalize(word);
-    if (RegExp('[ء-ي]').hasMatch(arabic)) {
-      return arabic.length > 3 && arabic.startsWith('ال')
-          ? arabic.substring(2)
-          : arabic;
-    }
-    // The article, which is written in many ways, is a word of its own here.
-    final latin = word.toLowerCase().replaceAll(RegExp('[^a-z]'), '');
-    if (const {'al', 'el', 'as', 'ash', 'ad', 'ar', 'at'}.contains(latin)) {
-      return '';
-    }
+    // Urdu and Persian keyboards have their own yeh and kaf.
+    final arabic = Quran.normalize(
+      word.replaceAll('ی', 'ي').replaceAll('ک', 'ك'),
+    );
+    if (_arabic.hasMatch(arabic)) return arabic;
+    var latin = word.toLowerCase();
+    _accents.forEach((from, to) => latin = latin.replaceAll(from, to));
     return latin
+        .replaceAll(RegExp('[^a-z]'), '')
         .replaceAll('ou', 'u')
         .replaceAll('oo', 'u')
         .replaceAll('ee', 'i')
         .replaceAll(RegExp('[ey]'), 'i')
+        .replaceAll('ai', 'i')
         .replaceAll('o', 'u')
         .replaceAllMapped(RegExp(r'(.)\1+'), (m) => m[1]!);
   }

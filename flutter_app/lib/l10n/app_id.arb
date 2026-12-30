@@ -373,6 +373,7 @@
   "reciterUnfavourite": "Hapus dari favorit",
   "reciterNoFavourites": "Belum ada favorit. Sentuh bintang di samping qari.",
   "reciterNotFound": "Qari tidak ditemukan.",
+  "reciterNothingSaved": "Belum ada yang tersimpan.",
   "reciterPlay": "Putar {name}",
   "mushafSource": "Halaman: mushaf Madinah, cetakan 1441 H. Teks dan font: DigitalKhatt.",
   "viewContinuous": "Bersambung",

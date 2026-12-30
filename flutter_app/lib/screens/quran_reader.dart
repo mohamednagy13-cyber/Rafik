@@ -89,7 +89,9 @@ class _QuranReaderState extends State<QuranReader> {
     final from = _quran.pageOf(_quran.index(before.sura, before.aya));
     final to = _quran.pageOf(_quran.index(now.sura, now.aya));
     if (from == to || from != _page) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    // Behind another page, such as the reciters, animations stand still.
+    final covered = !(ModalRoute.of(context)?.isCurrent ?? true);
+    if (covered || MediaQuery.disableAnimationsOf(context)) {
       pager.jumpToPage(to - 1);
     } else {
       pager.animateToPage(

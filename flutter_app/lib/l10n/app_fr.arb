@@ -373,6 +373,7 @@
   "reciterUnfavourite": "Retirer des favoris",
   "reciterNoFavourites": "Pas encore de favori. Touchez l'étoile à côté d'un récitateur.",
   "reciterNotFound": "Aucun récitateur trouvé.",
+  "reciterNothingSaved": "Rien n’est encore enregistré.",
   "reciterPlay": "Écouter {name}",
   "mushafSource": "Pages : mushaf de Médine, édition 1441 H. Texte et police : DigitalKhatt.",
   "viewContinuous": "Continu",
