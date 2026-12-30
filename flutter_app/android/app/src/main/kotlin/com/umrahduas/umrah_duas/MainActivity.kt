@@ -1,6 +1,7 @@
 package com.umrahduas.umrah_duas
 
 import android.Manifest
+import android.app.WallpaperManager
 import android.content.ActivityNotFoundException
 import android.content.ContentValues
 import android.content.Intent
@@ -16,6 +17,7 @@ import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 
 class MainActivity : FlutterActivity() {
@@ -165,6 +167,15 @@ class MainActivity : FlutterActivity() {
                     val png = call.argument<ByteArray>("png")
                     val filename = call.argument<String>("filename") ?: "rafik.png"
                     result.success(png != null && shareImage(png, filename))
+                }
+
+                "setLockScreen" -> {
+                    val png = call.argument<ByteArray>("png")
+                    // The phone reads the picture and cuts it to size.
+                    Thread {
+                        val done = png != null && setLockScreen(png)
+                        runOnUiThread { result.success(done) }
+                    }.start()
                 }
 
                 // true once written, false when the user cancels.
@@ -452,6 +463,26 @@ class MainActivity : FlutterActivity() {
             }
             startActivity(Intent.createChooser(send, null))
             true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /** Only the lock screen: the home screen keeps its own picture. */
+    private fun setLockScreen(png: ByteArray): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return false
+        return try {
+            val wallpapers = WallpaperManager.getInstance(applicationContext)
+            if (!wallpapers.isWallpaperSupported || !wallpapers.isSetWallpaperAllowed) {
+                return false
+            }
+            // 0 when the phone refused it.
+            wallpapers.setStream(
+                ByteArrayInputStream(png),
+                null,
+                true,
+                WallpaperManager.FLAG_LOCK,
+            ) != 0
         } catch (_: Exception) {
             false
         }

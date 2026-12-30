@@ -1743,6 +1743,268 @@ class AppLocalizationsTr extends AppLocalizations {
   String get khatmaTodayDone => 'Bugünün okuması tamam';
 
   @override
+  String get ramadanPlanTab => 'Plan';
+
+  @override
+  String get ramadanTimesTab => 'İmsakiye';
+
+  @override
+  String get ramadanPrepare => 'Ramazana hazırlan';
+
+  @override
+  String ramadanPlanDone(int done, int total) {
+    return '$total işten $done tamam';
+  }
+
+  @override
+  String get ramadanPlanPrivate =>
+      'Bu işaretler yalnızca sizin içindir. Boş kalan, kaçırılmış sayılmaz.';
+
+  @override
+  String get ramadanEachDay => 'Her gün biraz';
+
+  @override
+  String get ramadanEachDayNote =>
+      'Allah\'ın en sevdiği ameller, az da olsa en devamlı olanlarıdır.';
+
+  @override
+  String get ramadanBefore => 'Ay başlamadan';
+
+  @override
+  String get ramadanPlanAdd => 'Kendinizden ekleyin';
+
+  @override
+  String get ramadanPlanAddHint => 'Örneğin: annemi babamı aramak';
+
+  @override
+  String get ramadanPlanRemove => 'Bu satır her günden kaldırılsın mı?';
+
+  @override
+  String nightBegins(int n) {
+    return 'Bu akşam $n. gece başlıyor';
+  }
+
+  @override
+  String get taskFast => 'Oruç';
+
+  @override
+  String get taskFastNote => 'Hasta veya yolcuysanız başka günlerde kaza edin.';
+
+  @override
+  String get taskPrayers => 'Beş vakit namaz vaktinde';
+
+  @override
+  String taskPrayersMarked(int n) {
+    return '5 vakitten $n tanesi kılındı olarak işaretli';
+  }
+
+  @override
+  String get taskQuran => 'Kur\'an okuma';
+
+  @override
+  String get taskAdhkar => 'Sabah ve akşam zikirleri';
+
+  @override
+  String get taskVoluntary => 'Bugün nafile oruç';
+
+  @override
+  String get taskVoluntaryNote =>
+      'Ramazandan bir iki gün önce oruç tutmayın; o gün oruç tutma âdetiniz varsa başka.';
+
+  @override
+  String get taskIftarDua => 'İftar duası';
+
+  @override
+  String get taskNight => 'Teravih veya gece namazı';
+
+  @override
+  String get taskNightNote =>
+      'Kim inanarak ve sevabını umarak Ramazan gecelerini ibadetle geçirirse geçmiş günahları bağışlanır.';
+
+  @override
+  String get taskCharity => 'Sadaka ver';
+
+  @override
+  String get taskCharityNote =>
+      'Peygamber ﷺ insanların en cömerdiydi, en çok da Ramazanda.';
+
+  @override
+  String get taskQadr => 'Kadir Gecesi\'ni ara';
+
+  @override
+  String get taskQadrNote =>
+      'Onu son on gecenin tek gecelerinde arayın ve şöyle deyin:';
+
+  @override
+  String get taskQadrDua =>
+      'Allah\'ım, sen affedicisin, affetmeyi seversin; beni affet.';
+
+  @override
+  String get taskZakat => 'Fıtır sadakası';
+
+  @override
+  String get taskZakatNote =>
+      'Bayram namazına çıkılmadan önce, küçük büyük herkes için verilir.';
+
+  @override
+  String get prepMakeUp => 'Geçen Ramazandan kalan oruçları kaza et';
+
+  @override
+  String get prepMakeUpNote =>
+      'Hz. Âişe (r.a.) kaza oruçlarını Şaban ayında tutardı.';
+
+  @override
+  String get prepTimes => 'Şehrinizin vakitlerini kontrol edin';
+
+  @override
+  String get prepDoctor => 'İlaç ve oruç için doktorunuza danışın';
+
+  @override
+  String get prepDuas => 'Etmek istediğiniz duaları yazın';
+
+  @override
+  String get prepCharity => 'Sadaka ve iftar yemeği için ayırın';
+
+  @override
+  String get prepCharityNote =>
+      'Bir oruçluya iftar ettiren, onun sevabı kadar sevap alır.';
+
+  @override
+  String get ayahImageAction => 'Resim veya duvar kâğıdı';
+
+  @override
+  String get cardSquare => 'Kare';
+
+  @override
+  String get cardStory => 'Hikâye';
+
+  @override
+  String get cardLock => 'Kilit ekranı';
+
+  @override
+  String get cardBackground => 'Arka plan';
+
+  @override
+  String get cardTextSize => 'Yazı boyutu';
+
+  @override
+  String get cardMeaning => 'Meali göster';
+
+  @override
+  String get cardMeaningNoRoom => 'Kilit ekranında meal için yer yok.';
+
+  @override
+  String get cardTooLong => 'Bu ayet kilit ekranı için çok uzun.';
+
+  @override
+  String get lockSet => 'Kilit ekranı yap';
+
+  @override
+  String get lockAsk => 'Kilit ekranınızdaki resim şimdi değiştirilsin mi?';
+
+  @override
+  String get lockDone => 'Kilit ekranınız değişti.';
+
+  @override
+  String get lockFailed =>
+      'Telefon izin vermedi. Resmi kaydedip duvar kâğıdı ayarlarından seçin.';
+
+  @override
+  String get lockByHand =>
+      'Resmi kaydedin, sonra telefonun duvar kâğıdı ayarlarından seçin.';
+
+  @override
+  String get bgCloth => 'Siyah örtü';
+
+  @override
+  String get bgMarble => 'Beyaz mermer';
+
+  @override
+  String get bgKaaba => 'Kâbe';
+
+  @override
+  String get bgStars => 'Gece göğü';
+
+  @override
+  String get bgLanterns => 'Fenerler';
+
+  @override
+  String get bgDunes => 'Kumullar';
+
+  @override
+  String get bgMist => 'Sisli tepeler';
+
+  @override
+  String get bgSea => 'Deniz';
+
+  @override
+  String get greetingCards => 'Tebrik kartları';
+
+  @override
+  String get greetingCardsHint => 'Ramazan, bayram, hac ve umre için';
+
+  @override
+  String get greetingMessage => 'Mesaj';
+
+  @override
+  String get greetingFrom => 'Adınız (isteğe bağlı)';
+
+  @override
+  String get greetingOther => 'Başka mesaj';
+
+  @override
+  String get greetingFriday => 'Cuma';
+
+  @override
+  String get greetingThanks => 'Teşekkür';
+
+  @override
+  String get greetRamadan1 =>
+      'Allah bizi sağlıkla Ramazana ulaştırsın, oruçlarımızı ve namazlarımızı kabul etsin.';
+
+  @override
+  String get greetRamadan2 => 'Size ve ailenize hayırlı Ramazanlar.';
+
+  @override
+  String get greetEid => 'Allah bizden ve sizden kabul etsin.';
+
+  @override
+  String get greetEidFitr2 =>
+      'Size ve ailenize mutlu bayramlar. Sevinciniz daim olsun.';
+
+  @override
+  String get greetEidAdha2 =>
+      'Allah kurbanınızı ve salih amellerinizi kabul etsin.';
+
+  @override
+  String get greetHajj1 =>
+      'Allah haccınızı kabul etsin, sizi bağışlasın ve evinize sağ salim döndürsün.';
+
+  @override
+  String get greetHajj2 => 'Arefe günü dualarınızda bizi de anın.';
+
+  @override
+  String get greetUmrah1 =>
+      'Allah umrenizi kabul etsin ve sizi evine tekrar kavuştursun.';
+
+  @override
+  String get greetUmrah2 => 'Kâbe\'de dualarınızda bizi de anın.';
+
+  @override
+  String get greetFriday1 => 'Bugün Peygamber\'e ﷺ çokça salavat getirin.';
+
+  @override
+  String get greetFriday2 =>
+      'Bugün duaların kabul edildiği bir an var. Dualarınızda bizi de anın.';
+
+  @override
+  String get greetThanks1 => 'Allah sizi hayırla mükâfatlandırsın.';
+
+  @override
+  String get greetThanks2 =>
+      'İyiliğiniz için teşekkürler. Allah size ve ailenize bereket versin.';
+
+  @override
   String get azanAlertsTitle => 'Ezan ve namaz bildirimleri';
 
   @override

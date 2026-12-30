@@ -55,6 +55,7 @@ flutter:
     - assets/images/icon-512.png
     - assets/images/umrah/
     - assets/images/prayer/
+    - assets/images/cards/
   fonts:
     - family: RafikIcons
       fonts:

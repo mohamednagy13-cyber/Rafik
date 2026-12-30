@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_themes.dart';
 
 /// Two squares crossed into an eight-point star, [r] from centre to tip.
-void _star(Canvas canvas, Offset centre, double r, Paint paint) {
+void paintStar(Canvas canvas, Offset centre, double r, Paint paint) {
   final corner = Radius.circular(r * 0.08);
   final square = RRect.fromRectAndRadius(
     Rect.fromCircle(center: Offset.zero, radius: r * math.sqrt1_2),
@@ -64,7 +64,7 @@ class _BandPainter extends CustomPainter {
     final count = (size.width / 2 / step).ceil();
     for (var i = -count; i <= count; i++) {
       final c = Offset(size.width / 2 + i * step, y);
-      _star(canvas, c, 7.4, line);
+      paintStar(canvas, c, 7.4, line);
       canvas.drawCircle(c, 1.7, Paint()..color = _light);
       final from = c.dx + 9.5;
       final to = c.dx + step - 9.5;
@@ -132,8 +132,8 @@ class _PlatePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final r = size.shortestSide / 2 - 0.5;
-    if (fill case final fill?) _star(canvas, c, r, Paint()..color = fill);
-    _star(
+    if (fill case final fill?) paintStar(canvas, c, r, Paint()..color = fill);
+    paintStar(
       canvas,
       c,
       r,
@@ -147,6 +147,100 @@ class _PlatePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _PlatePainter old) =>
       old.fill != fill || old.line != line;
+}
+
+/// A choice between a few views on the black header, the open one gilded.
+class GiltSwitch<T> extends StatelessWidget {
+  final T value;
+  final List<({T value, String label, IconData? icon, bool enabled})> options;
+  final ValueChanged<T> onChanged;
+
+  const GiltSwitch({
+    super.key,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: tokens.headerSurface,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Row(
+        children: [
+          for (final option in options)
+            Expanded(
+              child: _choice(tokens, option, chosen: option.value == value),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _choice(
+    AppThemeTokens tokens,
+    ({T value, String label, IconData? icon, bool enabled}) option, {
+    required bool chosen,
+  }) {
+    final color = chosen
+        ? Gilt.ink
+        : tokens.onHeader.withValues(alpha: option.enabled ? 1 : 0.45);
+    return Semantics(
+      button: true,
+      selected: chosen,
+      enabled: option.enabled,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: chosen ? Gilt.gradient : null,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: option.enabled && !chosen
+                ? () => onChanged(option.value)
+                : null,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (option.icon case final icon?) ...[
+                      Icon(icon, size: 18, color: color),
+                      const SizedBox(width: 8),
+                    ],
+                    Flexible(
+                      child: Text(
+                        option.label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
+                          color: color,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The gilded button on dark cloth.

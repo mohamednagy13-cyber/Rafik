@@ -558,10 +558,10 @@ void main() {
         await tester.tap(find.text(t.saveAyah));
         await tester.pumpAndSettle();
         expect(c.quranLibrary.saved, [quran.index(1, 7)]);
-        await tester.tap(find.text(t.shareAsImage));
+        await tester.tap(find.text(t.ayahImageAction));
         await tester.pumpAndSettle();
         expect(find.text(t.shareBrand), findsOneWidget);
-        await tester.tap(find.byTooltip(t.close).last);
+        await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         await tester.tap(find.text(t.markStoppedHere));
         await tester.pumpAndSettle();

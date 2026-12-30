@@ -48,6 +48,7 @@ class AppBackup {
     'rafik_sebha_color_v1': SettingType.text,
     // Prayers and fasting
     'rafik_prayer_log_v1': SettingType.text,
+    'rafik_ramadan_plan_v1': SettingType.text,
     'rafik_fast_rem_weekly_v1': SettingType.flag,
     'rafik_fast_rem_white_v1': SettingType.flag,
     'rafik_fast_rem_special_v1': SettingType.flag,

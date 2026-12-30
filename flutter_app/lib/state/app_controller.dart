@@ -28,6 +28,7 @@ import '../services/ramadan.dart';
 import 'fasting_reminders.dart';
 import 'hifz_plan.dart';
 import 'prayer_log.dart';
+import 'ramadan_plan.dart';
 import 'quran_library.dart';
 import 'recitations.dart';
 import 'quran_progress.dart';
@@ -55,6 +56,9 @@ class AppController extends ChangeNotifier {
   late final LapTracker lapTracker = LapTracker(this);
   /// The five prayers of each day, and those to make up.
   final PrayerLog prayerLog = PrayerLog();
+
+  /// Ticks in the Ramadan plan.
+  final RamadanPlan ramadanPlan = RamadanPlan();
 
   final FastingReminders fastingReminders = FastingReminders();
 
@@ -436,6 +440,7 @@ class AppController extends ChangeNotifier {
     await recitations.load();
     await tasbih.load();
     await prayerLog.load();
+    await ramadanPlan.load();
     await fastingReminders.load();
     await hifz.load();
     await worship.load();
@@ -506,6 +511,7 @@ class AppController extends ChangeNotifier {
     await recitations.load();
     await tasbih.load();
     await prayerLog.load();
+    await ramadanPlan.load();
     await fastingReminders.load();
     await hifz.load();
     await worship.load();
@@ -2287,6 +2293,7 @@ class AppController extends ChangeNotifier {
     hifz.dispose();
     worship.dispose();
     prayerLog.dispose();
+    ramadanPlan.dispose();
     fastingReminders.dispose();
     super.dispose();
   }
