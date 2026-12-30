@@ -28,6 +28,7 @@ import '../services/dua_moment.dart';
 import '../services/ramadan.dart';
 import 'fasting_reminders.dart';
 import 'prayer_log.dart';
+import 'hadith_library.dart';
 import 'quran_library.dart';
 import 'recitations.dart';
 import 'quran_progress.dart';
@@ -42,6 +43,7 @@ class AppController extends ChangeNotifier {
 
   /// The reader's view, translation and saved ayat.
   final QuranLibrary quranLibrary = QuranLibrary();
+  final HadithLibrary hadiths = HadithLibrary();
   late final Recitations recitations = Recitations(
     _audioService.store,
     keep: () => {for (final item in _collectAllQuranAudioItems()) item.key},
@@ -428,6 +430,7 @@ class AppController extends ChangeNotifier {
     if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
+    await hadiths.load();
     await recitations.load();
     await tasbih.load();
     await prayerLog.load();
@@ -475,6 +478,7 @@ class AppController extends ChangeNotifier {
     if (_translationLang.appLang case final from?) await Translations.load(from);
     await quranProgress.load();
     await quranLibrary.load();
+    await hadiths.load();
     await recitations.load();
     await tasbih.load();
     await prayerLog.load();
@@ -2273,6 +2277,7 @@ class AppController extends ChangeNotifier {
     unawaited(_audioService.dispose());
     quranProgress.dispose();
     quranLibrary.dispose();
+    hadiths.dispose();
     recitations.dispose();
     tasbih.dispose();
     lapTracker.dispose();

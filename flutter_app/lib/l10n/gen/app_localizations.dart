@@ -2483,6 +2483,60 @@ abstract class AppLocalizations {
   /// **'This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.'**
   String get namesListNote;
 
+  /// No description provided for @hadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith library'**
+  String get hadithTitle;
+
+  /// No description provided for @hadithHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadiths by topic, with explanations'**
+  String get hadithHint;
+
+  /// No description provided for @hadithSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved hadiths'**
+  String get hadithSaved;
+
+  /// No description provided for @hadithSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save hadith'**
+  String get hadithSave;
+
+  /// No description provided for @hadithUnsave.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get hadithUnsave;
+
+  /// No description provided for @hadithExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get hadithExplanation;
+
+  /// No description provided for @hadithLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons from the hadith'**
+  String get hadithLessons;
+
+  /// No description provided for @hadithOtherLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'This hadith has no translation in your language yet, so it is shown in Arabic.'**
+  String get hadithOtherLanguage;
+
+  /// No description provided for @hadithMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadiths could not be opened.'**
+  String get hadithMissing;
+
   /// No description provided for @nameInAyah.
   ///
   /// In en, this message translates to:

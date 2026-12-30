@@ -1384,6 +1384,34 @@ class AppLocalizationsBn extends AppLocalizations {
       'এই তালিকা জামে তিরমিযির (3507)। মুহাদ্দিসদের মতে একজন বর্ণনাকারী এটি সংকলন করেছেন, তাই অন্য তালিকা ভিন্ন হয়।';
 
   @override
+  String get hadithTitle => 'হাদিস গ্রন্থাগার';
+
+  @override
+  String get hadithHint => 'বিষয় অনুযায়ী হাদিস, ব্যাখ্যাসহ';
+
+  @override
+  String get hadithSaved => 'সংরক্ষিত হাদিস';
+
+  @override
+  String get hadithSave => 'হাদিস সংরক্ষণ করুন';
+
+  @override
+  String get hadithUnsave => 'সংরক্ষিত থেকে সরান';
+
+  @override
+  String get hadithExplanation => 'ব্যাখ্যা';
+
+  @override
+  String get hadithLessons => 'হাদিসের শিক্ষা';
+
+  @override
+  String get hadithOtherLanguage =>
+      'এই হাদিসের অনুবাদ এখনো আপনার ভাষায় নেই, তাই আরবিতে দেখানো হচ্ছে।';
+
+  @override
+  String get hadithMissing => 'হাদিসগুলো খোলা যায়নি।';
+
+  @override
   String get nameInAyah => 'কুরআনে';
 
   @override

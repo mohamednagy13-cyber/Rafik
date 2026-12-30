@@ -1396,6 +1396,34 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu liste Tirmizî’nin Câmi’indeki listedir (3507). Hadis âlimlerine göre onu bir râvi derlemiştir; bu yüzden başka listeler farklıdır.';
 
   @override
+  String get hadithTitle => 'Hadis kütüphanesi';
+
+  @override
+  String get hadithHint => 'Konularına göre hadisler ve açıklamaları';
+
+  @override
+  String get hadithSaved => 'Kaydedilen hadisler';
+
+  @override
+  String get hadithSave => 'Hadisi kaydet';
+
+  @override
+  String get hadithUnsave => 'Kaydedilenlerden çıkar';
+
+  @override
+  String get hadithExplanation => 'Açıklama';
+
+  @override
+  String get hadithLessons => 'Hadisten çıkarılan dersler';
+
+  @override
+  String get hadithOtherLanguage =>
+      'Bu hadisin henüz dilinizde çevirisi yok, bu yüzden Arapça gösteriliyor.';
+
+  @override
+  String get hadithMissing => 'Hadisler açılamadı.';
+
+  @override
   String get nameInAyah => 'Kur’an’da';
 
   @override

@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_lang.dart';
 import '../l10n/card_labels.dart';
+import '../models/hadith.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
 import '../models/umrah_step.dart';
 import '../screens/guidance_screen.dart';
+import '../screens/hadith_screens.dart';
 import '../screens/names_screen.dart';
 import '../screens/quran_reader.dart';
 import '../state/app_controller.dart';
@@ -14,7 +16,7 @@ import '../theme/rafik_icons.dart';
 import 'app_places.dart';
 
 /// The groups of results, in the order they are shown.
-enum SearchKind { place, sura, name, dua, guide, ayah, meaning }
+enum SearchKind { place, sura, name, dua, guide, ayah, meaning, hadith }
 
 class SearchHit {
   final SearchKind kind;
@@ -46,14 +48,21 @@ class AppSearch {
 
   Quran? _quran;
   QuranEditionText? _meaning;
+  HadithBook? _hadiths;
 
   AppSearch(this.controller, this.lang);
 
-  /// Loads the texts. Until then [run] finds only what needs none of them.
-  Future<void> prepare() async {
+  /// Loads the texts. Until then [run] finds only what needs none of them;
+  /// [onReady] is called each time there is more to find.
+  Future<void> prepare([VoidCallback? onReady]) async {
     _quran = await Quran.load();
     final edition = controller.quranLibrary.editionFor(lang);
     if (edition != null) _meaning = await QuranEditionText.load(edition);
+    onReady?.call();
+    final hadiths = await HadithBook.load(lang);
+    await hadiths.prepareSearch();
+    _hadiths = hadiths;
+    onReady?.call();
   }
 
   static String fold(String text) => QuranEditionText.fold(text);
@@ -71,6 +80,7 @@ class AppSearch {
         SearchKind.dua: _duas(query),
         SearchKind.guide: _guide(q),
         SearchKind.meaning: _meanings(query),
+        SearchKind.hadith: _hadith(query),
       },
       SearchKind.sura: _suras(query),
       SearchKind.ayah: isNumber ? _reference(number) : _ayat(query),
@@ -183,6 +193,24 @@ class AppSearch {
     ];
   }
 
+  List<SearchHit> _hadith(String query) {
+    final book = _hadiths;
+    if (book == null) return const [];
+    final ids = book.search(query);
+    return [
+      for (final (i, id) in ids.indexed)
+        if (book.byId(id) case final hadith?)
+          SearchHit(
+            kind: SearchKind.hadith,
+            icon: RafikIcons.menuBook,
+            title: hadith.attribution,
+            detail: hadith.text,
+            detailLang: lang,
+            open: (context) => openHadith(context, controller, ids, i),
+          ),
+    ];
+  }
+
   List<SearchHit> _duas(String query) => [
     for (final card in controller.findDuas(query))
       SearchHit(
@@ -243,9 +271,11 @@ class AppSearch {
         ?step('hajj', s.id, s.title(lang), s.location(lang), s.rulings(lang)),
       for (final topic in controller.guidance.visible(lang))
         if ([
-              topic.intro.of(lang),
-              for (final item in topic.items) item.wording(lang),
-            ].where((text) => has(text) || has(topic.title.of(lang))).firstOrNull
+                  topic.intro.of(lang),
+                  for (final item in topic.items) item.wording(lang),
+                ]
+                .where((text) => has(text) || has(topic.title.of(lang)))
+                .firstOrNull
             case final text?)
           SearchHit(
             kind: SearchKind.guide,
@@ -272,8 +302,7 @@ List<(String, bool)> searchExcerpt(
   ).split(' ').where((w) => w.length > 1).toList();
   final words = [
     for (final word in text.split(RegExp(r'\s+')))
-      if (word.isNotEmpty)
-        (word, wanted.any(AppSearch.fold(word).contains)),
+      if (word.isNotEmpty) (word, wanted.any(AppSearch.fold(word).contains)),
   ];
   final first = words.indexWhere((w) => w.$2);
   if (!cut || first < 9) return words;

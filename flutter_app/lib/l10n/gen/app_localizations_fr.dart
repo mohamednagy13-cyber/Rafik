@@ -1405,6 +1405,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette liste est celle du Jami’ d’at-Tirmidhi (3507). Selon les spécialistes du hadith, un rapporteur l’a réunie ; d’autres listes diffèrent donc.';
 
   @override
+  String get hadithTitle => 'Bibliothèque de hadiths';
+
+  @override
+  String get hadithHint => 'Des hadiths par thème, avec leur explication';
+
+  @override
+  String get hadithSaved => 'Hadiths enregistrés';
+
+  @override
+  String get hadithSave => 'Enregistrer le hadith';
+
+  @override
+  String get hadithUnsave => 'Retirer des enregistrés';
+
+  @override
+  String get hadithExplanation => 'Explication';
+
+  @override
+  String get hadithLessons => 'Enseignements du hadith';
+
+  @override
+  String get hadithOtherLanguage =>
+      'Ce hadith n’est pas encore traduit dans votre langue ; il est affiché en arabe.';
+
+  @override
+  String get hadithMissing => 'Impossible d’ouvrir les hadiths.';
+
+  @override
   String get nameInAyah => 'Dans le Coran';
 
   @override

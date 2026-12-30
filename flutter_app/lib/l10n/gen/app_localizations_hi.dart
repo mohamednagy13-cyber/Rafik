@@ -1384,6 +1384,34 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह सूची जामे तिर्मिज़ी (3507) की है। हदीस के विद्वानों के अनुसार इसे एक रावी ने जमा किया, इसलिए दूसरी सूचियाँ अलग हैं।';
 
   @override
+  String get hadithTitle => 'हदीस संग्रह';
+
+  @override
+  String get hadithHint => 'विषय के अनुसार हदीसें, व्याख्या सहित';
+
+  @override
+  String get hadithSaved => 'सहेजी गई हदीसें';
+
+  @override
+  String get hadithSave => 'हदीस सहेजें';
+
+  @override
+  String get hadithUnsave => 'सहेजे गए से हटाएँ';
+
+  @override
+  String get hadithExplanation => 'व्याख्या';
+
+  @override
+  String get hadithLessons => 'हदीस की सीख';
+
+  @override
+  String get hadithOtherLanguage =>
+      'इस हदीस का अनुवाद अभी आपकी भाषा में नहीं है, इसलिए अरबी में दिखाई गई है।';
+
+  @override
+  String get hadithMissing => 'हदीसें नहीं खुल सकीं।';
+
+  @override
   String get nameInAyah => 'क़ुरआन में';
 
   @override

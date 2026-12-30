@@ -1393,6 +1393,34 @@ class AppLocalizationsMs extends AppLocalizations {
       'Senarai ini daripada Jami’ at-Tirmizi (3507). Menurut ulama hadis, ia dihimpunkan oleh seorang perawi, maka senarai lain berbeza.';
 
   @override
+  String get hadithTitle => 'Perpustakaan hadis';
+
+  @override
+  String get hadithHint => 'Hadis mengikut topik, beserta penjelasannya';
+
+  @override
+  String get hadithSaved => 'Hadis disimpan';
+
+  @override
+  String get hadithSave => 'Simpan hadis';
+
+  @override
+  String get hadithUnsave => 'Buang daripada simpanan';
+
+  @override
+  String get hadithExplanation => 'Penjelasan';
+
+  @override
+  String get hadithLessons => 'Pengajaran daripada hadis';
+
+  @override
+  String get hadithOtherLanguage =>
+      'Hadis ini belum diterjemahkan ke bahasa anda, jadi dipaparkan dalam bahasa Arab.';
+
+  @override
+  String get hadithMissing => 'Hadis tidak dapat dibuka.';
+
+  @override
   String get nameInAyah => 'Dalam al-Quran';
 
   @override

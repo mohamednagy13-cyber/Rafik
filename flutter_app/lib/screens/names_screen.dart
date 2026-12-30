@@ -10,28 +10,17 @@ import '../widgets/draft_notice.dart';
 import '../widgets/edition_builder.dart';
 import '../widgets/ayah_sheet.dart' show MeaningText;
 import '../widgets/ornament.dart';
+import '../widgets/paged_reader.dart';
 import '../widgets/pilgrim_sheet.dart';
 import 'quran_reader.dart';
 
-void openDivineName(BuildContext context, AppController controller, int index) =>
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => NameScreen(controller: controller, index: index),
-      ),
-    );
-
-PreferredSizeWidget _bar(AppThemeTokens tokens, String title) => AppBar(
-  backgroundColor: tokens.headerBg,
-  foregroundColor: tokens.onHeader,
-  surfaceTintColor: Colors.transparent,
-  scrolledUnderElevation: 0,
-  title: FittedBox(
-    fit: BoxFit.scaleDown,
-    child: Text(title, style: AppThemes.heading(tokens.onHeader, 20)),
-  ),
-  bottom: const PreferredSize(
-    preferredSize: Size.fromHeight(GoldBand.height),
-    child: GoldBand(),
+void openDivineName(
+  BuildContext context,
+  AppController controller,
+  int index,
+) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => NameScreen(controller: controller, index: index),
   ),
 );
 
@@ -51,7 +40,7 @@ class NamesScreen extends StatelessWidget {
     final scale = MediaQuery.textScalerOf(context).scale(1);
     return Scaffold(
       backgroundColor: tokens.canvas,
-      appBar: _bar(tokens, l10n.namesTitle),
+      appBar: pageBar(tokens, l10n.namesTitle),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
@@ -175,8 +164,6 @@ class NameScreen extends StatefulWidget {
 }
 
 class _NameScreenState extends State<NameScreen> {
-  late final _pages = PageController(initialPage: widget.index);
-  late int _index = widget.index;
   Quran? _quran;
 
   @override
@@ -188,64 +175,14 @@ class _NameScreenState extends State<NameScreen> {
   }
 
   @override
-  void dispose() {
-    _pages.dispose();
-    super.dispose();
-  }
-
-  void _turn(int to) => MediaQuery.disableAnimationsOf(context)
-      ? _pages.jumpToPage(to)
-      : _pages.animateToPage(
-          to,
-          duration: const Duration(milliseconds: 280),
-          curve: Curves.easeOut,
-        );
-
-  @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    final l10n = context.l10n;
     final names = widget.controller.divineNames.visible(context.appLang);
-    Widget arrow(IconData icon, String tip, int to) => IconButton(
-      tooltip: tip,
-      iconSize: 26,
-      color: tokens.goldStrong,
-      constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
-      icon: Icon(icon),
-      onPressed: to < 0 || to >= names.length ? null : () => _turn(to),
-    );
-    return Scaffold(
-      backgroundColor: tokens.canvas,
-      appBar: _bar(tokens, l10n.namesTitle),
-      body: PageView.builder(
-        controller: _pages,
-        itemCount: names.length,
-        onPageChanged: (i) => setState(() => _index = i),
-        itemBuilder: (context, i) => _page(context, tokens, names[i]),
-      ),
-      bottomNavigationBar: Material(
-        color: tokens.surface,
-        shape: Border(top: BorderSide(color: tokens.border)),
-        child: SafeArea(
-          top: false,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              arrow(RafikIcons.arrowBack, l10n.previous, _index - 1),
-              Text(
-                l10n.positionOfTotal(_index + 1, names.length),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                  color: tokens.textSecondary,
-                ),
-              ),
-              arrow(RafikIcons.arrowForward, l10n.next, _index + 1),
-            ],
-          ),
-        ),
-      ),
+    return PagedReader(
+      title: context.l10n.namesTitle,
+      count: names.length,
+      first: widget.index,
+      pageBuilder: (context, i) => _page(context, tokens, names[i]),
     );
   }
 

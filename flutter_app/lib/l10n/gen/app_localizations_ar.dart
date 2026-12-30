@@ -1385,6 +1385,33 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذا السرد من جامع الترمذي (3507). ويرى أهل الحديث أن الأسماء جمعها بعض الرواة، ولذلك تختلف القوائم.';
 
   @override
+  String get hadithTitle => 'مكتبة الحديث';
+
+  @override
+  String get hadithHint => 'أحاديث حسب الموضوع مع شرحها';
+
+  @override
+  String get hadithSaved => 'الأحاديث المحفوظة';
+
+  @override
+  String get hadithSave => 'حفظ الحديث';
+
+  @override
+  String get hadithUnsave => 'إزالة من المحفوظات';
+
+  @override
+  String get hadithExplanation => 'الشرح';
+
+  @override
+  String get hadithLessons => 'من فوائد الحديث';
+
+  @override
+  String get hadithOtherLanguage => 'هذا الحديث معروض بالعربية.';
+
+  @override
+  String get hadithMissing => 'تعذّر فتح الأحاديث.';
+
+  @override
   String get nameInAyah => 'ورد في القرآن';
 
   @override

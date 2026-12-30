@@ -5,6 +5,7 @@ import '../screens/checklist_sheet.dart';
 import '../screens/doors_sheet.dart';
 import '../screens/emergency_sheet.dart';
 import '../screens/guidance_screen.dart';
+import '../screens/hadith_screens.dart';
 import '../screens/hijri_calendar_screen.dart';
 import '../screens/lost_card_screen.dart';
 import '../screens/names_screen.dart';
@@ -88,6 +89,12 @@ List<AppPlace> appPlaces(AppController controller, AppLang lang) => [
     (l) => l.trackerTitle,
     'prayer tracker missed qada streak متابعة الصلوات قضاء فوائت',
     (context, c) => _push(context, PrayerTrackerScreen(controller: c)),
+  ),
+  AppPlace(
+    RafikIcons.autoStories,
+    (l) => l.hadithTitle,
+    'hadeeth bukhari muslim sunnah حديث أحاديث البخاري مسلم السنة',
+    (context, c) => _push(context, HadithLibraryScreen(controller: c)),
   ),
   if (controller.divineNames.visible(lang).isNotEmpty)
     AppPlace(

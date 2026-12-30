@@ -86,10 +86,9 @@ class _SearchScreenState extends State<SearchScreen> {
     if (_search?.lang == lang) return;
     final search = _search = AppSearch(widget.controller, lang);
     _found = search.run(_query);
-    search.prepare().then((_) {
-      if (mounted && _search == search) {
-        setState(() => _found = search.run(_query));
-      }
+    search.prepare(() {
+      if (!mounted || _search != search) return;
+      setState(() => _found = search.run(_query));
     });
   }
 
@@ -206,6 +205,7 @@ class _SearchScreenState extends State<SearchScreen> {
       SearchKind.guide => l10n.searchGuide,
       SearchKind.ayah => l10n.searchAyat,
       SearchKind.meaning => l10n.searchMeaning,
+      SearchKind.hadith => l10n.sourceHadith,
     };
   }
 

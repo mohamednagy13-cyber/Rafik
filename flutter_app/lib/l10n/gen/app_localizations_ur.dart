@@ -1379,6 +1379,34 @@ class AppLocalizationsUr extends AppLocalizations {
       'یہ فہرست جامع ترمذی (3507) کی ہے۔ محدثین کے نزدیک اسے کسی راوی نے جمع کیا، اس لیے دوسری فہرستیں مختلف ہیں۔';
 
   @override
+  String get hadithTitle => 'حدیث لائبریری';
+
+  @override
+  String get hadithHint => 'موضوع کے لحاظ سے احادیث، شرح کے ساتھ';
+
+  @override
+  String get hadithSaved => 'محفوظ احادیث';
+
+  @override
+  String get hadithSave => 'حدیث محفوظ کریں';
+
+  @override
+  String get hadithUnsave => 'محفوظ سے ہٹائیں';
+
+  @override
+  String get hadithExplanation => 'شرح';
+
+  @override
+  String get hadithLessons => 'حدیث کے فوائد';
+
+  @override
+  String get hadithOtherLanguage =>
+      'اس حدیث کا آپ کی زبان میں ترجمہ ابھی نہیں، اس لیے عربی میں دکھائی گئی ہے۔';
+
+  @override
+  String get hadithMissing => 'احادیث نہیں کھل سکیں۔';
+
+  @override
   String get nameInAyah => 'قرآن میں';
 
   @override

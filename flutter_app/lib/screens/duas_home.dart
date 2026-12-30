@@ -11,6 +11,7 @@ import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ornament.dart';
 import '../widgets/prayer_photo.dart';
+import 'hadith_screens.dart';
 import 'names_screen.dart';
 import 'search_screen.dart';
 
@@ -303,6 +304,13 @@ class _DuasHomeState extends State<DuasHome> {
     }
 
     final rows = [
+      _row(
+        tokens,
+        icon: RafikIcons.autoStories,
+        title: l10n.hadithTitle,
+        subtitle: l10n.hadithHint,
+        onTap: () => show(HadithLibraryScreen(controller: _c)),
+      ),
       if (_c.divineNames.visible(context.appLang).isNotEmpty)
         _row(
           tokens,
@@ -312,7 +320,6 @@ class _DuasHomeState extends State<DuasHome> {
           onTap: () => show(NamesScreen(controller: _c)),
         ),
     ];
-    if (rows.isEmpty) return const [];
     return [_heading(tokens, l10n.learnTitle), _plain(tokens, rows)];
   }
 

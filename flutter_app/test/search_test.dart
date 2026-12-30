@@ -121,17 +121,17 @@ void main() {
 
     await type(tester, 'throne');
     final all = find.textContaining('Show all');
-    // The meanings come last.
-    await tester.drag(find.byType(ListView).last, const Offset(0, -3000));
+    // The hadiths come last.
+    await tester.drag(find.byType(ListView).last, const Offset(0, -5000));
     await tester.pumpAndSettle();
-    expect(find.text(l10n.searchMeaning), findsOneWidget);
+    expect(find.text(l10n.sourceHadith), findsOneWidget);
     await tester.tap(all.last);
     await tester.pumpAndSettle();
-    expect(find.textContaining('${l10n.searchMeaning} ('), findsOneWidget);
+    expect(find.textContaining('${l10n.sourceHadith} ('), findsOneWidget);
     // Back leads to the groups first.
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.textContaining('${l10n.searchMeaning} ('), findsNothing);
+    expect(find.textContaining('${l10n.sourceHadith} ('), findsNothing);
     expect(find.byType(SearchScreen), findsOneWidget);
 
     await type(tester, '2:255');

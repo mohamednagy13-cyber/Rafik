@@ -1388,6 +1388,34 @@ class AppLocalizationsId extends AppLocalizations {
       'Daftar ini berasal dari Jami’ at-Tirmidzi (3507). Menurut para ahli hadis, daftar ini dihimpun oleh seorang perawi, sehingga daftar lain berbeda.';
 
   @override
+  String get hadithTitle => 'Perpustakaan hadis';
+
+  @override
+  String get hadithHint => 'Hadis menurut topik, beserta penjelasannya';
+
+  @override
+  String get hadithSaved => 'Hadis tersimpan';
+
+  @override
+  String get hadithSave => 'Simpan hadis';
+
+  @override
+  String get hadithUnsave => 'Hapus dari tersimpan';
+
+  @override
+  String get hadithExplanation => 'Penjelasan';
+
+  @override
+  String get hadithLessons => 'Pelajaran dari hadis';
+
+  @override
+  String get hadithOtherLanguage =>
+      'Hadis ini belum diterjemahkan ke bahasa Anda, jadi ditampilkan dalam bahasa Arab.';
+
+  @override
+  String get hadithMissing => 'Hadis tidak dapat dibuka.';
+
+  @override
   String get nameInAyah => 'Dalam Al-Qur’an';
 
   @override

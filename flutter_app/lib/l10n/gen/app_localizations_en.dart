@@ -1393,6 +1393,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.';
 
   @override
+  String get hadithTitle => 'Hadith library';
+
+  @override
+  String get hadithHint => 'Hadiths by topic, with explanations';
+
+  @override
+  String get hadithSaved => 'Saved hadiths';
+
+  @override
+  String get hadithSave => 'Save hadith';
+
+  @override
+  String get hadithUnsave => 'Remove from saved';
+
+  @override
+  String get hadithExplanation => 'Explanation';
+
+  @override
+  String get hadithLessons => 'Lessons from the hadith';
+
+  @override
+  String get hadithOtherLanguage =>
+      'This hadith has no translation in your language yet, so it is shown in Arabic.';
+
+  @override
+  String get hadithMissing => 'The hadiths could not be opened.';
+
+  @override
   String get nameInAyah => 'In the Quran';
 
   @override
