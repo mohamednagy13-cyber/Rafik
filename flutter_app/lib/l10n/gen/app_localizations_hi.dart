@@ -2768,8 +2768,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tafsirChoose => 'तफ़सीर चुनें';
 
   @override
-  String get tafsirOtherLanguage =>
-      'आपकी भाषा में अभी ऐसी कोई तफ़सीर नहीं है जिसे ऐप प्रकाशित कर सकें। यह अरबी में है; आप दूसरी भाषा चुन सकते हैं।';
+  String tafsirOtherLanguage(Object language) {
+    return 'आपकी भाषा में अभी ऐसी कोई तफ़सीर नहीं है जिसे ऐप प्रकाशित कर सकें। यह दूसरी भाषा में है: $language। आप कोई और भाषा चुन सकते हैं।';
+  }
+
+  @override
+  String tafsirSharedText(Object ayah) {
+    return 'इस तफ़सीर में इस आयत का अलग पाठ नहीं है। यहाँ $ayah का पाठ दिखाया गया है।';
+  }
 
   @override
   String get tafsirMissing => 'तफ़सीर नहीं खुल सकी।';

@@ -46,13 +46,19 @@ void main() {
   setUpAll(() => loadFonts(robotoPath));
   setUp(LineBook.forget);
 
-  test('every tafsir covers the whole Quran, exactly as imported', () {
+  test('every tafsir covers the whole Quran, exactly as imported', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final quran = await Quran.load();
     for (final key in [...TafsirBook.values.map((b) => b.key), TafsirBook.words]) {
       final book = LineBook.parse(key, file(key));
-      expect(book.version, matches(RegExp(r'^\d+\.\d+\.\d+$')), reason: key);
+      expect(book.version, matches(RegExp(r'^\d+[.-]\d+[.-]\d+$')), reason: key);
       for (var i = 0; i < Quran.ayahTotal; i++) {
         if (key != TafsirBook.words) {
           expect(book.text(i).trim(), isNotEmpty, reason: '$key $i');
+          // A text is borrowed from an ayah that has one, in the same sura.
+          final from = book.source(i);
+          expect(book.source(from), from, reason: '$key $i');
+          expect(quran.ref(from).sura, quran.ref(i).sura, reason: '$key $i');
         }
       }
     }
@@ -61,10 +67,12 @@ void main() {
     expect(arabic.text(261), contains('القيوم الذي قام بنفسه'));
   });
 
-  test('a language without a tafsir gets the Arabic one', () {
-    expect(TafsirBook.forLang(AppLang.fr), TafsirBook.fr);
-    for (final lang in [AppLang.en, AppLang.ur, AppLang.ms]) {
-      expect(TafsirBook.forLang(lang), TafsirBook.ar);
+  test('everyone reads in their own language, Malay readers in Indonesian', () {
+    for (final lang in AppLang.values) {
+      expect(
+        TafsirBook.forLang(lang).lang,
+        lang == AppLang.ms ? AppLang.id : lang,
+      );
     }
   });
 
@@ -116,7 +124,7 @@ void main() {
 
   testWidgets('goes from ayah to ayah, to the last one', (tester) async {
     final c = await startController(tester);
-    final quran = await loadAll(tester);
+    final quran = await loadAll(tester, [TafsirBook.en.key]);
     await open(tester, c, quran, const AyahRef(113, 5));
     final l10n = AppLang.en.l10n;
     await tester.tap(find.text(l10n.nextAyah));
@@ -132,23 +140,54 @@ void main() {
     expect(find.textContaining('114:5'), findsOneWidget);
   });
 
-  testWidgets('says that it is Arabic, and remembers another choice', (
+  testWidgets('says when it is in another language, and keeps a choice', (
     tester,
   ) async {
     final c = await startController(tester);
-    final quran = await loadAll(tester, [TafsirBook.fr.key, TafsirBook.ar.key]);
-    await open(tester, c, quran, const AyahRef(1, 2));
-    final l10n = AppLang.en.l10n;
-    expect(find.text(l10n.tafsirOtherLanguage), findsOneWidget);
+    final quran = await loadAll(tester, [TafsirBook.fr.key, TafsirBook.id.key]);
+    await open(tester, c, quran, const AyahRef(1, 2), lang: AppLang.ms);
+    final note = AppLang.ms.l10n.tafsirOtherLanguage(AppLang.id.nativeName);
+    expect(find.text(note), findsOneWidget);
     await tester.tap(find.byIcon(RafikIcons.translate));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Français'),
+      120,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.text('Français'));
     await tester.pumpAndSettle();
-    expect(find.text(l10n.tafsirOtherLanguage), findsNothing);
-    expect(c.quranLibrary.tafsirFor(AppLang.en), TafsirBook.fr);
+    expect(find.text(note), findsNothing);
+    expect(c.quranLibrary.tafsirFor(AppLang.ms), TafsirBook.fr);
 
     final again = await startController(tester, {'quran_tafsir_v1': 'french_mokhtasar'});
-    expect(again.quranLibrary.tafsirFor(AppLang.en), TafsirBook.fr);
+    expect(again.quranLibrary.tafsirFor(AppLang.ms), TafsirBook.fr);
+  });
+
+  testWidgets('English names its own source, and whose text is shown', (
+    tester,
+  ) async {
+    final c = await startController(tester);
+    final quran = await loadAll(tester, [TafsirBook.en.key]);
+    await open(tester, c, quran, const AyahRef(2, 3));
+    final l10n = AppLang.en.l10n;
+    final other = quran.place(const AyahRef(2, 4), AppLang.en);
+    expect(find.text(l10n.tafsirSharedText(other)), findsOneWidget);
+    expect(find.textContaining('They believe in the revelation'), findsOneWidget);
+    expect(
+      find.textContaining('qul.tarteel.ai, version 2025-06-23'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text(l10n.nextAyah));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.tafsirSharedText(other)), findsNothing);
+    expect(find.textContaining('They believe in the revelation'), findsOneWidget);
+  });
+
+  test('the Urdu tafsir keeps a passage together', () {
+    final book = LineBook.parse(TafsirBook.ur.key, file(TafsirBook.ur.key));
+    expect(book.text(0), startsWith('تفسیر'));
+    expect(book.source(2), 1);
   });
 
   testWidgets('a missing file leaves the ayah readable', (tester) async {

@@ -1589,7 +1589,22 @@
   "tafsir": "Tafsir",
   "tafsirRead": "Read the explanation of this ayah",
   "tafsirChoose": "Choose a tafsir",
-  "tafsirOtherLanguage": "There is no tafsir in your language yet that apps may publish. This one is in Arabic; you can choose another language.",
+  "tafsirOtherLanguage": "There is no tafsir in your language yet that apps may publish. This one is in another language: {language}. You can choose a different one.",
+  "@tafsirOtherLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      }
+    }
+  },
+  "tafsirSharedText": "This tafsir has no separate text for this ayah. Shown here is its text for {ayah}.",
+  "@tafsirSharedText": {
+    "placeholders": {
+      "ayah": {
+        "type": "Object"
+      }
+    }
+  },
   "tafsirMissing": "The tafsir could not be opened.",
   "wordMeanings": "Word meanings",
   "previousAyah": "Previous ayah",

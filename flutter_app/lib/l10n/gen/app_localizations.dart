@@ -4880,8 +4880,14 @@ abstract class AppLocalizations {
   /// No description provided for @tafsirOtherLanguage.
   ///
   /// In en, this message translates to:
-  /// **'There is no tafsir in your language yet that apps may publish. This one is in Arabic; you can choose another language.'**
-  String get tafsirOtherLanguage;
+  /// **'There is no tafsir in your language yet that apps may publish. This one is in another language: {language}. You can choose a different one.'**
+  String tafsirOtherLanguage(Object language);
+
+  /// No description provided for @tafsirSharedText.
+  ///
+  /// In en, this message translates to:
+  /// **'This tafsir has no separate text for this ayah. Shown here is its text for {ayah}.'**
+  String tafsirSharedText(Object ayah);
 
   /// No description provided for @tafsirMissing.
   ///

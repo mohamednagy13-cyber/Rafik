@@ -5,13 +5,21 @@ import 'package:flutter/services.dart';
 import '../l10n/app_lang.dart';
 import 'quran.dart';
 
-/// Al-Mukhtasar fi at-Tafsir, in the languages QuranEnc.com has it in.
+/// One tafsir for each language: Al-Mukhtasar, or as-Sa'di's in Urdu, which
+/// Al-Mukhtasar is not in.
 enum TafsirBook {
   ar(
     'arabic_mokhtasar',
     AppLang.ar,
     'المختصر في تفسير القرآن الكريم',
     'مركز تفسير للدراسات القرآنية',
+  ),
+  en('english_mokhtasar', AppLang.en, 'Al-Mukhtasar'),
+  ur(
+    'urdu_saadi',
+    AppLang.ur,
+    'تفسیر السعدی',
+    'Abdur-Rahman ibn Nasir As-Sa‘di',
   ),
   id('indonesian_mokhtasar', AppLang.id, 'Al-Mukhtasar'),
   tr('turkish_mokhtasar', AppLang.tr, 'el-Muhtasar'),
@@ -26,7 +34,7 @@ enum TafsirBook {
     this.publisher = 'Tafsir Center for Quranic Studies',
   ]);
 
-  /// Its name on QuranEnc.com and its file name here.
+  /// Its name on QuranEnc.com, and its file name here.
   final String key;
   final AppLang lang;
   final String title;
@@ -36,10 +44,10 @@ enum TafsirBook {
   static const words = 'arabic_seraj';
   static const wordsTitle = 'السراج في بيان غريب القرآن';
 
-  /// The tafsir in [lang], or the Arabic one where there is none that an app
-  /// may publish: English, Urdu and Malay.
+  /// The tafsir in [lang]. There is none in Malay that an app may publish, so
+  /// its readers get the one in the closest language, Indonesian.
   static TafsirBook forLang(AppLang lang) =>
-      values.firstWhere((b) => b.lang == lang, orElse: () => ar);
+      values.firstWhere((b) => b.lang == lang, orElse: () => id);
 
   static TafsirBook? fromKey(String? key) =>
       values.where((b) => b.key == key).firstOrNull;
@@ -49,9 +57,12 @@ enum TafsirBook {
 /// about the book, then a line for each ayah, decoded only when it is read.
 class LineBook {
   final String version;
+
+  /// The site it is from, as readers know it.
+  final String site;
   final List<String> _lines;
 
-  LineBook._(this.version, this._lines);
+  LineBook._(this.version, this.site, this._lines);
 
   /// The two last opened: a tafsir and the word meanings.
   static final Map<String, LineBook> _open = {};
@@ -80,9 +91,21 @@ class LineBook {
       throw FormatException('$key: ${lines.length - 1} ayat');
     }
     final head = jsonDecode(lines.first) as Map<String, dynamic>;
-    return LineBook._(head['version'] as String, lines);
+    final host = Uri.parse(head['source'] as String).host;
+    return LineBook._(
+      head['version'] as String,
+      host == 'quranenc.com' ? 'QuranEnc.com' : host,
+      lines,
+    );
   }
 
+  /// The ayah whose text is shown for this one: itself, or another in its
+  /// passage where the book has no separate text for it.
+  int source(int index) => switch (jsonDecode(_lines[index + 1])) {
+    final int other => other,
+    _ => index,
+  };
+
   /// Exactly as published; empty where the book has nothing on the ayah.
-  String text(int index) => jsonDecode(_lines[index + 1]) as String;
+  String text(int index) => jsonDecode(_lines[source(index) + 1]) as String;
 }
