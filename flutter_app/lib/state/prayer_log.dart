@@ -47,6 +47,9 @@ class PrayerLog extends ChangeNotifier {
   List<PrayerMark> marks(DateTime day) =>
       [for (var i = 0; i < prayers; i++) mark(day, i)];
 
+  /// Days with at least one mark.
+  Iterable<DateTime> get markedDays => _days.keys.map(DateTime.parse);
+
   int toMakeUp(int prayer) => _toMakeUp[prayer];
 
   int get totalToMakeUp => _toMakeUp.fold(0, (a, b) => a + b);
