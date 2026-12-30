@@ -16,6 +16,7 @@ import '../theme/rafik_icons.dart';
 import '../widgets/khatma_sheet.dart';
 import '../widgets/moon_phase.dart';
 import '../widgets/pilgrim_sheet.dart';
+import 'greeting_card_screen.dart';
 import 'prayer_tracker_screen.dart';
 import 'quran_reader.dart';
 
@@ -152,6 +153,8 @@ class _RamadanPlanViewState extends State<RamadanPlanView> {
               padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
               child: Text(l10n.ramadanPlanPrivate, style: _caption(tokens)),
             ),
+            const SizedBox(height: 14),
+            GreetingCardsRow(controller: _c),
           ],
         );
       },

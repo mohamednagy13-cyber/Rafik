@@ -21,11 +21,9 @@ class CardStudio extends StatefulWidget {
   final String filename;
   final CardContent content;
   final List<CardShape> shapes;
-  final CardBackdrop backdrop;
 
-  /// Told when another ground is chosen, so that a page that suggests one can
-  /// stop doing so.
-  final ValueChanged<CardBackdrop>? onBackdrop;
+  /// The ground until another is chosen.
+  final CardBackdrop backdrop;
 
   /// Controls of the page that uses this, above the others.
   final List<Widget> controls;
@@ -37,7 +35,6 @@ class CardStudio extends StatefulWidget {
     required this.content,
     this.shapes = CardShape.values,
     required this.backdrop,
-    this.onBackdrop,
     this.controls = const [],
   });
 
@@ -145,6 +142,8 @@ class _CardStudioState extends State<CardStudio> {
     final most = _fit(shape, CardLayout.largest)!;
     final layout = _wanted < most.scale ? _fit(shape, _wanted)! : most;
     final lock = shape == CardShape.lockScreen;
+    // The keyboard leaves room for the card and the field, and no more.
+    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
 
     return Scaffold(
       backgroundColor: tokens.headerBg,
@@ -161,23 +160,24 @@ class _CardStudioState extends State<CardStudio> {
       body: Column(
         children: [
           Expanded(flex: 11, child: _preview(shape, layout)),
-          GiltSwitch<CardShape>(
-            value: shape,
-            onChanged: (value) => setState(() => _shape = value),
-            options: [
-              for (final option in widget.shapes)
-                (
-                  value: option,
-                  label: switch (option) {
-                    CardShape.square => l10n.cardSquare,
-                    CardShape.story => l10n.cardStory,
-                    CardShape.lockScreen => l10n.cardLock,
-                  },
-                  icon: null,
-                  enabled: option != CardShape.lockScreen || lockFits,
-                ),
-            ],
-          ),
+          if (!typing)
+            GiltSwitch<CardShape>(
+              value: shape,
+              onChanged: (value) => setState(() => _shape = value),
+              options: [
+                for (final option in widget.shapes)
+                  (
+                    value: option,
+                    label: switch (option) {
+                      CardShape.square => l10n.cardSquare,
+                      CardShape.story => l10n.cardStory,
+                      CardShape.lockScreen => l10n.cardLock,
+                    },
+                    icon: null,
+                    enabled: option != CardShape.lockScreen || lockFits,
+                  ),
+              ],
+            ),
           Expanded(
             flex: 10,
             child: Material(
@@ -189,30 +189,36 @@ class _CardStudioState extends State<CardStudio> {
               child: Column(
                 children: [
                   Expanded(
-                    child: ListView(
+                    child: SingleChildScrollView(
+                      key: const ValueKey('card-controls'),
                       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-                      children: [
-                        if (widget.shapes.contains(CardShape.lockScreen) &&
-                            !lockFits)
-                          _hint(tokens, l10n.cardTooLong),
-                        if (lock && widget.content.body != null && !layout.body)
-                          _hint(tokens, l10n.cardMeaningNoRoom),
-                        if (lock && !_canSetLock)
-                          _hint(tokens, l10n.lockByHand),
-                        ...widget.controls,
-                        _heading(
-                          tokens,
-                          l10n.cardBackground,
-                          _backdrop.label(l10n),
-                        ),
-                        _grounds(tokens),
-                        const SizedBox(height: 10),
-                        _heading(tokens, l10n.cardTextSize),
-                        _size(tokens, layout, most),
-                      ],
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (widget.shapes.contains(CardShape.lockScreen) &&
+                              !lockFits)
+                            _hint(tokens, l10n.cardTooLong),
+                          if (lock &&
+                              widget.content.body != null &&
+                              !layout.body)
+                            _hint(tokens, l10n.cardMeaningNoRoom),
+                          if (lock && !_canSetLock)
+                            _hint(tokens, l10n.lockByHand),
+                          ...widget.controls,
+                          _heading(
+                            tokens,
+                            l10n.cardBackground,
+                            _backdrop.label(l10n),
+                          ),
+                          _grounds(tokens),
+                          const SizedBox(height: 10),
+                          _heading(tokens, l10n.cardTextSize),
+                          _size(tokens, layout, most),
+                        ],
+                      ),
                     ),
                   ),
-                  _actions(tokens, lock: lock),
+                  if (!typing) _actions(tokens, lock: lock),
                 ],
               ),
             ),
@@ -317,7 +323,6 @@ class _CardStudioState extends State<CardStudio> {
             onTap: () {
               HapticFeedback.selectionClick();
               setState(() => _chosen = ground);
-              widget.onBackdrop?.call(ground);
             },
             child: Container(
               width: 56,

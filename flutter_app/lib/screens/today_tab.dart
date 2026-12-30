@@ -19,6 +19,7 @@ import '../widgets/prayer_photo.dart';
 import '../widgets/prayer_strip.dart';
 import '../widgets/umrah_step_illustration.dart';
 import 'doors_sheet.dart';
+import 'greeting_card_screen.dart';
 import 'hijri_calendar_screen.dart';
 import 'places_sheet.dart';
 import 'quran_reader.dart';
@@ -243,6 +244,8 @@ class _TodayTabState extends State<TodayTab> {
       ),
       gap,
       _holyMosqueTiles(context),
+      gap,
+      GreetingCardsRow(controller: _c),
       if (!onJourney) ...[gap, guide],
     ];
 
