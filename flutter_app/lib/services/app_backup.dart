@@ -63,6 +63,10 @@ class AppBackup {
     'quran_reciter_v1': SettingType.text,
     'quran_script_v1': SettingType.text,
     'quran_saved_ayat_v1': SettingType.texts,
+    'rafik_hifz_v1': SettingType.text,
+    // Worship days
+    'rafik_worship_v1': SettingType.text,
+    'rafik_worship_card_v1': SettingType.flag,
     // Language and look
     'umrah_app_lang': SettingType.text,
     'umrah_trans_lang_v1': SettingType.text,

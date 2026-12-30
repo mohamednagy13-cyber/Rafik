@@ -20,6 +20,9 @@ void _star(Canvas canvas, Offset centre, double r, Paint paint) {
   }
 }
 
+void paintStar(Canvas canvas, Offset centre, double r, Paint paint) =>
+    _star(canvas, centre, r, paint);
+
 /// The band between the header and the page: gold stars on black, as on the
 /// Kaaba's cloth. It carries no lettering, on purpose.
 class GoldBand extends StatelessWidget {
@@ -95,10 +98,14 @@ class StarPlate extends StatelessWidget {
   /// Only the outline, for rows where a filled star would be too heavy.
   final bool outlined;
 
+  /// Instead of the usual tint.
+  final Color? fill;
+
   const StarPlate({
     super.key,
     this.size = 50,
     this.outlined = false,
+    this.fill,
     required this.child,
   });
 
@@ -107,7 +114,7 @@ class StarPlate extends StatelessWidget {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
     return CustomPaint(
       painter: _PlatePainter(
-        outlined ? null : tokens.primarySurface,
+        outlined ? null : fill ?? tokens.primarySurface,
         tokens.gold,
       ),
       child: SizedBox.square(dimension: size, child: Center(child: child)),

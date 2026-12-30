@@ -865,6 +865,187 @@
       }
     }
   },
+  "worshipTitle": "My worship days",
+  "worshipBegin": "Begin with one deed today",
+  "worshipStreak": "{n, plural, one{{n} day in a row} other{{n} days in a row}}",
+  "@worshipStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "worshipToday": "Today: {done} of {total}",
+  "@worshipToday": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "worshipCount": "{done} of {total}",
+  "@worshipCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "worshipDeeds": "Deeds of the day",
+  "worshipAuto": "Rafik ticks what you do in the app. Tick the rest yourself.",
+  "deedPrayers": "The five prayers",
+  "deedPrayersHint": "From your prayer tracker",
+  "deedQuranHint": "Reading, memorizing or review",
+  "deedAdhkar": "Adhkar",
+  "deedAdhkarHint": "Morning, evening or after prayer",
+  "deedTasbihHint": "33 or more",
+  "deedKindness": "A good deed",
+  "deedKindnessHint": "Charity, family, a kind word",
+  "worshipRowNow": "In a row",
+  "worshipLongest": "Longest row",
+  "worshipAllDays": "Days in all",
+  "worshipRest": "A missed day takes nothing from the palm. Days when prayer is not required do not break the row.",
+  "worshipShowCard": "Show the palm on Today",
+  "palmStage0": "Seed",
+  "palmStage1": "Sprout",
+  "palmStage2": "Seedling",
+  "palmStage3": "Young palm",
+  "palmStage4": "Tall palm",
+  "palmStage5": "Palm with dates",
+  "palmGrown": "{n, plural, one{Grown from {n} good deed} other{Grown from {n} good deeds}}",
+  "@palmGrown": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "palmGarden": "{n, plural, one{{n} full-grown palm in your garden} other{{n} full-grown palms in your garden}}",
+  "@palmGarden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "palmPicture": "Only a picture of your days, kept on this phone. The reward is with Allah alone.",
+  "hifzTitle": "Memorization",
+  "hifzHint": "A small portion a day, with its review",
+  "hifzStart": "Start memorizing",
+  "hifzGoal": "What to memorize",
+  "hifzWhole": "Whole Quran",
+  "hifzOneJuz": "One juz",
+  "hifzOneSura": "One surah",
+  "hifzOrder": "Begin with",
+  "hifzFromStart": "The beginning",
+  "hifzFromEnd": "The short surahs",
+  "hifzEachDay": "New each day",
+  "hifzQuarterPage": "¼ page",
+  "hifzHalfPage": "½ page",
+  "hifzOnePage": "1 page",
+  "hifzTwoPages": "2 pages",
+  "hifzEstimate": "{n, plural, one{About {n} day, until {date}.} other{About {n} days, until {date}.}} If you miss a day, the plan waits for you.",
+  "@hifzEstimate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzKnown": "What I know by heart",
+  "hifzKnownHint": "Tick what you already know. It joins your review and is not given to you as new.",
+  "hifzForgetQuestion": "Take {name} out of what you know by heart? Its review dates are lost.",
+  "@hifzForgetQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRemove": "Take out",
+  "hifzPages": "{n} of {total} pages by heart",
+  "@hifzPages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzLessThanPage": "Less than a page by heart",
+  "hifzNew": "New for today",
+  "hifzMemorize": "Memorize",
+  "hifzNewDone": "Today’s new portion is done",
+  "hifzOneMore": "Take another",
+  "hifzReview": "Review for today",
+  "hifzNoReview": "Nothing to review today",
+  "hifzWaiting": "{n, plural, one{{n} more waits for the coming days} other{{n} more wait for the coming days}}",
+  "@hifzWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzToReview": "{n, plural, one{{n} to review} other{{n} to review}}",
+  "@hifzToReview": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzTodayDone": "Done for today",
+  "hifzGoalDone": "You know all of it by heart. The reviews go on.",
+  "hifzChange": "Change the plan",
+  "hifzSave": "Save the plan",
+  "hifzStop": "Stop the plan",
+  "hifzStopQuestion": "Stop the plan? What you know by heart stays in your review.",
+  "hifzRead": "Read",
+  "hifzFirstWords": "First words",
+  "hifzHidden": "Hidden",
+  "hifzTouchToShow": "Recite, then touch an ayah to check it",
+  "hifzAyahHidden": "Ayah {n}, hidden. Touch to show.",
+  "@hifzAyahHidden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzRepeatTimes": "{n, plural, one{Play {n} time} other{Play {n} times}}",
+  "@hifzRepeatTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzRepeatOn": "Repeat until stopped",
+  "hifzLearned": "I know it by heart",
+  "hifzWell": "I knew it well",
+  "hifzAgain": "I need it again soon",
+  "hifzNext": "Next review: {date}",
+  "@hifzNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzTeacher": "Recite to a teacher when you can. The app can’t hear mistakes.",
+  "hifzJuzMap": "What you know, juz by juz",
   "khatmaPlan": "Plan a khatma",
   "khatmaPlanHint": "Finish the Quran in 3 to 240 days",
   "khatmaPagesADay": "{pages, plural, =1{About 1 page a day} other{About {pages} pages a day}}, finishing on {date}",

@@ -1348,6 +1348,273 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'Hari ibadahku';
+
+  @override
+  String get worshipBegin => 'Mulai dengan satu amal hari ini';
+
+  @override
+  String worshipStreak(int n) {
+    return '$n hari berturut-turut';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'Hari ini: $done dari $total';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String get worshipDeeds => 'Amal hari ini';
+
+  @override
+  String get worshipAuto =>
+      'Rafik menandai yang kamu lakukan di aplikasi. Tandai sendiri sisanya.';
+
+  @override
+  String get deedPrayers => 'Salat lima waktu';
+
+  @override
+  String get deedPrayersHint => 'Dari catatan salatmu';
+
+  @override
+  String get deedQuranHint => 'Membaca, menghafal, atau mengulang';
+
+  @override
+  String get deedAdhkar => 'Zikir harian';
+
+  @override
+  String get deedAdhkarHint => 'Pagi, petang, atau setelah salat';
+
+  @override
+  String get deedTasbihHint => '33 atau lebih';
+
+  @override
+  String get deedKindness => 'Satu kebaikan';
+
+  @override
+  String get deedKindnessHint => 'Sedekah, silaturahmi, kata yang baik';
+
+  @override
+  String get worshipRowNow => 'Berturut-turut';
+
+  @override
+  String get worshipLongest => 'Terpanjang';
+
+  @override
+  String get worshipAllDays => 'Semua hari';
+
+  @override
+  String get worshipRest =>
+      'Hari yang terlewat tidak mengurangi pohon kurma. Hari saat salat tidak wajib tidak memutus urutan.';
+
+  @override
+  String get worshipShowCard => 'Tampilkan pohon kurma di Hari Ini';
+
+  @override
+  String get palmStage0 => 'Benih';
+
+  @override
+  String get palmStage1 => 'Tunas';
+
+  @override
+  String get palmStage2 => 'Bibit';
+
+  @override
+  String get palmStage3 => 'Kurma muda';
+
+  @override
+  String get palmStage4 => 'Kurma tinggi';
+
+  @override
+  String get palmStage5 => 'Kurma berbuah';
+
+  @override
+  String palmGrown(int n) {
+    return 'Tumbuh dari $n amal baik';
+  }
+
+  @override
+  String palmGarden(int n) {
+    return '$n pohon kurma dewasa di kebunmu';
+  }
+
+  @override
+  String get palmPicture =>
+      'Hanya gambaran hari-harimu, tersimpan di ponsel ini. Pahala hanya di sisi Allah.';
+
+  @override
+  String get hifzTitle => 'Hafalan Quran';
+
+  @override
+  String get hifzHint => 'Sedikit setiap hari, beserta ulangannya';
+
+  @override
+  String get hifzStart => 'Mulai menghafal';
+
+  @override
+  String get hifzGoal => 'Yang dihafal';
+
+  @override
+  String get hifzWhole => 'Seluruh Quran';
+
+  @override
+  String get hifzOneJuz => 'Satu juz';
+
+  @override
+  String get hifzOneSura => 'Satu surah';
+
+  @override
+  String get hifzOrder => 'Mulai dari';
+
+  @override
+  String get hifzFromStart => 'Awal';
+
+  @override
+  String get hifzFromEnd => 'Surah pendek';
+
+  @override
+  String get hifzEachDay => 'Hafalan baru per hari';
+
+  @override
+  String get hifzQuarterPage => '¼ halaman';
+
+  @override
+  String get hifzHalfPage => '½ halaman';
+
+  @override
+  String get hifzOnePage => '1 halaman';
+
+  @override
+  String get hifzTwoPages => '2 halaman';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    return 'Sekitar $n hari, sampai $date. Jika terlewat sehari, rencana menunggumu.';
+  }
+
+  @override
+  String get hifzKnown => 'Yang sudah kuhafal';
+
+  @override
+  String get hifzKnownHint =>
+      'Tandai yang sudah kamu hafal. Itu masuk ulangan dan tidak diberikan sebagai hafalan baru.';
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return 'Keluarkan $name dari hafalanmu? Jadwal ulangannya hilang.';
+  }
+
+  @override
+  String get hifzRemove => 'Keluarkan';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$n dari $total halaman dihafal';
+  }
+
+  @override
+  String get hifzLessThanPage => 'Kurang dari satu halaman dihafal';
+
+  @override
+  String get hifzNew => 'Hafalan baru hari ini';
+
+  @override
+  String get hifzMemorize => 'Hafalkan';
+
+  @override
+  String get hifzNewDone => 'Hafalan baru hari ini selesai';
+
+  @override
+  String get hifzOneMore => 'Ambil lagi';
+
+  @override
+  String get hifzReview => 'Ulangan hari ini';
+
+  @override
+  String get hifzNoReview => 'Tidak ada ulangan hari ini';
+
+  @override
+  String hifzWaiting(int n) {
+    return '$n lagi menunggu hari-hari berikutnya';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    return '$n untuk diulang';
+  }
+
+  @override
+  String get hifzTodayDone => 'Selesai untuk hari ini';
+
+  @override
+  String get hifzGoalDone =>
+      'Semuanya sudah kamu hafal. Ulangan tetap berlanjut.';
+
+  @override
+  String get hifzChange => 'Ubah rencana';
+
+  @override
+  String get hifzSave => 'Simpan rencana';
+
+  @override
+  String get hifzStop => 'Hentikan rencana';
+
+  @override
+  String get hifzStopQuestion =>
+      'Hentikan rencana? Yang sudah kamu hafal tetap diulang.';
+
+  @override
+  String get hifzRead => 'Baca';
+
+  @override
+  String get hifzFirstWords => 'Kata awal';
+
+  @override
+  String get hifzHidden => 'Tersembunyi';
+
+  @override
+  String get hifzTouchToShow => 'Lafalkan, lalu sentuh ayat untuk memeriksa';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'Ayat $n, tersembunyi. Sentuh untuk menampilkan.';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    return 'Putar $n kali';
+  }
+
+  @override
+  String get hifzRepeatOn => 'Ulangi sampai dihentikan';
+
+  @override
+  String get hifzLearned => 'Aku sudah hafal';
+
+  @override
+  String get hifzWell => 'Lancar';
+
+  @override
+  String get hifzAgain => 'Perlu diulang lagi';
+
+  @override
+  String hifzNext(String date) {
+    return 'Ulangan berikutnya: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'Setorkan hafalan kepada guru bila bisa. Aplikasi tidak bisa mendengar kesalahan.';
+
+  @override
+  String get hifzJuzMap => 'Hafalanmu per juz';
+
+  @override
   String get khatmaPlan => 'Rencanakan khatam';
 
   @override

@@ -72,7 +72,7 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
    - **Pilgrimage:** Umrah, Hajj and the counter behind a three-way switch.
    - **Prayer:** times and Qibla
 
-4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency, the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, today's prayers, Quran reading or khatma, Tasbih and Qibla tiles, then the Hijri calendar. No streaks, scores or targets missed.
+4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency, the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, today's prayers, Quran reading or khatma, Tasbih and Qibla tiles, then the Hijri calendar. The memorization plan stands after the Quran while there is one, and the palm (`WorshipCard`) after the prayers unless switched off. No scores or targets missed.
 5. **Prayer & Qibla order:** next prayer, today's times, compass, location, adhkar shortcut. Each prayer can be moved by up to 30 minutes to match the local mosque; azan alarms and widgets follow the same change.
 6. **Tasbih (`TasbihScreen`, `Sebha`):** a sebha hangs around the count, and the whole area is the tap target. Each count draws one bead across the gap at the bottom; the imam bead and tassel arrive when a round is complete. Three bead shapes and six materials, chosen from the palette button. Beads stand still when the phone asks for reduced motion. Counts are per phrase and per day, with a target of 33, 100 or none.
 
@@ -130,6 +130,22 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 3. Never mirrored for right to left: the ring is a clock and a walk, not text.
 4. One thing to press per screen, at least 48 dp. On the counter the whole screen is the button.
 5. Digits are Western in every language, as in the phone app.
+
+## Memorization (`HifzScreen`, `HifzPracticeScreen`)
+
+1. The header is the Quran as thirty threads, one for each juz, gilded from below as far as it is known. No percentage.
+2. One main button on the page: today's new portion, on the dark card. The review is a quiet list; the ring beside a portion closes as it is known better.
+3. Nothing is ever overdue. What one day can't hold "waits for the coming days", and a missed day only moves the estimated end.
+4. In practice, hidden words are the same text made transparent over a dotted gold line, so nothing moves when they appear and no letter is changed. A screen reader is told the ayah is hidden, not its words.
+5. The answers after a review are "I knew it well" and "I need it again soon", never right and wrong.
+
+## Worship days and the palm (`WorshipScreen`, `PalmScene`)
+
+1. **The palm** is sewn in gold on the black cloth, in every theme. It grows with all deeds so far, never shrinks or withers, and at 300 joins the garden behind the next one. It is the only place with this much gold.
+2. **Five stars** over it are today's deeds, filled when done. The same star marks the days of the month: tinted, gold, then the main colour as more was done.
+3. The leaves move for a moment only when a deed is added, and not at all with reduced motion.
+4. A row that ends is not announced. Days when prayer is not required never break it. The reward is said to be with Allah alone, and the verse (Ibrahim 14:24) comes from the app's own Quran text.
+5. The card on Today can be switched off.
 
 ## Prayer tracker & Hijri calendar
 

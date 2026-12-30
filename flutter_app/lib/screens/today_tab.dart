@@ -10,6 +10,7 @@ import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
+import '../widgets/hifz_card.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
@@ -18,6 +19,7 @@ import '../widgets/prayer_marks.dart';
 import '../widgets/prayer_photo.dart';
 import '../widgets/prayer_strip.dart';
 import '../widgets/umrah_step_illustration.dart';
+import '../widgets/worship_card.dart';
 import 'doors_sheet.dart';
 import 'hijri_calendar_screen.dart';
 import 'places_sheet.dart';
@@ -224,8 +226,10 @@ class _TodayTabState extends State<TodayTab> {
       gap,
       _quranCard(),
       gap,
+      _hifz(gap),
       TodayPrayersCard(controller: _c),
       gap,
+      WorshipCard(controller: _c, below: gap),
       IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -378,6 +382,28 @@ class _TodayTabState extends State<TodayTab> {
       ),
     );
   }
+
+  /// The plan to memorize, once there is one.
+  Widget _hifz(Widget gap) =>
+    FutureBuilder<Quran>(
+      future: _quran,
+      builder: (context, snapshot) => ListenableBuilder(
+        listenable: _c.hifz,
+        builder: (context, _) {
+          final quran = snapshot.data;
+          if (quran == null || !HifzCard.isDue(_c)) {
+            return const SizedBox.shrink();
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              HifzCard(controller: _c, quran: quran, onToday: true),
+              gap,
+            ],
+          );
+        },
+      ),
+    );
 
   Widget _quranCard() {
     return FutureBuilder<Quran>(

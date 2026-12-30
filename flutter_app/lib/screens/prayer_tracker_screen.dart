@@ -17,7 +17,10 @@ import '../widgets/pilgrim_sheet.dart';
 class PrayerTrackerScreen extends StatefulWidget {
   final AppController controller;
 
-  const PrayerTrackerScreen({super.key, required this.controller});
+  /// The day to open at; null is the current one.
+  final DateTime? day;
+
+  const PrayerTrackerScreen({super.key, required this.controller, this.day});
 
   @override
   State<PrayerTrackerScreen> createState() => _PrayerTrackerScreenState();
@@ -28,7 +31,7 @@ class _PrayerTrackerScreenState extends State<PrayerTrackerScreen> {
   PrayerLog get _log => _c.prayerLog;
 
   /// The chosen day; null follows the current one.
-  DateTime? _chosen;
+  late DateTime? _chosen = widget.day;
 
   @override
   Widget build(BuildContext context) {

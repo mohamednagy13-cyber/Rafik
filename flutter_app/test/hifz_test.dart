@@ -1,11 +1,23 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:umrah_duas/l10n/app_lang.dart';
 import 'package:umrah_duas/models/hifz.dart';
 import 'package:umrah_duas/models/quran.dart';
+import 'package:umrah_duas/screens/hifz_practice_screen.dart';
+import 'package:umrah_duas/screens/hifz_screen.dart';
+import 'package:umrah_duas/state/app_controller.dart';
 import 'package:umrah_duas/state/hifz_plan.dart';
+import 'package:umrah_duas/state/worship_log.dart';
+import 'package:umrah_duas/widgets/hifz_card.dart';
+import 'package:umrah_duas/widgets/hifz_sheets.dart';
+
+import 'support/app_host.dart';
+import 'support/render_check.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => loadFonts(robotoPath));
 
   group('the plan', () {
     late Quran quran;
@@ -185,5 +197,192 @@ void main() {
       await plan.load();
       expect(plan.pieces, isEmpty);
     });
+  });
+
+  group('the screens', () {
+    Future<(AppController, Quran)> begin(
+      WidgetTester tester, [
+      Map<String, Object> prefs = const {},
+    ]) async {
+      final c = await startController(tester, prefs);
+      final quran = (await tester.runAsync(Quran.load))!;
+      return (c, quran);
+    }
+
+    HifzGoal naba(Quran quran) {
+      final range = suraRange(quran.sura(78));
+      return HifzGoal(from: range.from, to: range.to);
+    }
+
+    testWidgets('from no plan to the first portion learned', (tester) async {
+      final (c, quran) = await begin(tester);
+      final l10n = AppLang.en.l10n;
+      await showScreen(
+        tester,
+        c,
+        () => HifzScreen(controller: c, quran: quran),
+        inScaffold: false,
+      );
+      await tester.tap(find.text(l10n.hifzOneSura));
+      await tester.pump();
+      await tester.ensureVisible(find.text(l10n.hifzStart));
+      await tester.pump();
+      await tester.tap(find.text(l10n.hifzStart));
+      await tester.pumpAndSettle();
+      expect(c.hifz.goal!.from, quran.sura(67).start);
+
+      final first = c.hifz.next(quran)!;
+      await tester.tap(find.text(l10n.hifzMemorize));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.hifzLearned));
+      await tester.pumpAndSettle();
+      expect(c.hifz.known(first.from, first.to), first.to - first.from + 1);
+      expect(find.textContaining('Next review'), findsOneWidget);
+      expect(find.text(l10n.hifzNoReview), findsOneWidget);
+      // Learning is worship with the Quran.
+      expect(c.worship.on(c.worshipDay), {Deed.quran});
+    });
+
+    testWidgets('a review hides the words until touched', (tester) async {
+      final (c, quran) = await begin(tester);
+      final l10n = AppLang.en.l10n;
+      final day = c.worshipDay;
+      final start = quran.sura(112).start;
+      await c.hifz.learned(quran, start, start + 3,
+          DateTime(day.year, day.month, day.day - 1));
+      await showScreen(
+        tester,
+        c,
+        () => HifzPracticeScreen(
+          controller: c,
+          quran: quran,
+          from: start,
+          to: start + 3,
+          piece: c.hifz.pieces.single,
+        ),
+        inScaffold: false,
+      );
+      final handle = tester.ensureSemantics();
+      expect(find.bySemanticsLabel(l10n.hifzAyahHidden(1)), findsOneWidget);
+      final place = tester.getRect(find.byKey(const ValueKey('ayah-1')));
+      await tester.tap(find.byKey(const ValueKey('ayah-1')));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(l10n.hifzAyahHidden(1)), findsNothing);
+      expect(find.bySemanticsLabel(l10n.hifzAyahHidden(2)), findsOneWidget);
+      expect(tester.getRect(find.byKey(const ValueKey('ayah-1'))), place);
+      handle.dispose();
+    });
+
+    testWidgets('ticking and unticking what is known', (tester) async {
+      final (c, quran) = await begin(tester);
+      final l10n = AppLang.en.l10n;
+      await showScreen(
+        tester,
+        c,
+        () => HifzKnownSheet(
+          plan: c.hifz,
+          quran: quran,
+          today: c.worshipDay,
+        ),
+      );
+      final fatiha = find.byKey(const ValueKey('known-0-6'));
+      await tester.tap(fatiha);
+      await tester.pumpAndSettle();
+      expect(c.hifz.known(0, 6), 7);
+      await tester.tap(fatiha);
+      await tester.pumpAndSettle();
+      expect(c.hifz.known(0, 6), 7);
+      await tester.tap(find.text(l10n.hifzRemove));
+      await tester.pumpAndSettle();
+      expect(c.hifz.pieces, isEmpty);
+    });
+
+    testWidgets('leaving while it recites stops the recitation',
+        (tester) async {
+      final (c, quran) = await begin(tester);
+      final start = quran.sura(112).start;
+      await showScreen(
+        tester,
+        c,
+        () => Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => HifzPracticeScreen(
+                  controller: c,
+                  quran: quran,
+                  from: start,
+                  to: start + 3,
+                ),
+              ),
+            ),
+            child: const Text('go'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppLang.en.l10n.listen));
+      await tester.pump();
+      expect(c.isPlaying, isTrue);
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+      expect(c.isPlaying, isFalse);
+      expect(c.quranPlayingAyah, isNull);
+    });
+
+    for (final lang in AppLang.values) {
+      testWidgets('fit a narrow phone in ${lang.code}', (tester) async {
+        final (c, quran) = await begin(tester, {'umrah_app_lang': lang.code});
+        const size = Size(320, 640);
+        final day = c.worshipDay;
+        Future<void> look(Widget Function() screen, bool inScaffold) async {
+          await showScreen(tester, c, screen,
+              lang: lang, size: size, inScaffold: inScaffold);
+          for (var i = 0; i < 4; i++) {
+            await tester.drag(
+                find.byType(Scrollable).first, const Offset(0, -500));
+            await tester.pumpAndSettle();
+          }
+          await tester.pumpWidget(const SizedBox());
+        }
+
+        Widget plan() => HifzScreen(controller: c, quran: quran);
+        await look(plan, false);
+        await c.hifz.start(naba(quran), 1);
+        await c.hifz.learned(quran, 0, 6,
+            DateTime(day.year, day.month, day.day - 1));
+        await look(plan, false);
+        for (final piece in [null, c.hifz.pieces.first]) {
+          await look(
+            () => HifzPracticeScreen(
+              controller: c,
+              quran: quran,
+              from: 0,
+              to: 6,
+              piece: piece,
+            ),
+            false,
+          );
+        }
+        await look(
+          () => HifzPlanSheet(plan: c.hifz, quran: quran, today: day),
+          true,
+        );
+        await look(
+          () => HifzKnownSheet(plan: c.hifz, quran: quran, today: day),
+          true,
+        );
+        await look(
+          () => ListView(
+            children: [
+              for (final today in [true, false])
+                HifzCard(controller: c, quran: quran, onToday: today),
+            ],
+          ),
+          true,
+        );
+      });
+    }
   });
 }

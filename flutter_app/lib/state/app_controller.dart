@@ -26,11 +26,13 @@ import '../services/prayer_calculator.dart';
 import '../services/dua_moment.dart';
 import '../services/ramadan.dart';
 import 'fasting_reminders.dart';
+import 'hifz_plan.dart';
 import 'prayer_log.dart';
 import 'quran_library.dart';
 import 'recitations.dart';
 import 'quran_progress.dart';
 import 'tasbih_counter.dart';
+import 'worship_log.dart';
 import '../theme/app_themes.dart';
 
 class AppController extends ChangeNotifier {
@@ -55,6 +57,12 @@ class AppController extends ChangeNotifier {
   final PrayerLog prayerLog = PrayerLog();
 
   final FastingReminders fastingReminders = FastingReminders();
+
+  /// The plan to memorize the Quran and its reviews.
+  final HifzPlan hifz = HifzPlan();
+
+  /// The deeds of each day and the palm they grow.
+  late final WorshipLog worship = WorshipLog(prayerLog);
 
   Map<DuaSection, List<DuaCard>> _sections = {};
   bool _isLoaded = false;
@@ -429,7 +437,10 @@ class AppController extends ChangeNotifier {
     await tasbih.load();
     await prayerLog.load();
     await fastingReminders.load();
+    await hifz.load();
+    await worship.load();
     quranProgress.addListener(_onQuranProgressChanged);
+    _watchWorship();
     _totalAudioCount = _collectAllQuranAudioItems().length;
     _statusMessage = _isMuted ? strings.mutedStatus : strings.readyStatus;
     _isLoaded = true;
@@ -463,6 +474,30 @@ class AppController extends ChangeNotifier {
     });
   }
 
+  /// The day that worship and memorizing belong to, from Fajr to Fajr.
+  DateTime get worshipDay => prayerDay;
+
+  /// Ticks the deeds of the day that can be seen here.
+  void _watchWorship() {
+    void quran() => unawaited(worship.record(worshipDay, Deed.quran));
+    quranProgress.onRead = quran;
+    hifz.onPractised = quran;
+    tasbih.onCount = () {
+      if (tasbih.todayTotal >= 33) {
+        unawaited(worship.record(worshipDay, Deed.tasbih));
+      }
+    };
+  }
+
+  void _sectionDone() {
+    _statusMessage = strings.doneSectionMessage(_currentSection);
+    if (_currentSection == DuaSection.adhkar &&
+        !_isFavoritesMode &&
+        _searchQuery.isEmpty) {
+      unawaited(worship.record(worshipDay, Deed.adhkar));
+    }
+  }
+
   /// Reads everything again after a backup was restored, and brings the
   /// widgets, azan and reminders in line with it.
   Future<void> reloadFromStorage() async {
@@ -476,6 +511,8 @@ class AppController extends ChangeNotifier {
     await tasbih.load();
     await prayerLog.load();
     await fastingReminders.load();
+    await hifz.load();
+    await worship.load();
     notifyListeners();
     unawaited(_syncNativeLanguage());
     unawaited(AndroidWidgetReminderService.setWidgetFontSize(_duaFontSize));
@@ -1744,7 +1781,7 @@ class AppController extends ChangeNotifier {
     } else {
       _isAutoAdvance = false;
       _stopMediaOnly();
-      _statusMessage = strings.doneSectionMessage(_currentSection);
+      _sectionDone();
       HapticFeedback.mediumImpact();
       notifyListeners();
     }
@@ -2107,7 +2144,7 @@ class AppController extends ChangeNotifier {
     if (_currentIndex >= list.length - 1) {
       _isAutoAdvance = false;
       _isPlaying = false;
-      _statusMessage = strings.doneSectionMessage(_currentSection);
+      _sectionDone();
       unawaited(_setWakelock(_haramWakelockActive));
       notifyListeners();
       return;
@@ -2247,6 +2284,8 @@ class AppController extends ChangeNotifier {
     recitations.dispose();
     tasbih.dispose();
     lapTracker.dispose();
+    hifz.dispose();
+    worship.dispose();
     prayerLog.dispose();
     fastingReminders.dispose();
     super.dispose();

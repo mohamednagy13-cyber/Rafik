@@ -2411,6 +2411,474 @@ abstract class AppLocalizations {
   /// **'Found in the translation: {n}'**
   String meaningMatches(String n);
 
+  /// No description provided for @worshipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My worship days'**
+  String get worshipTitle;
+
+  /// No description provided for @worshipBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin with one deed today'**
+  String get worshipBegin;
+
+  /// No description provided for @worshipStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} day in a row} other{{n} days in a row}}'**
+  String worshipStreak(int n);
+
+  /// No description provided for @worshipToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {done} of {total}'**
+  String worshipToday(int done, int total);
+
+  /// No description provided for @worshipCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String worshipCount(int done, int total);
+
+  /// No description provided for @worshipDeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Deeds of the day'**
+  String get worshipDeeds;
+
+  /// No description provided for @worshipAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Rafik ticks what you do in the app. Tick the rest yourself.'**
+  String get worshipAuto;
+
+  /// No description provided for @deedPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'The five prayers'**
+  String get deedPrayers;
+
+  /// No description provided for @deedPrayersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From your prayer tracker'**
+  String get deedPrayersHint;
+
+  /// No description provided for @deedQuranHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading, memorizing or review'**
+  String get deedQuranHint;
+
+  /// No description provided for @deedAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar'**
+  String get deedAdhkar;
+
+  /// No description provided for @deedAdhkarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning, evening or after prayer'**
+  String get deedAdhkarHint;
+
+  /// No description provided for @deedTasbihHint.
+  ///
+  /// In en, this message translates to:
+  /// **'33 or more'**
+  String get deedTasbihHint;
+
+  /// No description provided for @deedKindness.
+  ///
+  /// In en, this message translates to:
+  /// **'A good deed'**
+  String get deedKindness;
+
+  /// No description provided for @deedKindnessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Charity, family, a kind word'**
+  String get deedKindnessHint;
+
+  /// No description provided for @worshipRowNow.
+  ///
+  /// In en, this message translates to:
+  /// **'In a row'**
+  String get worshipRowNow;
+
+  /// No description provided for @worshipLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest row'**
+  String get worshipLongest;
+
+  /// No description provided for @worshipAllDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in all'**
+  String get worshipAllDays;
+
+  /// No description provided for @worshipRest.
+  ///
+  /// In en, this message translates to:
+  /// **'A missed day takes nothing from the palm. Days when prayer is not required do not break the row.'**
+  String get worshipRest;
+
+  /// No description provided for @worshipShowCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the palm on Today'**
+  String get worshipShowCard;
+
+  /// No description provided for @palmStage0.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get palmStage0;
+
+  /// No description provided for @palmStage1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprout'**
+  String get palmStage1;
+
+  /// No description provided for @palmStage2.
+  ///
+  /// In en, this message translates to:
+  /// **'Seedling'**
+  String get palmStage2;
+
+  /// No description provided for @palmStage3.
+  ///
+  /// In en, this message translates to:
+  /// **'Young palm'**
+  String get palmStage3;
+
+  /// No description provided for @palmStage4.
+  ///
+  /// In en, this message translates to:
+  /// **'Tall palm'**
+  String get palmStage4;
+
+  /// No description provided for @palmStage5.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm with dates'**
+  String get palmStage5;
+
+  /// No description provided for @palmGrown.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Grown from {n} good deed} other{Grown from {n} good deeds}}'**
+  String palmGrown(int n);
+
+  /// No description provided for @palmGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} full-grown palm in your garden} other{{n} full-grown palms in your garden}}'**
+  String palmGarden(int n);
+
+  /// No description provided for @palmPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a picture of your days, kept on this phone. The reward is with Allah alone.'**
+  String get palmPicture;
+
+  /// No description provided for @hifzTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization'**
+  String get hifzTitle;
+
+  /// No description provided for @hifzHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A small portion a day, with its review'**
+  String get hifzHint;
+
+  /// No description provided for @hifzStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start memorizing'**
+  String get hifzStart;
+
+  /// No description provided for @hifzGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'What to memorize'**
+  String get hifzGoal;
+
+  /// No description provided for @hifzWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran'**
+  String get hifzWhole;
+
+  /// No description provided for @hifzOneJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'One juz'**
+  String get hifzOneJuz;
+
+  /// No description provided for @hifzOneSura.
+  ///
+  /// In en, this message translates to:
+  /// **'One surah'**
+  String get hifzOneSura;
+
+  /// No description provided for @hifzOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin with'**
+  String get hifzOrder;
+
+  /// No description provided for @hifzFromStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The beginning'**
+  String get hifzFromStart;
+
+  /// No description provided for @hifzFromEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'The short surahs'**
+  String get hifzFromEnd;
+
+  /// No description provided for @hifzEachDay.
+  ///
+  /// In en, this message translates to:
+  /// **'New each day'**
+  String get hifzEachDay;
+
+  /// No description provided for @hifzQuarterPage.
+  ///
+  /// In en, this message translates to:
+  /// **'¼ page'**
+  String get hifzQuarterPage;
+
+  /// No description provided for @hifzHalfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'½ page'**
+  String get hifzHalfPage;
+
+  /// No description provided for @hifzOnePage.
+  ///
+  /// In en, this message translates to:
+  /// **'1 page'**
+  String get hifzOnePage;
+
+  /// No description provided for @hifzTwoPages.
+  ///
+  /// In en, this message translates to:
+  /// **'2 pages'**
+  String get hifzTwoPages;
+
+  /// No description provided for @hifzEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{About {n} day, until {date}.} other{About {n} days, until {date}.}} If you miss a day, the plan waits for you.'**
+  String hifzEstimate(int n, String date);
+
+  /// No description provided for @hifzKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'What I know by heart'**
+  String get hifzKnown;
+
+  /// No description provided for @hifzKnownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick what you already know. It joins your review and is not given to you as new.'**
+  String get hifzKnownHint;
+
+  /// No description provided for @hifzForgetQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out of what you know by heart? Its review dates are lost.'**
+  String hifzForgetQuestion(String name);
+
+  /// No description provided for @hifzRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out'**
+  String get hifzRemove;
+
+  /// No description provided for @hifzPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} pages by heart'**
+  String hifzPages(int n, int total);
+
+  /// No description provided for @hifzLessThanPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than a page by heart'**
+  String get hifzLessThanPage;
+
+  /// No description provided for @hifzNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New for today'**
+  String get hifzNew;
+
+  /// No description provided for @hifzMemorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize'**
+  String get hifzMemorize;
+
+  /// No description provided for @hifzNewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s new portion is done'**
+  String get hifzNewDone;
+
+  /// No description provided for @hifzOneMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Take another'**
+  String get hifzOneMore;
+
+  /// No description provided for @hifzReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review for today'**
+  String get hifzReview;
+
+  /// No description provided for @hifzNoReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review today'**
+  String get hifzNoReview;
+
+  /// No description provided for @hifzWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} more waits for the coming days} other{{n} more wait for the coming days}}'**
+  String hifzWaiting(int n);
+
+  /// No description provided for @hifzToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} to review} other{{n} to review}}'**
+  String hifzToReview(int n);
+
+  /// No description provided for @hifzTodayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today'**
+  String get hifzTodayDone;
+
+  /// No description provided for @hifzGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You know all of it by heart. The reviews go on.'**
+  String get hifzGoalDone;
+
+  /// No description provided for @hifzChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the plan'**
+  String get hifzChange;
+
+  /// No description provided for @hifzSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the plan'**
+  String get hifzSave;
+
+  /// No description provided for @hifzStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the plan'**
+  String get hifzStop;
+
+  /// No description provided for @hifzStopQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the plan? What you know by heart stays in your review.'**
+  String get hifzStopQuestion;
+
+  /// No description provided for @hifzRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get hifzRead;
+
+  /// No description provided for @hifzFirstWords.
+  ///
+  /// In en, this message translates to:
+  /// **'First words'**
+  String get hifzFirstWords;
+
+  /// No description provided for @hifzHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get hifzHidden;
+
+  /// No description provided for @hifzTouchToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite, then touch an ayah to check it'**
+  String get hifzTouchToShow;
+
+  /// No description provided for @hifzAyahHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {n}, hidden. Touch to show.'**
+  String hifzAyahHidden(int n);
+
+  /// No description provided for @hifzRepeatTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Play {n} time} other{Play {n} times}}'**
+  String hifzRepeatTimes(int n);
+
+  /// No description provided for @hifzRepeatOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat until stopped'**
+  String get hifzRepeatOn;
+
+  /// No description provided for @hifzLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'I know it by heart'**
+  String get hifzLearned;
+
+  /// No description provided for @hifzWell.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew it well'**
+  String get hifzWell;
+
+  /// No description provided for @hifzAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'I need it again soon'**
+  String get hifzAgain;
+
+  /// No description provided for @hifzNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next review: {date}'**
+  String hifzNext(String date);
+
+  /// No description provided for @hifzTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite to a teacher when you can. The app can’t hear mistakes.'**
+  String get hifzTeacher;
+
+  /// No description provided for @hifzJuzMap.
+  ///
+  /// In en, this message translates to:
+  /// **'What you know, juz by juz'**
+  String get hifzJuzMap;
+
   /// No description provided for @khatmaPlan.
   ///
   /// In en, this message translates to:

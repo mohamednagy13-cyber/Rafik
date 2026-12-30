@@ -1365,6 +1365,303 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'Mes jours d’adoration';
+
+  @override
+  String get worshipBegin => 'Commencez par une œuvre aujourd’hui';
+
+  @override
+  String worshipStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n jours de suite',
+      one: '$n jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'Aujourd’hui : $done sur $total';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$done sur $total';
+  }
+
+  @override
+  String get worshipDeeds => 'Œuvres du jour';
+
+  @override
+  String get worshipAuto =>
+      'Rafik coche ce que vous faites dans l’application. Cochez le reste vous-même.';
+
+  @override
+  String get deedPrayers => 'Les cinq prières';
+
+  @override
+  String get deedPrayersHint => 'D’après votre suivi des prières';
+
+  @override
+  String get deedQuranHint => 'Lecture, mémorisation ou révision';
+
+  @override
+  String get deedAdhkar => 'Adhkar';
+
+  @override
+  String get deedAdhkarHint => 'Matin, soir ou après la prière';
+
+  @override
+  String get deedTasbihHint => '33 ou plus';
+
+  @override
+  String get deedKindness => 'Une bonne action';
+
+  @override
+  String get deedKindnessHint => 'Aumône, famille, une bonne parole';
+
+  @override
+  String get worshipRowNow => 'De suite';
+
+  @override
+  String get worshipLongest => 'Plus longue série';
+
+  @override
+  String get worshipAllDays => 'Jours en tout';
+
+  @override
+  String get worshipRest =>
+      'Un jour manqué n’enlève rien au palmier. Les jours où la prière n’est pas requise n’interrompent pas la série.';
+
+  @override
+  String get worshipShowCard => 'Afficher le palmier dans Aujourd’hui';
+
+  @override
+  String get palmStage0 => 'Graine';
+
+  @override
+  String get palmStage1 => 'Pousse';
+
+  @override
+  String get palmStage2 => 'Jeune plant';
+
+  @override
+  String get palmStage3 => 'Jeune palmier';
+
+  @override
+  String get palmStage4 => 'Grand palmier';
+
+  @override
+  String get palmStage5 => 'Palmier chargé de dattes';
+
+  @override
+  String palmGrown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Né de $n bonnes œuvres',
+      one: 'Né de $n bonne œuvre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmGarden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n palmiers adultes dans votre jardin',
+      one: '$n palmier adulte dans votre jardin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmPicture =>
+      'Une simple image de vos jours, gardée sur ce téléphone. La récompense est auprès d’Allah seul.';
+
+  @override
+  String get hifzTitle => 'Mémorisation';
+
+  @override
+  String get hifzHint => 'Une petite part chaque jour, avec sa révision';
+
+  @override
+  String get hifzStart => 'Commencer';
+
+  @override
+  String get hifzGoal => 'Que mémoriser';
+
+  @override
+  String get hifzWhole => 'Tout le Coran';
+
+  @override
+  String get hifzOneJuz => 'Un juz';
+
+  @override
+  String get hifzOneSura => 'Une sourate';
+
+  @override
+  String get hifzOrder => 'Commencer par';
+
+  @override
+  String get hifzFromStart => 'Le début';
+
+  @override
+  String get hifzFromEnd => 'Les sourates courtes';
+
+  @override
+  String get hifzEachDay => 'Nouveau chaque jour';
+
+  @override
+  String get hifzQuarterPage => '¼ page';
+
+  @override
+  String get hifzHalfPage => '½ page';
+
+  @override
+  String get hifzOnePage => '1 page';
+
+  @override
+  String get hifzTwoPages => '2 pages';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Environ $n jours, jusqu’au $date.',
+      one: 'Environ $n jour, jusqu’au $date.',
+    );
+    return '$_temp0 Si vous manquez un jour, le plan vous attend.';
+  }
+
+  @override
+  String get hifzKnown => 'Ce que je connais par cœur';
+
+  @override
+  String get hifzKnownHint =>
+      'Cochez ce que vous savez déjà. Cela rejoint la révision et n’est plus proposé comme nouveau.';
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return 'Retirer $name de ce que vous savez ? Ses dates de révision seront perdues.';
+  }
+
+  @override
+  String get hifzRemove => 'Retirer';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$n pages sur $total par cœur';
+  }
+
+  @override
+  String get hifzLessThanPage => 'Moins d’une page par cœur';
+
+  @override
+  String get hifzNew => 'Nouveau pour aujourd’hui';
+
+  @override
+  String get hifzMemorize => 'Mémoriser';
+
+  @override
+  String get hifzNewDone => 'La part du jour est faite';
+
+  @override
+  String get hifzOneMore => 'En prendre une autre';
+
+  @override
+  String get hifzReview => 'Révision du jour';
+
+  @override
+  String get hifzNoReview => 'Rien à réviser aujourd’hui';
+
+  @override
+  String hifzWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n autres attendent les prochains jours',
+      one: '$n autre attend les prochains jours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    return '$n à réviser';
+  }
+
+  @override
+  String get hifzTodayDone => 'Terminé pour aujourd’hui';
+
+  @override
+  String get hifzGoalDone =>
+      'Vous savez tout par cœur. Les révisions continuent.';
+
+  @override
+  String get hifzChange => 'Modifier le plan';
+
+  @override
+  String get hifzSave => 'Enregistrer le plan';
+
+  @override
+  String get hifzStop => 'Arrêter le plan';
+
+  @override
+  String get hifzStopQuestion =>
+      'Arrêter le plan ? Ce que vous savez reste en révision.';
+
+  @override
+  String get hifzRead => 'Lire';
+
+  @override
+  String get hifzFirstWords => 'Premiers mots';
+
+  @override
+  String get hifzHidden => 'Caché';
+
+  @override
+  String get hifzTouchToShow => 'Récitez, puis touchez un verset pour vérifier';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'Verset $n, caché. Touchez pour l’afficher.';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    return 'Écouter $n fois';
+  }
+
+  @override
+  String get hifzRepeatOn => 'Répéter jusqu’à l’arrêt';
+
+  @override
+  String get hifzLearned => 'Je le sais par cœur';
+
+  @override
+  String get hifzWell => 'Je le savais bien';
+
+  @override
+  String get hifzAgain => 'À revoir bientôt';
+
+  @override
+  String hifzNext(String date) {
+    return 'Prochaine révision : $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'Récitez à un enseignant quand vous le pouvez. L’application n’entend pas les erreurs.';
+
+  @override
+  String get hifzJuzMap => 'Ce que vous savez, juz par juz';
+
+  @override
   String get khatmaPlan => 'Planifier une khatma';
 
   @override

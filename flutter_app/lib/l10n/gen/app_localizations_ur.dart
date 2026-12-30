@@ -1339,6 +1339,290 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'میری عبادت کے دن';
+
+  @override
+  String get worshipBegin => 'آج ایک عمل سے شروع کریں';
+
+  @override
+  String worshipStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'مسلسل $n دن',
+      one: '$n دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'آج: $total میں سے $done';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$total میں سے $done';
+  }
+
+  @override
+  String get worshipDeeds => 'دن کے اعمال';
+
+  @override
+  String get worshipAuto =>
+      'ایپ میں کیا گیا عمل رفیق خود نشان زد کرتا ہے، باقی آپ خود کریں۔';
+
+  @override
+  String get deedPrayers => 'پانچوں نمازیں';
+
+  @override
+  String get deedPrayersHint => 'آپ کے نماز ریکارڈ سے';
+
+  @override
+  String get deedQuranHint => 'تلاوت، حفظ یا دہرائی';
+
+  @override
+  String get deedAdhkar => 'اذکار';
+
+  @override
+  String get deedAdhkarHint => 'صبح، شام یا نماز کے بعد';
+
+  @override
+  String get deedTasbihHint => '33 یا زیادہ';
+
+  @override
+  String get deedKindness => 'ایک نیکی';
+
+  @override
+  String get deedKindnessHint => 'صدقہ، صلہ رحمی، اچھی بات';
+
+  @override
+  String get worshipRowNow => 'مسلسل';
+
+  @override
+  String get worshipLongest => 'سب سے طویل';
+
+  @override
+  String get worshipAllDays => 'کل دن';
+
+  @override
+  String get worshipRest =>
+      'چھوٹا ہوا دن کھجور سے کچھ کم نہیں کرتا۔ جن دنوں نماز لازم نہیں وہ تسلسل نہیں توڑتے۔';
+
+  @override
+  String get worshipShowCard => 'آج کے صفحے پر کھجور دکھائیں';
+
+  @override
+  String get palmStage0 => 'بیج';
+
+  @override
+  String get palmStage1 => 'کونپل';
+
+  @override
+  String get palmStage2 => 'پودا';
+
+  @override
+  String get palmStage3 => 'چھوٹی کھجور';
+
+  @override
+  String get palmStage4 => 'اونچی کھجور';
+
+  @override
+  String get palmStage5 => 'پھل دار کھجور';
+
+  @override
+  String palmGrown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n نیک اعمال سے اُگی',
+      one: '$n نیک عمل سے اُگی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmGarden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'آپ کے باغ میں $n مکمل کھجوریں',
+      one: 'آپ کے باغ میں $n مکمل کھجور',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmPicture =>
+      'یہ صرف آپ کے دنوں کی تصویر ہے جو اسی فون پر رہتی ہے۔ اجر صرف اللہ کے پاس ہے۔';
+
+  @override
+  String get hifzTitle => 'حفظِ قرآن';
+
+  @override
+  String get hifzHint => 'روز تھوڑا سا سبق، دہرائی کے ساتھ';
+
+  @override
+  String get hifzStart => 'حفظ شروع کریں';
+
+  @override
+  String get hifzGoal => 'کیا حفظ کرنا ہے';
+
+  @override
+  String get hifzWhole => 'پورا قرآن';
+
+  @override
+  String get hifzOneJuz => 'ایک پارہ';
+
+  @override
+  String get hifzOneSura => 'ایک سورت';
+
+  @override
+  String get hifzOrder => 'کہاں سے شروع کریں';
+
+  @override
+  String get hifzFromStart => 'شروع سے';
+
+  @override
+  String get hifzFromEnd => 'چھوٹی سورتوں سے';
+
+  @override
+  String get hifzEachDay => 'روزانہ نیا سبق';
+
+  @override
+  String get hifzQuarterPage => '¼ صفحہ';
+
+  @override
+  String get hifzHalfPage => '½ صفحہ';
+
+  @override
+  String get hifzOnePage => '1 صفحہ';
+
+  @override
+  String get hifzTwoPages => '2 صفحے';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    return 'تقریباً $n دن، $date تک۔ کوئی دن رہ جائے تو منصوبہ آپ کا انتظار کرتا ہے۔';
+  }
+
+  @override
+  String get hifzKnown => 'جو مجھے یاد ہے';
+
+  @override
+  String get hifzKnownHint =>
+      'جو پہلے سے یاد ہے اس پر نشان لگائیں۔ وہ دہرائی میں شامل ہو گا، نئے سبق میں نہیں۔';
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return 'کیا $name کو یاد کیے ہوئے حصے سے نکال دیں؟ دہرائی کی تاریخیں ختم ہو جائیں گی۔';
+  }
+
+  @override
+  String get hifzRemove => 'نکال دیں';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$total میں سے $n صفحے یاد';
+  }
+
+  @override
+  String get hifzLessThanPage => 'ایک صفحے سے کم یاد';
+
+  @override
+  String get hifzNew => 'آج کا نیا سبق';
+
+  @override
+  String get hifzMemorize => 'حفظ کریں';
+
+  @override
+  String get hifzNewDone => 'آج کا نیا سبق مکمل';
+
+  @override
+  String get hifzOneMore => 'ایک اور لیں';
+
+  @override
+  String get hifzReview => 'آج کی دہرائی';
+
+  @override
+  String get hifzNoReview => 'آج کوئی دہرائی نہیں';
+
+  @override
+  String hifzWaiting(int n) {
+    return 'مزید $n آنے والے دنوں کے لیے';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    return '$n کی دہرائی';
+  }
+
+  @override
+  String get hifzTodayDone => 'آج کا کام مکمل';
+
+  @override
+  String get hifzGoalDone => 'آپ کو یہ سارا یاد ہے۔ دہرائی جاری رہے گی۔';
+
+  @override
+  String get hifzChange => 'منصوبہ بدلیں';
+
+  @override
+  String get hifzSave => 'منصوبہ محفوظ کریں';
+
+  @override
+  String get hifzStop => 'منصوبہ روکیں';
+
+  @override
+  String get hifzStopQuestion =>
+      'کیا منصوبہ روک دیں؟ جو یاد ہے وہ دہرائی میں رہے گا۔';
+
+  @override
+  String get hifzRead => 'پڑھیں';
+
+  @override
+  String get hifzFirstWords => 'پہلے الفاظ';
+
+  @override
+  String get hifzHidden => 'پوشیدہ';
+
+  @override
+  String get hifzTouchToShow => 'زبانی پڑھیں، پھر جانچنے کے لیے آیت چھوئیں';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'آیت $n پوشیدہ ہے۔ دکھانے کے لیے چھوئیں۔';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    return '$n بار سنیں';
+  }
+
+  @override
+  String get hifzRepeatOn => 'روکنے تک دہرائیں';
+
+  @override
+  String get hifzLearned => 'مجھے یاد ہو گیا';
+
+  @override
+  String get hifzWell => 'اچھی طرح یاد تھا';
+
+  @override
+  String get hifzAgain => 'جلد دوبارہ چاہیے';
+
+  @override
+  String hifzNext(String date) {
+    return 'اگلی دہرائی: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'جب ممکن ہو کسی استاد کو سنائیں۔ ایپ غلطیاں نہیں سن سکتی۔';
+
+  @override
+  String get hifzJuzMap => 'آپ کا حفظ، پارہ بہ پارہ';
+
+  @override
   String get khatmaPlan => 'ختم قرآن کا منصوبہ بنائیں';
 
   @override

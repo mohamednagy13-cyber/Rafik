@@ -1344,6 +1344,272 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'আমার ইবাদতের দিন';
+
+  @override
+  String get worshipBegin => 'আজ একটি আমল দিয়ে শুরু করুন';
+
+  @override
+  String worshipStreak(int n) {
+    return 'টানা $n দিন';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'আজ: $totalটির মধ্যে $doneটি';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$totalটির মধ্যে $doneটি';
+  }
+
+  @override
+  String get worshipDeeds => 'দিনের আমল';
+
+  @override
+  String get worshipAuto =>
+      'অ্যাপে যা করেন রফিক তা চিহ্নিত করে। বাকিটা নিজে চিহ্নিত করুন।';
+
+  @override
+  String get deedPrayers => 'পাঁচ ওয়াক্ত নামাজ';
+
+  @override
+  String get deedPrayersHint => 'আপনার নামাজের হিসাব থেকে';
+
+  @override
+  String get deedQuranHint => 'তিলাওয়াত, হিফজ বা পুনরাবৃত্তি';
+
+  @override
+  String get deedAdhkar => 'আজকার';
+
+  @override
+  String get deedAdhkarHint => 'সকাল, সন্ধ্যা বা নামাজের পর';
+
+  @override
+  String get deedTasbihHint => '৩৩ বা তার বেশি';
+
+  @override
+  String get deedKindness => 'একটি ভালো কাজ';
+
+  @override
+  String get deedKindnessHint => 'দান, আত্মীয়তা, ভালো কথা';
+
+  @override
+  String get worshipRowNow => 'টানা';
+
+  @override
+  String get worshipLongest => 'দীর্ঘতম';
+
+  @override
+  String get worshipAllDays => 'মোট দিন';
+
+  @override
+  String get worshipRest =>
+      'বাদ পড়া দিন খেজুর গাছের কিছুই কমায় না। যেসব দিনে নামাজ আবশ্যক নয় সেগুলো ধারা ভাঙে না।';
+
+  @override
+  String get worshipShowCard => 'আজ পাতায় খেজুর গাছ দেখান';
+
+  @override
+  String get palmStage0 => 'বীজ';
+
+  @override
+  String get palmStage1 => 'অঙ্কুর';
+
+  @override
+  String get palmStage2 => 'চারা';
+
+  @override
+  String get palmStage3 => 'ছোট খেজুর গাছ';
+
+  @override
+  String get palmStage4 => 'উঁচু খেজুর গাছ';
+
+  @override
+  String get palmStage5 => 'ফলবতী খেজুর গাছ';
+
+  @override
+  String palmGrown(int n) {
+    return '$nটি ভালো আমলে বেড়ে উঠেছে';
+  }
+
+  @override
+  String palmGarden(int n) {
+    return 'আপনার বাগানে $nটি পূর্ণ খেজুর গাছ';
+  }
+
+  @override
+  String get palmPicture =>
+      'এটি শুধু আপনার দিনগুলোর একটি ছবি, এই ফোনেই থাকে। প্রতিদান একমাত্র আল্লাহর কাছে।';
+
+  @override
+  String get hifzTitle => 'কুরআন হিফজ';
+
+  @override
+  String get hifzHint => 'প্রতিদিন অল্প করে, পুনরাবৃত্তিসহ';
+
+  @override
+  String get hifzStart => 'হিফজ শুরু করুন';
+
+  @override
+  String get hifzGoal => 'কী হিফজ করবেন';
+
+  @override
+  String get hifzWhole => 'পুরো কুরআন';
+
+  @override
+  String get hifzOneJuz => 'এক পারা';
+
+  @override
+  String get hifzOneSura => 'একটি সূরা';
+
+  @override
+  String get hifzOrder => 'কোথা থেকে শুরু';
+
+  @override
+  String get hifzFromStart => 'শুরু থেকে';
+
+  @override
+  String get hifzFromEnd => 'ছোট সূরা থেকে';
+
+  @override
+  String get hifzEachDay => 'প্রতিদিন নতুন';
+
+  @override
+  String get hifzQuarterPage => '¼ পৃষ্ঠা';
+
+  @override
+  String get hifzHalfPage => '½ পৃষ্ঠা';
+
+  @override
+  String get hifzOnePage => '১ পৃষ্ঠা';
+
+  @override
+  String get hifzTwoPages => '২ পৃষ্ঠা';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    return 'প্রায় $n দিন, $date পর্যন্ত। একদিন বাদ গেলে পরিকল্পনা আপনার অপেক্ষায় থাকে।';
+  }
+
+  @override
+  String get hifzKnown => 'যা আমার মুখস্থ';
+
+  @override
+  String get hifzKnownHint =>
+      'যা আগে থেকেই মুখস্থ তা চিহ্নিত করুন। সেটি পুনরাবৃত্তিতে যোগ হবে, নতুন হিসেবে আসবে না।';
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return '$name কি মুখস্থ তালিকা থেকে বাদ দেবেন? এর পুনরাবৃত্তির তারিখ মুছে যাবে।';
+  }
+
+  @override
+  String get hifzRemove => 'বাদ দিন';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$total পৃষ্ঠার মধ্যে $n মুখস্থ';
+  }
+
+  @override
+  String get hifzLessThanPage => 'এক পৃষ্ঠার কম মুখস্থ';
+
+  @override
+  String get hifzNew => 'আজকের নতুন';
+
+  @override
+  String get hifzMemorize => 'হিফজ করুন';
+
+  @override
+  String get hifzNewDone => 'আজকের নতুন অংশ শেষ';
+
+  @override
+  String get hifzOneMore => 'আরেকটি নিন';
+
+  @override
+  String get hifzReview => 'আজকের পুনরাবৃত্তি';
+
+  @override
+  String get hifzNoReview => 'আজ কোনো পুনরাবৃত্তি নেই';
+
+  @override
+  String hifzWaiting(int n) {
+    return 'আরও $nটি সামনের দিনগুলোর জন্য';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    return '$nটি পুনরাবৃত্তি';
+  }
+
+  @override
+  String get hifzTodayDone => 'আজকের মতো শেষ';
+
+  @override
+  String get hifzGoalDone => 'সবটুকু আপনার মুখস্থ। পুনরাবৃত্তি চলতে থাকবে।';
+
+  @override
+  String get hifzChange => 'পরিকল্পনা বদলান';
+
+  @override
+  String get hifzSave => 'পরিকল্পনা সংরক্ষণ করুন';
+
+  @override
+  String get hifzStop => 'পরিকল্পনা বন্ধ করুন';
+
+  @override
+  String get hifzStopQuestion =>
+      'পরিকল্পনা বন্ধ করবেন? যা মুখস্থ তা পুনরাবৃত্তিতে থাকবে।';
+
+  @override
+  String get hifzRead => 'পড়ুন';
+
+  @override
+  String get hifzFirstWords => 'প্রথম শব্দ';
+
+  @override
+  String get hifzHidden => 'লুকানো';
+
+  @override
+  String get hifzTouchToShow => 'মুখস্থ পড়ুন, তারপর যাচাই করতে আয়াত ছুঁন';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'আয়াত $n লুকানো। দেখতে ছুঁন।';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    return '$n বার শুনুন';
+  }
+
+  @override
+  String get hifzRepeatOn => 'থামানো পর্যন্ত চলবে';
+
+  @override
+  String get hifzLearned => 'মুখস্থ হয়েছে';
+
+  @override
+  String get hifzWell => 'ভালো মনে ছিল';
+
+  @override
+  String get hifzAgain => 'শিগগির আবার দরকার';
+
+  @override
+  String hifzNext(String date) {
+    return 'পরের পুনরাবৃত্তি: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'সম্ভব হলে কোনো শিক্ষককে শোনান। অ্যাপ ভুল শুনতে পারে না।';
+
+  @override
+  String get hifzJuzMap => 'পারা অনুযায়ী আপনার হিফজ';
+
+  @override
   String get khatmaPlan => 'খতমের পরিকল্পনা করুন';
 
   @override

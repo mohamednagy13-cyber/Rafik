@@ -11,6 +11,7 @@ import '../state/quran_progress.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
 import '../widgets/edition_builder.dart';
+import '../widgets/hifz_card.dart';
 import '../widgets/khatma_sheet.dart';
 import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
@@ -94,6 +95,8 @@ class _QuranTabState extends State<QuranTab> {
       ),
       const SizedBox(height: 10),
       _KhatmaRow(controller: widget.controller, quran: quran),
+      const SizedBox(height: 10),
+      HifzCard(controller: widget.controller, quran: quran),
       const SizedBox(height: 12),
       TextField(
         onChanged: (v) => setState(() => _query = v),

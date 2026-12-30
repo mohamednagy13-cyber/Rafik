@@ -1345,6 +1345,334 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'أيام عبادتي';
+
+  @override
+  String get worshipBegin => 'ابدأ اليوم بعمل واحد';
+
+  @override
+  String worshipStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يوم متتالٍ',
+      many: '$n يومًا متتاليًا',
+      few: '$n أيام متتالية',
+      two: 'يومان متتاليان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'اليوم: $done من $total';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String get worshipDeeds => 'أعمال اليوم';
+
+  @override
+  String get worshipAuto => 'يعلّم رفيق ما تعمله في التطبيق، وعلّم أنت الباقي.';
+
+  @override
+  String get deedPrayers => 'الصلوات الخمس';
+
+  @override
+  String get deedPrayersHint => 'من متابعة صلواتك';
+
+  @override
+  String get deedQuranHint => 'تلاوة أو حفظ أو مراجعة';
+
+  @override
+  String get deedAdhkar => 'الأذكار';
+
+  @override
+  String get deedAdhkarHint => 'الصباح أو المساء أو بعد الصلاة';
+
+  @override
+  String get deedTasbihHint => '33 أو أكثر';
+
+  @override
+  String get deedKindness => 'عمل خير';
+
+  @override
+  String get deedKindnessHint => 'صدقة أو صلة رحم أو كلمة طيبة';
+
+  @override
+  String get worshipRowNow => 'متتالية';
+
+  @override
+  String get worshipLongest => 'أطول مدة';
+
+  @override
+  String get worshipAllDays => 'كل الأيام';
+
+  @override
+  String get worshipRest =>
+      'اليوم الفائت لا ينقص من النخلة شيئًا، والأيام التي لا تجب فيها الصلاة لا تقطع التتابع.';
+
+  @override
+  String get worshipShowCard => 'أظهر النخلة في صفحة اليوم';
+
+  @override
+  String get palmStage0 => 'بذرة';
+
+  @override
+  String get palmStage1 => 'نبتة';
+
+  @override
+  String get palmStage2 => 'فسيلة';
+
+  @override
+  String get palmStage3 => 'نخلة صغيرة';
+
+  @override
+  String get palmStage4 => 'نخلة باسقة';
+
+  @override
+  String get palmStage5 => 'نخلة مثمرة';
+
+  @override
+  String palmGrown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'نمت من $n عمل صالح',
+      many: 'نمت من $n عملًا صالحًا',
+      few: 'نمت من $n أعمال صالحة',
+      two: 'نمت من عملين صالحين',
+      one: 'نمت من عمل صالح واحد',
+      zero: 'ازرعها بأول عمل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmGarden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'في بستانك $n نخلة مكتملة',
+      many: 'في بستانك $n نخلة مكتملة',
+      few: 'في بستانك $n نخلات مكتملة',
+      two: 'في بستانك نخلتان مكتملتان',
+      one: 'في بستانك نخلة مكتملة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmPicture =>
+      'هذه صورة لأيامك فقط، محفوظة في هاتفك، والأجر عند الله وحده.';
+
+  @override
+  String get hifzTitle => 'حفظ القرآن';
+
+  @override
+  String get hifzHint => 'قدر يسير كل يوم مع مراجعته';
+
+  @override
+  String get hifzStart => 'ابدأ الحفظ';
+
+  @override
+  String get hifzGoal => 'ماذا تحفظ';
+
+  @override
+  String get hifzWhole => 'القرآن كاملًا';
+
+  @override
+  String get hifzOneJuz => 'جزء';
+
+  @override
+  String get hifzOneSura => 'سورة';
+
+  @override
+  String get hifzOrder => 'ابدأ من';
+
+  @override
+  String get hifzFromStart => 'البداية';
+
+  @override
+  String get hifzFromEnd => 'قصار السور';
+
+  @override
+  String get hifzEachDay => 'الجديد كل يوم';
+
+  @override
+  String get hifzQuarterPage => 'ربع صفحة';
+
+  @override
+  String get hifzHalfPage => 'نصف صفحة';
+
+  @override
+  String get hifzOnePage => 'صفحة';
+
+  @override
+  String get hifzTwoPages => 'صفحتان';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'نحو $n يوم، حتى $date.',
+      many: 'نحو $n يومًا، حتى $date.',
+      few: 'نحو $n أيام، حتى $date.',
+      two: 'نحو يومين، حتى $date.',
+      one: 'نحو يوم واحد، حتى $date.',
+    );
+    return '$_temp0 وإن فاتك يوم فالخطة تنتظرك.';
+  }
+
+  @override
+  String get hifzKnown => 'ما أحفظه';
+
+  @override
+  String get hifzKnownHint =>
+      'علّم ما تحفظه من قبل: يدخل في مراجعتك ولا يُعطى لك جديدًا.';
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return 'هل تزيل $name مما تحفظه؟ ستضيع مواعيد مراجعتها.';
+  }
+
+  @override
+  String get hifzRemove => 'أزِل';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$n من $total صفحة محفوظة';
+  }
+
+  @override
+  String get hifzLessThanPage => 'أقل من صفحة محفوظة';
+
+  @override
+  String get hifzNew => 'جديد اليوم';
+
+  @override
+  String get hifzMemorize => 'احفظ';
+
+  @override
+  String get hifzNewDone => 'أتممت جديد اليوم';
+
+  @override
+  String get hifzOneMore => 'زد مقطعًا آخر';
+
+  @override
+  String get hifzReview => 'مراجعة اليوم';
+
+  @override
+  String get hifzNoReview => 'لا مراجعة اليوم';
+
+  @override
+  String hifzWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مقطع آخر ينتظر الأيام القادمة',
+      many: '$n مقطعًا آخر ينتظر الأيام القادمة',
+      few: '$n مقاطع أخرى تنتظر الأيام القادمة',
+      two: 'مقطعان آخران ينتظران الأيام القادمة',
+      one: 'مقطع آخر ينتظر الأيام القادمة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مقطع للمراجعة',
+      many: '$n مقطعًا للمراجعة',
+      few: '$n مقاطع للمراجعة',
+      two: 'مقطعان للمراجعة',
+      one: 'مقطع للمراجعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzTodayDone => 'تم عمل اليوم';
+
+  @override
+  String get hifzGoalDone => 'حفظته كله، وتستمر المراجعة.';
+
+  @override
+  String get hifzChange => 'غيّر الخطة';
+
+  @override
+  String get hifzSave => 'احفظ الخطة';
+
+  @override
+  String get hifzStop => 'أوقف الخطة';
+
+  @override
+  String get hifzStopQuestion => 'هل توقف الخطة؟ يبقى ما حفظته في مراجعتك.';
+
+  @override
+  String get hifzRead => 'اقرأ';
+
+  @override
+  String get hifzFirstWords => 'أول الكلمات';
+
+  @override
+  String get hifzHidden => 'مخفي';
+
+  @override
+  String get hifzTouchToShow => 'اقرأ من حفظك ثم المس الآية لتتحقق';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'الآية $n مخفية. المس لإظهارها.';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مرة',
+      many: '$n مرة',
+      few: '$n مرات',
+      two: 'مرتان',
+      one: 'مرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzRepeatOn => 'كرر حتى أوقفه';
+
+  @override
+  String get hifzLearned => 'حفظته';
+
+  @override
+  String get hifzWell => 'أتقنته';
+
+  @override
+  String get hifzAgain => 'أحتاج إعادته قريبًا';
+
+  @override
+  String hifzNext(String date) {
+    return 'المراجعة القادمة: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'اعرض حفظك على شيخ متى استطعت، فالتطبيق لا يسمع الأخطاء.';
+
+  @override
+  String get hifzJuzMap => 'ما تحفظه جزءًا جزءًا';
+
+  @override
   String get khatmaPlan => 'خطط لختمة';
 
   @override
