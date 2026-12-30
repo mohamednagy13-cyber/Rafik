@@ -1344,6 +1344,295 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'मेरी इबादत के दिन';
+
+  @override
+  String get worshipBegin => 'आज एक अमल से शुरू करें';
+
+  @override
+  String worshipStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'लगातार $n दिन',
+      one: '$n दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'आज: $total में से $done';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$total में से $done';
+  }
+
+  @override
+  String get worshipDeeds => 'दिन के अमल';
+
+  @override
+  String get worshipAuto =>
+      'ऐप में किया अमल रफ़ीक़ ख़ुद चिह्नित करता है। बाक़ी आप ख़ुद करें।';
+
+  @override
+  String get deedPrayers => 'पाँचों नमाज़ें';
+
+  @override
+  String get deedPrayersHint => 'आपके नमाज़ रिकॉर्ड से';
+
+  @override
+  String get deedQuranHint => 'तिलावत, हिफ़्ज़ या दोहराना';
+
+  @override
+  String get deedAdhkar => 'अज़कार';
+
+  @override
+  String get deedAdhkarHint => 'सुबह, शाम या नमाज़ के बाद';
+
+  @override
+  String get deedTasbihHint => '33 या अधिक';
+
+  @override
+  String get deedKindness => 'एक नेकी';
+
+  @override
+  String get deedKindnessHint => 'सदक़ा, रिश्तेदारी, अच्छी बात';
+
+  @override
+  String get worshipRowNow => 'लगातार';
+
+  @override
+  String get worshipLongest => 'सबसे लंबा';
+
+  @override
+  String get worshipAllDays => 'कुल दिन';
+
+  @override
+  String get worshipRest =>
+      'छूटा हुआ दिन खजूर से कुछ कम नहीं करता। जिन दिनों नमाज़ ज़रूरी नहीं, वे सिलसिला नहीं तोड़ते।';
+
+  @override
+  String get worshipShowCard => 'आज के पन्ने पर खजूर दिखाएँ';
+
+  @override
+  String get palmStage0 => 'बीज';
+
+  @override
+  String get palmStage1 => 'अंकुर';
+
+  @override
+  String get palmStage2 => 'पौधा';
+
+  @override
+  String get palmStage3 => 'छोटा खजूर';
+
+  @override
+  String get palmStage4 => 'ऊँचा खजूर';
+
+  @override
+  String get palmStage5 => 'फलदार खजूर';
+
+  @override
+  String palmGrown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n नेक अमलों से उगा',
+      one: '$n नेक अमल से उगा',
+      zero: 'अपने पहले नेक अमल से इसे लगाएँ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmGarden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'आपके बाग़ में $n पूरे खजूर',
+      one: 'आपके बाग़ में $n पूरा खजूर',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmPicture =>
+      'यह सिर्फ़ आपके दिनों की तस्वीर है, इसी फ़ोन में रहती है। अज्र सिर्फ़ अल्लाह के पास है।';
+
+  @override
+  String get hifzTitle => 'क़ुरआन हिफ़्ज़';
+
+  @override
+  String get hifzHint => 'रोज़ थोड़ा सा सबक़, दोहराने के साथ';
+
+  @override
+  String get hifzStart => 'हिफ़्ज़ शुरू करें';
+
+  @override
+  String get hifzGoal => 'क्या हिफ़्ज़ करना है';
+
+  @override
+  String get hifzWhole => 'पूरा क़ुरआन';
+
+  @override
+  String get hifzOneJuz => 'एक पारा';
+
+  @override
+  String get hifzOneSura => 'एक सूरह';
+
+  @override
+  String get hifzOrder => 'कहाँ से शुरू करें';
+
+  @override
+  String get hifzFromStart => 'शुरुआत से';
+
+  @override
+  String get hifzFromEnd => 'छोटी सूरतों से';
+
+  @override
+  String get hifzEachDay => 'रोज़ नया सबक़';
+
+  @override
+  String get hifzQuarterPage => '¼ पन्ना';
+
+  @override
+  String get hifzHalfPage => '½ पन्ना';
+
+  @override
+  String get hifzOnePage => '1 पन्ना';
+
+  @override
+  String get hifzTwoPages => '2 पन्ने';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    return 'लगभग $n दिन, $date तक। कोई दिन छूट जाए तो योजना आपका इंतज़ार करती है।';
+  }
+
+  @override
+  String get hifzKnown => 'जो मुझे याद है';
+
+  @override
+  String get hifzKnownHint =>
+      'जो पहले से याद है उस पर निशान लगाएँ। वह दोहराने में शामिल होगा, नए सबक़ में नहीं।';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'क्या आपको $name पूरा याद है? बाक़ी हिस्सा भी जोड़ दिया जाएगा।';
+  }
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return 'क्या $name को याद किए हुए से हटाएँ? दोहराने की तारीख़ें मिट जाएँगी।';
+  }
+
+  @override
+  String get hifzRemove => 'हटाएँ';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$total में से $n पन्ने याद';
+  }
+
+  @override
+  String get hifzLessThanPage => 'एक पन्ने से कम याद';
+
+  @override
+  String get hifzNew => 'आज का नया सबक़';
+
+  @override
+  String get hifzMemorize => 'हिफ़्ज़ करें';
+
+  @override
+  String get hifzNewDone => 'आज का नया सबक़ पूरा';
+
+  @override
+  String get hifzOneMore => 'एक और लें';
+
+  @override
+  String get hifzReview => 'आज का दोहराना';
+
+  @override
+  String get hifzNoReview => 'आज कुछ दोहराना नहीं';
+
+  @override
+  String hifzWaiting(int n) {
+    return '$n और आने वाले दिनों के लिए';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    return '$n दोहराने को';
+  }
+
+  @override
+  String get hifzTodayDone => 'आज का काम पूरा';
+
+  @override
+  String get hifzGoalDone => 'आपको यह सब याद है। दोहराना जारी रहेगा।';
+
+  @override
+  String get hifzChange => 'योजना बदलें';
+
+  @override
+  String get hifzSave => 'योजना सहेजें';
+
+  @override
+  String get hifzStop => 'योजना रोकें';
+
+  @override
+  String get hifzStopQuestion => 'योजना रोकें? जो याद है वह दोहराने में रहेगा।';
+
+  @override
+  String get hifzRead => 'पढ़ें';
+
+  @override
+  String get hifzFirstWords => 'पहले शब्द';
+
+  @override
+  String get hifzHidden => 'छिपा हुआ';
+
+  @override
+  String get hifzTouchToShow => 'ज़बानी पढ़ें, फिर जाँचने के लिए आयत छुएँ';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'आयत $n छिपी है। दिखाने के लिए छुएँ।';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    return '$n बार सुनें';
+  }
+
+  @override
+  String get hifzRepeatOn => 'रोकने तक दोहराएँ';
+
+  @override
+  String get hifzLearned => 'मुझे याद हो गया';
+
+  @override
+  String get hifzWell => 'अच्छी तरह याद था';
+
+  @override
+  String get hifzAgain => 'जल्द फिर चाहिए';
+
+  @override
+  String hifzNext(String date) {
+    return 'अगली बार दोहराना: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'जब हो सके किसी उस्ताद को सुनाएँ। ऐप ग़लतियाँ नहीं सुन सकता।';
+
+  @override
+  String get hifzJuzMap => 'पारा दर पारा आपका हिफ़्ज़';
+
+  @override
   String get khatmaPlan => 'ख़त्म की योजना बनाएँ';
 
   @override
@@ -1451,6 +1740,267 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get khatmaTodayDone => 'आज का पाठ पूरा हुआ';
+
+  @override
+  String get ramadanPlanTab => 'योजना';
+
+  @override
+  String get ramadanTimesTab => 'समय-सारणी';
+
+  @override
+  String get ramadanPrepare => 'रमज़ान की तैयारी करें';
+
+  @override
+  String ramadanPlanDone(int done, int total) {
+    return '$total में से $done पूरे';
+  }
+
+  @override
+  String get ramadanPlanPrivate =>
+      'ये निशान सिर्फ़ आपके लिए हैं। ख़ाली छोड़ा हुआ छूटा नहीं गिना जाता।';
+
+  @override
+  String get ramadanEachDay => 'हर दिन थोड़ा';
+
+  @override
+  String get ramadanEachDayNote =>
+      'अल्लाह को सबसे प्यारा अमल वह है जो हमेशा किया जाए, चाहे थोड़ा हो।';
+
+  @override
+  String get ramadanBefore => 'महीने से पहले';
+
+  @override
+  String get ramadanPlanAdd => 'अपना जोड़ें';
+
+  @override
+  String get ramadanPlanAddHint => 'जैसे: माता-पिता को फ़ोन करना';
+
+  @override
+  String get ramadanPlanRemove => 'इसे हर दिन से हटाएँ?';
+
+  @override
+  String nightBegins(int n) {
+    return 'आज शाम से रात $n शुरू होगी';
+  }
+
+  @override
+  String get taskFast => 'रोज़ा';
+
+  @override
+  String get taskFastNote =>
+      'बीमार या सफ़र में हों तो दूसरे दिनों में क़ज़ा करें।';
+
+  @override
+  String get taskPrayers => 'पाँचों नमाज़ें वक़्त पर';
+
+  @override
+  String taskPrayersMarked(int n) {
+    return '5 में से $n पर अदा का निशान';
+  }
+
+  @override
+  String get taskQuran => 'क़ुरआन की तिलावत';
+
+  @override
+  String get taskAdhkar => 'सुबह-शाम के अज़कार';
+
+  @override
+  String get taskVoluntary => 'आज नफ़्ल रोज़ा';
+
+  @override
+  String get taskVoluntaryNote =>
+      'रमज़ान से एक-दो दिन पहले रोज़ा न रखें, सिवाय इसके कि वह आपकी आदत का दिन हो।';
+
+  @override
+  String get taskIftarDua => 'इफ़्तार की दुआ';
+
+  @override
+  String get taskNight => 'तरावीह या रात की नमाज़';
+
+  @override
+  String get taskNightNote =>
+      'जो ईमान और सवाब की उम्मीद के साथ रमज़ान में क़ियाम करे, उसके पिछले गुनाह माफ़ कर दिए जाते हैं।';
+
+  @override
+  String get taskCharity => 'कुछ सदक़ा दें';
+
+  @override
+  String get taskCharityNote =>
+      'नबी ﷺ सबसे ज़्यादा सख़ी थे, और रमज़ान में सबसे बढ़कर।';
+
+  @override
+  String get taskQadr => 'लैलतुल क़द्र की तलाश';
+
+  @override
+  String get taskQadrNote =>
+      'इसे आख़िरी दस की ताक़ रातों में तलाश करें, और कहें:';
+
+  @override
+  String get taskQadrDua =>
+      'ऐ अल्लाह, तू माफ़ करने वाला है, माफ़ी को पसंद करता है, तो मुझे माफ़ कर दे।';
+
+  @override
+  String get taskZakat => 'सदक़ा-ए-फ़ित्र';
+
+  @override
+  String get taskZakatNote =>
+      'ईद की नमाज़ के लिए निकलने से पहले, छोटे-बड़े सबकी तरफ़ से।';
+
+  @override
+  String get prepMakeUp => 'पिछले रमज़ान के क़ज़ा रोज़े रखें';
+
+  @override
+  String get prepMakeUpNote =>
+      'आइशा रज़ियल्लाहु अन्हा अपने क़ज़ा रोज़े शाबान में रखती थीं।';
+
+  @override
+  String get prepTimes => 'अपने शहर का समय देख लें';
+
+  @override
+  String get prepDoctor => 'दवा और रोज़े के बारे में डॉक्टर से पूछें';
+
+  @override
+  String get prepDuas => 'जो दुआएँ माँगनी हैं लिख लें';
+
+  @override
+  String get prepCharity => 'सदक़े और इफ़्तार कराने के लिए अलग रखें';
+
+  @override
+  String get prepCharityNote =>
+      'जो रोज़ेदार को इफ़्तार कराए, उसे उसी के बराबर अज्र मिलता है।';
+
+  @override
+  String get ayahImageAction => 'तस्वीर या वॉलपेपर';
+
+  @override
+  String get cardSquare => 'चौकोर';
+
+  @override
+  String get cardStory => 'स्टोरी';
+
+  @override
+  String get cardLock => 'लॉक स्क्रीन';
+
+  @override
+  String get cardBackground => 'पृष्ठभूमि';
+
+  @override
+  String get cardTextSize => 'अक्षरों का आकार';
+
+  @override
+  String get cardMeaning => 'अर्थ दिखाएँ';
+
+  @override
+  String get cardMeaningNoRoom => 'लॉक स्क्रीन पर अर्थ के लिए जगह नहीं है।';
+
+  @override
+  String get cardTooLong => 'यह आयत लॉक स्क्रीन के लिए बहुत लंबी है।';
+
+  @override
+  String get lockSet => 'लॉक स्क्रीन पर लगाएँ';
+
+  @override
+  String get lockAsk => 'लॉक स्क्रीन की मौजूदा तस्वीर बदलें?';
+
+  @override
+  String get lockDone => 'आपकी लॉक स्क्रीन बदल गई।';
+
+  @override
+  String get lockFailed =>
+      'फ़ोन ने इजाज़त नहीं दी। तस्वीर सहेजें, फिर फ़ोन की वॉलपेपर सेटिंग में चुनें।';
+
+  @override
+  String get lockByHand =>
+      'तस्वीर सहेजें, फिर फ़ोन की वॉलपेपर सेटिंग में चुनें।';
+
+  @override
+  String get bgCloth => 'काला कपड़ा';
+
+  @override
+  String get bgMarble => 'सफ़ेद संगमरमर';
+
+  @override
+  String get bgKaaba => 'काबा';
+
+  @override
+  String get bgStars => 'रात का आसमान';
+
+  @override
+  String get bgLanterns => 'फ़ानूस';
+
+  @override
+  String get bgDunes => 'रेत के टीले';
+
+  @override
+  String get bgMist => 'धुंध भरी पहाड़ियाँ';
+
+  @override
+  String get bgSea => 'समुद्र';
+
+  @override
+  String get greetingCards => 'बधाई कार्ड';
+
+  @override
+  String get greetingCardsHint => 'रमज़ान, ईद, हज और उमरा के लिए';
+
+  @override
+  String get greetingMessage => 'संदेश';
+
+  @override
+  String get greetingFrom => 'आपका नाम (वैकल्पिक)';
+
+  @override
+  String get greetingOther => 'दूसरा संदेश';
+
+  @override
+  String get greetingFriday => 'जुमा';
+
+  @override
+  String get greetingThanks => 'शुक्रिया';
+
+  @override
+  String get greetRamadan1 =>
+      'अल्लाह हमें आफ़ियत के साथ रमज़ान तक पहुँचाए और हमारे रोज़े और नमाज़ें क़बूल करे।';
+
+  @override
+  String get greetRamadan2 => 'आपको और आपके घरवालों को रमज़ान मुबारक।';
+
+  @override
+  String get greetEid => 'अल्लाह हमसे और आपसे क़बूल फ़रमाए।';
+
+  @override
+  String get greetEidFitr2 =>
+      'आपको और आपके घरवालों को ईद की ख़ुशियाँ मुबारक। ये ख़ुशियाँ बनी रहें।';
+
+  @override
+  String get greetEidAdha2 => 'अल्लाह आपकी क़ुर्बानी और नेक आमाल क़बूल करे।';
+
+  @override
+  String get greetHajj1 =>
+      'अल्लाह आपका हज क़बूल करे, आपको बख़्श दे और सलामती से घर लाए।';
+
+  @override
+  String get greetHajj2 => 'अरफ़ा के दिन अपनी दुआओं में हमें याद रखें।';
+
+  @override
+  String get greetUmrah1 => 'अल्लाह आपका उमरा क़बूल करे और फिर अपने घर बुलाए।';
+
+  @override
+  String get greetUmrah2 => 'काबा के पास अपनी दुआओं में हमें याद रखें।';
+
+  @override
+  String get greetFriday1 => 'आज नबी ﷺ पर ज़्यादा से ज़्यादा दुरूद भेजें।';
+
+  @override
+  String get greetFriday2 =>
+      'आज दुआ क़बूल होने की एक घड़ी है। दुआ में हमें याद रखें।';
+
+  @override
+  String get greetThanks1 => 'अल्लाह आपको बेहतर बदला दे।';
+
+  @override
+  String get greetThanks2 =>
+      'आपकी मेहरबानी का शुक्रिया। अल्लाह आपको और आपके घरवालों को बरकत दे।';
 
   @override
   String get azanAlertsTitle => 'अज़ान और नमाज़ की सूचनाएँ';
@@ -2207,4 +2757,161 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sourceWeak => 'कमज़ोर सनद';
+
+  @override
+  String get tafsir => 'तफ़सीर';
+
+  @override
+  String get tafsirRead => 'इस आयत की तफ़सीर पढ़ें';
+
+  @override
+  String get tafsirChoose => 'तफ़सीर चुनें';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'आपकी भाषा में अभी ऐसी कोई तफ़सीर नहीं है जिसे ऐप प्रकाशित कर सकें। यह अरबी में है; आप दूसरी भाषा चुन सकते हैं।';
+
+  @override
+  String get tafsirMissing => 'तफ़सीर नहीं खुल सकी।';
+
+  @override
+  String get wordMeanings => 'शब्दों के अर्थ';
+
+  @override
+  String get previousAyah => 'पिछली आयत';
+
+  @override
+  String get nextAyah => 'अगली आयत';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, संस्करण $version';
+  }
+
+  @override
+  String get namesTitle => 'अल्लाह के 99 नाम';
+
+  @override
+  String get namesHint => 'उनके अर्थ और क़ुरआन में उनके स्थान';
+
+  @override
+  String get namesListNote =>
+      'यह सूची जामे तिर्मिज़ी (3507) की है। हदीस के विद्वानों के अनुसार इसे एक रावी ने जमा किया, इसलिए दूसरी सूचियाँ अलग हैं।';
+
+  @override
+  String get hadithTitle => 'हदीस संग्रह';
+
+  @override
+  String get hadithHint => 'विषय के अनुसार हदीसें, व्याख्या सहित';
+
+  @override
+  String get hadithSaved => 'सहेजी गई हदीसें';
+
+  @override
+  String get hadithSave => 'हदीस सहेजें';
+
+  @override
+  String get hadithUnsave => 'सहेजे गए से हटाएँ';
+
+  @override
+  String get hadithExplanation => 'व्याख्या';
+
+  @override
+  String get hadithLessons => 'हदीस की सीख';
+
+  @override
+  String get hadithOtherLanguage =>
+      'इस हदीस का अनुवाद अभी आपकी भाषा में नहीं है, इसलिए अरबी में दिखाई गई है।';
+
+  @override
+  String get hadithMissing => 'हदीसें नहीं खुल सकीं।';
+
+  @override
+  String get nameInAyah => 'क़ुरआन में';
+
+  @override
+  String get nameSenseInAyah => 'क़ुरआन में इसका अर्थ';
+
+  @override
+  String get nameInHadith => 'हदीस में';
+
+  @override
+  String get nameOnlyInList =>
+      'इस नाम के लिए हमें कोई आयत नहीं मिली; यह सूची से है।';
+
+  @override
+  String get openAyah => 'आयत खोलें';
+
+  @override
+  String get learnTitle => 'पढ़ें और सीखें';
+
+  @override
+  String get searchApp => 'पूरे ऐप में खोजें';
+
+  @override
+  String get searchAppHint => 'आयत, दुआ, हदीस, रस्म या टूल';
+
+  @override
+  String get searchInApp => 'ऐप में';
+
+  @override
+  String get searchAyat => 'आयतें';
+
+  @override
+  String get searchMeaning => 'क़ुरआन का अनुवाद';
+
+  @override
+  String get searchGuide => 'रस्में और मार्गदर्शन';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'सभी दिखाएँ ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return '“$query” के लिए कुछ नहीं मिला';
+  }
+
+  @override
+  String get searchNothingHint => 'छोटा या कोई दूसरा शब्द आज़माएँ।';
+
+  @override
+  String get reciterSearch => 'नाम से खोजें';
+
+  @override
+  String get reciterAll => 'सभी';
+
+  @override
+  String get reciterMurattal => 'मुरत्तल';
+
+  @override
+  String get reciterMujawwad => 'मुजव्वद';
+
+  @override
+  String get reciterTeaching => 'शिक्षण';
+
+  @override
+  String get reciterYours => 'आपके क़ारी';
+
+  @override
+  String get reciterFavourite => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get reciterUnfavourite => 'पसंदीदा से हटाएँ';
+
+  @override
+  String get reciterNoFavourites =>
+      'अभी कोई पसंदीदा नहीं। क़ारी के पास वाले तारे को छुएँ।';
+
+  @override
+  String get reciterNotFound => 'कोई क़ारी नहीं मिला।';
+
+  @override
+  String get reciterNothingSaved => 'अभी कुछ भी सहेजा नहीं गया।';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name चलाएँ';
+  }
 }

@@ -156,6 +156,20 @@ class AndroidWidgetReminderService {
     }
   }
 
+  /// Puts [png] on the lock screen, on Android only. False when the phone does
+  /// not allow it.
+  static Future<bool> setLockScreen(Uint8List png) async {
+    if (!isSupported || isIPhone) return false;
+    try {
+      return await _channel.invokeMethod<bool>('setLockScreen', {
+            'png': png,
+          }) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Opens the native share chooser with [text]. Returns false on the web.
   static Future<bool> shareText({
     required String text,

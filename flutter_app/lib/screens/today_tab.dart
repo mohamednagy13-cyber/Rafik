@@ -10,6 +10,7 @@ import '../services/prayer_calculator.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
+import '../widgets/hifz_card.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
@@ -18,7 +19,11 @@ import '../widgets/prayer_marks.dart';
 import '../widgets/prayer_photo.dart';
 import '../widgets/prayer_strip.dart';
 import '../widgets/umrah_step_illustration.dart';
+import '../widgets/unbroken_label.dart';
+import '../widgets/worship_card.dart';
 import 'doors_sheet.dart';
+import 'greeting_card_screen.dart';
+import 'hadith_screens.dart';
 import 'hijri_calendar_screen.dart';
 import 'places_sheet.dart';
 import 'quran_reader.dart';
@@ -224,25 +229,17 @@ class _TodayTabState extends State<TodayTab> {
       gap,
       _quranCard(),
       gap,
-      TodayPrayersCard(controller: _c),
-      gap,
-      IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: _tasbihTile()),
-            const SizedBox(width: 12),
-            Expanded(child: _qiblaTile()),
-          ],
-        ),
+      TodayPrayersCard(
+        controller: _c,
+        below: WorshipCard(controller: _c),
       ),
+      gap,
+      _tools(context),
       gap,
       HijriTodayCard(
         controller: _c,
         skipRamadan: RamadanTodayCard.isDue(_c),
       ),
-      gap,
-      _holyMosqueTiles(context),
       if (!onJourney) ...[gap, guide],
     ];
 
@@ -379,12 +376,32 @@ class _TodayTabState extends State<TodayTab> {
     );
   }
 
+  /// Where to go on reading and, once there is a plan, what to memorize.
   Widget _quranCard() {
     return FutureBuilder<Quran>(
       future: _quran,
       builder: (context, snapshot) => ListenableBuilder(
-        listenable: _c.quranProgress,
-        builder: (context, _) => _quranContent(context, snapshot.data),
+        listenable: Listenable.merge([_c.quranProgress, _c.hifz]),
+        builder: (context, _) {
+          final quran = snapshot.data;
+          return _TodayCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _quranContent(context, quran),
+                if (quran != null && HifzCard.isDue(_c)) ...[
+                  Divider(
+                    height: 1,
+                    color: Theme.of(
+                      context,
+                    ).extension<AppThemeTokens>()!.border,
+                  ),
+                  HifzCard(controller: _c, quran: quran, onToday: true),
+                ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -409,7 +426,7 @@ class _TodayTabState extends State<TodayTab> {
             );
     }
 
-    return _TodayCard(
+    return InkWell(
       onTap: quran == null || next == null
           ? null
           : () => Navigator.of(context).push(
@@ -478,79 +495,84 @@ class _TodayTabState extends State<TodayTab> {
     );
   }
 
-  /// For the pilgrim standing in Makkah or Madinah.
-  Widget _holyMosqueTiles(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+  /// What is opened now and then, together in one card: each with its icon and
+  /// name, and a second line only where it says something of today.
+  Widget _tools(BuildContext context) {
     final l10n = context.l10n;
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: _Tile(
-              icon: Icon(
-                RafikIcons.door,
-                size: 24,
-                color: tokens.goldStrong,
-              ),
-              title: l10n.findDoor,
-              detail: l10n.todayDoorDetail,
-              onTap: () => showPilgrimSheet(context, const DoorsSheet()),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _Tile(
-              icon: Icon(RafikIcons.place, size: 24, color: tokens.goldStrong),
-              title: l10n.placesToVisit,
-              detail: l10n.todayPlacesDetail,
-              onTap: () => showPilgrimSheet(context, const PlacesSheet()),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _tasbihTile() {
-    return ListenableBuilder(
-      listenable: _c.tasbih,
-      builder: (context, _) {
-        final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-        return _Tile(
-          icon: Icon(RafikIcons.counter, size: 26, color: tokens.goldStrong),
-          title: context.l10n.tasbihTitle,
-          detail: context.l10n.tasbihToday(_c.tasbih.todayTotal),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => TasbihScreen(counter: _c.tasbih),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _qiblaTile() {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    final l10n = context.l10n;
+    final lang = context.appLang;
     final schedule = _c.todayPrayerSchedule;
-    return _Tile(
-      icon: Icon(RafikIcons.explore, size: 26, color: tokens.goldStrong),
-      title: l10n.qibla,
-      // Same limit as the compass: a bearing means little beside the Kaaba.
-      detail: !_c.hasPrayerLocation
-          ? l10n.setLocation
-          : schedule.distanceToKaabaKm < 15
-          ? l10n.nearTheKaaba
-          : l10n.qiblaBearingShort(
-              schedule.qiblaBearing.round(),
-              PrayerCalculator.cardinalLabel(
-                schedule.qiblaBearing,
-                context.appLang,
-              ),
+    void push(Widget screen) => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => screen));
+
+    return _TodayCard(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(6, 10, 6, 10),
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ListenableBuilder(
+                  listenable: _c.tasbih,
+                  builder: (context, _) => _Tool(
+                    icon: RafikIcons.counter,
+                    title: l10n.tasbihTitle,
+                    detail: _c.tasbih.todayTotal == 0
+                        ? null
+                        : l10n.tasbihToday(_c.tasbih.todayTotal),
+                    onTap: () => push(TasbihScreen(counter: _c.tasbih)),
+                  ),
+                ),
+                _Tool(
+                  icon: RafikIcons.explore,
+                  title: l10n.qibla,
+                  // Same limit as the compass: a bearing means little beside
+                  // the Kaaba.
+                  detail: !_c.hasPrayerLocation
+                      ? null
+                      : schedule.distanceToKaabaKm < 15
+                      ? l10n.nearTheKaaba
+                      : l10n.qiblaBearingShort(
+                          schedule.qiblaBearing.round(),
+                          PrayerCalculator.cardinalLabel(
+                            schedule.qiblaBearing,
+                            lang,
+                          ),
+                        ),
+                  onTap: widget.onOpenPrayer,
+                ),
+                _Tool(
+                  icon: RafikIcons.hadith,
+                  title: l10n.hadithTitle,
+                  onTap: () => push(HadithLibraryScreen(controller: _c)),
+                ),
+              ].map((tool) => Expanded(child: tool)).toList(),
             ),
-      onTap: widget.onOpenPrayer,
+            const SizedBox(height: 6),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Tool(
+                  icon: RafikIcons.door,
+                  title: l10n.findDoor,
+                  onTap: () => showPilgrimSheet(context, const DoorsSheet()),
+                ),
+                _Tool(
+                  icon: RafikIcons.place,
+                  title: l10n.placesToVisit,
+                  onTap: () => showPilgrimSheet(context, const PlacesSheet()),
+                ),
+                _Tool(
+                  icon: RafikIcons.greetingCard,
+                  title: l10n.greetingCards,
+                  onTap: () => push(GreetingCardScreen.forToday(_c)),
+                ),
+              ].map((tool) => Expanded(child: tool)).toList(),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -598,34 +620,54 @@ class _Chevron extends StatelessWidget {
   );
 }
 
-class _Tile extends StatelessWidget {
-  final Widget icon;
+class _Tool extends StatelessWidget {
+  final IconData icon;
   final String title;
-  final String detail;
+  final String? detail;
   final VoidCallback onTap;
 
-  const _Tile({
+  const _Tool({
     required this.icon,
     required this.title,
-    required this.detail,
+    this.detail,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).extension<AppThemeTokens>()!;
-    return _TodayCard(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            StarPlate(child: icon),
-            const SizedBox(height: 10),
-            Text(title, style: _title(tokens, 15.5)),
-            Text(detail, style: _caption(tokens)),
-          ],
+    return Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          child: Column(
+            children: [
+              StarPlate(
+                size: 54,
+                child: Icon(icon, size: 26, color: tokens.goldStrong),
+              ),
+              const SizedBox(height: 6),
+              UnbrokenLabel(
+                title,
+                maxLines: 2,
+                style: TextStyle(
+                  fontSize: 13.5,
+                  height: 1.3,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.textPrimary,
+                ),
+              ),
+              if (detail case final detail?)
+                Text(
+                  detail,
+                  textAlign: TextAlign.center,
+                  style: _caption(tokens).copyWith(fontSize: 12.5),
+                ),
+            ],
+          ),
         ),
       ),
     );

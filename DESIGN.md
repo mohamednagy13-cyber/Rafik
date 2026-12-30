@@ -52,6 +52,7 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 
 - One icon font, `RafikIcons`, from Hugeicons free (MIT). Never `Icons.*`. Add one in
   `flutter_app/tool/build_icons.py` and run it; a `*` after the name mirrors it in Arabic and Urdu.
+- One thing, one icon, everywhere: hadith `hadith`, memorization `autoStories`, reciters `headphones`, tasbih `counter`, greeting cards `greetingCard`, worship days `palm`. In a list where every row is of the same kind, leave the icon out.
 - Main actions on Today and in lists stand on a `StarPlate`, the eight-pointed star.
 
 ---
@@ -60,7 +61,7 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 
 1. **Sanctuary Top Header (`HomeScreen`):**
    - Full-bleed `tokens.headerBg` behind Android transparent status bar (`Brightness.light` status bar icons in both Light and Dark modes).
-   - Primary row: tab title (on an open dua section, a back button and the section's name), then the round controls: translation cycle (Duas and Guide only, where it changes something), day/night toggle, Settings.
+   - Primary row: tab title (on an open dua section, a back button and the section's name), then the round controls: search (not on Duas, which has its own field), translation cycle (Duas and Guide only, where it changes something), day/night toggle, Settings.
    - Live context strip (tap to open Prayer & Qibla): next prayer with its countdown in `FontFeature.tabularFigures()`, and the city. On the Prayer tab itself, where the countdown is already on the page, it shows the Hijri date and the city.
    - On Today the header is the photograph of the next prayer, tall, with its name, its time, the countdown and the **prayer strip** (`PrayerStrip`): the five prayers, the next one in gold.
    - The header always ends in the gold band (`GoldBand`).
@@ -72,7 +73,8 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
    - **Pilgrimage:** Umrah, Hajj and the counter behind a three-way switch.
    - **Prayer:** times and Qibla
 
-4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency, the Umrah or Hajj in progress (only when there is one), the adhkar for this time of day, today's prayers, Quran reading or khatma, Tasbih and Qibla tiles, then the Hijri calendar. No streaks, scores or targets missed.
+4. **Today (`TodayTab`):** one screen for "what now". Order: "I'm lost", then checklist, way back and emergency; the Umrah or Hajj in progress (only when there is one); the adhkar for this time of day; then **one card per subject**: the Quran with the memorization plan under it (while there is one), today's prayers with the palm (`WorshipCard`) under them (unless switched off), the tools as one grid of six on star plates (tasbih, qibla, hadith, nearest door, places, greeting cards), and the Hijri calendar. A new feature joins the card of its subject under a hairline, or the grid; it does not get a card of its own. Card titles use `AppThemes.heading`. No scores or targets missed.
+   - Short names in narrow columns use `UnbrokenLabel`: it wraps between words and shrinks a word that is too wide, never breaks it.
 5. **Prayer & Qibla order:** next prayer, today's times, compass, location, adhkar shortcut. Each prayer can be moved by up to 30 minutes to match the local mosque; azan alarms and widgets follow the same change.
 6. **Tasbih (`TasbihScreen`, `Sebha`):** a sebha hangs around the count, and the whole area is the tap target. Each count draws one bead across the gap at the bottom; the imam bead and tassel arrive when a round is complete. Three bead shapes and six materials, chosen from the palette button. Beads stand still when the phone asks for reduced motion. Counts are per phrase and per day, with a target of 33, 100 or none.
 
@@ -116,12 +118,27 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 
 ## Quran & Ramadan
 
-1. **Quran tab:** the only filled card is "Continue reading", which shows the next ayah's own opening words. Below it one khatma line, search (sura names, Arabic words, or the meaning), then Surahs / Juz / Saved.
+1. **Quran tab:** the only filled card is "Continue reading", which shows the next ayah's own opening words. Below it one card with three lines (khatma, memorization, reciters), then search (sura names, Arabic words, or the meaning), then Surahs / Juz / Saved.
 2. **Reader:** three views. Arabic opens as mushaf pages; the other languages open ayah by ayah with the meaning; the third is continuous text at a size the reader chooses. Touching anywhere in the text opens the nearest ayah's sheet: meaning and notes, play, save, share as image, copy, "I read up to here".
 3. **Mushaf pages:** the 604 pages of the 1441H Madinah print, line for line, in the DigitalKhatt New Madina font. Pages turn right to left in every language. The width sets the letter size and every line fills it: wider or narrower letter forms first, then the gaps between words. No boxes, buttons or meanings on the page; saved ayat and the bookmark are a disc behind the ayah sign (emerald and gold), the ayah being recited is a tint. Source: `flutter_app/tool/import_mushaf.py`.
-4. **Reciters:** one list behind the headphones button; saving a surah or the whole Quran sits under the chosen reciter. Which recordings have permission is noted in `flutter_app/lib/models/reciter.dart`.
+4. **Reciters:** their own page behind the headphones button and from the Quran tab, where Play opens the reader, which owns the sound and stops it when left. Search takes Arabic or Latin spelling; the chips are All, Favorites, Mujawwad and Saved. The chosen reciter sits on black cloth with play and save; favourites come first in the list. A reciter with two recordings has two rows, told apart by the style under the name (murattal, mujawwad, teaching). A portrait is a photo in a gold ring only when its licence allows it (`flutter_app/assets/licenses/reciters.txt`), otherwise the first letter of the name; never a photo from a search engine or a drawn likeness. Which recordings have permission is noted in `flutter_app/lib/models/reciter.dart`.
 5. **Text is never altered.** The ayah-by-ayah text is Tanzil's, or in the IndoPak script DigitalKhatt's (`flutter_app/tool/import_indopak.py`), and the mushaf pages' is DigitalKhatt's; meanings and tafsir are QuranEnc.com's (`import_quranenc.py`), the Malay one Tanzil's (`import_tanzil_translation.py`). Always show the publisher and version, and keep the footnote numbers in the text.
-6. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
+6. **Tafsir (`TafsirScreen`):** opened from the ayah's sheet. The ayah, one hairline, then the explanation as a page to read; the arrows below go to the next ayah. A language without a published tafsir gets the Arabic one and is told so.
+7. **Ramadan:** the Today card appears from 60 days before and opens the plan. Two views behind a gilt switch (`GiltSwitch`): the **plan** (what to do today, the month as 30 moons, the user's own lines) and the **timetable**, which keeps its column names in view and marks today. The plan counts what is done and never says missed; no streaks. Nothing is ticked twice: the five prayers come from the prayer tracker, and Quran, adhkar and charity ticked here also count on the worship page. The star plate at the end of a line opens what the line is about. Each statement carries its hadith or ayah. Imsak is off by default. The first day follows the user's own Hijri correction.
+
+## Picture cards (`CardStudio`, `CardCanvas`)
+
+1. One page for ayah images and greeting cards: the picture on black at the top, shapes under it, controls on the page below. While typing, only the picture and the field stay.
+2. A card is 360 units wide on every phone and ignores the phone's text size, so the picture is the same everywhere. Thin gold frame, one star, white text on a shaded photograph; dark text only on marble.
+3. Text is made smaller until it fits; if the smallest does not, the card grows. It is never cut. The publisher of a meaning is always named under it.
+4. Lock screen: the phone's own proportions, the top third and the bottom sixth clear, no app name. It asks before replacing the picture, and changes nothing else.
+5. Greetings: an Arabic headline in every language, the message in the app's language. Friday has a reminder to send blessings, not "Jumu'ah Mubarak".
+
+## Search, hadith and the 99 Names
+
+1. **One search (`SearchScreen`):** everything the app can open or show, in groups of three with "Show all". Rows on the page, parted by hairlines; the words found are gold. A new screen needs a line in `lib/services/app_places.dart` to be found. What is hidden for review is never found.
+2. **Hadith (`HadithLibraryScreen`):** topics, then hadiths, then one to a page: the Arabic, the translation, who recorded it and its grade, the explanation and the lessons. Texts and topics are HadeethEnc.com's (`flutter_app/tool/import_hadeethenc.py`), never altered, with a link to the source. No advertising beside them, and they must stay free: both are terms of the source.
+3. **The 99 Names (`NamesScreen`):** a quiet grid; the black cloth and the star are kept for the page of one Name. Each shows the ayah it is in, or says that only its meaning is there, or that no text was found. No counting and no scores.
 
 ## Watch (`wear_app`)
 
@@ -130,6 +147,22 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 3. Never mirrored for right to left: the ring is a clock and a walk, not text.
 4. One thing to press per screen, at least 48 dp. On the counter the whole screen is the button.
 5. Digits are Western in every language, as in the phone app.
+
+## Memorization (`HifzScreen`, `HifzPracticeScreen`)
+
+1. The header is the Quran as thirty threads, one for each juz, gilded from below as far as it is known. No percentage.
+2. One main button on the page: today's new portion, on the dark card. The review is a quiet list; the ring beside a portion closes as it is known better.
+3. Nothing is ever overdue. What one day can't hold "waits for the coming days", and a missed day only moves the estimated end.
+4. In practice, hidden words are the same text made transparent over a dotted gold line, so nothing moves when they appear and no letter is changed. A screen reader is told the ayah is hidden, not its words.
+5. The answers after a review are "I knew it well" and "I need it again soon", never right and wrong.
+
+## Worship days and the palm (`WorshipScreen`, `PalmScene`)
+
+1. **The palm** is sewn in gold on the black cloth, in every theme. It grows with all deeds so far, never shrinks or withers, and at 300 joins the garden behind the next one. It is the only place with this much gold.
+2. **Five stars** over it are today's deeds, filled when done. The same star marks the days of the month: tinted, gold, then the main colour as more was done.
+3. The leaves move for a moment only when a deed is added, and not at all with reduced motion.
+4. A row that ends is not announced. Days when prayer is not required never break it. The reward is said to be with Allah alone, and the verse (Ibrahim 14:24) comes from the app's own Quran text.
+5. The card on Today can be switched off.
 
 ## Prayer tracker & Hijri calendar
 

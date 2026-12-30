@@ -700,11 +700,10 @@ class HijriTodayCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.hijriCalendar,
-                      style: TextStyle(
-                        fontSize: 16,
+                      style: AppThemes.heading(
+                        tokens.textPrimary,
+                        18.5,
                         height: 1.35,
-                        fontWeight: FontWeight.w800,
-                        color: tokens.textPrimary,
                       ),
                     ),
                     Text(

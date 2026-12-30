@@ -1356,6 +1356,283 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'İbadet günlerim';
+
+  @override
+  String get worshipBegin => 'Bugün bir amelle başla';
+
+  @override
+  String worshipStreak(int n) {
+    return 'Art arda $n gün';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'Bugün: $done/$total';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get worshipDeeds => 'Günün amelleri';
+
+  @override
+  String get worshipAuto =>
+      'Rafik uygulamada yaptıklarını işaretler. Kalanını sen işaretle.';
+
+  @override
+  String get deedPrayers => 'Beş vakit namaz';
+
+  @override
+  String get deedPrayersHint => 'Namaz takibinden';
+
+  @override
+  String get deedQuranHint => 'Okuma, ezber veya tekrar';
+
+  @override
+  String get deedAdhkar => 'Zikirler';
+
+  @override
+  String get deedAdhkarHint => 'Sabah, akşam veya namaz sonrası';
+
+  @override
+  String get deedTasbihHint => '33 veya daha fazla';
+
+  @override
+  String get deedKindness => 'Bir iyilik';
+
+  @override
+  String get deedKindnessHint => 'Sadaka, akraba ziyareti, güzel bir söz';
+
+  @override
+  String get worshipRowNow => 'Art arda';
+
+  @override
+  String get worshipLongest => 'En uzun';
+
+  @override
+  String get worshipAllDays => 'Toplam gün';
+
+  @override
+  String get worshipRest =>
+      'Kaçan bir gün hurmadan bir şey eksiltmez. Namazın gerekmediği günler sırayı bozmaz.';
+
+  @override
+  String get worshipShowCard => 'Hurmayı Bugün sayfasında göster';
+
+  @override
+  String get palmStage0 => 'Tohum';
+
+  @override
+  String get palmStage1 => 'Filiz';
+
+  @override
+  String get palmStage2 => 'Fidan';
+
+  @override
+  String get palmStage3 => 'Genç hurma';
+
+  @override
+  String get palmStage4 => 'Uzun hurma';
+
+  @override
+  String get palmStage5 => 'Meyveli hurma';
+
+  @override
+  String palmGrown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n iyi amelle büyüdü',
+      zero: 'İlk iyi amelinle onu dik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmGarden(int n) {
+    return 'Bahçende $n yetişkin hurma';
+  }
+
+  @override
+  String get palmPicture =>
+      'Yalnızca günlerinin bir resmi, bu telefonda kalır. Mükâfat yalnız Allah katındadır.';
+
+  @override
+  String get hifzTitle => 'Kur’an ezberi';
+
+  @override
+  String get hifzHint => 'Her gün az bir bölüm, tekrarıyla';
+
+  @override
+  String get hifzStart => 'Ezbere başla';
+
+  @override
+  String get hifzGoal => 'Ne ezberlenecek';
+
+  @override
+  String get hifzWhole => 'Tüm Kur’an';
+
+  @override
+  String get hifzOneJuz => 'Bir cüz';
+
+  @override
+  String get hifzOneSura => 'Bir sure';
+
+  @override
+  String get hifzOrder => 'Başlangıç';
+
+  @override
+  String get hifzFromStart => 'Baştan';
+
+  @override
+  String get hifzFromEnd => 'Kısa sureler';
+
+  @override
+  String get hifzEachDay => 'Her gün yeni';
+
+  @override
+  String get hifzQuarterPage => '¼ sayfa';
+
+  @override
+  String get hifzHalfPage => '½ sayfa';
+
+  @override
+  String get hifzOnePage => '1 sayfa';
+
+  @override
+  String get hifzTwoPages => '2 sayfa';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    return 'Yaklaşık $n gün, $date tarihine kadar. Bir gün kaçırırsan plan seni bekler.';
+  }
+
+  @override
+  String get hifzKnown => 'Ezberimde olanlar';
+
+  @override
+  String get hifzKnownHint =>
+      'Zaten bildiklerini işaretle. Tekrarına katılır, yeni olarak verilmez.';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return '$name tamamını ezbere biliyor musun? Kalan kısmı da eklenir.';
+  }
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return '$name ezberinden çıkarılsın mı? Tekrar tarihleri silinir.';
+  }
+
+  @override
+  String get hifzRemove => 'Çıkar';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$total sayfadan $n ezberde';
+  }
+
+  @override
+  String get hifzLessThanPage => 'Bir sayfadan az ezberde';
+
+  @override
+  String get hifzNew => 'Bugünün yenisi';
+
+  @override
+  String get hifzMemorize => 'Ezberle';
+
+  @override
+  String get hifzNewDone => 'Bugünün yeni bölümü tamam';
+
+  @override
+  String get hifzOneMore => 'Bir tane daha';
+
+  @override
+  String get hifzReview => 'Bugünün tekrarı';
+
+  @override
+  String get hifzNoReview => 'Bugün tekrar yok';
+
+  @override
+  String hifzWaiting(int n) {
+    return '$n bölüm daha gelecek günleri bekliyor';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    return '$n tekrar';
+  }
+
+  @override
+  String get hifzTodayDone => 'Bugünlük tamam';
+
+  @override
+  String get hifzGoalDone => 'Hepsini ezberledin. Tekrarlar sürüyor.';
+
+  @override
+  String get hifzChange => 'Planı değiştir';
+
+  @override
+  String get hifzSave => 'Planı kaydet';
+
+  @override
+  String get hifzStop => 'Planı durdur';
+
+  @override
+  String get hifzStopQuestion =>
+      'Plan durdurulsun mu? Ezberindekiler tekrarda kalır.';
+
+  @override
+  String get hifzRead => 'Oku';
+
+  @override
+  String get hifzFirstWords => 'İlk kelimeler';
+
+  @override
+  String get hifzHidden => 'Gizli';
+
+  @override
+  String get hifzTouchToShow => 'Ezberden oku, sonra kontrol için ayete dokun';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return '$n. ayet gizli. Göstermek için dokun.';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    return '$n kez çal';
+  }
+
+  @override
+  String get hifzRepeatOn => 'Durdurana kadar tekrarla';
+
+  @override
+  String get hifzLearned => 'Ezberledim';
+
+  @override
+  String get hifzWell => 'İyi biliyordum';
+
+  @override
+  String get hifzAgain => 'Yakında yine gerek';
+
+  @override
+  String hifzNext(String date) {
+    return 'Sonraki tekrar: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'Mümkünse bir hocaya dinlet. Uygulama hataları duyamaz.';
+
+  @override
+  String get hifzJuzMap => 'Cüz cüz ezberin';
+
+  @override
   String get khatmaPlan => 'Hatim planla';
 
   @override
@@ -1464,6 +1741,268 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get khatmaTodayDone => 'Bugünün okuması tamam';
+
+  @override
+  String get ramadanPlanTab => 'Plan';
+
+  @override
+  String get ramadanTimesTab => 'İmsakiye';
+
+  @override
+  String get ramadanPrepare => 'Ramazana hazırlan';
+
+  @override
+  String ramadanPlanDone(int done, int total) {
+    return '$total işten $done tamam';
+  }
+
+  @override
+  String get ramadanPlanPrivate =>
+      'Bu işaretler yalnızca sizin içindir. Boş kalan, kaçırılmış sayılmaz.';
+
+  @override
+  String get ramadanEachDay => 'Her gün biraz';
+
+  @override
+  String get ramadanEachDayNote =>
+      'Allah\'ın en sevdiği ameller, az da olsa en devamlı olanlarıdır.';
+
+  @override
+  String get ramadanBefore => 'Ay başlamadan';
+
+  @override
+  String get ramadanPlanAdd => 'Kendinizden ekleyin';
+
+  @override
+  String get ramadanPlanAddHint => 'Örneğin: annemi babamı aramak';
+
+  @override
+  String get ramadanPlanRemove => 'Bu satır her günden kaldırılsın mı?';
+
+  @override
+  String nightBegins(int n) {
+    return 'Bu akşam $n. gece başlıyor';
+  }
+
+  @override
+  String get taskFast => 'Oruç';
+
+  @override
+  String get taskFastNote => 'Hasta veya yolcuysanız başka günlerde kaza edin.';
+
+  @override
+  String get taskPrayers => 'Beş vakit namaz vaktinde';
+
+  @override
+  String taskPrayersMarked(int n) {
+    return '5 vakitten $n tanesi kılındı olarak işaretli';
+  }
+
+  @override
+  String get taskQuran => 'Kur\'an okuma';
+
+  @override
+  String get taskAdhkar => 'Sabah ve akşam zikirleri';
+
+  @override
+  String get taskVoluntary => 'Bugün nafile oruç';
+
+  @override
+  String get taskVoluntaryNote =>
+      'Ramazandan bir iki gün önce oruç tutmayın; o gün oruç tutma âdetiniz varsa başka.';
+
+  @override
+  String get taskIftarDua => 'İftar duası';
+
+  @override
+  String get taskNight => 'Teravih veya gece namazı';
+
+  @override
+  String get taskNightNote =>
+      'Kim inanarak ve sevabını umarak Ramazan gecelerini ibadetle geçirirse geçmiş günahları bağışlanır.';
+
+  @override
+  String get taskCharity => 'Sadaka ver';
+
+  @override
+  String get taskCharityNote =>
+      'Peygamber ﷺ insanların en cömerdiydi, en çok da Ramazanda.';
+
+  @override
+  String get taskQadr => 'Kadir Gecesi\'ni ara';
+
+  @override
+  String get taskQadrNote =>
+      'Onu son on gecenin tek gecelerinde arayın ve şöyle deyin:';
+
+  @override
+  String get taskQadrDua =>
+      'Allah\'ım, sen affedicisin, affetmeyi seversin; beni affet.';
+
+  @override
+  String get taskZakat => 'Fıtır sadakası';
+
+  @override
+  String get taskZakatNote =>
+      'Bayram namazına çıkılmadan önce, küçük büyük herkes için verilir.';
+
+  @override
+  String get prepMakeUp => 'Geçen Ramazandan kalan oruçları kaza et';
+
+  @override
+  String get prepMakeUpNote =>
+      'Hz. Âişe (r.a.) kaza oruçlarını Şaban ayında tutardı.';
+
+  @override
+  String get prepTimes => 'Şehrinizin vakitlerini kontrol edin';
+
+  @override
+  String get prepDoctor => 'İlaç ve oruç için doktorunuza danışın';
+
+  @override
+  String get prepDuas => 'Etmek istediğiniz duaları yazın';
+
+  @override
+  String get prepCharity => 'Sadaka ve iftar yemeği için ayırın';
+
+  @override
+  String get prepCharityNote =>
+      'Bir oruçluya iftar ettiren, onun sevabı kadar sevap alır.';
+
+  @override
+  String get ayahImageAction => 'Resim veya duvar kâğıdı';
+
+  @override
+  String get cardSquare => 'Kare';
+
+  @override
+  String get cardStory => 'Hikâye';
+
+  @override
+  String get cardLock => 'Kilit ekranı';
+
+  @override
+  String get cardBackground => 'Arka plan';
+
+  @override
+  String get cardTextSize => 'Yazı boyutu';
+
+  @override
+  String get cardMeaning => 'Meali göster';
+
+  @override
+  String get cardMeaningNoRoom => 'Kilit ekranında meal için yer yok.';
+
+  @override
+  String get cardTooLong => 'Bu ayet kilit ekranı için çok uzun.';
+
+  @override
+  String get lockSet => 'Kilit ekranı yap';
+
+  @override
+  String get lockAsk => 'Kilit ekranınızdaki resim şimdi değiştirilsin mi?';
+
+  @override
+  String get lockDone => 'Kilit ekranınız değişti.';
+
+  @override
+  String get lockFailed =>
+      'Telefon izin vermedi. Resmi kaydedip duvar kâğıdı ayarlarından seçin.';
+
+  @override
+  String get lockByHand =>
+      'Resmi kaydedin, sonra telefonun duvar kâğıdı ayarlarından seçin.';
+
+  @override
+  String get bgCloth => 'Siyah örtü';
+
+  @override
+  String get bgMarble => 'Beyaz mermer';
+
+  @override
+  String get bgKaaba => 'Kâbe';
+
+  @override
+  String get bgStars => 'Gece göğü';
+
+  @override
+  String get bgLanterns => 'Fenerler';
+
+  @override
+  String get bgDunes => 'Kumullar';
+
+  @override
+  String get bgMist => 'Sisli tepeler';
+
+  @override
+  String get bgSea => 'Deniz';
+
+  @override
+  String get greetingCards => 'Tebrik kartları';
+
+  @override
+  String get greetingCardsHint => 'Ramazan, bayram, hac ve umre için';
+
+  @override
+  String get greetingMessage => 'Mesaj';
+
+  @override
+  String get greetingFrom => 'Adınız (isteğe bağlı)';
+
+  @override
+  String get greetingOther => 'Başka mesaj';
+
+  @override
+  String get greetingFriday => 'Cuma';
+
+  @override
+  String get greetingThanks => 'Teşekkür';
+
+  @override
+  String get greetRamadan1 =>
+      'Allah bizi sağlıkla Ramazana ulaştırsın, oruçlarımızı ve namazlarımızı kabul etsin.';
+
+  @override
+  String get greetRamadan2 => 'Size ve ailenize hayırlı Ramazanlar.';
+
+  @override
+  String get greetEid => 'Allah bizden ve sizden kabul etsin.';
+
+  @override
+  String get greetEidFitr2 =>
+      'Size ve ailenize mutlu bayramlar. Sevinciniz daim olsun.';
+
+  @override
+  String get greetEidAdha2 =>
+      'Allah kurbanınızı ve salih amellerinizi kabul etsin.';
+
+  @override
+  String get greetHajj1 =>
+      'Allah haccınızı kabul etsin, sizi bağışlasın ve evinize sağ salim döndürsün.';
+
+  @override
+  String get greetHajj2 => 'Arefe günü dualarınızda bizi de anın.';
+
+  @override
+  String get greetUmrah1 =>
+      'Allah umrenizi kabul etsin ve sizi evine tekrar kavuştursun.';
+
+  @override
+  String get greetUmrah2 => 'Kâbe\'de dualarınızda bizi de anın.';
+
+  @override
+  String get greetFriday1 => 'Bugün Peygamber\'e ﷺ çokça salavat getirin.';
+
+  @override
+  String get greetFriday2 =>
+      'Bugün duaların kabul edildiği bir an var. Dualarınızda bizi de anın.';
+
+  @override
+  String get greetThanks1 => 'Allah sizi hayırla mükâfatlandırsın.';
+
+  @override
+  String get greetThanks2 =>
+      'İyiliğiniz için teşekkürler. Allah size ve ailenize bereket versin.';
 
   @override
   String get azanAlertsTitle => 'Ezan ve namaz bildirimleri';
@@ -2220,4 +2759,161 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sourceWeak => 'zayıf senet';
+
+  @override
+  String get tafsir => 'Tefsir';
+
+  @override
+  String get tafsirRead => 'Bu ayetin tefsirini oku';
+
+  @override
+  String get tafsirChoose => 'Tefsir seç';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'Dilinizde uygulamaların yayımlayabileceği bir tefsir henüz yok. Bu tefsir Arapçadır; başka bir dil seçebilirsiniz.';
+
+  @override
+  String get tafsirMissing => 'Tefsir açılamadı.';
+
+  @override
+  String get wordMeanings => 'Kelime anlamları';
+
+  @override
+  String get previousAyah => 'Önceki ayet';
+
+  @override
+  String get nextAyah => 'Sonraki ayet';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, sürüm $version';
+  }
+
+  @override
+  String get namesTitle => 'Allah’ın 99 İsmi';
+
+  @override
+  String get namesHint => 'Anlamları ve Kur’an’daki yerleri';
+
+  @override
+  String get namesListNote =>
+      'Bu liste Tirmizî’nin Câmi’indeki listedir (3507). Hadis âlimlerine göre onu bir râvi derlemiştir; bu yüzden başka listeler farklıdır.';
+
+  @override
+  String get hadithTitle => 'Hadis kütüphanesi';
+
+  @override
+  String get hadithHint => 'Konularına göre hadisler ve açıklamaları';
+
+  @override
+  String get hadithSaved => 'Kaydedilen hadisler';
+
+  @override
+  String get hadithSave => 'Hadisi kaydet';
+
+  @override
+  String get hadithUnsave => 'Kaydedilenlerden çıkar';
+
+  @override
+  String get hadithExplanation => 'Açıklama';
+
+  @override
+  String get hadithLessons => 'Hadisten çıkarılan dersler';
+
+  @override
+  String get hadithOtherLanguage =>
+      'Bu hadisin henüz dilinizde çevirisi yok, bu yüzden Arapça gösteriliyor.';
+
+  @override
+  String get hadithMissing => 'Hadisler açılamadı.';
+
+  @override
+  String get nameInAyah => 'Kur’an’da';
+
+  @override
+  String get nameSenseInAyah => 'Kur’an’daki anlamı';
+
+  @override
+  String get nameInHadith => 'Hadiste';
+
+  @override
+  String get nameOnlyInList =>
+      'Bu isim için bir ayet bulamadık; kaynağı listedir.';
+
+  @override
+  String get openAyah => 'Ayeti aç';
+
+  @override
+  String get learnTitle => 'Oku ve öğren';
+
+  @override
+  String get searchApp => 'Tüm uygulamada ara';
+
+  @override
+  String get searchAppHint => 'Ayet, dua, hadis, ibadet veya araç';
+
+  @override
+  String get searchInApp => 'Uygulamada';
+
+  @override
+  String get searchAyat => 'Ayetler';
+
+  @override
+  String get searchMeaning => 'Kur’an meali';
+
+  @override
+  String get searchGuide => 'İbadetler ve rehber';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'Tümünü göster ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return '“$query” için sonuç bulunamadı';
+  }
+
+  @override
+  String get searchNothingHint => 'Daha kısa veya başka bir kelime deneyin.';
+
+  @override
+  String get reciterSearch => 'İsimle ara';
+
+  @override
+  String get reciterAll => 'Tümü';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mücevved';
+
+  @override
+  String get reciterTeaching => 'Öğretici';
+
+  @override
+  String get reciterYours => 'Seçtiğiniz kari';
+
+  @override
+  String get reciterFavourite => 'Favorilere ekle';
+
+  @override
+  String get reciterUnfavourite => 'Favorilerden çıkar';
+
+  @override
+  String get reciterNoFavourites =>
+      'Henüz favori yok. Karinin yanındaki yıldıza dokunun.';
+
+  @override
+  String get reciterNotFound => 'Kari bulunamadı.';
+
+  @override
+  String get reciterNothingSaved => 'Henüz kayıtlı bir şey yok.';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name dinle';
+  }
 }

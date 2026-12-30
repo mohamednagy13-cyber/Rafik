@@ -23,6 +23,9 @@ class TasbihCounter extends ChangeNotifier {
 
   TasbihCounter({DateTime Function()? now}) : _now = now ?? DateTime.now;
 
+  /// Called after each count.
+  void Function()? onCount;
+
   String _day = '';
   Map<String, int> _counts = {};
   DhikrPhrase _phrase = kDhikrPhrases.first;
@@ -113,6 +116,7 @@ class TasbihCounter extends ChangeNotifier {
   bool increment() {
     final next = count + 1;
     _set(next);
+    onCount?.call();
     return _target != 0 && next % _target == 0;
   }
 

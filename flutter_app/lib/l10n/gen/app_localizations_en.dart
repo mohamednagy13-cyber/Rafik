@@ -1353,6 +1353,320 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'My worship days';
+
+  @override
+  String get worshipBegin => 'Begin with one deed today';
+
+  @override
+  String worshipStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days in a row',
+      one: '$n day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'Today: $done of $total';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get worshipDeeds => 'Deeds of the day';
+
+  @override
+  String get worshipAuto =>
+      'Rafik ticks what you do in the app. Tick the rest yourself.';
+
+  @override
+  String get deedPrayers => 'The five prayers';
+
+  @override
+  String get deedPrayersHint => 'From your prayer tracker';
+
+  @override
+  String get deedQuranHint => 'Reading, memorizing or review';
+
+  @override
+  String get deedAdhkar => 'Adhkar';
+
+  @override
+  String get deedAdhkarHint => 'Morning, evening or after prayer';
+
+  @override
+  String get deedTasbihHint => '33 or more';
+
+  @override
+  String get deedKindness => 'A good deed';
+
+  @override
+  String get deedKindnessHint => 'Charity, family, a kind word';
+
+  @override
+  String get worshipRowNow => 'In a row';
+
+  @override
+  String get worshipLongest => 'Longest row';
+
+  @override
+  String get worshipAllDays => 'Days in all';
+
+  @override
+  String get worshipRest =>
+      'A missed day takes nothing from the palm. Days when prayer is not required do not break the row.';
+
+  @override
+  String get worshipShowCard => 'Show the palm on Today';
+
+  @override
+  String get palmStage0 => 'Seed';
+
+  @override
+  String get palmStage1 => 'Sprout';
+
+  @override
+  String get palmStage2 => 'Seedling';
+
+  @override
+  String get palmStage3 => 'Young palm';
+
+  @override
+  String get palmStage4 => 'Tall palm';
+
+  @override
+  String get palmStage5 => 'Palm with dates';
+
+  @override
+  String palmGrown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Grown from $n good deeds',
+      one: 'Grown from $n good deed',
+      zero: 'Plant it with your first good deed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmGarden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n full-grown palms in your garden',
+      one: '$n full-grown palm in your garden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmPicture =>
+      'Only a picture of your days, kept on this phone. The reward is with Allah alone.';
+
+  @override
+  String get hifzTitle => 'Memorization';
+
+  @override
+  String get hifzHint => 'A small portion a day, with its review';
+
+  @override
+  String get hifzStart => 'Start memorizing';
+
+  @override
+  String get hifzGoal => 'What to memorize';
+
+  @override
+  String get hifzWhole => 'Whole Quran';
+
+  @override
+  String get hifzOneJuz => 'One juz';
+
+  @override
+  String get hifzOneSura => 'One surah';
+
+  @override
+  String get hifzOrder => 'Begin with';
+
+  @override
+  String get hifzFromStart => 'The beginning';
+
+  @override
+  String get hifzFromEnd => 'The short surahs';
+
+  @override
+  String get hifzEachDay => 'New each day';
+
+  @override
+  String get hifzQuarterPage => '¼ page';
+
+  @override
+  String get hifzHalfPage => '½ page';
+
+  @override
+  String get hifzOnePage => '1 page';
+
+  @override
+  String get hifzTwoPages => '2 pages';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'About $n days, until $date.',
+      one: 'About $n day, until $date.',
+    );
+    return '$_temp0 If you miss a day, the plan waits for you.';
+  }
+
+  @override
+  String get hifzKnown => 'What I know by heart';
+
+  @override
+  String get hifzKnownHint =>
+      'Tick what you already know. It joins your review and is not given to you as new.';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'Do you know all of $name by heart? The part not yet learned is added.';
+  }
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return 'Take $name out of what you know by heart? Its review dates are lost.';
+  }
+
+  @override
+  String get hifzRemove => 'Take out';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$n of $total pages by heart';
+  }
+
+  @override
+  String get hifzLessThanPage => 'Less than a page by heart';
+
+  @override
+  String get hifzNew => 'New for today';
+
+  @override
+  String get hifzMemorize => 'Memorize';
+
+  @override
+  String get hifzNewDone => 'Today’s new portion is done';
+
+  @override
+  String get hifzOneMore => 'Take another';
+
+  @override
+  String get hifzReview => 'Review for today';
+
+  @override
+  String get hifzNoReview => 'Nothing to review today';
+
+  @override
+  String hifzWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more wait for the coming days',
+      one: '$n more waits for the coming days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n to review',
+      one: '$n to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzTodayDone => 'Done for today';
+
+  @override
+  String get hifzGoalDone => 'You know all of it by heart. The reviews go on.';
+
+  @override
+  String get hifzChange => 'Change the plan';
+
+  @override
+  String get hifzSave => 'Save the plan';
+
+  @override
+  String get hifzStop => 'Stop the plan';
+
+  @override
+  String get hifzStopQuestion =>
+      'Stop the plan? What you know by heart stays in your review.';
+
+  @override
+  String get hifzRead => 'Read';
+
+  @override
+  String get hifzFirstWords => 'First words';
+
+  @override
+  String get hifzHidden => 'Hidden';
+
+  @override
+  String get hifzTouchToShow => 'Recite, then touch an ayah to check it';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'Ayah $n, hidden. Touch to show.';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Play $n times',
+      one: 'Play $n time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzRepeatOn => 'Repeat until stopped';
+
+  @override
+  String get hifzLearned => 'I know it by heart';
+
+  @override
+  String get hifzWell => 'I knew it well';
+
+  @override
+  String get hifzAgain => 'I need it again soon';
+
+  @override
+  String hifzNext(String date) {
+    return 'Next review: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'Recite to a teacher when you can. The app can’t hear mistakes.';
+
+  @override
+  String get hifzJuzMap => 'What you know, juz by juz';
+
+  @override
   String get khatmaPlan => 'Plan a khatma';
 
   @override
@@ -1461,6 +1775,270 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get khatmaTodayDone => 'Today\'s reading is done';
+
+  @override
+  String get ramadanPlanTab => 'Plan';
+
+  @override
+  String get ramadanTimesTab => 'Timetable';
+
+  @override
+  String get ramadanPrepare => 'Prepare for Ramadan';
+
+  @override
+  String ramadanPlanDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get ramadanPlanPrivate =>
+      'These marks are for you alone. A blank is not counted as missed.';
+
+  @override
+  String get ramadanEachDay => 'A little each day';
+
+  @override
+  String get ramadanEachDayNote =>
+      'The deeds Allah loves most are the most constant, even if they are few.';
+
+  @override
+  String get ramadanBefore => 'Before the month';
+
+  @override
+  String get ramadanPlanAdd => 'Add your own';
+
+  @override
+  String get ramadanPlanAddHint => 'For example: call my parents';
+
+  @override
+  String get ramadanPlanRemove => 'Remove this line from every day?';
+
+  @override
+  String nightBegins(int n) {
+    return 'This evening begins night $n';
+  }
+
+  @override
+  String get taskFast => 'Fast';
+
+  @override
+  String get taskFastNote =>
+      'If you are ill or travelling, make it up on other days.';
+
+  @override
+  String get taskPrayers => 'The five prayers on time';
+
+  @override
+  String taskPrayersMarked(int n) {
+    return '$n of 5 marked as prayed';
+  }
+
+  @override
+  String get taskQuran => 'Quran reading';
+
+  @override
+  String get taskAdhkar => 'Morning and evening adhkar';
+
+  @override
+  String get taskVoluntary => 'A voluntary fast today';
+
+  @override
+  String get taskVoluntaryNote =>
+      'Do not fast the last day or two before Ramadan, unless it is a day you usually fast.';
+
+  @override
+  String get taskIftarDua => 'Dua at iftar';
+
+  @override
+  String get taskNight => 'Taraweeh or night prayer';
+
+  @override
+  String get taskNightNote =>
+      'Whoever prays in Ramadan with faith, hoping for reward, has his past sins forgiven.';
+
+  @override
+  String get taskCharity => 'Give something';
+
+  @override
+  String get taskCharityNote =>
+      'The Prophet ﷺ was the most generous of people, and most of all in Ramadan.';
+
+  @override
+  String get taskQadr => 'Seek Laylat al-Qadr';
+
+  @override
+  String get taskQadrNote =>
+      'Seek it in the odd nights of the last ten, and say:';
+
+  @override
+  String get taskQadrDua =>
+      'O Allah, You are Pardoning and love to pardon, so pardon me.';
+
+  @override
+  String get taskZakat => 'Zakat al-Fitr';
+
+  @override
+  String get taskZakatNote =>
+      'Due before people go out to the Eid prayer, for young and old.';
+
+  @override
+  String get prepMakeUp => 'Make up fasts from last Ramadan';
+
+  @override
+  String get prepMakeUpNote =>
+      'Aisha, may Allah be pleased with her, made hers up in Sha\'ban.';
+
+  @override
+  String get prepTimes => 'Check the times for your city';
+
+  @override
+  String get prepDoctor => 'Ask your doctor about medicine and fasting';
+
+  @override
+  String get prepDuas => 'Write down the duas you want to make';
+
+  @override
+  String get prepCharity => 'Set aside for charity and iftar meals';
+
+  @override
+  String get prepCharityNote =>
+      'Whoever gives a fasting person food to break the fast has a reward like his.';
+
+  @override
+  String get ayahImageAction => 'Image or wallpaper';
+
+  @override
+  String get cardSquare => 'Square';
+
+  @override
+  String get cardStory => 'Story';
+
+  @override
+  String get cardLock => 'Lock screen';
+
+  @override
+  String get cardBackground => 'Background';
+
+  @override
+  String get cardTextSize => 'Text size';
+
+  @override
+  String get cardMeaning => 'Show the meaning';
+
+  @override
+  String get cardMeaningNoRoom =>
+      'There is no room for the meaning on a lock screen.';
+
+  @override
+  String get cardTooLong => 'This ayah is too long for a lock screen.';
+
+  @override
+  String get lockSet => 'Set as lock screen';
+
+  @override
+  String get lockAsk => 'Replace the picture on your lock screen now?';
+
+  @override
+  String get lockDone => 'Your lock screen has changed.';
+
+  @override
+  String get lockFailed =>
+      'This phone did not allow it. Share or save the picture, then choose it in the phone\'s wallpaper settings.';
+
+  @override
+  String get lockByHand =>
+      'Save the picture, then choose it in your phone\'s wallpaper settings.';
+
+  @override
+  String get bgCloth => 'Black cloth';
+
+  @override
+  String get bgMarble => 'White marble';
+
+  @override
+  String get bgKaaba => 'The Kaaba';
+
+  @override
+  String get bgStars => 'Night sky';
+
+  @override
+  String get bgLanterns => 'Lanterns';
+
+  @override
+  String get bgDunes => 'Dunes';
+
+  @override
+  String get bgMist => 'Misty hills';
+
+  @override
+  String get bgSea => 'Sea';
+
+  @override
+  String get greetingCards => 'Greeting cards';
+
+  @override
+  String get greetingCardsHint => 'For Ramadan, Eid, Hajj and Umrah';
+
+  @override
+  String get greetingMessage => 'Message';
+
+  @override
+  String get greetingFrom => 'Your name (optional)';
+
+  @override
+  String get greetingOther => 'Another message';
+
+  @override
+  String get greetingFriday => 'Friday';
+
+  @override
+  String get greetingThanks => 'Thank you';
+
+  @override
+  String get greetRamadan1 =>
+      'May Allah bring us to Ramadan in good health, and accept our fasting and our prayers.';
+
+  @override
+  String get greetRamadan2 => 'A blessed Ramadan to you and your family.';
+
+  @override
+  String get greetEid => 'May Allah accept from us and from you.';
+
+  @override
+  String get greetEidFitr2 =>
+      'A happy Eid to you and your family. May your joy last.';
+
+  @override
+  String get greetEidAdha2 =>
+      'May Allah accept your sacrifice and your good deeds.';
+
+  @override
+  String get greetHajj1 =>
+      'May Allah accept your Hajj, forgive you and bring you home safely.';
+
+  @override
+  String get greetHajj2 => 'Remember us in your duas on the day of Arafah.';
+
+  @override
+  String get greetUmrah1 =>
+      'May Allah accept your Umrah and bring you back to His House again.';
+
+  @override
+  String get greetUmrah2 => 'Remember us in your duas at the Kaaba.';
+
+  @override
+  String get greetFriday1 => 'Send many blessings on the Prophet ﷺ today.';
+
+  @override
+  String get greetFriday2 =>
+      'Today has an hour when duas are answered. Remember us in yours.';
+
+  @override
+  String get greetThanks1 => 'May Allah reward you with good.';
+
+  @override
+  String get greetThanks2 =>
+      'Thank you for your kindness. May Allah bless you and your family.';
 
   @override
   String get azanAlertsTitle => 'Azan & Prayer Alerts';
@@ -2218,4 +2796,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceWeak => 'weak chain';
+
+  @override
+  String get tafsir => 'Tafsir';
+
+  @override
+  String get tafsirRead => 'Read the explanation of this ayah';
+
+  @override
+  String get tafsirChoose => 'Choose a tafsir';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'There is no tafsir in your language yet that apps may publish. This one is in Arabic; you can choose another language.';
+
+  @override
+  String get tafsirMissing => 'The tafsir could not be opened.';
+
+  @override
+  String get wordMeanings => 'Word meanings';
+
+  @override
+  String get previousAyah => 'Previous ayah';
+
+  @override
+  String get nextAyah => 'Next ayah';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, version $version';
+  }
+
+  @override
+  String get namesTitle => 'The 99 Names of Allah';
+
+  @override
+  String get namesHint => 'What they mean and where they are in the Quran';
+
+  @override
+  String get namesListNote =>
+      'This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.';
+
+  @override
+  String get hadithTitle => 'Hadith library';
+
+  @override
+  String get hadithHint => 'Hadiths by topic, with explanations';
+
+  @override
+  String get hadithSaved => 'Saved hadiths';
+
+  @override
+  String get hadithSave => 'Save hadith';
+
+  @override
+  String get hadithUnsave => 'Remove from saved';
+
+  @override
+  String get hadithExplanation => 'Explanation';
+
+  @override
+  String get hadithLessons => 'Lessons from the hadith';
+
+  @override
+  String get hadithOtherLanguage =>
+      'This hadith has no translation in your language yet, so it is shown in Arabic.';
+
+  @override
+  String get hadithMissing => 'The hadiths could not be opened.';
+
+  @override
+  String get nameInAyah => 'In the Quran';
+
+  @override
+  String get nameSenseInAyah => 'Its meaning in the Quran';
+
+  @override
+  String get nameInHadith => 'In a hadith';
+
+  @override
+  String get nameOnlyInList =>
+      'We found no ayah for this name; it comes from the list.';
+
+  @override
+  String get openAyah => 'Open the ayah';
+
+  @override
+  String get learnTitle => 'Read and learn';
+
+  @override
+  String get searchApp => 'Search the whole app';
+
+  @override
+  String get searchAppHint => 'An ayah, dua, hadith, rite or tool';
+
+  @override
+  String get searchInApp => 'In the app';
+
+  @override
+  String get searchAyat => 'Ayat';
+
+  @override
+  String get searchMeaning => 'Meaning of the Quran';
+
+  @override
+  String get searchGuide => 'Rites and guidance';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'Show all ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return 'Nothing found for “$query”';
+  }
+
+  @override
+  String get searchNothingHint => 'Try a shorter word, or another one.';
+
+  @override
+  String get reciterSearch => 'Search by name';
+
+  @override
+  String get reciterAll => 'All';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterTeaching => 'Teaching';
+
+  @override
+  String get reciterYours => 'Your reciter';
+
+  @override
+  String get reciterFavourite => 'Add to favorites';
+
+  @override
+  String get reciterUnfavourite => 'Remove from favorites';
+
+  @override
+  String get reciterNoFavourites =>
+      'No favorites yet. Touch the star beside a reciter.';
+
+  @override
+  String get reciterNotFound => 'No reciter found.';
+
+  @override
+  String get reciterNothingSaved => 'Nothing saved yet.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Play $name';
+  }
 }

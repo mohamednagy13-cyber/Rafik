@@ -1,0 +1,1781 @@
+{
+ "names": [
+  {
+   "arabic": "اللَّه",
+   "latin": "Allah",
+   "ref": "quran:112:1",
+   "found": "name",
+   "meaning": {
+    "ar": "الإله المعبود بحق وحده، وإليه ترجع بقية الأسماء",
+    "en": "The one true God, who alone is worshipped; the other names describe Him",
+    "ur": "واحد سچا معبود، جس کی باقی سب نام صفات ہیں",
+    "id": "Satu-satunya Tuhan yang berhak disembah; nama-nama lain menjelaskan-Nya",
+    "tr": "İbadete layık tek gerçek ilah; diğer isimler O’nu anlatır",
+    "fr": "Le seul vrai Dieu, seul digne d’adoration ; les autres noms Le décrivent",
+    "bn": "একমাত্র সত্য উপাস্য; অন্য নামগুলো তাঁরই গুণ বর্ণনা করে",
+    "hi": "एकमात्र सच्चा पूज्य; बाक़ी नाम उसी के गुण बताते हैं",
+    "ms": "Satu-satunya Tuhan yang berhak disembah; nama-nama lain menerangkan-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الرَّحْمَٰن",
+   "latin": "Ar-Rahman",
+   "ref": "quran:55:1",
+   "found": "name",
+   "meaning": {
+    "ar": "ذو الرحمة الواسعة التي شملت كل شيء",
+    "en": "The Most Merciful, whose mercy reaches everything",
+    "ur": "بے حد مہربان، جس کی رحمت ہر چیز کو شامل ہے",
+    "id": "Maha Pengasih, yang rahmat-Nya meliputi segala sesuatu",
+    "tr": "Rahmeti her şeyi kuşatan",
+    "fr": "Le Tout Miséricordieux, dont la miséricorde embrasse toute chose",
+    "bn": "পরম দয়াময়, যাঁর রহমত সবকিছুকে ঘিরে আছে",
+    "hi": "बड़ा मेहरबान, जिसकी रहमत हर चीज़ को घेरे हुए है",
+    "ms": "Maha Pemurah, yang rahmat-Nya meliputi segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الرَّحِيم",
+   "latin": "Ar-Rahim",
+   "ref": "quran:1:3",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يرحم عباده المؤمنين رحمة خاصة",
+    "en": "The Ever Merciful to His believing servants",
+    "ur": "اپنے مومن بندوں پر ہمیشہ رحم کرنے والا",
+    "id": "Maha Penyayang kepada hamba-hamba-Nya yang beriman",
+    "tr": "Mümin kullarına sürekli merhamet eden",
+    "fr": "Le Très Miséricordieux envers Ses serviteurs croyants",
+    "bn": "মুমিন বান্দাদের প্রতি সর্বদা দয়ালু",
+    "hi": "अपने ईमान वाले बंदों पर सदा दया करने वाला",
+    "ms": "Maha Penyayang kepada hamba-hamba-Nya yang beriman"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمَلِك",
+   "latin": "Al-Malik",
+   "ref": "quran:59:23",
+   "found": "name",
+   "meaning": {
+    "ar": "صاحب الملك التام، يحكم ولا معقّب لحكمه",
+    "en": "The King, whose rule is complete",
+    "ur": "کامل بادشاہی والا",
+    "id": "Maha Raja, yang kekuasaan-Nya sempurna",
+    "tr": "Mutlak hükümran olan",
+    "fr": "Le Souverain, dont la royauté est parfaite",
+    "bn": "পূর্ণ রাজত্বের অধিকারী",
+    "hi": "संपूर्ण राज्य का मालिक",
+    "ms": "Maha Raja, yang kekuasaan-Nya sempurna"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْقُدُّوس",
+   "latin": "Al-Quddus",
+   "ref": "quran:62:1",
+   "found": "name",
+   "meaning": {
+    "ar": "المنزّه عن كل عيب ونقص",
+    "en": "The Most Holy, free of every fault",
+    "ur": "ہر عیب اور کمی سے پاک",
+    "id": "Mahasuci dari segala cela dan kekurangan",
+    "tr": "Her türlü kusur ve eksiklikten uzak",
+    "fr": "Le Pur, exempt de tout défaut",
+    "bn": "সকল দোষ ও ত্রুটি থেকে পবিত্র",
+    "hi": "हर दोष और कमी से पाक",
+    "ms": "Maha Suci daripada segala cela dan kekurangan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "السَّلَام",
+   "latin": "As-Salam",
+   "ref": "quran:59:23",
+   "found": "name",
+   "meaning": {
+    "ar": "السالم من كل عيب، ومنه السلامة لخلقه",
+    "en": "The Flawless, from whom safety comes",
+    "ur": "ہر نقص سے سلامت، اور سلامتی دینے والا",
+    "id": "Mahasejahtera, sumber keselamatan",
+    "tr": "Eksiklikten salim olan, esenlik veren",
+    "fr": "La Paix, exempt de défaut, de qui vient le salut",
+    "bn": "সকল ত্রুটি থেকে মুক্ত, যাঁর কাছ থেকে শান্তি আসে",
+    "hi": "हर कमी से सलामत, जिससे सलामती मिलती है",
+    "ms": "Maha Sejahtera, sumber keselamatan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُؤْمِن",
+   "latin": "Al-Mu'min",
+   "ref": "quran:59:23",
+   "found": "name",
+   "meaning": {
+    "ar": "المصدّق لرسله، الذي يؤمّن عباده من الخوف",
+    "en": "The Giver of Security, who confirms His messengers",
+    "ur": "امن دینے والا، اپنے رسولوں کی تصدیق کرنے والا",
+    "id": "Pemberi keamanan, yang membenarkan para rasul-Nya",
+    "tr": "Güven veren, elçilerini doğrulayan",
+    "fr": "Celui qui donne la sécurité et confirme Ses messagers",
+    "bn": "নিরাপত্তাদাতা, যিনি তাঁর রাসূলদের সত্যায়ন করেন",
+    "hi": "अमन देने वाला, अपने रसूलों की पुष्टि करने वाला",
+    "ms": "Pemberi keamanan, yang membenarkan para rasul-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُهَيْمِن",
+   "latin": "Al-Muhaymin",
+   "ref": "quran:59:23",
+   "found": "name",
+   "meaning": {
+    "ar": "الرقيب الحافظ لكل شيء، الشاهد عليه",
+    "en": "The Guardian, who watches over everything",
+    "ur": "ہر چیز کا نگہبان اور محافظ",
+    "id": "Maha Memelihara dan mengawasi segala sesuatu",
+    "tr": "Her şeyi gözetip koruyan",
+    "fr": "Le Gardien, qui veille sur toute chose",
+    "bn": "সবকিছুর তত্ত্বাবধায়ক ও রক্ষক",
+    "hi": "हर चीज़ का निगहबान और रक्षक",
+    "ms": "Maha Mengawal dan mengawasi segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْعَزِيز",
+   "latin": "Al-Aziz",
+   "ref": "quran:59:23",
+   "found": "name",
+   "meaning": {
+    "ar": "الغالب الذي لا يُغلب",
+    "en": "The Almighty, who is never overcome",
+    "ur": "غالب، جس پر کوئی غالب نہیں آ سکتا",
+    "id": "Mahaperkasa, yang tidak terkalahkan",
+    "tr": "Daima üstün olan, asla yenilmeyen",
+    "fr": "Le Tout-Puissant, que nul ne peut vaincre",
+    "bn": "মহাপরাক্রমশালী, যাঁকে কেউ পরাজিত করতে পারে না",
+    "hi": "प्रभुत्वशाली, जिस पर कोई हावी नहीं हो सकता",
+    "ms": "Maha Perkasa, yang tidak dapat dikalahkan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْجَبَّار",
+   "latin": "Al-Jabbar",
+   "ref": "quran:59:23",
+   "found": "name",
+   "meaning": {
+    "ar": "النافذ مشيئته، الجابر لكسر عباده",
+    "en": "The Compeller, who also mends what is broken",
+    "ur": "زبردست، اور ٹوٹے ہوئے کو جوڑنے والا",
+    "id": "Mahakuasa kehendak-Nya, yang memulihkan yang patah",
+    "tr": "Dilediğini yaptıran, kırıkları onaran",
+    "fr": "Celui dont la volonté s’impose et qui répare ce qui est brisé",
+    "bn": "যাঁর ইচ্ছা কার্যকর হয়, যিনি ভাঙাকে জোড়া দেন",
+    "hi": "जिसकी इच्छा लागू होकर रहती है, और जो टूटे को जोड़ता है",
+    "ms": "Maha Kuasa kehendak-Nya, yang memulihkan yang patah"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُتَكَبِّر",
+   "latin": "Al-Mutakabbir",
+   "ref": "quran:59:23",
+   "found": "name",
+   "meaning": {
+    "ar": "ذو الكبرياء، المتعالي عن صفات الخلق",
+    "en": "The Supreme, to whom all greatness belongs",
+    "ur": "بڑائی والا، مخلوق کی صفات سے بلند",
+    "id": "Pemilik segala keagungan",
+    "tr": "Büyüklük yalnız kendisine ait olan",
+    "fr": "Le Suprême, à qui appartient toute grandeur",
+    "bn": "সকল মহিমার অধিকারী",
+    "hi": "सारी बड़ाई का मालिक",
+    "ms": "Pemilik segala kebesaran"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْخَالِق",
+   "latin": "Al-Khaliq",
+   "ref": "quran:59:24",
+   "found": "name",
+   "meaning": {
+    "ar": "الموجد للأشياء من العدم بتقدير",
+    "en": "The Creator, who brings everything into being",
+    "ur": "پیدا کرنے والا",
+    "id": "Maha Pencipta segala sesuatu",
+    "tr": "Her şeyi yoktan var eden",
+    "fr": "Le Créateur de toute chose",
+    "bn": "সবকিছুর সৃষ্টিকর্তা",
+    "hi": "हर चीज़ का पैदा करने वाला",
+    "ms": "Maha Pencipta segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَارِئ",
+   "latin": "Al-Bari",
+   "ref": "quran:59:24",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي برأ الخلق وميّز بعضه من بعض",
+    "en": "The Originator, who made each creature distinct",
+    "ur": "وجود بخشنے والا، ہر مخلوق کو الگ بنانے والا",
+    "id": "Yang Mengadakan makhluk dan membedakannya",
+    "tr": "Yaratıklarını birbirinden farklı var eden",
+    "fr": "Celui qui donne l’existence et distingue chaque créature",
+    "bn": "অস্তিত্বদাতা, যিনি প্রতিটি সৃষ্টিকে স্বতন্ত্র করেছেন",
+    "hi": "वजूद देने वाला, जिसने हर प्राणी को अलग बनाया",
+    "ms": "Yang Mengadakan makhluk dan membezakannya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُصَوِّر",
+   "latin": "Al-Musawwir",
+   "ref": "quran:59:24",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي أعطى كل مخلوق صورته",
+    "en": "The Fashioner, who gives every creature its form",
+    "ur": "ہر مخلوق کو صورت دینے والا",
+    "id": "Yang Membentuk rupa setiap makhluk",
+    "tr": "Her yaratığa şeklini veren",
+    "fr": "Celui qui donne à chaque créature sa forme",
+    "bn": "প্রতিটি সৃষ্টিকে আকৃতি দানকারী",
+    "hi": "हर प्राणी को रूप देने वाला",
+    "ms": "Yang Membentuk rupa setiap makhluk"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْغَفَّار",
+   "latin": "Al-Ghaffar",
+   "ref": "quran:38:66",
+   "found": "name",
+   "meaning": {
+    "ar": "كثير المغفرة لذنوب عباده مرة بعد مرة",
+    "en": "The Ever Forgiving, again and again",
+    "ur": "بار بار بخشنے والا",
+    "id": "Maha Pengampun, lagi dan lagi",
+    "tr": "Tekrar tekrar bağışlayan",
+    "fr": "Celui qui pardonne encore et encore",
+    "bn": "বারবার ক্ষমাকারী",
+    "hi": "बार-बार माफ़ करने वाला",
+    "ms": "Maha Pengampun, berulang kali"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْقَهَّار",
+   "latin": "Al-Qahhar",
+   "ref": "quran:13:16",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي خضع له كل شيء",
+    "en": "The Subduer, to whom everything submits",
+    "ur": "جس کے سامنے ہر چیز مغلوب ہے",
+    "id": "Mahaperkasa, yang segala sesuatu tunduk kepada-Nya",
+    "tr": "Her şeyin boyun eğdiği",
+    "fr": "Le Dominateur, à qui tout se soumet",
+    "bn": "যাঁর সামনে সবকিছু অবনত",
+    "hi": "जिसके आगे हर चीज़ झुकी हुई है",
+    "ms": "Maha Menundukkan, segala sesuatu tunduk kepada-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَهَّاب",
+   "latin": "Al-Wahhab",
+   "ref": "quran:3:8",
+   "found": "name",
+   "meaning": {
+    "ar": "كثير العطاء بلا عوض",
+    "en": "The Bestower, who gives freely",
+    "ur": "بغیر بدلے کے بہت عطا کرنے والا",
+    "id": "Maha Pemberi karunia tanpa imbalan",
+    "tr": "Karşılıksız bol bol veren",
+    "fr": "Le Donateur, qui donne sans contrepartie",
+    "bn": "বিনিময় ছাড়া অকাতরে দানকারী",
+    "hi": "बिना बदले के ख़ूब देने वाला",
+    "ms": "Maha Pemberi kurnia tanpa balasan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الرَّزَّاق",
+   "latin": "Ar-Razzaq",
+   "ref": "quran:51:58",
+   "found": "name",
+   "meaning": {
+    "ar": "المتكفّل بأرزاق خلقه كلهم",
+    "en": "The Provider for all His creatures",
+    "ur": "سب مخلوق کو رزق دینے والا",
+    "id": "Maha Pemberi rezeki bagi semua makhluk",
+    "tr": "Bütün yaratıkların rızkını veren",
+    "fr": "Celui qui pourvoit aux besoins de toutes Ses créatures",
+    "bn": "সকল সৃষ্টির রিযিকদাতা",
+    "hi": "सारी सृष्टि को रोज़ी देने वाला",
+    "ms": "Maha Pemberi rezeki bagi semua makhluk"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْفَتَّاح",
+   "latin": "Al-Fattah",
+   "ref": "quran:34:26",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يفتح أبواب الخير ويحكم بين عباده بالحق",
+    "en": "The Opener, who judges with truth",
+    "ur": "بھلائی کے دروازے کھولنے والا اور حق کے ساتھ فیصلہ کرنے والا",
+    "id": "Pembuka pintu kebaikan, yang memutuskan dengan benar",
+    "tr": "Hayır kapılarını açan, hak ile hükmeden",
+    "fr": "Celui qui ouvre les portes du bien et juge avec vérité",
+    "bn": "কল্যাণের দরজা উন্মোচনকারী ও ন্যায়ের সঙ্গে ফয়সালাকারী",
+    "hi": "भलाई के दरवाज़े खोलने वाला और सच्चा फ़ैसला करने वाला",
+    "ms": "Pembuka pintu kebaikan, yang memutuskan dengan benar"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْعَلِيم",
+   "latin": "Al-Alim",
+   "ref": "quran:2:32",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي أحاط علمه بكل شيء",
+    "en": "The All-Knowing",
+    "ur": "سب کچھ جاننے والا",
+    "id": "Maha Mengetahui segala sesuatu",
+    "tr": "Her şeyi hakkıyla bilen",
+    "fr": "L’Omniscient",
+    "bn": "সর্বজ্ঞ",
+    "hi": "सब कुछ जानने वाला",
+    "ms": "Maha Mengetahui segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْقَابِض",
+   "latin": "Al-Qabid",
+   "ref": "quran:2:245",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يضيّق الرزق بحكمته",
+    "en": "The Withholder, who limits provision in His wisdom",
+    "ur": "اپنی حکمت سے رزق تنگ کرنے والا",
+    "id": "Yang Menyempitkan rezeki dengan hikmah-Nya",
+    "tr": "Hikmetiyle rızkı daraltan",
+    "fr": "Celui qui restreint, par sagesse",
+    "bn": "যিনি প্রজ্ঞার সঙ্গে রিযিক সংকুচিত করেন",
+    "hi": "अपनी हिकमत से रोज़ी तंग करने वाला",
+    "ms": "Yang Menyempitkan rezeki dengan hikmah-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَاسِط",
+   "latin": "Al-Basit",
+   "ref": "quran:2:245",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يوسّع الرزق لمن يشاء",
+    "en": "The Extender, who gives abundantly",
+    "ur": "رزق کشادہ کرنے والا",
+    "id": "Yang Melapangkan rezeki",
+    "tr": "Rızkı genişleten",
+    "fr": "Celui qui étend Ses bienfaits",
+    "bn": "যিনি রিযিক প্রশস্ত করেন",
+    "hi": "रोज़ी फैलाने वाला",
+    "ms": "Yang Melapangkan rezeki"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْخَافِض",
+   "latin": "Al-Khafid",
+   "meaning": {
+    "ar": "الذي يخفض من يشاء بعدله",
+    "en": "The One who lowers whom He wills",
+    "ur": "جسے چاہے پست کرنے والا",
+    "id": "Yang Merendahkan siapa yang Dia kehendaki",
+    "tr": "Dilediğini alçaltan",
+    "fr": "Celui qui abaisse qui Il veut",
+    "bn": "যিনি যাকে ইচ্ছা অবনত করেন",
+    "hi": "जिसे चाहे नीचा करने वाला",
+    "ms": "Yang Merendahkan sesiapa yang Dia kehendaki"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الرَّافِع",
+   "latin": "Ar-Rafi",
+   "ref": "quran:58:11",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يرفع من يشاء بفضله",
+    "en": "The One who raises whom He wills",
+    "ur": "جسے چاہے بلند کرنے والا",
+    "id": "Yang Meninggikan siapa yang Dia kehendaki",
+    "tr": "Dilediğini yükselten",
+    "fr": "Celui qui élève qui Il veut",
+    "bn": "যিনি যাকে ইচ্ছা উন্নত করেন",
+    "hi": "जिसे चाहे ऊँचा करने वाला",
+    "ms": "Yang Meninggikan sesiapa yang Dia kehendaki"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُعِزّ",
+   "latin": "Al-Mu'izz",
+   "ref": "quran:3:26",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يهب العزة لمن يشاء",
+    "en": "The One who gives honour",
+    "ur": "عزت دینے والا",
+    "id": "Yang Memuliakan",
+    "tr": "İzzet ve şeref veren",
+    "fr": "Celui qui donne l’honneur",
+    "bn": "সম্মানদাতা",
+    "hi": "इज़्ज़त देने वाला",
+    "ms": "Yang Memberi kemuliaan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُذِلّ",
+   "latin": "Al-Mudhill",
+   "ref": "quran:3:26",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يذلّ من يشاء بعدله",
+    "en": "The One who humbles whom He wills",
+    "ur": "جسے چاہے ذلیل کرنے والا",
+    "id": "Yang Menghinakan siapa yang Dia kehendaki",
+    "tr": "Dilediğini zelil kılan",
+    "fr": "Celui qui humilie qui Il veut",
+    "bn": "যিনি যাকে ইচ্ছা অপমানিত করেন",
+    "hi": "जिसे चाहे अपमानित करने वाला",
+    "ms": "Yang Menghinakan sesiapa yang Dia kehendaki"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "السَّمِيع",
+   "latin": "As-Sami",
+   "ref": "quran:42:11",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يسمع كل صوت، سرّه وعلنه",
+    "en": "The All-Hearing",
+    "ur": "سب کچھ سننے والا",
+    "id": "Maha Mendengar",
+    "tr": "Her şeyi işiten",
+    "fr": "Celui qui entend tout",
+    "bn": "সর্বশ্রোতা",
+    "hi": "सब कुछ सुनने वाला",
+    "ms": "Maha Mendengar"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَصِير",
+   "latin": "Al-Basir",
+   "ref": "quran:42:11",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يرى كل شيء وإن دقّ",
+    "en": "The All-Seeing",
+    "ur": "سب کچھ دیکھنے والا",
+    "id": "Maha Melihat",
+    "tr": "Her şeyi gören",
+    "fr": "Celui qui voit tout",
+    "bn": "সর্বদ্রষ্টা",
+    "hi": "सब कुछ देखने वाला",
+    "ms": "Maha Melihat"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَكَم",
+   "latin": "Al-Hakam",
+   "ref": "quran:6:114",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي إليه الحكم والفصل بين الخلق",
+    "en": "The Judge, whose decision is final",
+    "ur": "فیصلہ کرنے والا",
+    "id": "Hakim yang keputusan-Nya mutlak",
+    "tr": "Son hükmü veren",
+    "fr": "Le Juge, dont la décision est définitive",
+    "bn": "চূড়ান্ত ফয়সালাকারী",
+    "hi": "अंतिम फ़ैसला करने वाला",
+    "ms": "Hakim yang keputusan-Nya muktamad"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْعَدْل",
+   "latin": "Al-Adl",
+   "ref": "quran:6:115",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي لا يجور في حكمه",
+    "en": "The Just, who never wrongs anyone",
+    "ur": "سراپا انصاف، جو کسی پر ظلم نہیں کرتا",
+    "id": "Mahaadil, yang tidak menzalimi siapa pun",
+    "tr": "Mutlak adil, kimseye zulmetmeyen",
+    "fr": "Le Juste, qui ne lèse personne",
+    "bn": "ন্যায়পরায়ণ, যিনি কারও প্রতি জুলুম করেন না",
+    "hi": "न्याय करने वाला, जो किसी पर ज़ुल्म नहीं करता",
+    "ms": "Maha Adil, yang tidak menzalimi sesiapa"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "اللَّطِيف",
+   "latin": "Al-Latif",
+   "ref": "quran:67:14",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يعلم دقائق الأمور ويرفق بعباده",
+    "en": "The Subtle and Kind, who knows the finest things",
+    "ur": "باریک بین اور مہربان",
+    "id": "Mahalembut, yang mengetahui hal-hal terhalus",
+    "tr": "En ince işleri bilen, lütufkâr",
+    "fr": "Le Subtil et Bienveillant, qui connaît les plus fines choses",
+    "bn": "সূক্ষ্মদর্শী ও স্নেহশীল",
+    "hi": "बारीक से बारीक जानने वाला, मेहरबान",
+    "ms": "Maha Halus dan Lembut, yang mengetahui perkara paling seni"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْخَبِير",
+   "latin": "Al-Khabir",
+   "ref": "quran:67:14",
+   "found": "name",
+   "meaning": {
+    "ar": "العالم ببواطن الأمور كظواهرها",
+    "en": "The All-Aware of what is hidden and open",
+    "ur": "ہر ظاہر و باطن سے باخبر",
+    "id": "Mahateliti, mengetahui yang tersembunyi dan yang tampak",
+    "tr": "Gizli açık her şeyden haberdar olan",
+    "fr": "Le Bien-Informé de ce qui est caché et apparent",
+    "bn": "গোপন ও প্রকাশ্য সবকিছু সম্পর্কে অবহিত",
+    "hi": "छिपी और खुली हर बात से ख़बरदार",
+    "ms": "Maha Mendalam pengetahuan-Nya tentang yang tersembunyi dan yang nyata"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَلِيم",
+   "latin": "Al-Halim",
+   "ref": "quran:2:263",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي لا يعجّل العقوبة على من عصاه",
+    "en": "The Forbearing, who does not hasten to punish",
+    "ur": "بردبار، جو سزا میں جلدی نہیں کرتا",
+    "id": "Maha Penyantun, yang tidak menyegerakan hukuman",
+    "tr": "Cezalandırmada acele etmeyen",
+    "fr": "Le Longanime, qui ne se hâte pas de punir",
+    "bn": "সহনশীল, যিনি শাস্তি দিতে তাড়াহুড়া করেন না",
+    "hi": "सहनशील, जो सज़ा देने में जल्दी नहीं करता",
+    "ms": "Maha Penyabar, yang tidak menyegerakan hukuman"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْعَظِيم",
+   "latin": "Al-Azim",
+   "ref": "quran:2:255",
+   "found": "name",
+   "meaning": {
+    "ar": "ذو العظمة في ذاته وصفاته",
+    "en": "The Magnificent",
+    "ur": "عظمت والا",
+    "id": "Mahaagung",
+    "tr": "Pek yüce, azamet sahibi",
+    "fr": "L’Immense",
+    "bn": "মহামহিম",
+    "hi": "महान",
+    "ms": "Maha Agung"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْغَفُور",
+   "latin": "Al-Ghafur",
+   "ref": "quran:85:14",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يستر الذنوب ويتجاوز عنها",
+    "en": "The Forgiving, who covers sins",
+    "ur": "گناہ ڈھانپنے اور بخشنے والا",
+    "id": "Maha Pengampun, yang menutupi dosa",
+    "tr": "Günahları örten ve bağışlayan",
+    "fr": "Le Pardonneur, qui couvre les péchés",
+    "bn": "গুনাহ আবৃতকারী ও ক্ষমাশীল",
+    "hi": "गुनाहों को ढाँकने और माफ़ करने वाला",
+    "ms": "Maha Pengampun, yang menutup dosa"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الشَّكُور",
+   "latin": "Ash-Shakur",
+   "ref": "quran:35:30",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يثيب على القليل بالكثير",
+    "en": "The Appreciative, who rewards little with much",
+    "ur": "قدردان، تھوڑے پر بہت دینے والا",
+    "id": "Maha Mensyukuri, membalas yang sedikit dengan banyak",
+    "tr": "Aza çok karşılık veren",
+    "fr": "Le Reconnaissant, qui récompense beaucoup pour peu",
+    "bn": "গুণগ্রাহী, যিনি অল্পের বিনিময়ে অনেক দেন",
+    "hi": "क़द्रदान, थोड़े पर बहुत देने वाला",
+    "ms": "Maha Menghargai, membalas yang sedikit dengan banyak"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْعَلِيّ",
+   "latin": "Al-Aliyy",
+   "ref": "quran:2:255",
+   "found": "name",
+   "meaning": {
+    "ar": "ذو العلوّ في ذاته وقدره وقهره",
+    "en": "The Most High",
+    "ur": "سب سے بلند",
+    "id": "Mahatinggi",
+    "tr": "Çok yüce",
+    "fr": "Le Très-Haut",
+    "bn": "সর্বোচ্চ",
+    "hi": "सबसे ऊँचा",
+    "ms": "Maha Tinggi"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْكَبِير",
+   "latin": "Al-Kabir",
+   "ref": "quran:13:9",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي كل شيء دونه",
+    "en": "The Most Great",
+    "ur": "سب سے بڑا",
+    "id": "Mahabesar",
+    "tr": "En büyük olan",
+    "fr": "Le Très Grand",
+    "bn": "সর্বমহান",
+    "hi": "सबसे बड़ा",
+    "ms": "Maha Besar"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَفِيظ",
+   "latin": "Al-Hafiz",
+   "ref": "quran:11:57",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يحفظ خلقه وأعمالهم",
+    "en": "The Preserver of all things",
+    "ur": "سب کی حفاظت کرنے والا",
+    "id": "Maha Pemelihara segala sesuatu",
+    "tr": "Her şeyi koruyup gözeten",
+    "fr": "Celui qui préserve toute chose",
+    "bn": "সবকিছুর সংরক্ষণকারী",
+    "hi": "हर चीज़ की हिफ़ाज़त करने वाला",
+    "ms": "Maha Pemelihara segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُقِيت",
+   "latin": "Al-Muqit",
+   "ref": "quran:4:85",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يوصل الأقوات، المقتدر على كل شيء",
+    "en": "The Sustainer, with power over all things",
+    "ur": "روزی پہنچانے والا، ہر چیز پر قادر",
+    "id": "Pemberi kecukupan, yang berkuasa atas segala sesuatu",
+    "tr": "Azıkları veren, her şeye gücü yeten",
+    "fr": "Celui qui nourrit et a pouvoir sur toute chose",
+    "bn": "জীবিকা পৌঁছে দেন যিনি, সবকিছুর ওপর ক্ষমতাবান",
+    "hi": "रोज़ी पहुँचाने वाला, हर चीज़ पर समर्थ",
+    "ms": "Pemberi makanan, yang berkuasa atas segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَسِيب",
+   "latin": "Al-Hasib",
+   "ref": "quran:4:86",
+   "found": "name",
+   "meaning": {
+    "ar": "الكافي عباده، المحاسب لهم",
+    "en": "The Reckoner, who is enough for His servants",
+    "ur": "کافی، اور حساب لینے والا",
+    "id": "Maha Mencukupi dan membuat perhitungan",
+    "tr": "Kullarına yeten, hesaba çeken",
+    "fr": "Celui qui suffit et qui demande compte",
+    "bn": "যথেষ্ট এবং হিসাব গ্রহণকারী",
+    "hi": "काफ़ी, और हिसाब लेने वाला",
+    "ms": "Maha Mencukupi dan membuat perhitungan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْجَلِيل",
+   "latin": "Al-Jalil",
+   "ref": "quran:55:27",
+   "found": "sense",
+   "meaning": {
+    "ar": "الموصوف بصفات الجلال والعظمة",
+    "en": "The Majestic",
+    "ur": "جلال والا",
+    "id": "Mahaluhur",
+    "tr": "Celal ve ululuk sahibi",
+    "fr": "Le Majestueux",
+    "bn": "মহিমান্বিত",
+    "hi": "प्रतापवान",
+    "ms": "Maha Luhur"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْكَرِيم",
+   "latin": "Al-Karim",
+   "ref": "quran:82:6",
+   "found": "name",
+   "meaning": {
+    "ar": "كثير الخير، يعطي قبل السؤال",
+    "en": "The Most Generous",
+    "ur": "بڑا کرم کرنے والا",
+    "id": "Mahamulia lagi Pemurah",
+    "tr": "Çok cömert, ikramı bol",
+    "fr": "Le Très Généreux",
+    "bn": "পরম দানশীল",
+    "hi": "बड़ा करम करने वाला",
+    "ms": "Maha Mulia lagi Pemurah"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الرَّقِيب",
+   "latin": "Ar-Raqib",
+   "ref": "quran:4:1",
+   "found": "name",
+   "meaning": {
+    "ar": "المطّلع على عباده لا يغيب عنه شيء",
+    "en": "The Watchful, from whom nothing is hidden",
+    "ur": "نگران، جس سے کچھ چھپا نہیں",
+    "id": "Maha Mengawasi, tiada yang tersembunyi dari-Nya",
+    "tr": "Her an gözeten, kendisinden bir şey gizlenmeyen",
+    "fr": "Le Vigilant, à qui rien n’échappe",
+    "bn": "পর্যবেক্ষক, যাঁর কাছে কিছুই গোপন নয়",
+    "hi": "निगरानी करने वाला, जिससे कुछ छिपा नहीं",
+    "ms": "Maha Mengawasi, tiada yang tersembunyi daripada-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُجِيب",
+   "latin": "Al-Mujib",
+   "ref": "quran:11:61",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يجيب من دعاه",
+    "en": "The Responsive, who answers those who call on Him",
+    "ur": "دعا قبول کرنے والا",
+    "id": "Maha Mengabulkan doa",
+    "tr": "Dualara karşılık veren",
+    "fr": "Celui qui exauce ceux qui L’invoquent",
+    "bn": "আহ্বানে সাড়াদানকারী",
+    "hi": "दुआ क़बूल करने वाला",
+    "ms": "Maha Memperkenankan doa"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَاسِع",
+   "latin": "Al-Wasi",
+   "ref": "quran:2:268",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي وسع رزقه وعلمه ورحمته كل شيء",
+    "en": "The Vast in bounty, knowledge and mercy",
+    "ur": "وسعت والا، فضل، علم اور رحمت میں",
+    "id": "Mahaluas karunia, ilmu, dan rahmat-Nya",
+    "tr": "Lütfu, ilmi ve rahmeti geniş olan",
+    "fr": "L’Immense en grâce, en science et en miséricorde",
+    "bn": "অনুগ্রহ, জ্ঞান ও রহমতে প্রশস্ত",
+    "hi": "फ़ज़ल, ज्ञान और रहमत में विशाल",
+    "ms": "Maha Luas kurnia, ilmu dan rahmat-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَكِيم",
+   "latin": "Al-Hakim",
+   "ref": "quran:2:32",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يضع كل شيء في موضعه",
+    "en": "The All-Wise",
+    "ur": "حکمت والا",
+    "id": "Mahabijaksana",
+    "tr": "Her işi hikmetli olan",
+    "fr": "Le Sage",
+    "bn": "প্রজ্ঞাময়",
+    "hi": "हिकमत वाला",
+    "ms": "Maha Bijaksana"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَدُود",
+   "latin": "Al-Wadud",
+   "ref": "quran:85:14",
+   "found": "name",
+   "meaning": {
+    "ar": "المحبّ لأوليائه، المحبوب لهم",
+    "en": "The Most Loving",
+    "ur": "بہت محبت کرنے والا",
+    "id": "Maha Mencintai",
+    "tr": "Çok seven, çok sevilen",
+    "fr": "Le Très Aimant",
+    "bn": "পরম স্নেহময়",
+    "hi": "बहुत प्रेम करने वाला",
+    "ms": "Maha Mengasihi"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمَجِيد",
+   "latin": "Al-Majid",
+   "ref": "quran:11:73",
+   "found": "name",
+   "meaning": {
+    "ar": "ذو الشرف والكرم الواسع",
+    "en": "The Glorious",
+    "ur": "بزرگی والا",
+    "id": "Mahamulia, penuh keagungan",
+    "tr": "Şanı yüce olan",
+    "fr": "Le Glorieux",
+    "bn": "মহাগৌরবময়",
+    "hi": "बड़ी शान वाला",
+    "ms": "Maha Mulia, penuh keagungan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَاعِث",
+   "latin": "Al-Ba'ith",
+   "ref": "quran:22:7",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يبعث الخلق بعد الموت",
+    "en": "The One who raises the dead",
+    "ur": "مُردوں کو اٹھانے والا",
+    "id": "Yang Membangkitkan orang mati",
+    "tr": "Ölüleri dirilten",
+    "fr": "Celui qui ressuscite les morts",
+    "bn": "মৃতদের পুনরুত্থানকারী",
+    "hi": "मुर्दों को उठाने वाला",
+    "ms": "Yang Membangkitkan orang mati"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الشَّهِيد",
+   "latin": "Ash-Shahid",
+   "ref": "quran:22:17",
+   "found": "name",
+   "meaning": {
+    "ar": "الحاضر الذي لا يغيب عنه شيء",
+    "en": "The Witness over everything",
+    "ur": "ہر چیز پر گواہ",
+    "id": "Maha Menyaksikan segala sesuatu",
+    "tr": "Her şeye şahit olan",
+    "fr": "Le Témoin de toute chose",
+    "bn": "সবকিছুর সাক্ষী",
+    "hi": "हर चीज़ पर गवाह",
+    "ms": "Maha Menyaksikan segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَقّ",
+   "latin": "Al-Haqq",
+   "ref": "quran:22:62",
+   "found": "name",
+   "meaning": {
+    "ar": "الثابت وجوده وألوهيته بلا شك",
+    "en": "The Truth, whose being is certain",
+    "ur": "برحق، جس کا وجود یقینی ہے",
+    "id": "Mahabenar, yang keberadaan-Nya pasti",
+    "tr": "Varlığı gerçek ve kesin olan",
+    "fr": "La Vérité, dont l’existence est certaine",
+    "bn": "সত্য, যাঁর অস্তিত্ব সুনিশ্চিত",
+    "hi": "सत्य, जिसका अस्तित्व निश्चित है",
+    "ms": "Maha Benar, yang kewujudan-Nya pasti"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَكِيل",
+   "latin": "Al-Wakil",
+   "ref": "quran:3:173",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يُتوكّل عليه وتُفوّض إليه الأمور",
+    "en": "The Trustee, on whom everyone relies",
+    "ur": "کارساز، جس پر بھروسا کیا جاتا ہے",
+    "id": "Pelindung tempat berserah diri",
+    "tr": "Kendisine güvenilip dayanılan",
+    "fr": "Le Garant, sur qui l’on s’appuie",
+    "bn": "কর্মবিধায়ক, যাঁর ওপর ভরসা করা হয়",
+    "hi": "काम बनाने वाला, जिस पर भरोसा किया जाता है",
+    "ms": "Pelindung tempat berserah diri"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْقَوِيّ",
+   "latin": "Al-Qawiyy",
+   "ref": "quran:42:19",
+   "found": "name",
+   "meaning": {
+    "ar": "التام القوة، لا يعجزه شيء",
+    "en": "The All-Strong",
+    "ur": "بڑی قوت والا",
+    "id": "Mahakuat",
+    "tr": "Çok kuvvetli",
+    "fr": "Le Très Fort",
+    "bn": "সর্বশক্তিমান",
+    "hi": "बड़ा बलवान",
+    "ms": "Maha Kuat"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمَتِين",
+   "latin": "Al-Matin",
+   "ref": "quran:51:58",
+   "found": "name",
+   "meaning": {
+    "ar": "الشديد القوة الذي لا يلحقه ضعف",
+    "en": "The Firm, whose strength never fades",
+    "ur": "مضبوط، جس کی قوت میں کمی نہیں آتی",
+    "id": "Mahakokoh, yang kekuatan-Nya tidak surut",
+    "tr": "Kudreti sarsılmaz olan",
+    "fr": "L’Inébranlable, dont la force ne faiblit pas",
+    "bn": "সুদৃঢ়, যাঁর শক্তি কখনো কমে না",
+    "hi": "मज़बूत, जिसकी शक्ति कम नहीं होती",
+    "ms": "Maha Teguh, yang kekuatan-Nya tidak susut"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَلِيّ",
+   "latin": "Al-Waliyy",
+   "ref": "quran:42:28",
+   "found": "name",
+   "meaning": {
+    "ar": "الناصر لعباده المؤمنين، المتولّي أمورهم",
+    "en": "The Protecting Friend of the believers",
+    "ur": "مومنوں کا دوست اور مددگار",
+    "id": "Pelindung orang-orang beriman",
+    "tr": "Müminlerin dostu ve yardımcısı",
+    "fr": "L’Allié et Protecteur des croyants",
+    "bn": "মুমিনদের অভিভাবক ও সাহায্যকারী",
+    "hi": "ईमान वालों का दोस्त और मददगार",
+    "ms": "Pelindung orang-orang beriman"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَمِيد",
+   "latin": "Al-Hamid",
+   "ref": "quran:35:15",
+   "found": "name",
+   "meaning": {
+    "ar": "المستحق للحمد على كل حال",
+    "en": "The Praiseworthy",
+    "ur": "ہر حال میں تعریف کے لائق",
+    "id": "Maha Terpuji",
+    "tr": "Her türlü övgüye layık",
+    "fr": "Le Digne de louange",
+    "bn": "সর্বপ্রশংসিত",
+    "hi": "हर हाल में प्रशंसा योग्य",
+    "ms": "Maha Terpuji"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُحْصِي",
+   "latin": "Al-Muhsi",
+   "ref": "quran:36:12",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي أحصى كل شيء عدداً",
+    "en": "The One who has counted everything",
+    "ur": "ہر چیز کو شمار کرنے والا",
+    "id": "Yang Menghitung segala sesuatu",
+    "tr": "Her şeyi tek tek sayan",
+    "fr": "Celui qui a tout dénombré",
+    "bn": "যিনি সবকিছু গণনা করে রেখেছেন",
+    "hi": "हर चीज़ को गिन रखने वाला",
+    "ms": "Yang Menghitung segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُبْدِئ",
+   "latin": "Al-Mubdi",
+   "ref": "quran:85:13",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي بدأ الخلق على غير مثال",
+    "en": "The One who begins creation",
+    "ur": "پہلی بار پیدا کرنے والا",
+    "id": "Yang Memulai penciptaan",
+    "tr": "İlk kez yaratan",
+    "fr": "Celui qui commence la création",
+    "bn": "প্রথমবার সৃষ্টিকারী",
+    "hi": "पहली बार पैदा करने वाला",
+    "ms": "Yang Memulakan penciptaan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُعِيد",
+   "latin": "Al-Mu'id",
+   "ref": "quran:85:13",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يعيد الخلق بعد فنائهم",
+    "en": "The One who brings creation back",
+    "ur": "دوبارہ پیدا کرنے والا",
+    "id": "Yang Mengembalikan ciptaan",
+    "tr": "Yeniden yaratan",
+    "fr": "Celui qui recommence la création",
+    "bn": "পুনরায় সৃষ্টিকারী",
+    "hi": "दोबारा पैदा करने वाला",
+    "ms": "Yang Mengembalikan ciptaan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُحْيِي",
+   "latin": "Al-Muhyi",
+   "ref": "quran:30:50",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يهب الحياة",
+    "en": "The Giver of Life",
+    "ur": "زندگی دینے والا",
+    "id": "Yang Menghidupkan",
+    "tr": "Hayat veren",
+    "fr": "Celui qui donne la vie",
+    "bn": "জীবনদাতা",
+    "hi": "जीवन देने वाला",
+    "ms": "Yang Menghidupkan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُمِيت",
+   "latin": "Al-Mumit",
+   "ref": "quran:57:2",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي كتب الموت على خلقه",
+    "en": "The One who causes death",
+    "ur": "موت دینے والا",
+    "id": "Yang Mematikan",
+    "tr": "Ölümü yaratan",
+    "fr": "Celui qui donne la mort",
+    "bn": "মৃত্যুদাতা",
+    "hi": "मौत देने वाला",
+    "ms": "Yang Mematikan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْحَيّ",
+   "latin": "Al-Hayy",
+   "ref": "quran:2:255",
+   "found": "name",
+   "meaning": {
+    "ar": "ذو الحياة الكاملة التي لا موت بعدها",
+    "en": "The Ever-Living, who never dies",
+    "ur": "ہمیشہ زندہ، جسے موت نہیں",
+    "id": "Mahahidup, yang tidak akan mati",
+    "tr": "Daima diri, ölümsüz olan",
+    "fr": "Le Vivant, qui ne meurt jamais",
+    "bn": "চিরঞ্জীব, যাঁর মৃত্যু নেই",
+    "hi": "सदा जीवित, जिसे मौत नहीं",
+    "ms": "Maha Hidup, yang tidak akan mati"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْقَيُّوم",
+   "latin": "Al-Qayyum",
+   "ref": "quran:3:2",
+   "found": "name",
+   "meaning": {
+    "ar": "القائم بنفسه، المقيم لغيره",
+    "en": "The Self-Subsisting, on whom all depend",
+    "ur": "خود قائم، سب کو قائم رکھنے والا",
+    "id": "Berdiri sendiri, yang semua bergantung kepada-Nya",
+    "tr": "Kendi kendine var olan, her şeyi ayakta tutan",
+    "fr": "Celui qui subsiste par Lui-même et dont tout dépend",
+    "bn": "স্বয়ংসম্পূর্ণ, যাঁর ওপর সবাই নির্ভরশীল",
+    "hi": "स्वयं क़ायम, सबको क़ायम रखने वाला",
+    "ms": "Berdiri sendiri, semuanya bergantung kepada-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَاجِد",
+   "latin": "Al-Wajid",
+   "meaning": {
+    "ar": "الغني الذي لا يفتقر، ولا يفوته شيء",
+    "en": "The One who lacks nothing",
+    "ur": "غنی، جسے کسی چیز کی کمی نہیں",
+    "id": "Yang tidak kekurangan suatu apa pun",
+    "tr": "Hiçbir şeye muhtaç olmayan",
+    "fr": "Celui à qui rien ne manque",
+    "bn": "যাঁর কোনো কিছুর অভাব নেই",
+    "hi": "जिसे किसी चीज़ की कमी नहीं",
+    "ms": "Yang tidak kekurangan apa-apa pun"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمَاجِد",
+   "latin": "Al-Majid",
+   "ref": "quran:11:73",
+   "found": "sense",
+   "meaning": {
+    "ar": "الواسع الكرم، العظيم الشرف",
+    "en": "The Noble, wide in generosity",
+    "ur": "بزرگ، بڑے کرم والا",
+    "id": "Mahamulia, luas kemurahan-Nya",
+    "tr": "Şerefi ve keremi büyük olan",
+    "fr": "Le Noble, à la générosité immense",
+    "bn": "মর্যাদাবান, যাঁর দান বিস্তৃত",
+    "hi": "बुज़ुर्गी वाला, बड़े करम वाला",
+    "ms": "Maha Mulia, luas kemurahan-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَاحِد",
+   "latin": "Al-Wahid",
+   "ref": "quran:13:16",
+   "found": "name",
+   "meaning": {
+    "ar": "المنفرد الذي لا شريك له",
+    "en": "The One, who has no partner",
+    "ur": "اکیلا، جس کا کوئی شریک نہیں",
+    "id": "Maha Esa, tiada sekutu bagi-Nya",
+    "tr": "Tek olan, ortağı bulunmayan",
+    "fr": "L’Unique, sans associé",
+    "bn": "এক, যাঁর কোনো শরিক নেই",
+    "hi": "अकेला, जिसका कोई साझी नहीं",
+    "ms": "Maha Esa, tiada sekutu bagi-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الصَّمَد",
+   "latin": "As-Samad",
+   "ref": "quran:112:2",
+   "found": "name",
+   "meaning": {
+    "ar": "السيد الذي يقصده الخلق في حوائجهم",
+    "en": "The Eternal Refuge, to whom all turn in need",
+    "ur": "بے نیاز، جس کے سب محتاج ہیں",
+    "id": "Tempat bergantung segala sesuatu",
+    "tr": "Herkesin muhtaç olduğu, kimseye muhtaç olmayan",
+    "fr": "Le Refuge, vers qui tous se tournent",
+    "bn": "অমুখাপেক্ষী, সবাই যাঁর মুখাপেক্ষী",
+    "hi": "बेनियाज़, जिसके सब मोहताज हैं",
+    "ms": "Tempat bergantung segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْقَادِر",
+   "latin": "Al-Qadir",
+   "ref": "quran:6:65",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يقدر على كل شيء",
+    "en": "The Able to do all things",
+    "ur": "ہر چیز پر قدرت رکھنے والا",
+    "id": "Mahakuasa atas segala sesuatu",
+    "tr": "Her şeye gücü yeten",
+    "fr": "Celui qui est capable de toute chose",
+    "bn": "সবকিছুতে সক্ষম",
+    "hi": "हर चीज़ पर समर्थ",
+    "ms": "Maha Berkuasa atas segala sesuatu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُقْتَدِر",
+   "latin": "Al-Muqtadir",
+   "ref": "quran:54:55",
+   "found": "name",
+   "meaning": {
+    "ar": "التام القدرة، لا يمتنع عليه شيء",
+    "en": "The Perfect in Power",
+    "ur": "کامل اقتدار والا",
+    "id": "Yang kekuasaan-Nya sempurna",
+    "tr": "Kudreti tam olan",
+    "fr": "Celui dont la puissance est parfaite",
+    "bn": "পূর্ণ ক্ষমতার অধিকারী",
+    "hi": "पूर्ण सामर्थ्य वाला",
+    "ms": "Yang kekuasaan-Nya sempurna"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُقَدِّم",
+   "latin": "Al-Muqaddim",
+   "ref": "bukhari:1120",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يقدّم من يشاء بحكمته",
+    "en": "The One who puts forward",
+    "ur": "آگے کرنے والا",
+    "id": "Yang Mendahulukan",
+    "tr": "Öne alan",
+    "fr": "Celui qui met en avant",
+    "bn": "যিনি অগ্রসর করেন",
+    "hi": "आगे करने वाला",
+    "ms": "Yang Mendahulukan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُؤَخِّر",
+   "latin": "Al-Mu'akhkhir",
+   "ref": "bukhari:1120",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يؤخّر من يشاء بحكمته",
+    "en": "The One who puts back",
+    "ur": "پیچھے کرنے والا",
+    "id": "Yang Mengakhirkan",
+    "tr": "Geriye bırakan",
+    "fr": "Celui qui retarde",
+    "bn": "যিনি পিছিয়ে দেন",
+    "hi": "पीछे करने वाला",
+    "ms": "Yang Mengakhirkan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْأَوَّل",
+   "latin": "Al-Awwal",
+   "ref": "quran:57:3",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي ليس قبله شيء",
+    "en": "The First, before whom there was nothing",
+    "ur": "سب سے پہلا، جس سے پہلے کچھ نہیں",
+    "id": "Yang Awal, tiada sesuatu sebelum-Nya",
+    "tr": "İlk olan, O’ndan önce hiçbir şey yok",
+    "fr": "Le Premier, avant qui il n’y a rien",
+    "bn": "প্রথম, যাঁর আগে কিছু নেই",
+    "hi": "सबसे पहला, जिससे पहले कुछ नहीं",
+    "ms": "Yang Awal, tiada sesuatu sebelum-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْآخِر",
+   "latin": "Al-Akhir",
+   "ref": "quran:57:3",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي ليس بعده شيء",
+    "en": "The Last, after whom there is nothing",
+    "ur": "سب سے آخر، جس کے بعد کچھ نہیں",
+    "id": "Yang Akhir, tiada sesuatu setelah-Nya",
+    "tr": "Son olan, O’ndan sonra hiçbir şey yok",
+    "fr": "Le Dernier, après qui il n’y a rien",
+    "bn": "শেষ, যাঁর পরে কিছু নেই",
+    "hi": "सबसे आख़िर, जिसके बाद कुछ नहीं",
+    "ms": "Yang Akhir, tiada sesuatu selepas-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الظَّاهِر",
+   "latin": "Az-Zahir",
+   "ref": "quran:57:3",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي ليس فوقه شيء",
+    "en": "The Manifest, above whom there is nothing",
+    "ur": "ظاہر و غالب، جس کے اوپر کچھ نہیں",
+    "id": "Yang Zahir, tiada sesuatu di atas-Nya",
+    "tr": "Zâhir, O’nun üstünde hiçbir şey yok",
+    "fr": "L’Apparent, au-dessus de qui il n’y a rien",
+    "bn": "প্রকাশ্য, যাঁর ওপরে কিছু নেই",
+    "hi": "ज़ाहिर, जिसके ऊपर कुछ नहीं",
+    "ms": "Yang Zahir, tiada sesuatu di atas-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَاطِن",
+   "latin": "Al-Batin",
+   "ref": "quran:57:3",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي ليس دونه شيء، القريب بعلمه",
+    "en": "The Hidden, nearer than whom there is nothing",
+    "ur": "باطن، جس سے زیادہ قریب کچھ نہیں",
+    "id": "Yang Batin, tiada sesuatu yang lebih dekat dari-Nya",
+    "tr": "Bâtın, O’ndan daha yakın hiçbir şey yok",
+    "fr": "Le Caché, plus proche que qui il n’y a rien",
+    "bn": "গুপ্ত, যাঁর চেয়ে নিকটে কিছু নেই",
+    "hi": "छिपा, जिससे अधिक क़रीब कुछ नहीं",
+    "ms": "Yang Batin, tiada sesuatu yang lebih dekat daripada-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَالِي",
+   "latin": "Al-Wali",
+   "ref": "quran:13:11",
+   "found": "sense",
+   "meaning": {
+    "ar": "المالك للأشياء، المتصرّف فيها",
+    "en": "The Governor of all affairs",
+    "ur": "سب امور کا مالک و منتظم",
+    "id": "Yang Mengurus segala perkara",
+    "tr": "Bütün işleri yöneten",
+    "fr": "Celui qui gouverne toute chose",
+    "bn": "সকল বিষয়ের পরিচালক",
+    "hi": "सारे कामों का संचालक",
+    "ms": "Yang Mengurus segala urusan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُتَعَالِي",
+   "latin": "Al-Muta'ali",
+   "ref": "quran:13:9",
+   "found": "name",
+   "written": "المتعال",
+   "meaning": {
+    "ar": "المتنزّه عن كل ما لا يليق به",
+    "en": "The Exalted above everything unworthy of Him",
+    "ur": "ہر نامناسب بات سے بلند و برتر",
+    "id": "Mahatinggi dari segala yang tidak layak bagi-Nya",
+    "tr": "Kendisine yakışmayan her şeyden yüce",
+    "fr": "L’Élevé au-dessus de tout ce qui ne Lui sied pas",
+    "bn": "যা তাঁর উপযুক্ত নয় তার ঊর্ধ্বে",
+    "hi": "हर अनुचित बात से बहुत ऊँचा",
+    "ms": "Maha Tinggi daripada segala yang tidak layak bagi-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَرّ",
+   "latin": "Al-Barr",
+   "ref": "quran:52:28",
+   "found": "name",
+   "meaning": {
+    "ar": "المحسن إلى عباده، الصادق في وعده",
+    "en": "The Kind, true to His promise",
+    "ur": "نیکی کرنے والا، وعدے کا سچا",
+    "id": "Maha Berbuat baik, benar janji-Nya",
+    "tr": "İyiliği bol, sözünde duran",
+    "fr": "Le Bienfaisant, fidèle à Sa promesse",
+    "bn": "কল্যাণকারী, প্রতিশ্রুতিতে সত্যবাদী",
+    "hi": "भलाई करने वाला, वादे का सच्चा",
+    "ms": "Maha Berbuat baik, benar janji-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "التَّوَّاب",
+   "latin": "At-Tawwab",
+   "ref": "quran:2:37",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يوفّق للتوبة ويقبلها",
+    "en": "The Accepter of Repentance",
+    "ur": "توبہ قبول کرنے والا",
+    "id": "Maha Penerima tobat",
+    "tr": "Tövbeleri kabul eden",
+    "fr": "Celui qui accueille le repentir",
+    "bn": "তওবা কবুলকারী",
+    "hi": "तौबा क़बूल करने वाला",
+    "ms": "Maha Penerima taubat"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُنْتَقِم",
+   "latin": "Al-Muntaqim",
+   "ref": "quran:32:22",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يعاقب من أصرّ على العدوان بعدله",
+    "en": "The One who justly punishes those who persist in wrong",
+    "ur": "مجرموں کو انصاف سے سزا دینے والا",
+    "id": "Yang Membalas para pendurhaka dengan adil",
+    "tr": "Suçta direnenleri adaletle cezalandıran",
+    "fr": "Celui qui punit avec justice les criminels obstinés",
+    "bn": "অপরাধীদের ন্যায়সঙ্গত শাস্তিদাতা",
+    "hi": "अपराधियों को न्याय से सज़ा देने वाला",
+    "ms": "Yang Membalas penderhaka dengan adil"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْعَفُوّ",
+   "latin": "Al-Afuww",
+   "ref": "quran:22:60",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يمحو الذنوب ويتجاوز عنها",
+    "en": "The Pardoner, who wipes sins away",
+    "ur": "درگزر کرنے والا، گناہ مٹانے والا",
+    "id": "Maha Pemaaf, yang menghapus dosa",
+    "tr": "Günahları silip affeden",
+    "fr": "Celui qui efface les péchés",
+    "bn": "মার্জনাকারী, যিনি গুনাহ মুছে দেন",
+    "hi": "माफ़ करने वाला, गुनाह मिटाने वाला",
+    "ms": "Maha Pemaaf, yang menghapuskan dosa"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الرَّءُوف",
+   "latin": "Ar-Ra'uf",
+   "ref": "quran:2:143",
+   "found": "name",
+   "meaning": {
+    "ar": "ذو الرأفة، وهي أشد الرحمة",
+    "en": "The Most Tender in mercy",
+    "ur": "نہایت شفقت کرنے والا",
+    "id": "Maha Pengasih, sangat lembut",
+    "tr": "Çok şefkatli",
+    "fr": "Le Très Compatissant",
+    "bn": "পরম স্নেহশীল",
+    "hi": "बहुत नर्मी और दया वाला",
+    "ms": "Maha Belas Kasihan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "مَالِكُ الْمُلْك",
+   "latin": "Malik al-Mulk",
+   "ref": "quran:3:26",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يؤتي الملك من يشاء وينزعه ممن يشاء",
+    "en": "The Owner of all dominion",
+    "ur": "سلطنت کا مالک",
+    "id": "Pemilik segala kerajaan",
+    "tr": "Mülkün gerçek sahibi",
+    "fr": "Le Maître de toute royauté",
+    "bn": "সার্বভৌম রাজত্বের মালিক",
+    "hi": "सारे राज्य का स्वामी",
+    "ms": "Pemilik segala kerajaan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "ذُو الْجَلَالِ وَالْإِكْرَام",
+   "latin": "Dhul-Jalali wal-Ikram",
+   "ref": "quran:55:27",
+   "found": "name",
+   "meaning": {
+    "ar": "المستحق لأن يُجلّ ويُكرم",
+    "en": "The Lord of Majesty and Honour",
+    "ur": "جلال اور عزت والا",
+    "id": "Pemilik keagungan dan kemuliaan",
+    "tr": "Celal ve ikram sahibi",
+    "fr": "Le Détenteur de la majesté et de la noblesse",
+    "bn": "মহিমা ও সম্মানের অধিকারী",
+    "hi": "प्रताप और सम्मान वाला",
+    "ms": "Pemilik keagungan dan kemuliaan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُقْسِط",
+   "latin": "Al-Muqsit",
+   "ref": "quran:3:18",
+   "found": "sense",
+   "meaning": {
+    "ar": "العادل الذي ينصف المظلوم",
+    "en": "The Equitable, who gives each their due",
+    "ur": "انصاف قائم کرنے والا",
+    "id": "Maha Menegakkan keadilan",
+    "tr": "Hakkı yerine getiren",
+    "fr": "L’Équitable, qui rend à chacun son dû",
+    "bn": "ন্যায় প্রতিষ্ঠাকারী",
+    "hi": "न्याय क़ायम करने वाला",
+    "ms": "Maha Menegakkan keadilan"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْجَامِع",
+   "latin": "Al-Jami",
+   "ref": "quran:3:9",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يجمع الناس ليوم لا ريب فيه",
+    "en": "The Gatherer of all people on the Last Day",
+    "ur": "قیامت کے دن سب کو جمع کرنے والا",
+    "id": "Yang Mengumpulkan manusia pada hari Kiamat",
+    "tr": "Kıyamet günü insanları toplayan",
+    "fr": "Celui qui rassemblera les hommes au Jour dernier",
+    "bn": "কিয়ামতের দিন মানুষকে একত্রকারী",
+    "hi": "क़यामत के दिन सबको जमा करने वाला",
+    "ms": "Yang Mengumpulkan manusia pada hari Kiamat"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْغَنِيّ",
+   "latin": "Al-Ghaniyy",
+   "ref": "quran:35:15",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي لا يحتاج إلى أحد",
+    "en": "The Self-Sufficient, who needs no one",
+    "ur": "بے نیاز، جو کسی کا محتاج نہیں",
+    "id": "Mahakaya, yang tidak membutuhkan siapa pun",
+    "tr": "Hiç kimseye muhtaç olmayan",
+    "fr": "Celui qui se suffit et n’a besoin de personne",
+    "bn": "অভাবমুক্ত, যাঁর কাউকে প্রয়োজন নেই",
+    "hi": "बेनियाज़, जिसे किसी की ज़रूरत नहीं",
+    "ms": "Maha Kaya, yang tidak memerlukan sesiapa"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمُغْنِي",
+   "latin": "Al-Mughni",
+   "ref": "quran:53:48",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي يغني من يشاء من عباده",
+    "en": "The One who enriches whom He wills",
+    "ur": "جسے چاہے غنی کرنے والا",
+    "id": "Yang Memberi kekayaan kepada siapa yang Dia kehendaki",
+    "tr": "Dilediğini zengin kılan",
+    "fr": "Celui qui enrichit qui Il veut",
+    "bn": "যিনি যাকে ইচ্ছা সচ্ছল করেন",
+    "hi": "जिसे चाहे धनी करने वाला",
+    "ms": "Yang Memberi kekayaan kepada sesiapa yang Dia kehendaki"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْمَانِع",
+   "latin": "Al-Mani",
+   "ref": "bukhari:844",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي لا معطي لما منع",
+    "en": "The One who withholds, and none can give what He withholds",
+    "ur": "روکنے والا، جس کے روکے کو کوئی دے نہیں سکتا",
+    "id": "Yang Mencegah; tiada yang dapat memberi apa yang Dia cegah",
+    "tr": "Engelleyen; O’nun vermediğini kimse veremez",
+    "fr": "Celui qui retient ; nul ne donne ce qu’Il a retenu",
+    "bn": "যিনি বারণ করেন; তিনি যা আটকান তা কেউ দিতে পারে না",
+    "hi": "रोकने वाला, जिसकी रोकी चीज़ कोई दे नहीं सकता",
+    "ms": "Yang Menghalang; tiada yang dapat memberi apa yang Dia halang"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الضَّارّ",
+   "latin": "Ad-Darr",
+   "ref": "quran:48:11",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي بيده الضر، يقدّره بحكمته",
+    "en": "The One in whose hand is harm, by His wisdom",
+    "ur": "جس کے ہاتھ میں نقصان ہے، حکمت کے ساتھ",
+    "id": "Yang di tangan-Nya mudarat, dengan hikmah-Nya",
+    "tr": "Hikmetiyle zarar da elinde olan",
+    "fr": "Celui qui détient le mal qui atteint, par sagesse",
+    "bn": "যাঁর হাতে ক্ষতি, তাঁর প্রজ্ঞা অনুযায়ী",
+    "hi": "जिसके हाथ में हानि है, हिकमत के साथ",
+    "ms": "Yang di tangan-Nya mudarat, dengan hikmah-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "النَّافِع",
+   "latin": "An-Nafi",
+   "ref": "quran:48:11",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي بيده النفع لمن يشاء",
+    "en": "The One in whose hand is every benefit",
+    "ur": "جس کے ہاتھ میں ہر نفع ہے",
+    "id": "Yang di tangan-Nya segala manfaat",
+    "tr": "Her fayda elinde olan",
+    "fr": "Celui qui détient tout bienfait",
+    "bn": "যাঁর হাতে সকল উপকার",
+    "hi": "जिसके हाथ में हर लाभ है",
+    "ms": "Yang di tangan-Nya segala manfaat"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "النُّور",
+   "latin": "An-Nur",
+   "ref": "quran:24:35",
+   "found": "name",
+   "meaning": {
+    "ar": "نور السماوات والأرض، وهادي أهلهما",
+    "en": "The Light of the heavens and the earth",
+    "ur": "آسمانوں اور زمین کا نور",
+    "id": "Cahaya langit dan bumi",
+    "tr": "Göklerin ve yerin nuru",
+    "fr": "La Lumière des cieux et de la terre",
+    "bn": "আসমান ও জমিনের নূর",
+    "hi": "आसमानों और ज़मीन का नूर",
+    "ms": "Cahaya langit dan bumi"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْهَادِي",
+   "latin": "Al-Hadi",
+   "ref": "quran:25:31",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي يهدي عباده إلى الحق",
+    "en": "The Guide",
+    "ur": "ہدایت دینے والا",
+    "id": "Maha Pemberi petunjuk",
+    "tr": "Hidayet veren",
+    "fr": "Le Guide",
+    "bn": "পথপ্রদর্শক",
+    "hi": "मार्ग दिखाने वाला",
+    "ms": "Maha Pemberi petunjuk"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَدِيع",
+   "latin": "Al-Badi",
+   "ref": "quran:2:117",
+   "found": "name",
+   "meaning": {
+    "ar": "الذي أبدع الخلق على غير مثال سابق",
+    "en": "The Originator, who created without any model",
+    "ur": "بے مثال پیدا کرنے والا",
+    "id": "Pencipta tanpa contoh sebelumnya",
+    "tr": "Örneksiz yaratan",
+    "fr": "L’Inventeur, qui a créé sans modèle",
+    "bn": "নমুনা ছাড়া সৃষ্টিকারী",
+    "hi": "बिना किसी नमूने के पैदा करने वाला",
+    "ms": "Pencipta tanpa contoh terdahulu"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْبَاقِي",
+   "latin": "Al-Baqi",
+   "ref": "quran:55:27",
+   "found": "sense",
+   "meaning": {
+    "ar": "الدائم الذي لا يفنى",
+    "en": "The Everlasting",
+    "ur": "ہمیشہ باقی رہنے والا",
+    "id": "Mahakekal",
+    "tr": "Varlığı sonsuz olan",
+    "fr": "L’Éternel",
+    "bn": "চিরস্থায়ী",
+    "hi": "सदा बाक़ी रहने वाला",
+    "ms": "Maha Kekal"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الْوَارِث",
+   "latin": "Al-Warith",
+   "ref": "quran:15:23",
+   "found": "sense",
+   "meaning": {
+    "ar": "الباقي بعد فناء خلقه، وإليه يرجع كل شيء",
+    "en": "The Inheritor, to whom everything returns",
+    "ur": "سب کے بعد باقی، جس کی طرف سب لوٹتا ہے",
+    "id": "Yang Mewarisi; segala sesuatu kembali kepada-Nya",
+    "tr": "Her şeyin kendisine döndüğü",
+    "fr": "L’Héritier, à qui tout revient",
+    "bn": "উত্তরাধিকারী, সবকিছু যাঁর কাছে ফিরে যায়",
+    "hi": "वारिस, जिसकी ओर सब लौटता है",
+    "ms": "Yang Mewarisi; segala sesuatu kembali kepada-Nya"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الرَّشِيد",
+   "latin": "Ar-Rashid",
+   "meaning": {
+    "ar": "الذي أفعاله كلها صواب وحكمة",
+    "en": "The One whose every act is right",
+    "ur": "جس کا ہر کام درست ہے",
+    "id": "Yang segala perbuatan-Nya tepat",
+    "tr": "Her işi doğru ve isabetli olan",
+    "fr": "Celui dont chaque acte est juste",
+    "bn": "যাঁর প্রতিটি কাজ সঠিক",
+    "hi": "जिसका हर काम सही है",
+    "ms": "Yang segala perbuatan-Nya tepat"
+   },
+   "review": {}
+  },
+  {
+   "arabic": "الصَّبُور",
+   "latin": "As-Sabur",
+   "ref": "bukhari:6099",
+   "found": "sense",
+   "meaning": {
+    "ar": "الذي لا يعاجل العصاة بالعقوبة",
+    "en": "The Patient, who gives sinners time",
+    "ur": "صبر والا، جو گناہگاروں کو مہلت دیتا ہے",
+    "id": "Mahasabar, yang memberi waktu kepada pendosa",
+    "tr": "Çok sabırlı, günahkârlara mühlet veren",
+    "fr": "Le Patient, qui accorde du temps aux pécheurs",
+    "bn": "ধৈর্যশীল, যিনি গুনাহগারদের অবকাশ দেন",
+    "hi": "सब्र वाला, जो गुनाहगारों को मोहलत देता है",
+    "ms": "Maha Sabar, yang memberi masa kepada pendosa"
+   },
+   "review": {}
+  }
+ ]
+}

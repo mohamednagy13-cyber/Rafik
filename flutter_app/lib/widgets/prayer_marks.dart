@@ -83,7 +83,10 @@ class PrayerMarkSign extends StatelessWidget {
 class TodayPrayersCard extends StatelessWidget {
   final AppController controller;
 
-  const TodayPrayersCard({super.key, required this.controller});
+  /// Goes on in the same card, under the prayers.
+  final Widget? below;
+
+  const TodayPrayersCard({super.key, required this.controller, this.below});
 
   void _open(BuildContext context) =>
       Navigator.of(context).push(MaterialPageRoute<void>(
@@ -162,6 +165,7 @@ class TodayPrayersCard extends StatelessWidget {
               ],
             ),
           ),
+          ?below,
         ],
       ),
     );

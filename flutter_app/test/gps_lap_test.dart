@@ -45,6 +45,13 @@ void main() {
     );
   }
 
+  // Before Flutter 3.50 a test's timers are checked before its tearDowns run.
+  void gpsTest(String name, WidgetTesterCallback body) =>
+      testWidgets(name, (tester) async {
+        await body(tester);
+        c.lapTracker.stop();
+      });
+
   Future<void> turnOn(WidgetTester tester, [AppLang lang = AppLang.en]) async {
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
@@ -72,7 +79,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
   }
 
-  testWidgets('off by default: no location is read and tapping counts', (
+  gpsTest('off by default: no location is read and tapping counts', (
     tester,
   ) async {
     await open(tester);
@@ -83,7 +90,7 @@ void main() {
     expect(asked, 0);
   });
 
-  testWidgets('counts rounds, and the last one waits for a tap', (
+  gpsTest('counts rounds, and the last one waits for a tap', (
     tester,
   ) async {
     await open(tester);
@@ -107,7 +114,7 @@ void main() {
     expect(c.lapTracker.isOn, isFalse);
   });
 
-  testWidgets('a tap right after GPS counted asks before adding another', (
+  gpsTest('a tap right after GPS counted asks before adding another', (
     tester,
   ) async {
     await open(tester);
@@ -122,7 +129,7 @@ void main() {
     expect(c.tawafLaps, 2);
   });
 
-  testWidgets('undo leaves the lap to a tap; Jamarat turns GPS off', (
+  gpsTest('undo leaves the lap to a tap; Jamarat turns GPS off', (
     tester,
   ) async {
     await open(tester, prefs: {'umrah_lap_tawaf': 1});
@@ -140,7 +147,7 @@ void main() {
     expect(find.byType(Switch), findsNothing);
   });
 
-  testWidgets('location refused: says so, tapping still counts, retry asks', (
+  gpsTest('location refused: says so, tapping still counts, retry asks', (
     tester,
   ) async {
     await open(tester);
@@ -158,7 +165,7 @@ void main() {
 
   // A layout overflow throws and fails the test.
   for (final lang in AppLang.values) {
-    testWidgets('fits a narrow phone in ${lang.code}', (tester) async {
+    gpsTest('fits a narrow phone in ${lang.code}', (tester) async {
       await open(
         tester,
         prefs: {'umrah_lap_mode': 'sai'},

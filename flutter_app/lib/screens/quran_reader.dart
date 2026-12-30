@@ -20,7 +20,7 @@ import '../widgets/edition_builder.dart';
 import '../widgets/mushaf_page.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/reader_options_sheet.dart';
-import '../widgets/reciters_sheet.dart';
+import 'reciters_screen.dart';
 
 /// The Quran, opened at [sura] and [startAya], with recitation and the reading
 /// bookmark: one sura at a time, or the pages of the mushaf.
@@ -30,12 +30,16 @@ class QuranReader extends StatefulWidget {
   final int sura;
   final int startAya;
 
+  /// Starts the recitation as soon as it is open.
+  final bool play;
+
   const QuranReader({
     super.key,
     required this.controller,
     required this.quran,
     required this.sura,
     required this.startAya,
+    this.play = false,
   });
 
   @override
@@ -59,6 +63,11 @@ class _QuranReaderState extends State<QuranReader> {
   void initState() {
     super.initState();
     _c.addListener(_follow);
+    if (widget.play) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_play(_sura, _startAya));
+      });
+    }
     if (_mushaf == null) {
       Mushaf.load(_quran).then((mushaf) {
         if (mounted) setState(() => _mushaf = mushaf);
@@ -89,7 +98,9 @@ class _QuranReaderState extends State<QuranReader> {
     final from = _quran.pageOf(_quran.index(before.sura, before.aya));
     final to = _quran.pageOf(_quran.index(now.sura, now.aya));
     if (from == to || from != _page) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    // Behind another page, such as the reciters, animations stand still.
+    final covered = !(ModalRoute.of(context)?.isCurrent ?? true);
+    if (covered || MediaQuery.disableAnimationsOf(context)) {
       pager.jumpToPage(to - 1);
     } else {
       pager.animateToPage(
@@ -206,7 +217,12 @@ class _QuranReaderState extends State<QuranReader> {
               );
             },
           ),
-          _ReciterButton(controller: _c, quran: _quran, sura: () => _sura),
+          _ReciterButton(
+            controller: _c,
+            quran: _quran,
+            sura: () => _sura,
+            onPlay: () => _play(_sura, _startAya),
+          ),
           IconButton(
             tooltip: l10n.readerOptions,
             icon: const Icon(RafikIcons.textFields),
@@ -377,11 +393,13 @@ class _ReciterButton extends StatelessWidget {
   final AppController controller;
   final Quran quran;
   final int Function() sura;
+  final VoidCallback onPlay;
 
   const _ReciterButton({
     required this.controller,
     required this.quran,
     required this.sura,
+    required this.onPlay,
   });
 
   @override
@@ -410,9 +428,15 @@ class _ReciterButton extends StatelessWidget {
               ),
           ],
         ),
-        onPressed: () => showPilgrimSheet(
-          context,
-          RecitersSheet(controller: controller, quran: quran, sura: sura()),
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => RecitersScreen(
+              controller: controller,
+              quran: quran,
+              sura: sura(),
+              onPlay: onPlay,
+            ),
+          ),
         ),
       ),
     );

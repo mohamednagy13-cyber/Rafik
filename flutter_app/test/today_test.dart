@@ -15,6 +15,7 @@ import 'package:umrah_duas/screens/today_tab.dart';
 import 'package:umrah_duas/services/prayer_calculator.dart';
 import 'package:umrah_duas/state/app_controller.dart';
 import 'package:umrah_duas/widgets/prayer_photo.dart';
+import 'package:umrah_duas/widgets/unbroken_label.dart';
 
 import 'support/app_host.dart';
 import 'support/render_check.dart';
@@ -390,6 +391,28 @@ void main() {
     await tester.tap(find.text(l10n.toolEmergency));
     await tester.pumpAndSettle();
     expect(find.text(l10n.emergencyTitle), findsOneWidget);
+  });
+
+  testWidgets('a name too long for its column is made smaller, not broken', (
+    tester,
+  ) async {
+    const style = TextStyle(fontSize: 13);
+    Future<double> shown(double width) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: width,
+              child: const UnbrokenLabel('Emergency numbers', style: style),
+            ),
+          ),
+        ),
+      );
+      return tester.widget<Text>(find.byType(Text)).style!.fontSize!;
+    }
+
+    expect(await shown(200), 13);
+    expect(await shown(55), lessThan(13));
   });
 
   testWidgets('large system text does not break Today', (tester) async {

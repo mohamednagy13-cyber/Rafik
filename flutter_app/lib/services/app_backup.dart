@@ -48,6 +48,7 @@ class AppBackup {
     'rafik_sebha_color_v1': SettingType.text,
     // Prayers and fasting
     'rafik_prayer_log_v1': SettingType.text,
+    'rafik_ramadan_plan_v1': SettingType.text,
     'rafik_fast_rem_weekly_v1': SettingType.flag,
     'rafik_fast_rem_white_v1': SettingType.flag,
     'rafik_fast_rem_special_v1': SettingType.flag,
@@ -61,8 +62,16 @@ class AppBackup {
     'quran_continuous_v1': SettingType.flag,
     'quran_view_v1': SettingType.text,
     'quran_reciter_v1': SettingType.text,
+    'quran_reciter_favourites_v1': SettingType.texts,
     'quran_script_v1': SettingType.text,
+    'quran_tafsir_v1': SettingType.text,
+    'hadith_saved_v1': SettingType.texts,
     'quran_saved_ayat_v1': SettingType.texts,
+    'rafik_hifz_v1': SettingType.text,
+    // Worship days
+    'rafik_worship_v1': SettingType.text,
+    'rafik_worship_tasbih_v1': SettingType.text,
+    'rafik_worship_card_v1': SettingType.flag,
     // Language and look
     'umrah_app_lang': SettingType.text,
     'umrah_trans_lang_v1': SettingType.text,

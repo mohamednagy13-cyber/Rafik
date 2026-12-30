@@ -1348,6 +1348,284 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get worshipTitle => 'Hari ibadahku';
+
+  @override
+  String get worshipBegin => 'Mulai dengan satu amal hari ini';
+
+  @override
+  String worshipStreak(int n) {
+    return '$n hari berturut-turut';
+  }
+
+  @override
+  String worshipToday(int done, int total) {
+    return 'Hari ini: $done dari $total';
+  }
+
+  @override
+  String worshipCount(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String get worshipDeeds => 'Amal hari ini';
+
+  @override
+  String get worshipAuto =>
+      'Rafik menandai yang kamu lakukan di aplikasi. Tandai sendiri sisanya.';
+
+  @override
+  String get deedPrayers => 'Salat lima waktu';
+
+  @override
+  String get deedPrayersHint => 'Dari catatan salatmu';
+
+  @override
+  String get deedQuranHint => 'Membaca, menghafal, atau mengulang';
+
+  @override
+  String get deedAdhkar => 'Zikir harian';
+
+  @override
+  String get deedAdhkarHint => 'Pagi, petang, atau setelah salat';
+
+  @override
+  String get deedTasbihHint => '33 atau lebih';
+
+  @override
+  String get deedKindness => 'Satu kebaikan';
+
+  @override
+  String get deedKindnessHint => 'Sedekah, silaturahmi, kata yang baik';
+
+  @override
+  String get worshipRowNow => 'Berturut-turut';
+
+  @override
+  String get worshipLongest => 'Terpanjang';
+
+  @override
+  String get worshipAllDays => 'Semua hari';
+
+  @override
+  String get worshipRest =>
+      'Hari yang terlewat tidak mengurangi pohon kurma. Hari saat salat tidak wajib tidak memutus urutan.';
+
+  @override
+  String get worshipShowCard => 'Tampilkan pohon kurma di Hari Ini';
+
+  @override
+  String get palmStage0 => 'Benih';
+
+  @override
+  String get palmStage1 => 'Tunas';
+
+  @override
+  String get palmStage2 => 'Bibit';
+
+  @override
+  String get palmStage3 => 'Kurma muda';
+
+  @override
+  String get palmStage4 => 'Kurma tinggi';
+
+  @override
+  String get palmStage5 => 'Kurma berbuah';
+
+  @override
+  String palmGrown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tumbuh dari $n amal baik',
+      zero: 'Tanamlah dengan amal baik pertamamu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmGarden(int n) {
+    return '$n pohon kurma dewasa di kebunmu';
+  }
+
+  @override
+  String get palmPicture =>
+      'Hanya gambaran hari-harimu, tersimpan di ponsel ini. Pahala hanya di sisi Allah.';
+
+  @override
+  String get hifzTitle => 'Hafalan Quran';
+
+  @override
+  String get hifzHint => 'Sedikit setiap hari, beserta ulangannya';
+
+  @override
+  String get hifzStart => 'Mulai menghafal';
+
+  @override
+  String get hifzGoal => 'Yang dihafal';
+
+  @override
+  String get hifzWhole => 'Seluruh Quran';
+
+  @override
+  String get hifzOneJuz => 'Satu juz';
+
+  @override
+  String get hifzOneSura => 'Satu surah';
+
+  @override
+  String get hifzOrder => 'Mulai dari';
+
+  @override
+  String get hifzFromStart => 'Awal';
+
+  @override
+  String get hifzFromEnd => 'Surah pendek';
+
+  @override
+  String get hifzEachDay => 'Hafalan baru per hari';
+
+  @override
+  String get hifzQuarterPage => '¼ halaman';
+
+  @override
+  String get hifzHalfPage => '½ halaman';
+
+  @override
+  String get hifzOnePage => '1 halaman';
+
+  @override
+  String get hifzTwoPages => '2 halaman';
+
+  @override
+  String hifzEstimate(int n, String date) {
+    return 'Sekitar $n hari, sampai $date. Jika terlewat sehari, rencana menunggumu.';
+  }
+
+  @override
+  String get hifzKnown => 'Yang sudah kuhafal';
+
+  @override
+  String get hifzKnownHint =>
+      'Tandai yang sudah kamu hafal. Itu masuk ulangan dan tidak diberikan sebagai hafalan baru.';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'Apakah kamu hafal seluruh $name? Sisanya akan ditambahkan.';
+  }
+
+  @override
+  String hifzForgetQuestion(String name) {
+    return 'Keluarkan $name dari hafalanmu? Jadwal ulangannya hilang.';
+  }
+
+  @override
+  String get hifzRemove => 'Keluarkan';
+
+  @override
+  String hifzPages(int n, int total) {
+    return '$n dari $total halaman dihafal';
+  }
+
+  @override
+  String get hifzLessThanPage => 'Kurang dari satu halaman dihafal';
+
+  @override
+  String get hifzNew => 'Hafalan baru hari ini';
+
+  @override
+  String get hifzMemorize => 'Hafalkan';
+
+  @override
+  String get hifzNewDone => 'Hafalan baru hari ini selesai';
+
+  @override
+  String get hifzOneMore => 'Ambil lagi';
+
+  @override
+  String get hifzReview => 'Ulangan hari ini';
+
+  @override
+  String get hifzNoReview => 'Tidak ada ulangan hari ini';
+
+  @override
+  String hifzWaiting(int n) {
+    return '$n lagi menunggu hari-hari berikutnya';
+  }
+
+  @override
+  String hifzToReview(int n) {
+    return '$n untuk diulang';
+  }
+
+  @override
+  String get hifzTodayDone => 'Selesai untuk hari ini';
+
+  @override
+  String get hifzGoalDone =>
+      'Semuanya sudah kamu hafal. Ulangan tetap berlanjut.';
+
+  @override
+  String get hifzChange => 'Ubah rencana';
+
+  @override
+  String get hifzSave => 'Simpan rencana';
+
+  @override
+  String get hifzStop => 'Hentikan rencana';
+
+  @override
+  String get hifzStopQuestion =>
+      'Hentikan rencana? Yang sudah kamu hafal tetap diulang.';
+
+  @override
+  String get hifzRead => 'Baca';
+
+  @override
+  String get hifzFirstWords => 'Kata awal';
+
+  @override
+  String get hifzHidden => 'Tersembunyi';
+
+  @override
+  String get hifzTouchToShow => 'Lafalkan, lalu sentuh ayat untuk memeriksa';
+
+  @override
+  String hifzAyahHidden(int n) {
+    return 'Ayat $n, tersembunyi. Sentuh untuk menampilkan.';
+  }
+
+  @override
+  String hifzRepeatTimes(int n) {
+    return 'Putar $n kali';
+  }
+
+  @override
+  String get hifzRepeatOn => 'Ulangi sampai dihentikan';
+
+  @override
+  String get hifzLearned => 'Aku sudah hafal';
+
+  @override
+  String get hifzWell => 'Lancar';
+
+  @override
+  String get hifzAgain => 'Perlu diulang lagi';
+
+  @override
+  String hifzNext(String date) {
+    return 'Ulangan berikutnya: $date';
+  }
+
+  @override
+  String get hifzTeacher =>
+      'Setorkan hafalan kepada guru bila bisa. Aplikasi tidak bisa mendengar kesalahan.';
+
+  @override
+  String get hifzJuzMap => 'Hafalanmu per juz';
+
+  @override
   String get khatmaPlan => 'Rencanakan khatam';
 
   @override
@@ -1449,6 +1727,270 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get khatmaTodayDone => 'Bacaan hari ini selesai';
+
+  @override
+  String get ramadanPlanTab => 'Rencana';
+
+  @override
+  String get ramadanTimesTab => 'Jadwal';
+
+  @override
+  String get ramadanPrepare => 'Persiapan Ramadan';
+
+  @override
+  String ramadanPlanDone(int done, int total) {
+    return '$done dari $total selesai';
+  }
+
+  @override
+  String get ramadanPlanPrivate =>
+      'Tanda ini hanya untuk Anda. Yang kosong tidak dihitung terlewat.';
+
+  @override
+  String get ramadanEachDay => 'Sedikit setiap hari';
+
+  @override
+  String get ramadanEachDayNote =>
+      'Amalan yang paling dicintai Allah adalah yang paling terus-menerus, meskipun sedikit.';
+
+  @override
+  String get ramadanBefore => 'Sebelum bulan tiba';
+
+  @override
+  String get ramadanPlanAdd => 'Tambah milik Anda';
+
+  @override
+  String get ramadanPlanAddHint => 'Misalnya: menelepon orang tua';
+
+  @override
+  String get ramadanPlanRemove => 'Hapus baris ini dari setiap hari?';
+
+  @override
+  String nightBegins(int n) {
+    return 'Petang ini mulai malam ke-$n';
+  }
+
+  @override
+  String get taskFast => 'Puasa';
+
+  @override
+  String get taskFastNote =>
+      'Jika sakit atau bepergian, gantilah pada hari lain.';
+
+  @override
+  String get taskPrayers => 'Salat lima waktu tepat waktu';
+
+  @override
+  String taskPrayersMarked(int n) {
+    return '$n dari 5 ditandai sudah salat';
+  }
+
+  @override
+  String get taskQuran => 'Membaca Al-Qur\'an';
+
+  @override
+  String get taskAdhkar => 'Zikir pagi dan petang';
+
+  @override
+  String get taskVoluntary => 'Puasa sunah hari ini';
+
+  @override
+  String get taskVoluntaryNote =>
+      'Jangan berpuasa sehari atau dua hari sebelum Ramadan, kecuali jika itu hari puasa kebiasaan Anda.';
+
+  @override
+  String get taskIftarDua => 'Doa berbuka';
+
+  @override
+  String get taskNight => 'Tarawih atau salat malam';
+
+  @override
+  String get taskNightNote =>
+      'Siapa yang salat malam di bulan Ramadan dengan iman dan mengharap pahala, dosanya yang lalu diampuni.';
+
+  @override
+  String get taskCharity => 'Bersedekah';
+
+  @override
+  String get taskCharityNote =>
+      'Nabi ﷺ adalah orang yang paling dermawan, terlebih lagi di bulan Ramadan.';
+
+  @override
+  String get taskQadr => 'Mencari Lailatulqadar';
+
+  @override
+  String get taskQadrNote =>
+      'Carilah pada malam ganjil di sepuluh malam terakhir, dan ucapkan:';
+
+  @override
+  String get taskQadrDua =>
+      'Ya Allah, Engkau Maha Pemaaf dan menyukai maaf, maka maafkanlah aku.';
+
+  @override
+  String get taskZakat => 'Zakat fitrah';
+
+  @override
+  String get taskZakatNote =>
+      'Ditunaikan sebelum orang berangkat salat Id, untuk yang kecil dan yang dewasa.';
+
+  @override
+  String get prepMakeUp => 'Mengganti puasa Ramadan lalu';
+
+  @override
+  String get prepMakeUpNote =>
+      'Aisyah radhiyallahu ‘anha mengganti puasanya pada bulan Syakban.';
+
+  @override
+  String get prepTimes => 'Periksa jadwal kota Anda';
+
+  @override
+  String get prepDoctor => 'Tanyakan dokter soal obat dan puasa';
+
+  @override
+  String get prepDuas => 'Tulis doa yang ingin Anda panjatkan';
+
+  @override
+  String get prepCharity => 'Sisihkan untuk sedekah dan memberi buka puasa';
+
+  @override
+  String get prepCharityNote =>
+      'Siapa yang memberi buka orang berpuasa, baginya pahala seperti orang itu.';
+
+  @override
+  String get ayahImageAction => 'Gambar atau wallpaper';
+
+  @override
+  String get cardSquare => 'Persegi';
+
+  @override
+  String get cardStory => 'Story';
+
+  @override
+  String get cardLock => 'Layar kunci';
+
+  @override
+  String get cardBackground => 'Latar';
+
+  @override
+  String get cardTextSize => 'Ukuran teks';
+
+  @override
+  String get cardMeaning => 'Tampilkan arti';
+
+  @override
+  String get cardMeaningNoRoom => 'Tidak ada ruang untuk arti di layar kunci.';
+
+  @override
+  String get cardTooLong => 'Ayat ini terlalu panjang untuk layar kunci.';
+
+  @override
+  String get lockSet => 'Pasang di layar kunci';
+
+  @override
+  String get lockAsk => 'Ganti gambar layar kunci sekarang?';
+
+  @override
+  String get lockDone => 'Layar kunci Anda sudah diganti.';
+
+  @override
+  String get lockFailed =>
+      'Ponsel tidak mengizinkannya. Simpan gambar, lalu pilih di pengaturan wallpaper.';
+
+  @override
+  String get lockByHand =>
+      'Simpan gambar, lalu pilih di pengaturan wallpaper ponsel.';
+
+  @override
+  String get bgCloth => 'Kain hitam';
+
+  @override
+  String get bgMarble => 'Marmer putih';
+
+  @override
+  String get bgKaaba => 'Ka\'bah';
+
+  @override
+  String get bgStars => 'Langit malam';
+
+  @override
+  String get bgLanterns => 'Lentera';
+
+  @override
+  String get bgDunes => 'Bukit pasir';
+
+  @override
+  String get bgMist => 'Bukit berkabut';
+
+  @override
+  String get bgSea => 'Laut';
+
+  @override
+  String get greetingCards => 'Kartu ucapan';
+
+  @override
+  String get greetingCardsHint => 'Untuk Ramadan, Id, Haji, dan Umrah';
+
+  @override
+  String get greetingMessage => 'Pesan';
+
+  @override
+  String get greetingFrom => 'Nama Anda (opsional)';
+
+  @override
+  String get greetingOther => 'Pesan lain';
+
+  @override
+  String get greetingFriday => 'Jumat';
+
+  @override
+  String get greetingThanks => 'Terima kasih';
+
+  @override
+  String get greetRamadan1 =>
+      'Semoga Allah menyampaikan kita ke Ramadan dalam keadaan sehat, serta menerima puasa dan salat kita.';
+
+  @override
+  String get greetRamadan2 =>
+      'Selamat menjalani Ramadan yang penuh berkah untuk Anda dan keluarga.';
+
+  @override
+  String get greetEid => 'Semoga Allah menerima amal kami dan Anda.';
+
+  @override
+  String get greetEidFitr2 =>
+      'Selamat Idulfitri untuk Anda dan keluarga. Semoga kebahagiaan Anda langgeng.';
+
+  @override
+  String get greetEidAdha2 =>
+      'Semoga Allah menerima kurban dan amal baik Anda.';
+
+  @override
+  String get greetHajj1 =>
+      'Semoga Allah menerima haji Anda, mengampuni Anda, dan memulangkan Anda dengan selamat.';
+
+  @override
+  String get greetHajj2 => 'Ingatlah kami dalam doa Anda di hari Arafah.';
+
+  @override
+  String get greetUmrah1 =>
+      'Semoga Allah menerima umrah Anda dan mengundang Anda kembali ke Rumah-Nya.';
+
+  @override
+  String get greetUmrah2 => 'Ingatlah kami dalam doa Anda di dekat Ka\'bah.';
+
+  @override
+  String get greetFriday1 => 'Perbanyaklah selawat kepada Nabi ﷺ hari ini.';
+
+  @override
+  String get greetFriday2 =>
+      'Hari ini ada satu waktu dikabulkannya doa. Ingatlah kami dalam doa Anda.';
+
+  @override
+  String get greetThanks1 => 'Semoga Allah membalas Anda dengan kebaikan.';
+
+  @override
+  String get greetThanks2 =>
+      'Terima kasih atas kebaikan Anda. Semoga Allah memberkahi Anda dan keluarga.';
 
   @override
   String get azanAlertsTitle => 'Azan & Pengingat Salat';
@@ -2202,4 +2744,161 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sourceWeak => 'sanad lemah';
+
+  @override
+  String get tafsir => 'Tafsir';
+
+  @override
+  String get tafsirRead => 'Baca tafsir ayat ini';
+
+  @override
+  String get tafsirChoose => 'Pilih tafsir';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'Belum ada tafsir dalam bahasa Anda yang boleh diterbitkan aplikasi. Yang ini berbahasa Arab; Anda dapat memilih bahasa lain.';
+
+  @override
+  String get tafsirMissing => 'Tafsir tidak dapat dibuka.';
+
+  @override
+  String get wordMeanings => 'Arti kata';
+
+  @override
+  String get previousAyah => 'Ayat sebelumnya';
+
+  @override
+  String get nextAyah => 'Ayat berikutnya';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, versi $version';
+  }
+
+  @override
+  String get namesTitle => '99 Nama Allah';
+
+  @override
+  String get namesHint => 'Maknanya dan tempatnya dalam Al-Qur’an';
+
+  @override
+  String get namesListNote =>
+      'Daftar ini berasal dari Jami’ at-Tirmidzi (3507). Menurut para ahli hadis, daftar ini dihimpun oleh seorang perawi, sehingga daftar lain berbeda.';
+
+  @override
+  String get hadithTitle => 'Perpustakaan hadis';
+
+  @override
+  String get hadithHint => 'Hadis menurut topik, beserta penjelasannya';
+
+  @override
+  String get hadithSaved => 'Hadis tersimpan';
+
+  @override
+  String get hadithSave => 'Simpan hadis';
+
+  @override
+  String get hadithUnsave => 'Hapus dari tersimpan';
+
+  @override
+  String get hadithExplanation => 'Penjelasan';
+
+  @override
+  String get hadithLessons => 'Pelajaran dari hadis';
+
+  @override
+  String get hadithOtherLanguage =>
+      'Hadis ini belum diterjemahkan ke bahasa Anda, jadi ditampilkan dalam bahasa Arab.';
+
+  @override
+  String get hadithMissing => 'Hadis tidak dapat dibuka.';
+
+  @override
+  String get nameInAyah => 'Dalam Al-Qur’an';
+
+  @override
+  String get nameSenseInAyah => 'Maknanya dalam Al-Qur’an';
+
+  @override
+  String get nameInHadith => 'Dalam hadis';
+
+  @override
+  String get nameOnlyInList =>
+      'Kami tidak menemukan ayat untuk nama ini; sumbernya daftar tersebut.';
+
+  @override
+  String get openAyah => 'Buka ayat';
+
+  @override
+  String get learnTitle => 'Baca dan pelajari';
+
+  @override
+  String get searchApp => 'Cari di seluruh aplikasi';
+
+  @override
+  String get searchAppHint => 'Ayat, doa, hadis, manasik, atau alat';
+
+  @override
+  String get searchInApp => 'Di aplikasi';
+
+  @override
+  String get searchAyat => 'Ayat';
+
+  @override
+  String get searchMeaning => 'Terjemahan Al-Qur’an';
+
+  @override
+  String get searchGuide => 'Manasik dan panduan';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'Tampilkan semua ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return 'Tidak ada hasil untuk “$query”';
+  }
+
+  @override
+  String get searchNothingHint => 'Coba kata yang lebih pendek atau kata lain.';
+
+  @override
+  String get reciterSearch => 'Cari nama';
+
+  @override
+  String get reciterAll => 'Semua';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterTeaching => 'Pengajaran';
+
+  @override
+  String get reciterYours => 'Qari Anda';
+
+  @override
+  String get reciterFavourite => 'Tambah ke favorit';
+
+  @override
+  String get reciterUnfavourite => 'Hapus dari favorit';
+
+  @override
+  String get reciterNoFavourites =>
+      'Belum ada favorit. Sentuh bintang di samping qari.';
+
+  @override
+  String get reciterNotFound => 'Qari tidak ditemukan.';
+
+  @override
+  String get reciterNothingSaved => 'Belum ada yang tersimpan.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Putar $name';
+  }
 }

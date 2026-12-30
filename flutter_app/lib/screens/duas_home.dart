@@ -11,6 +11,9 @@ import '../theme/rafik_icons.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ornament.dart';
 import '../widgets/prayer_photo.dart';
+import 'hadith_screens.dart';
+import 'names_screen.dart';
+import 'search_screen.dart';
 
 /// Where the Duas tab opens: what fits this hour, four moments of the day with
 /// a drawing each, then the other sections as a list. While something is
@@ -162,12 +165,15 @@ class _DuasHomeState extends State<DuasHome> {
   Widget _results(BuildContext context, AppThemeTokens tokens) {
     final l10n = context.l10n;
     final cards = _c.activeList;
+    final everywhere = SearchEverywhereRow(
+      controller: _c,
+      query: _c.searchQuery.trim(),
+    );
     if (cards.first.isEmptyPlaceholder) {
-      return Align(
-        alignment: const Alignment(0, -0.6),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          child: Text(
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 48, 16, 20),
+        children: [
+          Text(
             '${l10n.noMatchingDuasFound}\n${l10n.tryAnotherArabicKeywordSuch}',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -176,15 +182,18 @@ class _DuasHomeState extends State<DuasHome> {
               color: tokens.textSecondary,
             ),
           ),
-        ),
+          const SizedBox(height: 16),
+          everywhere,
+        ],
       );
     }
     return ListView.separated(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-      itemCount: cards.length,
+      itemCount: cards.length + 1,
       separatorBuilder: (_, _) => Divider(height: 1, color: tokens.border),
       itemBuilder: (context, i) {
+        if (i == cards.length) return everywhere;
         final card = cards[i];
         return _row(
           tokens,
@@ -253,6 +262,7 @@ class _DuasHomeState extends State<DuasHome> {
             ),
           ],
         ],
+        ..._learn(context, tokens),
         _heading(tokens, l10n.duaGroupWorship),
         _plain(tokens, [
           for (final s in [
@@ -281,6 +291,36 @@ class _DuasHomeState extends State<DuasHome> {
         ]),
       ],
     );
+  }
+
+  /// What is read to learn, not recited.
+  List<Widget> _learn(BuildContext context, AppThemeTokens tokens) {
+    final l10n = context.l10n;
+    void show(Widget screen) {
+      FocusManager.instance.primaryFocus?.unfocus();
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => screen),
+      );
+    }
+
+    final rows = [
+      _row(
+        tokens,
+        icon: RafikIcons.hadith,
+        title: l10n.hadithTitle,
+        subtitle: l10n.hadithHint,
+        onTap: () => show(HadithLibraryScreen(controller: _c)),
+      ),
+      if (_c.divineNames.visible(context.appLang).isNotEmpty)
+        _row(
+          tokens,
+          icon: RafikIcons.autoAwesome,
+          title: l10n.namesTitle,
+          subtitle: l10n.namesHint,
+          onTap: () => show(NamesScreen(controller: _c)),
+        ),
+    ];
+    return [_heading(tokens, l10n.learnTitle), _plain(tokens, rows)];
   }
 
   /// The one large card: the mosque at this hour, and what to

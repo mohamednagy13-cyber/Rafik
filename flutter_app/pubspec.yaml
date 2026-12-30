@@ -46,15 +46,20 @@ flutter:
     - assets/data/daily_duas.json
     - assets/data/dua_notes.json
     - assets/data/guidance.json
+    - assets/data/names.json
+    - assets/data/hadith/
     - assets/data/lang/
     - assets/data/quran/
     - assets/data/quran/editions/
+    - assets/data/quran/tafsir/
     - assets/licenses/
     - assets/audio/azan/
     - assets/images/logo.png
     - assets/images/icon-512.png
     - assets/images/umrah/
     - assets/images/prayer/
+    - assets/images/cards/
+    - assets/images/reciters/
   fonts:
     - family: RafikIcons
       fonts:

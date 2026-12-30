@@ -271,7 +271,13 @@
   "duaTranslationTransliteration": "Dua Translation & Transliteration",
   "translit": "Translit",
   "quranTranslationSource": "Quran translation: {source}",
-  "@quranTranslationSource": {"placeholders": {"source": {"type": "String"}}},
+  "@quranTranslationSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "autoSystem": "Auto System",
   "adhkarRemindersAndroidWidget": "Adhkar Reminders & Widget",
   "n100OfflineOnDeviceReminders": "100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafik.",
@@ -865,6 +871,195 @@
       }
     }
   },
+  "worshipTitle": "My worship days",
+  "worshipBegin": "Begin with one deed today",
+  "worshipStreak": "{n, plural, one{{n} day in a row} other{{n} days in a row}}",
+  "@worshipStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "worshipToday": "Today: {done} of {total}",
+  "@worshipToday": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "worshipCount": "{done} of {total}",
+  "@worshipCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "worshipDeeds": "Deeds of the day",
+  "worshipAuto": "Rafik ticks what you do in the app. Tick the rest yourself.",
+  "deedPrayers": "The five prayers",
+  "deedPrayersHint": "From your prayer tracker",
+  "deedQuranHint": "Reading, memorizing or review",
+  "deedAdhkar": "Adhkar",
+  "deedAdhkarHint": "Morning, evening or after prayer",
+  "deedTasbihHint": "33 or more",
+  "deedKindness": "A good deed",
+  "deedKindnessHint": "Charity, family, a kind word",
+  "worshipRowNow": "In a row",
+  "worshipLongest": "Longest row",
+  "worshipAllDays": "Days in all",
+  "worshipRest": "A missed day takes nothing from the palm. Days when prayer is not required do not break the row.",
+  "worshipShowCard": "Show the palm on Today",
+  "palmStage0": "Seed",
+  "palmStage1": "Sprout",
+  "palmStage2": "Seedling",
+  "palmStage3": "Young palm",
+  "palmStage4": "Tall palm",
+  "palmStage5": "Palm with dates",
+  "palmGrown": "{n, plural, =0{Plant it with your first good deed} one{Grown from {n} good deed} other{Grown from {n} good deeds}}",
+  "@palmGrown": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "palmGarden": "{n, plural, one{{n} full-grown palm in your garden} other{{n} full-grown palms in your garden}}",
+  "@palmGarden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "palmPicture": "Only a picture of your days, kept on this phone. The reward is with Allah alone.",
+  "hifzTitle": "Memorization",
+  "hifzHint": "A small portion a day, with its review",
+  "hifzStart": "Start memorizing",
+  "hifzGoal": "What to memorize",
+  "hifzWhole": "Whole Quran",
+  "hifzOneJuz": "One juz",
+  "hifzOneSura": "One surah",
+  "hifzOrder": "Begin with",
+  "hifzFromStart": "The beginning",
+  "hifzFromEnd": "The short surahs",
+  "hifzEachDay": "New each day",
+  "hifzQuarterPage": "¼ page",
+  "hifzHalfPage": "½ page",
+  "hifzOnePage": "1 page",
+  "hifzTwoPages": "2 pages",
+  "hifzEstimate": "{n, plural, one{About {n} day, until {date}.} other{About {n} days, until {date}.}} If you miss a day, the plan waits for you.",
+  "@hifzEstimate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzKnown": "What I know by heart",
+  "hifzKnownHint": "Tick what you already know. It joins your review and is not given to you as new.",
+  "hifzAllQuestion": "Do you know all of {name} by heart? The part not yet learned is added.",
+  "@hifzAllQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzForgetQuestion": "Take {name} out of what you know by heart? Its review dates are lost.",
+  "@hifzForgetQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRemove": "Take out",
+  "hifzPages": "{n} of {total} pages by heart",
+  "@hifzPages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzLessThanPage": "Less than a page by heart",
+  "hifzNew": "New for today",
+  "hifzMemorize": "Memorize",
+  "hifzNewDone": "Today’s new portion is done",
+  "hifzOneMore": "Take another",
+  "hifzReview": "Review for today",
+  "hifzNoReview": "Nothing to review today",
+  "hifzWaiting": "{n, plural, one{{n} more waits for the coming days} other{{n} more wait for the coming days}}",
+  "@hifzWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzToReview": "{n, plural, one{{n} to review} other{{n} to review}}",
+  "@hifzToReview": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzTodayDone": "Done for today",
+  "hifzGoalDone": "You know all of it by heart. The reviews go on.",
+  "hifzChange": "Change the plan",
+  "hifzSave": "Save the plan",
+  "hifzStop": "Stop the plan",
+  "hifzStopQuestion": "Stop the plan? What you know by heart stays in your review.",
+  "hifzRead": "Read",
+  "hifzFirstWords": "First words",
+  "hifzHidden": "Hidden",
+  "hifzTouchToShow": "Recite, then touch an ayah to check it",
+  "hifzAyahHidden": "Ayah {n}, hidden. Touch to show.",
+  "@hifzAyahHidden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzRepeatTimes": "{n, plural, one{Play {n} time} other{Play {n} times}}",
+  "@hifzRepeatTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzRepeatOn": "Repeat until stopped",
+  "hifzLearned": "I know it by heart",
+  "hifzWell": "I knew it well",
+  "hifzAgain": "I need it again soon",
+  "hifzNext": "Next review: {date}",
+  "@hifzNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzTeacher": "Recite to a teacher when you can. The app can’t hear mistakes.",
+  "hifzJuzMap": "What you know, juz by juz",
   "khatmaPlan": "Plan a khatma",
   "khatmaPlanHint": "Finish the Quran in 3 to 240 days",
   "khatmaPagesADay": "{pages, plural, =1{About 1 page a day} other{About {pages} pages a day}}, finishing on {date}",
@@ -929,6 +1124,109 @@
     }
   },
   "khatmaTodayDone": "Today's reading is done",
+  "ramadanPlanTab": "Plan",
+  "ramadanTimesTab": "Timetable",
+  "ramadanPrepare": "Prepare for Ramadan",
+  "ramadanPlanDone": "{done} of {total} done",
+  "@ramadanPlanDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanPlanPrivate": "These marks are for you alone. A blank is not counted as missed.",
+  "ramadanEachDay": "A little each day",
+  "ramadanEachDayNote": "The deeds Allah loves most are the most constant, even if they are few.",
+  "ramadanBefore": "Before the month",
+  "ramadanPlanAdd": "Add your own",
+  "ramadanPlanAddHint": "For example: call my parents",
+  "ramadanPlanRemove": "Remove this line from every day?",
+  "nightBegins": "This evening begins night {n}",
+  "@nightBegins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "taskFast": "Fast",
+  "taskFastNote": "If you are ill or travelling, make it up on other days.",
+  "taskPrayers": "The five prayers on time",
+  "taskPrayersMarked": "{n} of 5 marked as prayed",
+  "@taskPrayersMarked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "taskQuran": "Quran reading",
+  "taskAdhkar": "Morning and evening adhkar",
+  "taskVoluntary": "A voluntary fast today",
+  "taskVoluntaryNote": "Do not fast the last day or two before Ramadan, unless it is a day you usually fast.",
+  "taskIftarDua": "Dua at iftar",
+  "taskNight": "Taraweeh or night prayer",
+  "taskNightNote": "Whoever prays in Ramadan with faith, hoping for reward, has his past sins forgiven.",
+  "taskCharity": "Give something",
+  "taskCharityNote": "The Prophet ﷺ was the most generous of people, and most of all in Ramadan.",
+  "taskQadr": "Seek Laylat al-Qadr",
+  "taskQadrNote": "Seek it in the odd nights of the last ten, and say:",
+  "taskQadrDua": "O Allah, You are Pardoning and love to pardon, so pardon me.",
+  "taskZakat": "Zakat al-Fitr",
+  "taskZakatNote": "Due before people go out to the Eid prayer, for young and old.",
+  "prepMakeUp": "Make up fasts from last Ramadan",
+  "prepMakeUpNote": "Aisha, may Allah be pleased with her, made hers up in Sha'ban.",
+  "prepTimes": "Check the times for your city",
+  "prepDoctor": "Ask your doctor about medicine and fasting",
+  "prepDuas": "Write down the duas you want to make",
+  "prepCharity": "Set aside for charity and iftar meals",
+  "prepCharityNote": "Whoever gives a fasting person food to break the fast has a reward like his.",
+  "ayahImageAction": "Image or wallpaper",
+  "cardSquare": "Square",
+  "cardStory": "Story",
+  "cardLock": "Lock screen",
+  "cardBackground": "Background",
+  "cardTextSize": "Text size",
+  "cardMeaning": "Show the meaning",
+  "cardMeaningNoRoom": "There is no room for the meaning on a lock screen.",
+  "cardTooLong": "This ayah is too long for a lock screen.",
+  "lockSet": "Set as lock screen",
+  "lockAsk": "Replace the picture on your lock screen now?",
+  "lockDone": "Your lock screen has changed.",
+  "lockFailed": "This phone did not allow it. Share or save the picture, then choose it in the phone's wallpaper settings.",
+  "lockByHand": "Save the picture, then choose it in your phone's wallpaper settings.",
+  "bgCloth": "Black cloth",
+  "bgMarble": "White marble",
+  "bgKaaba": "The Kaaba",
+  "bgStars": "Night sky",
+  "bgLanterns": "Lanterns",
+  "bgDunes": "Dunes",
+  "bgMist": "Misty hills",
+  "bgSea": "Sea",
+  "greetingCards": "Greeting cards",
+  "greetingCardsHint": "For Ramadan, Eid, Hajj and Umrah",
+  "greetingMessage": "Message",
+  "greetingFrom": "Your name (optional)",
+  "greetingOther": "Another message",
+  "greetingFriday": "Friday",
+  "greetingThanks": "Thank you",
+  "greetRamadan1": "May Allah bring us to Ramadan in good health, and accept our fasting and our prayers.",
+  "greetRamadan2": "A blessed Ramadan to you and your family.",
+  "greetEid": "May Allah accept from us and from you.",
+  "greetEidFitr2": "A happy Eid to you and your family. May your joy last.",
+  "greetEidAdha2": "May Allah accept your sacrifice and your good deeds.",
+  "greetHajj1": "May Allah accept your Hajj, forgive you and bring you home safely.",
+  "greetHajj2": "Remember us in your duas on the day of Arafah.",
+  "greetUmrah1": "May Allah accept your Umrah and bring you back to His House again.",
+  "greetUmrah2": "Remember us in your duas at the Kaaba.",
+  "greetFriday1": "Send many blessings on the Prophet ﷺ today.",
+  "greetFriday2": "Today has an hour when duas are answered. Remember us in yours.",
+  "greetThanks1": "May Allah reward you with good.",
+  "greetThanks2": "Thank you for your kindness. May Allah bless you and your family.",
   "azanAlertsTitle": "Azan & Prayer Alerts",
   "azanAlertsSubtitle": "100% offline Azan alarms & pre-prayer reminders calculated on-device.",
   "azanMasterToggle": "Enable Azan at Prayer Times",
@@ -1287,5 +1585,84 @@
   "duaWasiyyaHint": "Duas that family and friends asked you to make",
   "duaRamadanLink": "Duas for suhoor and iftar",
   "sourceAdapted": "Adapted",
-  "sourceWeak": "weak chain"
+  "sourceWeak": "weak chain",
+  "tafsir": "Tafsir",
+  "tafsirRead": "Read the explanation of this ayah",
+  "tafsirChoose": "Choose a tafsir",
+  "tafsirOtherLanguage": "There is no tafsir in your language yet that apps may publish. This one is in Arabic; you can choose another language.",
+  "tafsirMissing": "The tafsir could not be opened.",
+  "wordMeanings": "Word meanings",
+  "previousAyah": "Previous ayah",
+  "nextAyah": "Next ayah",
+  "sourceVersion": "{site}, version {version}",
+  "@sourceVersion": {
+    "placeholders": {
+      "site": {
+        "type": "Object"
+      },
+      "version": {
+        "type": "Object"
+      }
+    }
+  },
+  "namesTitle": "The 99 Names of Allah",
+  "namesHint": "What they mean and where they are in the Quran",
+  "namesListNote": "This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.",
+  "hadithTitle": "Hadith library",
+  "hadithHint": "Hadiths by topic, with explanations",
+  "hadithSaved": "Saved hadiths",
+  "hadithSave": "Save hadith",
+  "hadithUnsave": "Remove from saved",
+  "hadithExplanation": "Explanation",
+  "hadithLessons": "Lessons from the hadith",
+  "hadithOtherLanguage": "This hadith has no translation in your language yet, so it is shown in Arabic.",
+  "hadithMissing": "The hadiths could not be opened.",
+  "nameInAyah": "In the Quran",
+  "nameSenseInAyah": "Its meaning in the Quran",
+  "nameInHadith": "In a hadith",
+  "nameOnlyInList": "We found no ayah for this name; it comes from the list.",
+  "openAyah": "Open the ayah",
+  "learnTitle": "Read and learn",
+  "searchApp": "Search the whole app",
+  "searchAppHint": "An ayah, dua, hadith, rite or tool",
+  "searchInApp": "In the app",
+  "searchAyat": "Ayat",
+  "searchMeaning": "Meaning of the Quran",
+  "searchGuide": "Rites and guidance",
+  "searchShowAll": "Show all ({n})",
+  "@searchShowAll": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchNothing": "Nothing found for “{query}”",
+  "@searchNothing": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchNothingHint": "Try a shorter word, or another one.",
+  "reciterSearch": "Search by name",
+  "reciterAll": "All",
+  "reciterMurattal": "Murattal",
+  "reciterMujawwad": "Mujawwad",
+  "reciterTeaching": "Teaching",
+  "reciterYours": "Your reciter",
+  "reciterFavourite": "Add to favorites",
+  "reciterUnfavourite": "Remove from favorites",
+  "reciterNoFavourites": "No favorites yet. Touch the star beside a reciter.",
+  "reciterNotFound": "No reciter found.",
+  "reciterNothingSaved": "Nothing saved yet.",
+  "reciterPlay": "Play {name}",
+  "@reciterPlay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

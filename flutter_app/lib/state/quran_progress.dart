@@ -60,6 +60,9 @@ class QuranProgress extends ChangeNotifier {
   Khatma? _khatma;
   int _completed = 0;
 
+  /// Called when the reader marks a place as read.
+  void Function()? onRead;
+
   int? get bookmark => _bookmark;
   Khatma? get khatma => _khatma;
   int get completedKhatmas => _completed;
@@ -119,6 +122,7 @@ class QuranProgress extends ChangeNotifier {
       _khatma = null;
     }
     notifyListeners();
+    onRead?.call();
     await _save();
     return finished;
   }

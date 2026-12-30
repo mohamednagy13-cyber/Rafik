@@ -11,11 +11,14 @@ import '../state/quran_progress.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
 import '../widgets/edition_builder.dart';
+import '../widgets/hifz_card.dart';
 import '../widgets/khatma_sheet.dart';
 import '../widgets/ornament.dart';
 import '../widgets/pilgrim_sheet.dart';
 import '../widgets/reader_options_sheet.dart';
 import 'quran_reader.dart';
+import 'reciters_screen.dart';
+import 'search_screen.dart';
 
 enum _QuranList { suras, juz, saved }
 
@@ -93,7 +96,23 @@ class _QuranTabState extends State<QuranTab> {
         onOpen: (ref) => _open(quran, ref.sura, ref.aya),
       ),
       const SizedBox(height: 10),
-      _KhatmaRow(controller: widget.controller, quran: quran),
+      Material(
+        color: tokens.surface,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: tokens.border),
+        ),
+        child: Column(
+          children: [
+            _KhatmaRow(controller: widget.controller, quran: quran),
+            Divider(height: 1, indent: 54, color: tokens.border),
+            HifzCard(controller: widget.controller, quran: quran),
+            Divider(height: 1, indent: 54, color: tokens.border),
+            _RecitersRow(controller: widget.controller, quran: quran),
+          ],
+        ),
+      ),
       const SizedBox(height: 12),
       TextField(
         onChanged: (v) => setState(() => _query = v),
@@ -166,16 +185,8 @@ class _QuranTabState extends State<QuranTab> {
           }
       }
     } else {
-      final q = Quran.normalize(query).toLowerCase();
-      final number = Quran.westernDigits(query);
-      final latin = Quran.latinKey(query);
       for (final sura in quran.suras) {
-        final hit = '${sura.number}' == number ||
-            Quran.normalize(sura.nameArabic).contains(q) ||
-            (latin.isNotEmpty &&
-                Quran.latinKey(sura.nameLatin).contains(latin)) ||
-            sura.nameEnglish.toLowerCase().contains(q);
-        if (hit) rows.add(_suraTile(quran, sura, tokens));
+        if (sura.matches(query)) rows.add(_suraTile(quran, sura, tokens));
       }
       final ayat = quran.search(query);
       if (ayat.isNotEmpty) {
@@ -198,6 +209,9 @@ class _QuranTabState extends State<QuranTab> {
           rows.add(_ayahTile(quran, i, tokens, meaning: meaning));
         }
       }
+      rows.add(
+        SearchEverywhereRow(controller: widget.controller, query: query),
+      );
     }
 
     return ListView(
@@ -472,12 +486,7 @@ class _KhatmaRow extends StatelessWidget {
     }
 
     return Material(
-      color: tokens.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: tokens.border),
-      ),
+      type: MaterialType.transparency,
       child: InkWell(
         onTap: () => showPilgrimSheet(
           context,
@@ -487,6 +496,8 @@ class _KhatmaRow extends StatelessWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
           child: Row(
             children: [
+              Icon(RafikIcons.menuBook, size: 24, color: tokens.goldStrong),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -508,6 +519,69 @@ class _KhatmaRow extends StatelessWidget {
                 RafikIcons.chevronRight,
                 color: tokens.textSecondary,
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Whose voice recites, and the way to the others.
+class _RecitersRow extends StatelessWidget {
+  final AppController controller;
+  final Quran quran;
+
+  const _RecitersRow({required this.controller, required this.quran});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => RecitersScreen.standalone(
+              controller: controller,
+              quran: quran,
+            ),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
+          child: Row(
+            children: [
+              Icon(RafikIcons.headphones, size: 24, color: tokens.goldStrong),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      context.l10n.reciters,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: tokens.textPrimary,
+                      ),
+                    ),
+                    ListenableBuilder(
+                      listenable: controller.recitations,
+                      builder: (context, _) => Text(
+                        controller.recitations.reciter.label(context.appLang),
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.45,
+                          color: tokens.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(RafikIcons.chevronRight, color: tokens.textSecondary),
             ],
           ),
         ),

@@ -31,6 +31,7 @@ void main() {
       ('El Messiri', 'el-messiri-font'),
       ('Hugeicons', 'hugeicons'),
       ('Photographs', 'photos'),
+      ('Photos of the reciters', 'reciters'),
     ]) {
       yield LicenseEntryWithLineBreaks(
         [package],
