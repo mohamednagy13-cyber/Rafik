@@ -4670,7 +4670,7 @@ abstract class AppLocalizations {
   /// No description provided for @guidanceDraftBody.
   ///
   /// In en, this message translates to:
-  /// **'Do not rely on this. The published app hides it until a qualified reviewer approves it.'**
+  /// **'Do not rely on this yet. It is still under review, so ask a scholar before you act on it.'**
   String get guidanceDraftBody;
 
   /// No description provided for @guidanceAvoid.

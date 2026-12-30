@@ -2699,7 +2699,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'Ne vous y fiez pas. L\'application publiée le masque tant qu\'un relecteur qualifié ne l\'a pas approuvé.';
+      'Ne vous y fiez pas encore. Ce texte est en cours de vérification : demandez à un savant avant de l\'appliquer.';
 
   @override
   String get guidanceAvoid => 'À éviter';

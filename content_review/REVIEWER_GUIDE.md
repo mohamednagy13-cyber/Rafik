@@ -6,7 +6,7 @@
 
 # For the developer
 
-Both workbooks need `pip install openpyxl pillow`. Never build a store release with `GUIDANCE_DRAFTS=true`: it shows what nobody has approved.
+Both workbooks need `pip install openpyxl pillow`. The Hajj and Umrah guidance and the 99 Names show in every build, release too, under a "Draft" notice until they are approved. Build with `--dart-define=SHOW_UNDER_REVIEW=false` to hide what is not approved. Never build a store release with `DUA_DRAFTS=true`: it shows duas and sources nobody has approved.
 
 ## Duas
 
@@ -25,7 +25,7 @@ Until a line is approved, a release build hides:
 
 ## Hajj and Umrah guidance
 
-The text is in `flutter_app/assets/data/guidance.json`. Nothing in it shows in a release build until it is approved. The workbook carries its own instructions in Arabic.
+The text is in `flutter_app/assets/data/guidance.json`. A topic loses its "Draft" notice when all its lines are approved. The workbook carries its own instructions in Arabic.
 
 1. Build it: `python content_review/export_guidance_sheet.py guidance.xlsx` (`pip install openpyxl pillow`). Add `--drawings FOLDER` with screenshots `tawaf.png`, `sai.png` and `miqats.png`; the reviewer has to see them. Questions for the reviewer are in `guidance_notes.json`.
 2. A scholar fills in the first review sheet; a native reader fills in each translation's sheet.
@@ -34,7 +34,7 @@ The text is in `flutter_app/assets/data/guidance.json`. Nothing in it shows in a
 
 ## The 99 Names
 
-The text is in `flutter_app/assets/data/names.json`. The section stays hidden in a release build, in each language, until all 99 lines are approved in Arabic and in that language.
+The text is in `flutter_app/assets/data/names.json`. The list keeps its "Draft" notice, in each language, until all 99 lines are approved in Arabic and in that language.
 
 1. Build it: `python content_review/names_review.py export names.xlsx`. It carries its own instructions and three questions about the list itself, in Arabic.
 2. A scholar fills in the first review sheet; a native reader fills in each translation's sheet.

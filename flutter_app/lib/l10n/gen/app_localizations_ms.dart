@@ -2656,7 +2656,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'Jangan bergantung padanya. Aplikasi yang diterbitkan menyembunyikannya sehingga penyemak bertauliah meluluskannya.';
+      'Jangan bergantung padanya lagi. Kandungannya masih disemak, jadi tanyalah ulama sebelum mengamalkannya.';
 
   @override
   String get guidanceAvoid => 'Elakkan';

@@ -2693,7 +2693,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'Do not rely on this. The published app hides it until a qualified reviewer approves it.';
+      'Do not rely on this yet. It is still under review, so ask a scholar before you act on it.';
 
   @override
   String get guidanceAvoid => 'Avoid';

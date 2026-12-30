@@ -2653,7 +2653,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'इस पर भरोसा न करें। योग्य समीक्षक की मंज़ूरी तक प्रकाशित ऐप इसे छिपाए रखता है।';
+      'अभी इस पर भरोसा न करें। इसकी जाँच चल रही है, इसलिए अमल करने से पहले किसी आलिम से पूछें।';
 
   @override
   String get guidanceAvoid => 'बचें';

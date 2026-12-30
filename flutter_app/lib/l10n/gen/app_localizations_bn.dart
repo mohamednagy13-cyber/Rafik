@@ -2640,7 +2640,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get guidanceDraftBody =>
-      'এর ওপর নির্ভর করবেন না। যোগ্য পর্যালোচক অনুমোদন না করা পর্যন্ত প্রকাশিত অ্যাপে এটি লুকানো থাকে।';
+      'এখনো এর ওপর নির্ভর করবেন না। এটি যাচাই করা হচ্ছে, তাই আমল করার আগে কোনো আলেমকে জিজ্ঞাসা করুন।';
 
   @override
   String get guidanceAvoid => 'এড়িয়ে চলুন';
