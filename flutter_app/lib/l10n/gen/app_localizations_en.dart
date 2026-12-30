@@ -1353,6 +1353,89 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tafsir => 'Tafsir';
+
+  @override
+  String get tafsirRead => 'Read the explanation of this ayah';
+
+  @override
+  String get tafsirChoose => 'Choose a tafsir';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'There is no tafsir in your language yet that apps may publish. This one is in Arabic; you can choose another language.';
+
+  @override
+  String get tafsirMissing => 'The tafsir could not be opened.';
+
+  @override
+  String get wordMeanings => 'Word meanings';
+
+  @override
+  String get previousAyah => 'Previous ayah';
+
+  @override
+  String get nextAyah => 'Next ayah';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, version $version';
+  }
+
+  @override
+  String get namesTitle => 'The 99 Names of Allah';
+
+  @override
+  String get namesHint => 'What they mean and where they are in the Quran';
+
+  @override
+  String get namesListNote =>
+      'This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.';
+
+  @override
+  String get nameInAyah => 'In the Quran';
+
+  @override
+  String get nameSenseInAyah => 'Its meaning in the Quran';
+
+  @override
+  String get openAyah => 'Open the ayah';
+
+  @override
+  String get learnTitle => 'Read and learn';
+
+  @override
+  String get searchApp => 'Search the whole app';
+
+  @override
+  String get searchAppHint => 'An ayah, dua, hadith, rite or tool';
+
+  @override
+  String get searchInApp => 'In the app';
+
+  @override
+  String get searchAyat => 'Ayat';
+
+  @override
+  String get searchMeaning => 'Meaning of the Quran';
+
+  @override
+  String get searchGuide => 'Rites and guidance';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'Show all ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return 'Nothing found for “$query”';
+  }
+
+  @override
+  String get searchNothingHint => 'Try a shorter word, or another one.';
+
+  @override
   String get khatmaPlan => 'Plan a khatma';
 
   @override

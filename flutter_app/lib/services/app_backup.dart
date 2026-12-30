@@ -62,6 +62,7 @@ class AppBackup {
     'quran_view_v1': SettingType.text,
     'quran_reciter_v1': SettingType.text,
     'quran_script_v1': SettingType.text,
+    'quran_tafsir_v1': SettingType.text,
     'quran_saved_ayat_v1': SettingType.texts,
     // Language and look
     'umrah_app_lang': SettingType.text,

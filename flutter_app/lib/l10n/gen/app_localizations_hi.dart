@@ -1344,6 +1344,89 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get tafsir => 'तफ़सीर';
+
+  @override
+  String get tafsirRead => 'इस आयत की तफ़सीर पढ़ें';
+
+  @override
+  String get tafsirChoose => 'तफ़सीर चुनें';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'आपकी भाषा में अभी ऐसी कोई तफ़सीर नहीं है जिसे ऐप प्रकाशित कर सकें। यह अरबी में है; आप दूसरी भाषा चुन सकते हैं।';
+
+  @override
+  String get tafsirMissing => 'तफ़सीर नहीं खुल सकी।';
+
+  @override
+  String get wordMeanings => 'शब्दों के अर्थ';
+
+  @override
+  String get previousAyah => 'पिछली आयत';
+
+  @override
+  String get nextAyah => 'अगली आयत';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, संस्करण $version';
+  }
+
+  @override
+  String get namesTitle => 'अल्लाह के 99 नाम';
+
+  @override
+  String get namesHint => 'उनके अर्थ और क़ुरआन में उनके स्थान';
+
+  @override
+  String get namesListNote =>
+      'यह सूची जामे तिर्मिज़ी (3507) की है। हदीस के विद्वानों के अनुसार इसे एक रावी ने जमा किया, इसलिए दूसरी सूचियाँ अलग हैं।';
+
+  @override
+  String get nameInAyah => 'क़ुरआन में';
+
+  @override
+  String get nameSenseInAyah => 'क़ुरआन में इसका अर्थ';
+
+  @override
+  String get openAyah => 'आयत खोलें';
+
+  @override
+  String get learnTitle => 'पढ़ें और सीखें';
+
+  @override
+  String get searchApp => 'पूरे ऐप में खोजें';
+
+  @override
+  String get searchAppHint => 'आयत, दुआ, हदीस, रस्म या टूल';
+
+  @override
+  String get searchInApp => 'ऐप में';
+
+  @override
+  String get searchAyat => 'आयतें';
+
+  @override
+  String get searchMeaning => 'क़ुरआन का अनुवाद';
+
+  @override
+  String get searchGuide => 'रस्में और मार्गदर्शन';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'सभी दिखाएँ ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return '“$query” के लिए कुछ नहीं मिला';
+  }
+
+  @override
+  String get searchNothingHint => 'छोटा या कोई दूसरा शब्द आज़माएँ।';
+
+  @override
   String get khatmaPlan => 'ख़त्म की योजना बनाएँ';
 
   @override

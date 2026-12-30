@@ -6,6 +6,7 @@ import '../l10n/app_lang.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
 import '../models/quran_writing.dart';
+import '../screens/tafsir_screen.dart';
 import '../state/app_controller.dart';
 import '../theme/app_themes.dart';
 import '../theme/rafik_icons.dart';
@@ -193,6 +194,10 @@ class _AyahSheet extends StatelessWidget {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 10),
+                    _TafsirRow(
+                      onTap: () => openTafsir(context, controller, quran, ayah),
+                    ),
                   ],
                 ),
               ),
@@ -289,6 +294,49 @@ class _AyahSheet extends StatelessWidget {
     ));
     Navigator.of(context).pop();
     messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+}
+
+/// The way from an ayah to the page that explains it.
+class _TafsirRow extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _TafsirRow({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    return Material(
+      color: tokens.primarySurface,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 50),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Row(
+              children: [
+                Icon(RafikIcons.menuBook, size: 22, color: tokens.goldStrong),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    context.l10n.tafsirRead,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.onPrimarySurface,
+                    ),
+                  ),
+                ),
+                Icon(RafikIcons.chevronRight, color: tokens.goldStrong),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

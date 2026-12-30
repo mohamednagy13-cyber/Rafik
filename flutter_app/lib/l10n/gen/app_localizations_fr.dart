@@ -1365,6 +1365,89 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tafsir => 'Tafsir';
+
+  @override
+  String get tafsirRead => 'Lire l’explication de ce verset';
+
+  @override
+  String get tafsirChoose => 'Choisir un tafsir';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'Il n’existe pas encore dans votre langue de tafsir que les applications puissent publier. Celui-ci est en arabe ; vous pouvez choisir une autre langue.';
+
+  @override
+  String get tafsirMissing => 'Le tafsir n’a pas pu être ouvert.';
+
+  @override
+  String get wordMeanings => 'Sens des mots';
+
+  @override
+  String get previousAyah => 'Verset précédent';
+
+  @override
+  String get nextAyah => 'Verset suivant';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, version $version';
+  }
+
+  @override
+  String get namesTitle => 'Les 99 Noms d’Allah';
+
+  @override
+  String get namesHint => 'Leur sens et leur place dans le Coran';
+
+  @override
+  String get namesListNote =>
+      'Cette liste est celle du Jami’ d’at-Tirmidhi (3507). Selon les spécialistes du hadith, un rapporteur l’a réunie ; d’autres listes diffèrent donc.';
+
+  @override
+  String get nameInAyah => 'Dans le Coran';
+
+  @override
+  String get nameSenseInAyah => 'Son sens dans le Coran';
+
+  @override
+  String get openAyah => 'Ouvrir le verset';
+
+  @override
+  String get learnTitle => 'Lire et apprendre';
+
+  @override
+  String get searchApp => 'Rechercher dans toute l’application';
+
+  @override
+  String get searchAppHint => 'Verset, invocation, hadith, rite ou outil';
+
+  @override
+  String get searchInApp => 'Dans l’application';
+
+  @override
+  String get searchAyat => 'Versets';
+
+  @override
+  String get searchMeaning => 'Sens du Coran';
+
+  @override
+  String get searchGuide => 'Rites et conseils';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'Tout afficher ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return 'Aucun résultat pour « $query »';
+  }
+
+  @override
+  String get searchNothingHint => 'Essayez un mot plus court ou un autre mot.';
+
+  @override
   String get khatmaPlan => 'Planifier une khatma';
 
   @override

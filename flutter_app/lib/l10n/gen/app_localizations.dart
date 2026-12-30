@@ -2411,6 +2411,156 @@ abstract class AppLocalizations {
   /// **'Found in the translation: {n}'**
   String meaningMatches(String n);
 
+  /// No description provided for @tafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get tafsir;
+
+  /// No description provided for @tafsirRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the explanation of this ayah'**
+  String get tafsirRead;
+
+  /// No description provided for @tafsirChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a tafsir'**
+  String get tafsirChoose;
+
+  /// No description provided for @tafsirOtherLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no tafsir in your language yet that apps may publish. This one is in Arabic; you can choose another language.'**
+  String get tafsirOtherLanguage;
+
+  /// No description provided for @tafsirMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The tafsir could not be opened.'**
+  String get tafsirMissing;
+
+  /// No description provided for @wordMeanings.
+  ///
+  /// In en, this message translates to:
+  /// **'Word meanings'**
+  String get wordMeanings;
+
+  /// No description provided for @previousAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous ayah'**
+  String get previousAyah;
+
+  /// No description provided for @nextAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next ayah'**
+  String get nextAyah;
+
+  /// No description provided for @sourceVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'{site}, version {version}'**
+  String sourceVersion(Object site, Object version);
+
+  /// No description provided for @namesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 99 Names of Allah'**
+  String get namesTitle;
+
+  /// No description provided for @namesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What they mean and where they are in the Quran'**
+  String get namesHint;
+
+  /// No description provided for @namesListNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.'**
+  String get namesListNote;
+
+  /// No description provided for @nameInAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Quran'**
+  String get nameInAyah;
+
+  /// No description provided for @nameSenseInAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Its meaning in the Quran'**
+  String get nameSenseInAyah;
+
+  /// No description provided for @openAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the ayah'**
+  String get openAyah;
+
+  /// No description provided for @learnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and learn'**
+  String get learnTitle;
+
+  /// No description provided for @searchApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole app'**
+  String get searchApp;
+
+  /// No description provided for @searchAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An ayah, dua, hadith, rite or tool'**
+  String get searchAppHint;
+
+  /// No description provided for @searchInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app'**
+  String get searchInApp;
+
+  /// No description provided for @searchAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayat'**
+  String get searchAyat;
+
+  /// No description provided for @searchMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning of the Quran'**
+  String get searchMeaning;
+
+  /// No description provided for @searchGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Rites and guidance'**
+  String get searchGuide;
+
+  /// No description provided for @searchShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({n})'**
+  String searchShowAll(Object n);
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found for “{query}”'**
+  String searchNothing(Object query);
+
+  /// No description provided for @searchNothingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a shorter word, or another one.'**
+  String get searchNothingHint;
+
   /// No description provided for @khatmaPlan.
   ///
   /// In en, this message translates to:

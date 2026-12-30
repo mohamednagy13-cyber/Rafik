@@ -1339,6 +1339,89 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get tafsir => 'تفسیر';
+
+  @override
+  String get tafsirRead => 'اس آیت کی تفسیر پڑھیں';
+
+  @override
+  String get tafsirChoose => 'تفسیر منتخب کریں';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'آپ کی زبان میں ابھی ایسی کوئی تفسیر نہیں جسے ایپس شائع کر سکیں۔ یہ عربی میں ہے؛ آپ دوسری زبان منتخب کر سکتے ہیں۔';
+
+  @override
+  String get tafsirMissing => 'تفسیر نہیں کھل سکی۔';
+
+  @override
+  String get wordMeanings => 'الفاظ کے معانی';
+
+  @override
+  String get previousAyah => 'پچھلی آیت';
+
+  @override
+  String get nextAyah => 'اگلی آیت';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site، ورژن $version';
+  }
+
+  @override
+  String get namesTitle => 'اللہ کے ننانوے نام';
+
+  @override
+  String get namesHint => 'ان کے معانی اور قرآن میں ان کے مقامات';
+
+  @override
+  String get namesListNote =>
+      'یہ فہرست جامع ترمذی (3507) کی ہے۔ محدثین کے نزدیک اسے کسی راوی نے جمع کیا، اس لیے دوسری فہرستیں مختلف ہیں۔';
+
+  @override
+  String get nameInAyah => 'قرآن میں';
+
+  @override
+  String get nameSenseInAyah => 'قرآن میں اس کا مفہوم';
+
+  @override
+  String get openAyah => 'آیت کھولیں';
+
+  @override
+  String get learnTitle => 'پڑھیں اور سیکھیں';
+
+  @override
+  String get searchApp => 'پوری ایپ میں تلاش کریں';
+
+  @override
+  String get searchAppHint => 'آیت، دعا، حدیث، منسک یا ٹول';
+
+  @override
+  String get searchInApp => 'ایپ میں';
+
+  @override
+  String get searchAyat => 'آیات';
+
+  @override
+  String get searchMeaning => 'قرآن کا ترجمہ';
+
+  @override
+  String get searchGuide => 'مناسک اور رہنمائی';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'سب دکھائیں ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return '“$query” کے لیے کچھ نہیں ملا';
+  }
+
+  @override
+  String get searchNothingHint => 'چھوٹا یا کوئی دوسرا لفظ آزمائیں۔';
+
+  @override
   String get khatmaPlan => 'ختم قرآن کا منصوبہ بنائیں';
 
   @override

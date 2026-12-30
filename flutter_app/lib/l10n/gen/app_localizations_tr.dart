@@ -1356,6 +1356,89 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get tafsir => 'Tefsir';
+
+  @override
+  String get tafsirRead => 'Bu ayetin tefsirini oku';
+
+  @override
+  String get tafsirChoose => 'Tefsir seç';
+
+  @override
+  String get tafsirOtherLanguage =>
+      'Dilinizde uygulamaların yayımlayabileceği bir tefsir henüz yok. Bu tefsir Arapçadır; başka bir dil seçebilirsiniz.';
+
+  @override
+  String get tafsirMissing => 'Tefsir açılamadı.';
+
+  @override
+  String get wordMeanings => 'Kelime anlamları';
+
+  @override
+  String get previousAyah => 'Önceki ayet';
+
+  @override
+  String get nextAyah => 'Sonraki ayet';
+
+  @override
+  String sourceVersion(Object site, Object version) {
+    return '$site, sürüm $version';
+  }
+
+  @override
+  String get namesTitle => 'Allah’ın 99 İsmi';
+
+  @override
+  String get namesHint => 'Anlamları ve Kur’an’daki yerleri';
+
+  @override
+  String get namesListNote =>
+      'Bu liste Tirmizî’nin Câmi’indeki listedir (3507). Hadis âlimlerine göre onu bir râvi derlemiştir; bu yüzden başka listeler farklıdır.';
+
+  @override
+  String get nameInAyah => 'Kur’an’da';
+
+  @override
+  String get nameSenseInAyah => 'Kur’an’daki anlamı';
+
+  @override
+  String get openAyah => 'Ayeti aç';
+
+  @override
+  String get learnTitle => 'Oku ve öğren';
+
+  @override
+  String get searchApp => 'Tüm uygulamada ara';
+
+  @override
+  String get searchAppHint => 'Ayet, dua, hadis, ibadet veya araç';
+
+  @override
+  String get searchInApp => 'Uygulamada';
+
+  @override
+  String get searchAyat => 'Ayetler';
+
+  @override
+  String get searchMeaning => 'Kur’an meali';
+
+  @override
+  String get searchGuide => 'İbadetler ve rehber';
+
+  @override
+  String searchShowAll(Object n) {
+    return 'Tümünü göster ($n)';
+  }
+
+  @override
+  String searchNothing(Object query) {
+    return '“$query” için sonuç bulunamadı';
+  }
+
+  @override
+  String get searchNothingHint => 'Daha kısa veya başka bir kelime deneyin.';
+
+  @override
   String get khatmaPlan => 'Hatim planla';
 
   @override

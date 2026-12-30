@@ -49,6 +49,7 @@ flutter:
     - assets/data/lang/
     - assets/data/quran/
     - assets/data/quran/editions/
+    - assets/data/quran/tafsir/
     - assets/licenses/
     - assets/audio/azan/
     - assets/images/logo.png

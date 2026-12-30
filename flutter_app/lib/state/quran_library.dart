@@ -5,6 +5,7 @@ import '../l10n/app_lang.dart';
 import '../models/quran.dart';
 import '../models/quran_edition.dart';
 import '../models/quran_writing.dart';
+import '../models/tafsir.dart';
 
 /// How the reader lays the Quran out.
 enum QuranView {
@@ -27,6 +28,7 @@ class QuranLibrary extends ChangeNotifier {
   /// The choice between two views, before there were pages. Read, not written.
   static const _continuousKey = 'quran_continuous_v1';
   static const _scriptKey = 'quran_script_v1';
+  static const _tafsirKey = 'quran_tafsir_v1';
   static const _savedKey = 'quran_saved_ayat_v1';
   static const _off = 'off';
 
@@ -37,6 +39,12 @@ class QuranLibrary extends ChangeNotifier {
   /// Loaded only for who reads the IndoPak script.
   IndoPakText? _indopak;
   QuranScript _script = QuranScript.uthmani;
+
+  /// Null until the reader chooses one.
+  TafsirBook? _tafsir;
+
+  bool get choseTafsir => _tafsir != null;
+  TafsirBook tafsirFor(AppLang lang) => _tafsir ?? TafsirBook.forLang(lang);
 
   /// Newest first.
   List<int> _saved = [];
@@ -74,6 +82,7 @@ class QuranLibrary extends ChangeNotifier {
         QuranScript.values.asNameMap()[prefs.getString(_scriptKey)] ??
             QuranScript.uthmani,
       );
+      _tafsir = TafsirBook.fromKey(prefs.getString(_tafsirKey));
       _saved = [
         for (final s in prefs.getStringList(_savedKey) ?? const <String>[])
           if (int.tryParse(s) case final i? when i >= 0 && i < Quran.ayahTotal)
@@ -120,6 +129,15 @@ class QuranLibrary extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_scriptKey, script.name);
+    } catch (_) {}
+  }
+
+  Future<void> setTafsir(TafsirBook book) async {
+    _tafsir = book;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_tafsirKey, book.key);
     } catch (_) {}
   }
 

@@ -271,7 +271,13 @@
   "duaTranslationTransliteration": "Dua Translation & Transliteration",
   "translit": "Translit",
   "quranTranslationSource": "Quran translation: {source}",
-  "@quranTranslationSource": {"placeholders": {"source": {"type": "String"}}},
+  "@quranTranslationSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "autoSystem": "Auto System",
   "adhkarRemindersAndroidWidget": "Adhkar Reminders & Widget",
   "n100OfflineOnDeviceReminders": "100% offline on-device reminders. To add the widget: long-press your Home Screen → Widgets → Rafik.",
@@ -865,6 +871,55 @@
       }
     }
   },
+  "tafsir": "Tafsir",
+  "tafsirRead": "Read the explanation of this ayah",
+  "tafsirChoose": "Choose a tafsir",
+  "tafsirOtherLanguage": "There is no tafsir in your language yet that apps may publish. This one is in Arabic; you can choose another language.",
+  "tafsirMissing": "The tafsir could not be opened.",
+  "wordMeanings": "Word meanings",
+  "previousAyah": "Previous ayah",
+  "nextAyah": "Next ayah",
+  "sourceVersion": "{site}, version {version}",
+  "@sourceVersion": {
+    "placeholders": {
+      "site": {
+        "type": "Object"
+      },
+      "version": {
+        "type": "Object"
+      }
+    }
+  },
+  "namesTitle": "The 99 Names of Allah",
+  "namesHint": "What they mean and where they are in the Quran",
+  "namesListNote": "This list is the one in Jami at-Tirmidhi (3507). Hadith scholars hold that a narrator gathered it, so other lists differ.",
+  "nameInAyah": "In the Quran",
+  "nameSenseInAyah": "Its meaning in the Quran",
+  "openAyah": "Open the ayah",
+  "learnTitle": "Read and learn",
+  "searchApp": "Search the whole app",
+  "searchAppHint": "An ayah, dua, hadith, rite or tool",
+  "searchInApp": "In the app",
+  "searchAyat": "Ayat",
+  "searchMeaning": "Meaning of the Quran",
+  "searchGuide": "Rites and guidance",
+  "searchShowAll": "Show all ({n})",
+  "@searchShowAll": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchNothing": "Nothing found for “{query}”",
+  "@searchNothing": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchNothingHint": "Try a shorter word, or another one.",
   "khatmaPlan": "Plan a khatma",
   "khatmaPlanHint": "Finish the Quran in 3 to 240 days",
   "khatmaPagesADay": "{pages, plural, =1{About 1 page a day} other{About {pages} pages a day}}, finishing on {date}",
