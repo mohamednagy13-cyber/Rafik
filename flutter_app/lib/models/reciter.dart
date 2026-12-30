@@ -284,6 +284,7 @@ enum Reciter {
   /// The photo in assets/images/reciters, or null. Only photos whose licence
   /// allows it: assets/licenses/reciters.txt.
   String? get photo => switch (this) {
+    minshawi || minshawiMujawwad => 'minshawi.webp',
     sudais => 'sudais.webp',
     _ => null,
   };
