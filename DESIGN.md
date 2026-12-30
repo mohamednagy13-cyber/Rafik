@@ -60,7 +60,7 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 
 1. **Sanctuary Top Header (`HomeScreen`):**
    - Full-bleed `tokens.headerBg` behind Android transparent status bar (`Brightness.light` status bar icons in both Light and Dark modes).
-   - Primary row: tab title (on an open dua section, a back button and the section's name), then the round controls: translation cycle (Duas and Guide only, where it changes something), day/night toggle, Settings.
+   - Primary row: tab title (on an open dua section, a back button and the section's name), then the round controls: search (not on Duas, which has its own field), translation cycle (Duas and Guide only, where it changes something), day/night toggle, Settings.
    - Live context strip (tap to open Prayer & Qibla): next prayer with its countdown in `FontFeature.tabularFigures()`, and the city. On the Prayer tab itself, where the countdown is already on the page, it shows the Hijri date and the city.
    - On Today the header is the photograph of the next prayer, tall, with its name, its time, the countdown and the **prayer strip** (`PrayerStrip`): the five prayers, the next one in gold.
    - The header always ends in the gold band (`GoldBand`).
@@ -121,7 +121,14 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 3. **Mushaf pages:** the 604 pages of the 1441H Madinah print, line for line, in the DigitalKhatt New Madina font. Pages turn right to left in every language. The width sets the letter size and every line fills it: wider or narrower letter forms first, then the gaps between words. No boxes, buttons or meanings on the page; saved ayat and the bookmark are a disc behind the ayah sign (emerald and gold), the ayah being recited is a tint. Source: `flutter_app/tool/import_mushaf.py`.
 4. **Reciters:** one list behind the headphones button; saving a surah or the whole Quran sits under the chosen reciter. Which recordings have permission is noted in `flutter_app/lib/models/reciter.dart`.
 5. **Text is never altered.** The ayah-by-ayah text is Tanzil's, or in the IndoPak script DigitalKhatt's (`flutter_app/tool/import_indopak.py`), and the mushaf pages' is DigitalKhatt's; meanings and tafsir are QuranEnc.com's (`import_quranenc.py`), the Malay one Tanzil's (`import_tanzil_translation.py`). Always show the publisher and version, and keep the footnote numbers in the text.
-6. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
+6. **Tafsir (`TafsirScreen`):** opened from the ayah's sheet. The ayah, one hairline, then the explanation as a page to read; the arrows below go to the next ayah. A language without a published tafsir gets the Arabic one and is told so.
+7. **Ramadan:** the Today card appears from 30 days before. The timetable keeps its column names in view and marks today. Imsak is off by default. The first day follows the user's own Hijri correction.
+
+## Search, hadith and the 99 Names
+
+1. **One search (`SearchScreen`):** everything the app can open or show, in groups of three with "Show all". Rows on the page, parted by hairlines; the words found are gold. A new screen needs a line in `lib/services/app_places.dart` to be found. What is hidden for review is never found.
+2. **Hadith (`HadithLibraryScreen`):** topics, then hadiths, then one to a page: the Arabic, the translation, who recorded it and its grade, the explanation and the lessons. Texts and topics are HadeethEnc.com's (`flutter_app/tool/import_hadeethenc.py`), never altered, with a link to the source. No advertising beside them, and they must stay free: both are terms of the source.
+3. **The 99 Names (`NamesScreen`):** a quiet grid; the black cloth and the star are kept for the page of one Name. Each shows the ayah it is in, or says that only its meaning is there, or that no text was found. No counting and no scores.
 
 ## Watch (`wear_app`)
 

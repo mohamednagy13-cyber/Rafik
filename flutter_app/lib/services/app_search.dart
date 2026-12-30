@@ -150,7 +150,7 @@ class AppSearch {
 
   SearchHit _ayah(Quran quran, AyahRef ref) => SearchHit(
     kind: SearchKind.ayah,
-    icon: RafikIcons.autoStories,
+    icon: RafikIcons.menuBook,
     title: quran.place(ref, lang),
     detail: controller.quranLibrary.writing(quran).text(ref.sura, ref.aya),
     detailLang: null,
@@ -202,7 +202,7 @@ class AppSearch {
         if (book.byId(id) case final hadith?)
           SearchHit(
             kind: SearchKind.hadith,
-            icon: RafikIcons.menuBook,
+            icon: RafikIcons.autoStories,
             title: hadith.attribution,
             detail: hadith.text,
             detailLang: lang,

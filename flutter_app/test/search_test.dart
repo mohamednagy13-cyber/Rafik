@@ -135,7 +135,7 @@ void main() {
     expect(find.byType(SearchScreen), findsOneWidget);
 
     await type(tester, '2:255');
-    await tester.tap(find.byIcon(RafikIcons.autoStories));
+    await tester.tap(find.byIcon(RafikIcons.menuBook));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     final reader = tester.widget<QuranReader>(find.byType(QuranReader));
