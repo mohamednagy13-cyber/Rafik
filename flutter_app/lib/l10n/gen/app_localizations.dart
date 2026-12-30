@@ -5074,6 +5074,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try a shorter word, or another one.'**
   String get searchNothingHint;
+
+  /// No description provided for @reciterSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get reciterSearch;
+
+  /// No description provided for @reciterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reciterAll;
+
+  /// No description provided for @reciterMurattal.
+  ///
+  /// In en, this message translates to:
+  /// **'Murattal'**
+  String get reciterMurattal;
+
+  /// No description provided for @reciterMujawwad.
+  ///
+  /// In en, this message translates to:
+  /// **'Mujawwad'**
+  String get reciterMujawwad;
+
+  /// No description provided for @reciterTeaching.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching'**
+  String get reciterTeaching;
+
+  /// No description provided for @reciterYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reciter'**
+  String get reciterYours;
+
+  /// No description provided for @reciterFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get reciterFavourite;
+
+  /// No description provided for @reciterUnfavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get reciterUnfavourite;
+
+  /// No description provided for @reciterNoFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet. Touch the star beside a reciter.'**
+  String get reciterNoFavourites;
+
+  /// No description provided for @reciterNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No reciter found.'**
+  String get reciterNotFound;
+
+  /// No description provided for @reciterNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet.'**
+  String get reciterNothingSaved;
+
+  /// No description provided for @reciterPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {name}'**
+  String reciterPlay(String name);
 }
 
 class _AppLocalizationsDelegate

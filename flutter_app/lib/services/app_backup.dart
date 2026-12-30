@@ -62,6 +62,7 @@ class AppBackup {
     'quran_continuous_v1': SettingType.flag,
     'quran_view_v1': SettingType.text,
     'quran_reciter_v1': SettingType.text,
+    'quran_reciter_favourites_v1': SettingType.texts,
     'quran_script_v1': SettingType.text,
     'quran_tafsir_v1': SettingType.text,
     'hadith_saved_v1': SettingType.texts,

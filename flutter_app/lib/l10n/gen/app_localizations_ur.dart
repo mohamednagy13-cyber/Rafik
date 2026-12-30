@@ -2864,4 +2864,43 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get searchNothingHint => 'چھوٹا یا کوئی دوسرا لفظ آزمائیں۔';
+
+  @override
+  String get reciterSearch => 'نام سے تلاش کریں';
+
+  @override
+  String get reciterAll => 'سب';
+
+  @override
+  String get reciterMurattal => 'مرتل';
+
+  @override
+  String get reciterMujawwad => 'مجوّد';
+
+  @override
+  String get reciterTeaching => 'تعلیمی';
+
+  @override
+  String get reciterYours => 'آپ کے قاری';
+
+  @override
+  String get reciterFavourite => 'پسندیدہ میں شامل کریں';
+
+  @override
+  String get reciterUnfavourite => 'پسندیدہ سے ہٹائیں';
+
+  @override
+  String get reciterNoFavourites =>
+      'ابھی کوئی پسندیدہ نہیں۔ قاری کے ساتھ ستارے کو چھوئیں۔';
+
+  @override
+  String get reciterNotFound => 'کوئی قاری نہیں ملا۔';
+
+  @override
+  String get reciterNothingSaved => 'ابھی کچھ محفوظ نہیں۔';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name چلائیں';
+  }
 }

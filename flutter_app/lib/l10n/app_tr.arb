@@ -826,5 +826,17 @@
   "searchGuide": "İbadetler ve rehber",
   "searchShowAll": "Tümünü göster ({n})",
   "searchNothing": "“{query}” için sonuç bulunamadı",
-  "searchNothingHint": "Daha kısa veya başka bir kelime deneyin."
+  "searchNothingHint": "Daha kısa veya başka bir kelime deneyin.",
+  "reciterSearch": "İsimle ara",
+  "reciterAll": "Tümü",
+  "reciterMurattal": "Murattal",
+  "reciterMujawwad": "Mücevved",
+  "reciterTeaching": "Öğretici",
+  "reciterYours": "Seçtiğiniz kari",
+  "reciterFavourite": "Favorilere ekle",
+  "reciterUnfavourite": "Favorilerden çıkar",
+  "reciterNoFavourites": "Henüz favori yok. Karinin yanındaki yıldıza dokunun.",
+  "reciterNotFound": "Kari bulunamadı.",
+  "reciterNothingSaved": "Henüz kayıtlı bir şey yok.",
+  "reciterPlay": "{name} dinle"
 }

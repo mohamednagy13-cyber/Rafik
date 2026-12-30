@@ -826,5 +826,17 @@
   "searchGuide": "Manasik dan panduan",
   "searchShowAll": "Tunjukkan semua ({n})",
   "searchNothing": "Tiada hasil untuk “{query}”",
-  "searchNothingHint": "Cuba perkataan yang lebih pendek atau perkataan lain."
+  "searchNothingHint": "Cuba perkataan yang lebih pendek atau perkataan lain.",
+  "reciterSearch": "Cari nama",
+  "reciterAll": "Semua",
+  "reciterMurattal": "Murattal",
+  "reciterMujawwad": "Mujawwad",
+  "reciterTeaching": "Pengajaran",
+  "reciterYours": "Qari anda",
+  "reciterFavourite": "Tambah ke kegemaran",
+  "reciterUnfavourite": "Buang daripada kegemaran",
+  "reciterNoFavourites": "Belum ada kegemaran. Sentuh bintang di sebelah qari.",
+  "reciterNotFound": "Qari tidak ditemui.",
+  "reciterNothingSaved": "Belum ada yang disimpan.",
+  "reciterPlay": "Mainkan {name}"
 }

@@ -826,5 +826,17 @@
   "searchGuide": "रस्में और मार्गदर्शन",
   "searchShowAll": "सभी दिखाएँ ({n})",
   "searchNothing": "“{query}” के लिए कुछ नहीं मिला",
-  "searchNothingHint": "छोटा या कोई दूसरा शब्द आज़माएँ।"
+  "searchNothingHint": "छोटा या कोई दूसरा शब्द आज़माएँ।",
+  "reciterSearch": "नाम से खोजें",
+  "reciterAll": "सभी",
+  "reciterMurattal": "मुरत्तल",
+  "reciterMujawwad": "मुजव्वद",
+  "reciterTeaching": "शिक्षण",
+  "reciterYours": "आपके क़ारी",
+  "reciterFavourite": "पसंदीदा में जोड़ें",
+  "reciterUnfavourite": "पसंदीदा से हटाएँ",
+  "reciterNoFavourites": "अभी कोई पसंदीदा नहीं। क़ारी के पास वाले तारे को छुएँ।",
+  "reciterNotFound": "कोई क़ारी नहीं मिला।",
+  "reciterNothingSaved": "अभी कुछ भी सहेजा नहीं गया।",
+  "reciterPlay": "{name} चलाएँ"
 }

@@ -2914,4 +2914,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchNothingHint => 'Try a shorter word, or another one.';
+
+  @override
+  String get reciterSearch => 'Search by name';
+
+  @override
+  String get reciterAll => 'All';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterTeaching => 'Teaching';
+
+  @override
+  String get reciterYours => 'Your reciter';
+
+  @override
+  String get reciterFavourite => 'Add to favorites';
+
+  @override
+  String get reciterUnfavourite => 'Remove from favorites';
+
+  @override
+  String get reciterNoFavourites =>
+      'No favorites yet. Touch the star beside a reciter.';
+
+  @override
+  String get reciterNotFound => 'No reciter found.';
+
+  @override
+  String get reciterNothingSaved => 'Nothing saved yet.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Play $name';
+  }
 }

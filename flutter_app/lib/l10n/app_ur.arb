@@ -826,5 +826,17 @@
   "searchGuide": "مناسک اور رہنمائی",
   "searchShowAll": "سب دکھائیں ({n})",
   "searchNothing": "“{query}” کے لیے کچھ نہیں ملا",
-  "searchNothingHint": "چھوٹا یا کوئی دوسرا لفظ آزمائیں۔"
+  "searchNothingHint": "چھوٹا یا کوئی دوسرا لفظ آزمائیں۔",
+  "reciterSearch": "نام سے تلاش کریں",
+  "reciterAll": "سب",
+  "reciterMurattal": "مرتل",
+  "reciterMujawwad": "مجوّد",
+  "reciterTeaching": "تعلیمی",
+  "reciterYours": "آپ کے قاری",
+  "reciterFavourite": "پسندیدہ میں شامل کریں",
+  "reciterUnfavourite": "پسندیدہ سے ہٹائیں",
+  "reciterNoFavourites": "ابھی کوئی پسندیدہ نہیں۔ قاری کے ساتھ ستارے کو چھوئیں۔",
+  "reciterNotFound": "کوئی قاری نہیں ملا۔",
+  "reciterNothingSaved": "ابھی کچھ محفوظ نہیں۔",
+  "reciterPlay": "{name} چلائیں"
 }

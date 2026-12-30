@@ -2862,4 +2862,43 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get searchNothingHint => 'Coba kata yang lebih pendek atau kata lain.';
+
+  @override
+  String get reciterSearch => 'Cari nama';
+
+  @override
+  String get reciterAll => 'Semua';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterTeaching => 'Pengajaran';
+
+  @override
+  String get reciterYours => 'Qari Anda';
+
+  @override
+  String get reciterFavourite => 'Tambah ke favorit';
+
+  @override
+  String get reciterUnfavourite => 'Hapus dari favorit';
+
+  @override
+  String get reciterNoFavourites =>
+      'Belum ada favorit. Sentuh bintang di samping qari.';
+
+  @override
+  String get reciterNotFound => 'Qari tidak ditemukan.';
+
+  @override
+  String get reciterNothingSaved => 'Belum ada yang tersimpan.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Putar $name';
+  }
 }

@@ -826,5 +826,17 @@
   "searchGuide": "المناسك والإرشادات",
   "searchShowAll": "عرض الكل ({n})",
   "searchNothing": "لا نتائج عن «{query}»",
-  "searchNothingHint": "جرّب كلمة أقصر أو كلمة أخرى."
+  "searchNothingHint": "جرّب كلمة أقصر أو كلمة أخرى.",
+  "reciterSearch": "ابحث بالاسم",
+  "reciterAll": "الكل",
+  "reciterMurattal": "مرتّل",
+  "reciterMujawwad": "مجوّد",
+  "reciterTeaching": "معلّم",
+  "reciterYours": "قارئك",
+  "reciterFavourite": "إضافة إلى المفضلة",
+  "reciterUnfavourite": "إزالة من المفضلة",
+  "reciterNoFavourites": "لا توجد مفضلة بعد. المس النجمة بجانب القارئ.",
+  "reciterNotFound": "لا يوجد قارئ بهذا الاسم.",
+  "reciterNothingSaved": "لا يوجد شيء محفوظ بعد.",
+  "reciterPlay": "تشغيل {name}"
 }

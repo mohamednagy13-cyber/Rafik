@@ -826,5 +826,17 @@
   "searchGuide": "আমল ও নির্দেশনা",
   "searchShowAll": "সব দেখান ({n})",
   "searchNothing": "“{query}” এর জন্য কিছু পাওয়া যায়নি",
-  "searchNothingHint": "ছোট বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।"
+  "searchNothingHint": "ছোট বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।",
+  "reciterSearch": "নাম দিয়ে খুঁজুন",
+  "reciterAll": "সব",
+  "reciterMurattal": "মুরাত্তাল",
+  "reciterMujawwad": "মুজাওয়াদ",
+  "reciterTeaching": "শিক্ষামূলক",
+  "reciterYours": "আপনার কারি",
+  "reciterFavourite": "প্রিয়তে যোগ করুন",
+  "reciterUnfavourite": "প্রিয় থেকে সরান",
+  "reciterNoFavourites": "এখনও কোনো প্রিয় নেই। কারির পাশের তারা স্পর্শ করুন।",
+  "reciterNotFound": "কোনো কারি পাওয়া যায়নি।",
+  "reciterNothingSaved": "এখনও কিছু সংরক্ষিত নেই।",
+  "reciterPlay": "{name} চালান"
 }

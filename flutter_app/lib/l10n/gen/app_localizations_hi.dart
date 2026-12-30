@@ -2875,4 +2875,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get searchNothingHint => 'छोटा या कोई दूसरा शब्द आज़माएँ।';
+
+  @override
+  String get reciterSearch => 'नाम से खोजें';
+
+  @override
+  String get reciterAll => 'सभी';
+
+  @override
+  String get reciterMurattal => 'मुरत्तल';
+
+  @override
+  String get reciterMujawwad => 'मुजव्वद';
+
+  @override
+  String get reciterTeaching => 'शिक्षण';
+
+  @override
+  String get reciterYours => 'आपके क़ारी';
+
+  @override
+  String get reciterFavourite => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get reciterUnfavourite => 'पसंदीदा से हटाएँ';
+
+  @override
+  String get reciterNoFavourites =>
+      'अभी कोई पसंदीदा नहीं। क़ारी के पास वाले तारे को छुएँ।';
+
+  @override
+  String get reciterNotFound => 'कोई क़ारी नहीं मिला।';
+
+  @override
+  String get reciterNothingSaved => 'अभी कुछ भी सहेजा नहीं गया।';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name चलाएँ';
+  }
 }

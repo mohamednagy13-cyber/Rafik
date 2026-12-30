@@ -2861,4 +2861,43 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get searchNothingHint => 'ছোট বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।';
+
+  @override
+  String get reciterSearch => 'নাম দিয়ে খুঁজুন';
+
+  @override
+  String get reciterAll => 'সব';
+
+  @override
+  String get reciterMurattal => 'মুরাত্তাল';
+
+  @override
+  String get reciterMujawwad => 'মুজাওয়াদ';
+
+  @override
+  String get reciterTeaching => 'শিক্ষামূলক';
+
+  @override
+  String get reciterYours => 'আপনার কারি';
+
+  @override
+  String get reciterFavourite => 'প্রিয়তে যোগ করুন';
+
+  @override
+  String get reciterUnfavourite => 'প্রিয় থেকে সরান';
+
+  @override
+  String get reciterNoFavourites =>
+      'এখনও কোনো প্রিয় নেই। কারির পাশের তারা স্পর্শ করুন।';
+
+  @override
+  String get reciterNotFound => 'কোনো কারি পাওয়া যায়নি।';
+
+  @override
+  String get reciterNothingSaved => 'এখনও কিছু সংরক্ষিত নেই।';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name চালান';
+  }
 }

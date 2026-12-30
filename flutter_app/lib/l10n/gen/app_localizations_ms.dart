@@ -2877,4 +2877,43 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get searchNothingHint =>
       'Cuba perkataan yang lebih pendek atau perkataan lain.';
+
+  @override
+  String get reciterSearch => 'Cari nama';
+
+  @override
+  String get reciterAll => 'Semua';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterTeaching => 'Pengajaran';
+
+  @override
+  String get reciterYours => 'Qari anda';
+
+  @override
+  String get reciterFavourite => 'Tambah ke kegemaran';
+
+  @override
+  String get reciterUnfavourite => 'Buang daripada kegemaran';
+
+  @override
+  String get reciterNoFavourites =>
+      'Belum ada kegemaran. Sentuh bintang di sebelah qari.';
+
+  @override
+  String get reciterNotFound => 'Qari tidak ditemui.';
+
+  @override
+  String get reciterNothingSaved => 'Belum ada yang disimpan.';
+
+  @override
+  String reciterPlay(String name) {
+    return 'Mainkan $name';
+  }
 }

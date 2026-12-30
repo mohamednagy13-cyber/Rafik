@@ -2877,4 +2877,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get searchNothingHint => 'Daha kısa veya başka bir kelime deneyin.';
+
+  @override
+  String get reciterSearch => 'İsimle ara';
+
+  @override
+  String get reciterAll => 'Tümü';
+
+  @override
+  String get reciterMurattal => 'Murattal';
+
+  @override
+  String get reciterMujawwad => 'Mücevved';
+
+  @override
+  String get reciterTeaching => 'Öğretici';
+
+  @override
+  String get reciterYours => 'Seçtiğiniz kari';
+
+  @override
+  String get reciterFavourite => 'Favorilere ekle';
+
+  @override
+  String get reciterUnfavourite => 'Favorilerden çıkar';
+
+  @override
+  String get reciterNoFavourites =>
+      'Henüz favori yok. Karinin yanındaki yıldıza dokunun.';
+
+  @override
+  String get reciterNotFound => 'Kari bulunamadı.';
+
+  @override
+  String get reciterNothingSaved => 'Henüz kayıtlı bir şey yok.';
+
+  @override
+  String reciterPlay(String name) {
+    return '$name dinle';
+  }
 }
