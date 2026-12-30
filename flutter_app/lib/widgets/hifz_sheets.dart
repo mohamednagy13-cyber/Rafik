@@ -404,12 +404,22 @@ class _HifzKnownSheetState extends State<HifzKnownSheet> {
         ),
       ),
       onChanged: (_) async {
+        final l10n = context.l10n;
         if (known < all) {
+          // Unticking takes out the whole row, also what was learned here.
+          if (known > 0 &&
+              !await confirmAction(
+                context,
+                message: l10n.hifzAllQuestion(name),
+                action: l10n.hifzLearned,
+              )) {
+            return;
+          }
           await _plan.addKnown(
               widget.quran, range.from, range.to, widget.today);
           return;
         }
-        final l10n = context.l10n;
+        if (!mounted) return;
         final remove = await confirmAction(
           context,
           message: l10n.hifzForgetQuestion(name),

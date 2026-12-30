@@ -1431,7 +1431,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String palmGrown(int n) {
-    return '$nটি ভালো আমলে বেড়ে উঠেছে';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nটি ভালো আমলে বেড়ে উঠেছে',
+      zero: 'প্রথম ভালো আমল দিয়ে এটি রোপণ করুন',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1499,6 +1505,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get hifzKnownHint =>
       'যা আগে থেকেই মুখস্থ তা চিহ্নিত করুন। সেটি পুনরাবৃত্তিতে যোগ হবে, নতুন হিসেবে আসবে না।';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'আপনি কি $name পুরোটা মুখস্থ জানেন? বাকি অংশও যোগ হবে।';
+  }
 
   @override
   String hifzForgetQuestion(String name) {

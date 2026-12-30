@@ -1451,6 +1451,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Grown from $n good deeds',
       one: 'Grown from $n good deed',
+      zero: 'Plant it with your first good deed',
     );
     return '$_temp0';
   }
@@ -1532,6 +1533,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hifzKnownHint =>
       'Tick what you already know. It joins your review and is not given to you as new.';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'Do you know all of $name by heart? The part not yet learned is added.';
+  }
 
   @override
   String hifzForgetQuestion(String name) {

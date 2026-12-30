@@ -482,11 +482,7 @@ class AppController extends ChangeNotifier {
     void quran() => unawaited(worship.record(worshipDay, Deed.quran));
     quranProgress.onRead = quran;
     hifz.onPractised = quran;
-    tasbih.onCount = () {
-      if (tasbih.todayTotal >= 33) {
-        unawaited(worship.record(worshipDay, Deed.tasbih));
-      }
-    };
+    tasbih.onCount = () => unawaited(worship.countTasbih(worshipDay));
   }
 
   void _sectionDone() {
@@ -1908,6 +1904,10 @@ class AppController extends ChangeNotifier {
   Future<void> playSpecificCard(DuaCard card) async {
     await _playCard(card, forceAudio: true, allowAutoAdvance: false);
   }
+
+  /// Changes with every sound that starts or stops, so that a screen can tell
+  /// whether the one it started is still the one playing.
+  int get playbackSession => _playbackSessionId;
 
   // Quran reader: recitation ayah by ayah in the chosen reciter's voice.
   AyahRef? _quranAyah;

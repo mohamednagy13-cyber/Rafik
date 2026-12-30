@@ -52,8 +52,10 @@ class _PalmSceneState extends State<PalmScene>
   void didUpdateWidget(PalmScene old) {
     super.didUpdateWidget(old);
     if (old.total == widget.total) return;
-    _from = old.total;
-    _still ? _wind.value = 1 : _wind.forward(from: 0);
+    // Only a new deed moves it, not one taken back.
+    final grew = widget.total > old.total;
+    _from = grew ? old.total : widget.total;
+    _still || !grew ? _wind.value = 1 : _wind.forward(from: 0);
   }
 
   @override

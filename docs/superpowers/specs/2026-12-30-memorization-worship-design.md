@@ -12,7 +12,7 @@ PRODUCT.md said "never gamified" and DESIGN.md "no streaks". Mohamed has now ask
 - **New each day:** a quarter, half, one or two mushaf pages, measured by the length of the text. A portion stays inside one surah, always holds at least one ayah, and takes a short remainder with it.
 - **No debt.** The next portion is simply the first one not yet known. A missed day moves the estimated end, never piles up.
 - **Review:** each portion comes back after 1, 3, 7, 14, 30 and then every 60 days. "I knew it well" moves it on, "I need it again soon" brings it back tomorrow. One day's review is limited to four times the new portion, at least three pages, and at least a thirtieth of what is known, so all of it comes round in about a month; the longest waiting come first and the rest wait.
-- **Already known:** juz or surahs can be ticked. They join the review, spread over the coming days, and are never given as new. Unticking takes them out.
+- **Already known:** juz or surahs can be ticked. They join the review, spread over the coming days, and are never given as new. Unticking takes them out. Completing a surah or juz known in part asks first, and a portion marked as learned or reviewed can be undone from the message that follows.
 - **Practice:** read, only the first words of each ayah, or all hidden; touching an ayah shows it. Hidden words are the same text in the same place, made transparent, so no letter is changed. The chosen reciter repeats the portion 1, 3, 5 times or until stopped.
 - The app can't hear mistakes and says so: recite to a teacher.
 - Kept on the phone (`rafik_hifz_v1`) and in the backup.
@@ -20,7 +20,7 @@ PRODUCT.md said "never gamified" and DESIGN.md "no streaks". Mohamed has now ask
 ## Worship days
 
 - **Five deeds a day:** the five prayers, Quran, adhkar, tasbih, a good deed. The day is the prayer day, Fajr to Fajr.
-- Prayers come from the prayer tracker alone: done when all five are marked prayed. The app ticks Quran when a place is marked as read or a portion is learned or reviewed, adhkar when a set is finished, tasbih at 33. All but the prayers can be ticked or unticked by hand, for worship away from the phone.
+- Prayers come from the prayer tracker alone: done when all five are marked prayed. The app ticks Quran when a place is marked as read or a portion is learned or reviewed, adhkar when a set is finished, tasbih when 33 are counted between one Fajr and the next. All but the prayers can be ticked or unticked by hand, for worship away from the phone.
 - **Days in a row:** days with at least one deed. Today counts once something is done and does not break the row before that. Days marked "prayer not required" never break it.
 - A month of days, the longest row, and all days so far. No message when a row ends.
 - Kept on the phone (`rafik_worship_v1`, `rafik_worship_card_v1`) and in the backup.
@@ -34,7 +34,7 @@ PRODUCT.md said "never gamified" and DESIGN.md "no streaks". Mohamed has now ask
 
 ## Where it is
 
-- Quran tab: one row under the khatma. Today: the memorization card only while a plan runs, and the palm card under the prayers.
+- Quran tab: one row under the khatma. Today: the memorization card while a plan runs or anything known by heart is under review, and the palm card under the prayers.
 
 ## Left out
 
@@ -43,4 +43,4 @@ PRODUCT.md said "never gamified" and DESIGN.md "no streaks". Mohamed has now ask
 
 ## Designed without Superdesign
 
-superdesign.dev could not be reached from where this was built, so the screens were designed straight in Flutter with DESIGN.md and checked as screenshots.
+Superdesign needs its owner to sign in, which had not happened when this was built, so the screens were designed straight in Flutter with DESIGN.md and checked as screenshots.

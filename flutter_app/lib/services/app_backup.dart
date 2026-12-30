@@ -66,6 +66,7 @@ class AppBackup {
     'rafik_hifz_v1': SettingType.text,
     // Worship days
     'rafik_worship_v1': SettingType.text,
+    'rafik_worship_tasbih_v1': SettingType.text,
     'rafik_worship_card_v1': SettingType.flag,
     // Language and look
     'umrah_app_lang': SettingType.text,

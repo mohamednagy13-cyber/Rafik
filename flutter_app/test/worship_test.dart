@@ -95,6 +95,41 @@ void main() {
       expect(again.daysInAll, 0);
     });
 
+    test('tasbih counts to 33 within one day of worship', () async {
+      final yesterday = ago(1);
+      for (var i = 0; i < 20; i++) {
+        await log.countTasbih(yesterday);
+      }
+      final again = WorshipLog(prayers);
+      await again.load();
+      for (var i = 0; i < 12; i++) {
+        await again.countTasbih(yesterday);
+      }
+      expect(again.on(yesterday), isEmpty);
+      await again.countTasbih(yesterday);
+      expect(again.on(yesterday), {Deed.tasbih});
+      // One more on the new day is not yet its tasbih.
+      await again.countTasbih(today);
+      expect(again.on(today), isEmpty);
+    });
+
+    test('tasbih unticked by hand stays so', () async {
+      for (var i = 0; i < 33; i++) {
+        await log.countTasbih(today);
+      }
+      await log.toggle(today, Deed.tasbih);
+      await log.countTasbih(today);
+      expect(log.on(today), isEmpty);
+    });
+
+    test('a day long before the app is not read', () async {
+      SharedPreferences.setMockInitialValues({
+        'rafik_worship_v1': '{"0001-01-01":"q","2026-12-30":"q"}',
+      });
+      await log.load();
+      expect(log.daysInAll, 1);
+    });
+
     test('what cannot be read is dropped, the rest stays', () async {
       SharedPreferences.setMockInitialValues({
         'rafik_worship_v1':

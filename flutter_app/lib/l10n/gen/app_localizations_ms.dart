@@ -1440,7 +1440,13 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String palmGrown(int n) {
-    return 'Tumbuh daripada $n amalan baik';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tumbuh daripada $n amalan baik',
+      zero: 'Tanamlah dengan amalan baik pertama anda',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1508,6 +1514,11 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get hifzKnownHint =>
       'Tandakan yang sudah anda hafaz. Ia masuk ulangan dan tidak diberi sebagai hafazan baharu.';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'Adakah anda hafaz keseluruhan $name? Bakinya akan ditambah.';
+  }
 
   @override
   String hifzForgetQuestion(String name) {

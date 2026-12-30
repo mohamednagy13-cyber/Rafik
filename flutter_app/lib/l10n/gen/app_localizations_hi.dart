@@ -1442,6 +1442,7 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: '$n नेक अमलों से उगा',
       one: '$n नेक अमल से उगा',
+      zero: 'अपने पहले नेक अमल से इसे लगाएँ',
     );
     return '$_temp0';
   }
@@ -1517,6 +1518,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get hifzKnownHint =>
       'जो पहले से याद है उस पर निशान लगाएँ। वह दोहराने में शामिल होगा, नए सबक़ में नहीं।';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'क्या आपको $name पूरा याद है? बाक़ी हिस्सा भी जोड़ दिया जाएगा।';
+  }
 
   @override
   String hifzForgetQuestion(String name) {

@@ -2570,7 +2570,7 @@ abstract class AppLocalizations {
   /// No description provided for @palmGrown.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, one{Grown from {n} good deed} other{Grown from {n} good deeds}}'**
+  /// **'{n, plural, =0{Plant it with your first good deed} one{Grown from {n} good deed} other{Grown from {n} good deeds}}'**
   String palmGrown(int n);
 
   /// No description provided for @palmGarden.
@@ -2692,6 +2692,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tick what you already know. It joins your review and is not given to you as new.'**
   String get hifzKnownHint;
+
+  /// No description provided for @hifzAllQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you know all of {name} by heart? The part not yet learned is added.'**
+  String hifzAllQuestion(String name);
 
   /// No description provided for @hifzForgetQuestion.
   ///

@@ -55,18 +55,34 @@ class HifzPiece {
   final int step;
   final DateTime due;
 
+  /// Known before the plan and not reviewed in it yet.
+  final bool before;
+
   const HifzPiece({
     required this.from,
     required this.to,
     required this.step,
     required this.due,
+    this.before = false,
   });
 
-  HifzPiece clip(int from, int to) =>
-      HifzPiece(from: from, to: to, step: step, due: due);
+  HifzPiece clip(int from, int to) => HifzPiece(
+        from: from,
+        to: to,
+        step: step,
+        due: due,
+        before: before,
+      );
 
   static HifzPiece? fromJson(Object? json) {
-    if (json case [final int from, final int to, final int step, final String due]
+    if (json
+        case [
+          final int from,
+          final int to,
+          final int step,
+          final String due,
+          ...final more,
+        ]
         when from >= 0 && from <= to && to < Quran.ayahTotal) {
       final date = DateTime.tryParse(due);
       if (date == null) return null;
@@ -75,13 +91,14 @@ class HifzPiece {
         to: to,
         step: step.clamp(0, intervals.length - 1),
         due: DateTime(date.year, date.month, date.day),
+        before: more.firstOrNull == 1,
       );
     }
     return null;
   }
 
   List<Object> toJson() =>
-      [from, to, step, due.toIso8601String().substring(0, 10)];
+      [from, to, step, due.toIso8601String().substring(0, 10), if (before) 1];
 }
 
 /// Lengths of the text in mushaf pages. Ayat differ too much in length to be

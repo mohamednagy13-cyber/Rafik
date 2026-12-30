@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -53,7 +54,10 @@ class Palm {
 /// of days that ends is not announced, and nothing is taken away for it.
 class WorshipLog extends ChangeNotifier {
   static const _key = 'rafik_worship_v1';
+  static const _tasbihKey = 'rafik_worship_tasbih_v1';
   static const _cardKey = 'rafik_worship_card_v1';
+
+  static const tasbihGoal = 33;
 
   final PrayerLog _prayers;
 
@@ -64,6 +68,10 @@ class WorshipLog extends ChangeNotifier {
   /// Deeds by day, without the prayers.
   Map<DateTime, Set<Deed>> _days = {};
   bool _showCard = true;
+
+  // Tasbih on [_tasbihDay], counted up to [tasbihGoal].
+  DateTime? _tasbihDay;
+  int _tasbih = 0;
 
   /// Whether Today shows the palm.
   bool get showCard => _showCard;
@@ -115,16 +123,26 @@ class WorshipLog extends ChangeNotifier {
   Future<void> load() async {
     _days = {};
     _showCard = true;
+    _tasbihDay = null;
+    _tasbih = 0;
     try {
       final prefs = await SharedPreferences.getInstance();
       _showCard = prefs.getBool(_cardKey) ?? true;
+      if (prefs.getString(_tasbihKey)?.split(' ') case [
+        final day,
+        final count,
+      ]) {
+        _tasbihDay = DateTime.tryParse(day);
+        _tasbih = int.tryParse(count) ?? 0;
+      }
       final json = jsonDecode(prefs.getString(_key) ?? '{}');
       if (json is Map) {
         for (final MapEntry(:key, :value) in json.entries) {
           final day = RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch('$key')
               ? DateTime.tryParse('$key')
               : null;
-          if (day == null || value is! String) continue;
+          // Every day since the first is walked through, so not from year 1.
+          if (day == null || day.year < 2020 || value is! String) continue;
           final deeds = {
             for (final d in Deed.values)
               if (d != Deed.prayers && value.contains(d.code)) d,
@@ -140,6 +158,26 @@ class WorshipLog extends ChangeNotifier {
   Future<void> record(DateTime day, Deed deed) async {
     if (deed == Deed.prayers) return;
     if ((_days[_date(day)] ??= {}).add(deed)) await _changed();
+  }
+
+  /// Notes one tasbih; the last of [tasbihGoal] makes the deed. The sebha
+  /// starts again at midnight, this at Fajr, so it has its own count.
+  Future<void> countTasbih(DateTime day) async {
+    final id = _date(day);
+    if (_tasbihDay != id) {
+      _tasbihDay = id;
+      _tasbih = 0;
+    }
+    if (_tasbih >= tasbihGoal) return;
+    _tasbih++;
+    if (_tasbih == tasbihGoal) unawaited(record(id, Deed.tasbih));
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        _tasbihKey,
+        '${id.toIso8601String().substring(0, 10)} $_tasbih',
+      );
+    } catch (_) {}
   }
 
   /// Ticks or unticks by hand. The prayers are marked in their own tracker.

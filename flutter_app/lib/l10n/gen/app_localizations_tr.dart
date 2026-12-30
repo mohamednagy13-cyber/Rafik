@@ -1443,7 +1443,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String palmGrown(int n) {
-    return '$n iyi amelle büyüdü';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n iyi amelle büyüdü',
+      zero: 'İlk iyi amelinle onu dik',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1511,6 +1517,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get hifzKnownHint =>
       'Zaten bildiklerini işaretle. Tekrarına katılır, yeni olarak verilmez.';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return '$name tamamını ezbere biliyor musun? Kalan kısmı da eklenir.';
+  }
 
   @override
   String hifzForgetQuestion(String name) {

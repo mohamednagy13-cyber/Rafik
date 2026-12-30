@@ -1463,6 +1463,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Né de $n bonnes œuvres',
       one: 'Né de $n bonne œuvre',
+      zero: 'Plantez-le avec votre première bonne œuvre',
     );
     return '$_temp0';
   }
@@ -1544,6 +1545,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get hifzKnownHint =>
       'Cochez ce que vous savez déjà. Cela rejoint la révision et n’est plus proposé comme nouveau.';
+
+  @override
+  String hifzAllQuestion(String name) {
+    return 'Savez-vous $name en entier par cœur ? Le reste sera ajouté.';
+  }
 
   @override
   String hifzForgetQuestion(String name) {

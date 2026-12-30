@@ -1538,6 +1538,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'علّم ما تحفظه من قبل: يدخل في مراجعتك ولا يُعطى لك جديدًا.';
 
   @override
+  String hifzAllQuestion(String name) {
+    return 'هل تحفظ $name كاملًا؟ سيُضاف ما لم تحفظه هنا بعد.';
+  }
+
+  @override
   String hifzForgetQuestion(String name) {
     return 'هل تزيل $name مما تحفظه؟ ستضيع مواعيد مراجعتها.';
   }

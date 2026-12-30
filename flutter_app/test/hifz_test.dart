@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umrah_duas/l10n/app_lang.dart';
+import 'package:umrah_duas/models/azan_settings.dart';
 import 'package:umrah_duas/models/hifz.dart';
 import 'package:umrah_duas/models/quran.dart';
 import 'package:umrah_duas/screens/hifz_practice_screen.dart';
@@ -145,6 +146,60 @@ void main() {
           await plan.reviewed(quran, p, true, after(i));
         }
       }
+    });
+
+    test('juz ticked one by one are spread like all at once', () async {
+      final measure = HifzMeasure.of(quran);
+      for (var juz = 1; juz <= 30; juz++) {
+        final range = juzRange(quran, juz);
+        await plan.addKnown(quran, range.from, range.to, today);
+      }
+      final perDay = <DateTime, double>{};
+      for (final p in plan.pieces) {
+        perDay[p.due] = (perDay[p.due] ?? 0) + measure.pages(p.from, p.to);
+      }
+      expect(perDay.length, greaterThan(35));
+      expect(perDay.values.every((pages) => pages < 20), isTrue);
+      expect(plan.pieces.every((p) => p.due.isAfter(today)), isTrue);
+      expect(plan.pieces.every((p) => !p.due.isAfter(after(45))), isTrue);
+    });
+
+    test('ticking more leaves reviewed portions at their dates', () async {
+      final naba = suraRange(quran.sura(78));
+      await plan.addKnown(quran, naba.from, naba.to, today);
+      final first = plan.pieces.first;
+      await plan.reviewed(quran, first, true, today);
+      final due = plan.pieces.first.due;
+      final again = HifzPlan();
+      await again.load();
+      final juz = juzRange(quran, 1);
+      await again.addKnown(quran, juz.from, juz.to, today);
+      expect(again.pieces.firstWhere((p) => p.from == first.from).due, due);
+    });
+
+    test('a mark can be taken back with all that was there', () async {
+      await plan.start(juz30(HifzOrder.forward), 2);
+      final next = plan.next(quran)!;
+      await plan.learned(quran, next.from, next.to, today);
+      final piece = plan.pieces.single;
+      final undo = plan.undoPoint();
+      await plan.reviewed(quran, piece, true, today);
+      expect(plan.pieces.single.step, 1);
+      await undo();
+      expect(plan.pieces.single.step, 0);
+      expect(plan.pieces.single.due, piece.due);
+      final again = HifzPlan();
+      await again.load();
+      expect(again.pieces.single.step, 0);
+    });
+
+    test('a size written as 2.0 does not lose the portions', () async {
+      SharedPreferences.setMockInitialValues({
+        'rafik_hifz_v1': '{"size":2.0,"pieces":[[7,9,0,"2026-12-30"]]}',
+      });
+      await plan.load();
+      expect(plan.size, 2);
+      expect(plan.pieces, hasLength(1));
     });
 
     test('what was known before is never given as new', () async {
@@ -295,6 +350,85 @@ void main() {
       await tester.tap(find.text(l10n.hifzRemove));
       await tester.pumpAndSettle();
       expect(c.hifz.pieces, isEmpty);
+    });
+
+    testWidgets('leaving does not stop a sound that took over', (tester) async {
+      final (c, quran) = await begin(tester);
+      final start = quran.sura(112).start;
+      await showScreen(
+        tester,
+        c,
+        () => HifzPracticeScreen(
+          controller: c,
+          quran: quran,
+          from: start,
+          to: start + 3,
+        ),
+        inScaffold: false,
+      );
+      final l10n = AppLang.en.l10n;
+      await tester.tap(find.text(l10n.listen));
+      await tester.pump();
+      expect(find.text(l10n.stop2), findsOneWidget);
+      c.toggleAzanPreview(MuadhinVoice.values.first);
+      await tester.pump();
+      expect(find.text(l10n.listen), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      expect(c.quranPlayingAyah, isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+      expect(c.previewingMuadhin, MuadhinVoice.values.first);
+      c.stopAllPlayback(silentStatus: true);
+    });
+
+    testWidgets('"I know it by heart" can be undone', (tester) async {
+      final (c, quran) = await begin(tester);
+      final l10n = AppLang.en.l10n;
+      final start = quran.sura(112).start;
+      await showScreen(
+        tester,
+        c,
+        () => Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => HifzPracticeScreen(
+                  controller: c,
+                  quran: quran,
+                  from: start,
+                  to: start + 3,
+                ),
+              ),
+            ),
+            child: const Text('go'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.hifzLearned));
+      await tester.pumpAndSettle();
+      expect(c.hifz.pieces, hasLength(1));
+      await tester.tap(find.text(l10n.undo));
+      await tester.pumpAndSettle();
+      expect(c.hifz.pieces, isEmpty);
+    });
+
+    testWidgets('completing a sura known in part asks first', (tester) async {
+      final (c, quran) = await begin(tester);
+      final sura = suraRange(quran.sura(1));
+      await c.hifz.learned(quran, 0, 2, c.worshipDay);
+      await showScreen(
+        tester,
+        c,
+        () => HifzKnownSheet(plan: c.hifz, quran: quran, today: c.worshipDay),
+      );
+      await tester.tap(find.byKey(ValueKey('known-${sura.from}-${sura.to}')));
+      await tester.pumpAndSettle();
+      expect(c.hifz.known(sura.from, sura.to), 3);
+      await tester.tap(find.text(AppLang.en.l10n.hifzLearned));
+      await tester.pumpAndSettle();
+      expect(c.hifz.known(sura.from, sura.to), 7);
     });
 
     testWidgets('leaving while it recites stops the recitation',

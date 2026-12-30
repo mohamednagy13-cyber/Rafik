@@ -51,6 +51,12 @@ class _HifzPracticeScreenState extends State<HifzPracticeScreen> {
   /// The recitation under way; a newer one or a stop ends the older.
   Object? _run;
 
+  /// The sound this screen started. Another sound, such as the azan, may have
+  /// taken over since; that one is left alone.
+  int? _session;
+
+  bool get _listening => _run != null && _c.playbackSession == _session;
+
   AppController get _c => widget.controller;
   Quran get _quran => widget.quran;
   late final AyahRef _first = _quran.ref(widget.from);
@@ -58,12 +64,16 @@ class _HifzPracticeScreenState extends State<HifzPracticeScreen> {
 
   @override
   void dispose() {
-    if (_run != null) {
-      _run = null;
+    if (_listening) {
       // After the frame: this tells listeners, which can't rebuild now.
       final c = _c;
+      final session = _session;
       WidgetsBinding.instance.addPostFrameCallback(
-        (_) => c.stopAllPlayback(silentStatus: true),
+        (_) {
+          if (c.playbackSession == session) {
+            c.stopAllPlayback(silentStatus: true);
+          }
+        },
       );
     }
     super.dispose();
@@ -72,16 +82,15 @@ class _HifzPracticeScreenState extends State<HifzPracticeScreen> {
   Future<void> _listen() async {
     final messenger = ScaffoldMessenger.of(context);
     final failed = context.l10n.recitationNeedsInternet;
-    final run = Object();
-    setState(() => _run = run);
+    final run = _run = Object();
     var ok = true;
     for (var i = 0; ok && (_repeat == 0 || i < _repeat); i++) {
-      ok = await _c.playQuranFrom(_first.sura, _first.aya, _lastAya);
-      if (!mounted || _run != run) return;
-      // Something else, such as the azan, stopped it.
-      if (_c.quranPlayingAyah != null) break;
+      final playing = _c.playQuranFrom(_first.sura, _first.aya, _lastAya);
+      _session = _c.playbackSession;
+      ok = await playing;
+      if (!mounted || _run != run || !_listening) return;
       await Future<void>.delayed(const Duration(milliseconds: 500));
-      if (!mounted || _run != run) return;
+      if (!mounted || _run != run || !_listening) return;
     }
     setState(() => _run = null);
     if (!ok) messenger.showSnackBar(SnackBar(content: Text(failed)));
@@ -99,6 +108,7 @@ class _HifzPracticeScreenState extends State<HifzPracticeScreen> {
     final today = _c.worshipDay;
     final piece = widget.piece;
     HapticFeedback.mediumImpact();
+    final undo = _c.hifz.undoPoint();
     if (piece == null) {
       unawaited(_c.hifz.learned(_quran, widget.from, widget.to, today));
     } else {
@@ -115,6 +125,8 @@ class _HifzPracticeScreenState extends State<HifzPracticeScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(l10n.hifzNext(DateFormat.MMMMEEEEd(code).format(due))),
+          action: SnackBarAction(label: l10n.undo, onPressed: undo),
+          persist: false,
         ),
       );
   }
@@ -192,7 +204,10 @@ class _HifzPracticeScreenState extends State<HifzPracticeScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: _bar(tokens),
+      bottomNavigationBar: ListenableBuilder(
+        listenable: _c,
+        builder: (context, _) => _bar(tokens),
+      ),
     );
   }
 
@@ -259,7 +274,7 @@ class _HifzPracticeScreenState extends State<HifzPracticeScreen> {
 
   Widget _bar(AppThemeTokens tokens) {
     final l10n = context.l10n;
-    final listening = _run != null;
+    final listening = _listening;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14),
     );

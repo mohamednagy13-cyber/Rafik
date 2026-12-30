@@ -918,7 +918,7 @@
   "palmStage3": "Young palm",
   "palmStage4": "Tall palm",
   "palmStage5": "Palm with dates",
-  "palmGrown": "{n, plural, one{Grown from {n} good deed} other{Grown from {n} good deeds}}",
+  "palmGrown": "{n, plural, =0{Plant it with your first good deed} one{Grown from {n} good deed} other{Grown from {n} good deeds}}",
   "@palmGrown": {
     "placeholders": {
       "n": {
@@ -963,6 +963,14 @@
   },
   "hifzKnown": "What I know by heart",
   "hifzKnownHint": "Tick what you already know. It joins your review and is not given to you as new.",
+  "hifzAllQuestion": "Do you know all of {name} by heart? The part not yet learned is added.",
+  "@hifzAllQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hifzForgetQuestion": "Take {name} out of what you know by heart? Its review dates are lost.",
   "@hifzForgetQuestion": {
     "placeholders": {

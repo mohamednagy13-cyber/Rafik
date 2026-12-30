@@ -430,6 +430,7 @@
   "hifzEstimate": "{n, plural, one{نحو يوم واحد، حتى {date}.} two{نحو يومين، حتى {date}.} few{نحو {n} أيام، حتى {date}.} many{نحو {n} يومًا، حتى {date}.} other{نحو {n} يوم، حتى {date}.}} وإن فاتك يوم فالخطة تنتظرك.",
   "hifzKnown": "ما أحفظه",
   "hifzKnownHint": "علّم ما تحفظه من قبل: يدخل في مراجعتك ولا يُعطى لك جديدًا.",
+  "hifzAllQuestion": "هل تحفظ {name} كاملًا؟ سيُضاف ما لم تحفظه هنا بعد.",
   "hifzForgetQuestion": "هل تزيل {name} مما تحفظه؟ ستضيع مواعيد مراجعتها.",
   "hifzRemove": "أزِل",
   "hifzPages": "{n} من {total} صفحة محفوظة",

@@ -29,6 +29,8 @@ class HifzPlan extends ChangeNotifier {
   double _newPages = 0;
   double _reviewPages = 0;
 
+  int _change = 0;
+
   /// Called when a portion was learned or reviewed.
   void Function()? onPractised;
 
@@ -52,7 +54,9 @@ class HifzPlan extends ChangeNotifier {
       final json = jsonDecode(prefs.getString(_key) ?? '{}');
       if (json is Map) {
         _goal = HifzGoal.fromJson(json['goal']);
-        if (sizes.contains(json['size'])) _size = json['size'] as int;
+        if (json['size'] case final num size when sizes.contains(size)) {
+          _size = size.toInt();
+        }
         if (json['pieces'] case final List<dynamic> list) {
           final read = [for (final p in list) ?HifzPiece.fromJson(p)]
             ..sort((a, b) => a.from.compareTo(b.from));
@@ -75,6 +79,7 @@ class HifzPlan extends ChangeNotifier {
   }
 
   Future<void> _changed() async {
+    _change++;
     notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -101,6 +106,22 @@ class HifzPlan extends ChangeNotifier {
   Future<void> stop() {
     _goal = null;
     return _changed();
+  }
+
+  /// Remembers what is known now. Calling the result brings it back, unless
+  /// more than the next change was made since.
+  Future<void> Function() undoPoint() {
+    final pieces = [..._pieces];
+    final (day, added, again) = (_day, _newPages, _reviewPages);
+    final change = _change;
+    return () async {
+      if (_change != change + 1) return;
+      _pieces = pieces;
+      _day = day;
+      _newPages = added;
+      _reviewPages = again;
+      await _changed();
+    };
   }
 
   // What is known
@@ -287,10 +308,11 @@ class HifzPlan extends ChangeNotifier {
 
   // Known before
 
+  static const _stepBefore = 3;
+
   /// Adds what was memorized before the plan, page by page, with the first
   /// reviews spread so that no day has more than its limit.
   Future<void> addKnown(Quran quran, int from, int to, DateTime today) {
-    const step = 3;
     final added = <HifzPiece>[];
     var i = from;
     while (i <= to) {
@@ -307,36 +329,54 @@ class HifzPlan extends ChangeNotifier {
           !knows(last + 1)) {
         last++;
       }
-      added.add(HifzPiece(from: i, to: last, step: step, due: _date(today)));
+      added.add(
+        HifzPiece(
+          from: i,
+          to: last,
+          step: _stepBefore,
+          due: _date(today, 1),
+          before: true,
+        ),
+      );
       i = last + 1;
     }
-    final measure = HifzMeasure.of(quran);
-    // Pages already waiting for their first review come before these.
-    var pages = _pieces
-        .where((p) => p.step == step)
-        .fold(0.0, (sum, p) => sum + measure.pages(p.from, p.to));
-    final all = added.fold(
-      pages,
-      (sum, p) => sum + measure.pages(p.from, p.to),
-    );
-    final perDay = math.min(
-      _reviewLimit(all) * 0.7,
-      math.max(all / HifzPiece.intervals[step], 0.5),
-    );
-    _insert([
-      for (final p in added)
-        () {
-          final day = 1 + pages ~/ perDay;
-          pages += measure.pages(p.from, p.to);
-          return HifzPiece(
-            from: p.from,
-            to: p.to,
-            step: step,
-            due: _date(today, day),
-          );
-        }(),
-    ]);
+    _insert(added);
+    _spread(quran, today);
     return _changed();
+  }
+
+  /// Gives every portion known before, that has not come up yet, a day for its
+  /// first review. All of them together, as they are ticked a sura or a juz at
+  /// a time.
+  void _spread(Quran quran, DateTime today) {
+    final measure = HifzMeasure.of(quran);
+    final day = _date(today);
+    bool open(HifzPiece p) => p.before && p.due.isAfter(day);
+    final all = _pieces
+        .where(open)
+        .fold(0.0, (sum, p) => sum + measure.pages(p.from, p.to));
+    final perDay = math.min(
+      _reviewLimit(knownPages(quran)) * 0.7,
+      math.max(all / HifzPiece.intervals[_stepBefore], 0.5),
+    );
+    var pages = 0.0;
+    _pieces = [
+      for (final p in _pieces)
+        if (open(p))
+          () {
+            final due = _date(today, 1 + pages ~/ perDay);
+            pages += measure.pages(p.from, p.to);
+            return HifzPiece(
+              from: p.from,
+              to: p.to,
+              step: p.step,
+              due: due,
+              before: true,
+            );
+          }()
+        else
+          p,
+    ];
   }
 
   /// Takes the ayat from [from] to [to] out of what is known.
