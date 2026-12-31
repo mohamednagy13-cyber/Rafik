@@ -284,10 +284,23 @@ enum Reciter {
   /// The photo in assets/images/reciters, or null. Only photos whose licence
   /// allows it: assets/licenses/reciters.txt.
   String? get photo => switch (this) {
+    abbad => 'abbad.webp',
     abdulBasit || abdulBasitMujawwad => 'abdulbasit.webp',
+    akhdar => 'akhdar.webp',
+    ayyoub => 'ayyoub.webp',
+    basfar => 'basfar.webp',
+    hudhaify => 'hudhaify.webp',
+    jibreel => 'jibreel.webp',
+    juhany => 'juhany.webp',
     minshawi || minshawiMujawwad => 'minshawi.webp',
+    qasim => 'qasim.webp',
+    qatami => 'qatami.webp',
+    rifai => 'rifai.webp',
+    shatri => 'shatri.webp',
     shuraym => 'shuraym.webp',
     sudais => 'sudais.webp',
+    tablawi => 'tablawi.webp',
+    tunaiji => 'tunaiji.webp',
     _ => null,
   };
 
