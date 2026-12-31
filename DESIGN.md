@@ -175,10 +175,9 @@ the same gold) and `lightWhite` (black on white at full contrast, for reading in
 
 ## App icon
 
-- The Kaaba in black with its gold band and door, on black. No lettering, so it works in every language.
-- `flutter_app/tool/build_app_icon.js` draws every size for Android, iPhone, web and the watch, and
-  `flutter_app/design/rafik_mark.svg`. Change the drawing there, never one picture.
-- Android has the layered icon with its own background and a one-colour version for themed icons.
+- Classical gold Thuluth calligraphy of **"رفيقي"** crowned by an open illuminated Mushaf on a Rehal inside a jeweled Kiswah Mihrab arch and 24-fold geometric *Shamsa*, on warm obsidian black.
+- `flutter_app/tool/build_rafiki_icons.py` draws every size for Android, iPhone, web and the watch from `flutter_app/design/rafiki_calligraphy.png` and writes `flutter_app/design/rafik_mark.svg` and `flutter_app/design/rafiki_logo_master.png`. Change the drawing there, never one picture.
+- Android has the layered icon (`ic_launcher_background.xml` + `ic_launcher_foreground.png`) and a one-colour monochrome version (`ic_launcher_monochrome.png`) for themed icons.
 
 ## Home-screen widgets
 
