@@ -28,7 +28,7 @@ enum Reciter {
     'Mishary Alafasy',
     1.7,
     initial: 'ع',
-    also: 'Mishari Rashid Al-Afasy راشد',
+    also: 'Mishari Mashari Rashid Rashed Al-Afasy راشد',
   ),
   husary(
     'Husary_64kbps',
@@ -286,12 +286,20 @@ enum Reciter {
   String? get photo => switch (this) {
     abbad => 'abbad.webp',
     abdulBasit || abdulBasitMujawwad => 'abdulbasit.webp',
+    ajmi => 'ajmi.webp',
     akhdar => 'akhdar.webp',
+    alafasy => 'alafasy.webp',
+    aliJaber => 'aliJaber.webp',
     ayyoub => 'ayyoub.webp',
     basfar => 'basfar.webp',
+    budair => 'budair.webp',
+    dussary => 'dussary.webp',
+    ghamdi => 'ghamdi.webp',
     hudhaify => 'hudhaify.webp',
+    husary || husaryMujawwad || husaryTeaching => 'husary.webp',
     jibreel => 'jibreel.webp',
     juhany => 'juhany.webp',
+    maher => 'maher.webp',
     minshawi || minshawiMujawwad => 'minshawi.webp',
     qasim => 'qasim.webp',
     qatami => 'qatami.webp',
@@ -301,7 +309,6 @@ enum Reciter {
     sudais => 'sudais.webp',
     tablawi => 'tablawi.webp',
     tunaiji => 'tunaiji.webp',
-    _ => null,
   };
 
   String label(AppLang lang) => lang.isRtl ? nameArabic : nameLatin;

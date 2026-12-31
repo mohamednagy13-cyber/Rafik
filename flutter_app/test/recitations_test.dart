@@ -188,6 +188,7 @@ void main() {
     expect(found('Alghamdi'), [Reciter.ghamdi]);
     expect(found('عبدالله بصفر'), [Reciter.basfar]);
     expect(found('مشاري راشد'), [Reciter.alafasy]);
+    expect(found('Mashari Rashed'), [Reciter.alafasy]);
     expect(found('Şureym'), [Reciter.shuraym]);
     // Letters no name is written in are not the same as an empty box.
     expect(found('मिशारी'), isEmpty);
